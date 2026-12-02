@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-EWReecu3qxuEAgg5pa3r+i456vEu7Ocx4DJhEMkvl2s=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-+C8eSXQT2qjlj3HXOvmcup2C9eH4QHopI3dMxIbGOII=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-EWReecu3qxuEAgg5pa3r+i456vEu7Ocx4DJhEMkvl2s=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-iob5k6y36N5EO6i7dtNW6wyAcZ1pn5/2tyQmp4n6pDM=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -6403,6 +6403,47 @@ html.w3d-full.w3d-mob .w3d{height:var(--w3dH,calc(100dvh - 300px))!important}htm
 html.m-nav-hide .m-bottomnav{transform:translateY(calc(100% + 24px))!important;opacity:0!important;pointer-events:none!important}}
 @media (prefers-reduced-motion:reduce){.m-bottomnav{transition:none!important}}
 </style>
+<style>/* .677: ภาระงานรายบุคคล — แถบสรุปบรรทัดเดียว */
+.ig-pills.ig-one{flex-wrap:nowrap!important;gap:4px!important;overflow:hidden;min-width:0}
+.ig-pills.ig-one{container-type:inline-size}
+.ig-pills.ig-one>span{white-space:nowrap;flex:0 0 auto}
+@container (max-width:400px){.ig-pills.ig-one>span:not(.sb-key){padding:1px 6px!important;gap:3px!important}.ig-pills.ig-one b{font-size:.84rem!important}.ig-pills.ig-one small{font-size:.58rem!important}.ig-pills.ig-one .sb-key{font-size:.62rem;gap:3px}.ig-pills.ig-one .sb-key i{width:10px;height:10px}.ig-pills.ig-one{gap:3px!important}}
+@container (max-width:310px){.ig-pills.ig-one>span:not(.sb-key){padding:1px 4px!important;gap:2px!important}.ig-pills.ig-one>span+span{margin-left:-2px}.ig-pills.ig-one b{font-size:.74rem!important}.ig-pills.ig-one small{font-size:.52rem!important}.ig-pills.ig-one .sb-key{font-size:.56rem;gap:2px}.ig-pills.ig-one .sb-key i{width:9px;height:9px}}
+.ig-pills.ig-one>span:not(.sb-key){padding:2px 9px!important;gap:4px!important}
+.ig-pills.ig-one .sb-key{flex-shrink:0;font-weight:700;color:#64748b}
+:root.dk .ig-pills.ig-one .sb-key{color:#94a3b8}
+</style>
+<style>/* .677: บัญชีผู้ใช้งาน — บล็อกหัว (ชื่อ/รูป) ตรึงด้านบน + ปุ่มบันทึกทั้งหมดอยู่ในบล็อกหัว */
+@media (min-width:901px){
+#accDetail .acc-dh{position:sticky;top:0;z-index:6;flex-wrap:nowrap;box-shadow:0 6px 16px rgba(15,23,42,.08)}
+#accDetail .acc-dh>div:not(.acc-savebar){flex:1 1 auto}
+.acc-dh .acc-savebar{position:static!important;flex:0 0 auto!important;margin:0 0 0 auto!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;display:flex;align-items:center}
+.acc-dh .acc-savebar .acc-dirty,.acc-dh .acc-sv-t{display:none!important}
+.acc-dh .acc-savebar .acc-btn.acc-sv{position:relative;width:42px;height:42px;padding:0!important;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;opacity:1!important}
+.acc-dh .acc-savebar:not(.dirty) .acc-btn.acc-sv{background:transparent!important;color:#64748b!important;border:1px solid #cbd5e1!important;box-shadow:none!important}
+.acc-dh .acc-savebar.dirty .acc-btn.acc-sv{background:#0891b2!important;color:#fff!important;border:1px solid #0891b2!important;box-shadow:0 4px 12px rgba(8,145,178,.35)!important}
+.acc-dh .acc-savebar.dirty .acc-btn.acc-sv::after{content:'';position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:#f97316;border:2px solid #fff}
+:root.dk .acc-dh .acc-savebar:not(.dirty) .acc-btn.acc-sv{color:#94a3b8!important;border-color:#334155!important}
+:root.dk .acc-dh .acc-savebar.dirty .acc-btn.acc-sv::after{border-color:#111a2e}
+:root.dk #accDetail .acc-dh{box-shadow:0 6px 16px rgba(0,0,0,.35)}
+}
+</style>
+<style>/* .677: ไอคอนบันทึก */.acc-sv-ic{width:20px;height:20px;flex-shrink:0}.acc-savebar .acc-btn.acc-sv{display:inline-flex;align-items:center;gap:6px}</style>
+<style>/* .677: iPad/จอสัมผัส — ปุ่มบนแถบหัวไม่ยืดสูงตาม min-height 42px (ปุ่มบันทึกเป็นวงกลมพอดี) */
+:root:not(.x-) :is(.sub-header,.content-topbar) :is(.sh-actions,.acc-tools) :is(.btn-white,.btn-emerald,.btn-ghost,.acc-btn):not(#_n){min-height:0!important;align-self:center!important}
+:root:not(.x-) .sub-header .sh-actions .btn-emerald:not(#_n){width:34px!important;min-width:34px!important;max-width:34px!important;height:34px!important;max-height:34px!important;aspect-ratio:1/1;flex:0 0 34px!important;box-sizing:border-box}
+</style>
+<style>/* .677: แถบหัว Request Day — ลงแทนเหลือไอคอน · จอสัมผัส (iPad) ปุ่ม/สวิตช์ในแถบหัวไม่ยืดสูง 42px จนล้นแถบ */
+@media (min-width:901px){:root:not(.x-) .sub-header .dr-add-ic .dr-add-lb:not(#_n){display:none!important}:root:not(.x-) .sub-header .dr-add-ic:not(#_n){padding:0 10px!important}}
+:root:not(.x-) :is(.sub-header,.content-topbar) :is(.acc-tools,.sh-actions,.st-seg,#verSeg,.dr-tools,.sw-tools,.col-toggles,.hb-pill,.dr-head-top,.sw-head) :is(.dr-tgl,.dr-ic,.sw-vsw button,.dr-mode button,.btn-white,.btn-ghost,.acc-btn):not(#_n){min-height:0!important}
+:root:not(.x-) .sub-header .sw-vsw-top:not(#_n){border-radius:999px!important;padding:3px!important;gap:2px!important;margin:0 2px 0 3px!important;align-self:center}
+:root:not(.x-) .sub-header .sw-vsw-top button:not(#_n){height:28px!important;border-radius:999px!important;padding:0 11px!important}
+:root.dk:not(.x-) .sub-header .sw-vsw-top button:not(.on):not(#_n){color:#c7d2fe!important}
+</style>
+<style>/* .677: แลกเวร — เฉพาะที่อนุมัติแล้ว แถวเดียวกับคำอธิบายสีสถานะ (ชิดขวา) */
+.swo-lg .swo-tg-lg{margin-left:auto!important;order:0!important;font-size:.72rem;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.swo-lg .swo-tg-lg input{margin:0}
+</style>
 <style id="lgTheme">
 /* ===== build 10.7.6: ✨ Liquid Glass — พื้นผิวโปร่งใสแบบกระจก 3 มิติ · แสงสะท้อนตามนิ้ว/เมาส์ · เอียงตามการสัมผัส/การเอียงเครื่อง ===== */
 #lgBg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:none}
@@ -7747,7 +7788,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.11.05.676';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.11.05.677';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -10036,7 +10077,7 @@ addEventListener('resize', () => { try { schedMenuPlace(); } catch (e) {} });
 const OVF = { sched: [], dr: [] }, OVF_T = {};
 const OVF_ITEMS = {
   sched: ['#sfBar', '#lockSw', '@nolbl', '#verSeg', '#stBar .sched-group-switch', '#stSlot', '#stBar .st-save', '#stBar .sched-mode-switch'],
-  dr: ['.dr-tools [data-ev-click="h246"]', '.dr-tools [data-ev-click="h247"]', '.dr-tools .dr-exp-t', '.dr-head-top > [data-ev-click="h243"]', '.dr-tools .dr-add-ic', '.dr-tools [data-ev-click="h242"]']
+  dr: ['.dr-tools .dr-exp-t', '.dr-head-top > [data-ev-click="h243"]', '.dr-tools [data-ev-click="h247"]', '.dr-tools [data-ev-click="h242"]', '.dr-tools .dr-add-ic', '.dr-tools [data-ev-click="h246"]']   /* .677: 🎉 เทศกาล ยุบเข้า ⋯ เป็นอันดับสุดท้าย */
 };
 function ovfOver(host) { if (host.scrollWidth > host.clientWidth + 1) return true; const bar = host.querySelector('#stBar, .dr-head-top'); if (bar && bar.offsetHeight > 66) return true;   /* ปุ่มถูกบีบจนขึ้นหลายแถว = ล้น */ const sl = host.querySelector('.st-slot'); return !!(sl && !sl.classList.contains('ovf-in') && sl.scrollWidth > sl.clientWidth + 1); }
 function ovfFit(key) {
@@ -12169,7 +12210,7 @@ function loadBarsHTML(list) {
   }).join('');
   const used = [...new Set(list.map(x => posColorKey(x.n)))];
   const leg = Object.keys(POS_COLORS).filter(k => used.includes(k)).map(k => `<span><i style="background:${POS_COLORS[k][1]}"></i>${POS_COLORS[k][0]}</span>`).join('');
-  return `<div class="ig-pills"><span style="--c:#0891b2"><small>เฉลี่ย</small><b>${avg.toFixed(1)}</b><small>เวร/คน</small></span><span style="--c:#64748b"><small>น้อยสุด</small><b>${lo}</b></span><span style="--c:#7c3aed"><small>มากสุด</small><b>${hi}</b></span><span style="--c:#dc2626"><small>OT รวม</small><b>${otAll}</b><small>เวร</small></span>${otAll ? '<span class="sb-key"><i></i>ส่วนลายแดง = OT</span>' : ''}</div>
+  return `<div class="ig-pills ig-one" title="เวรต่อคน: เฉลี่ย ${avg.toFixed(1)} · น้อยสุด ${lo} · มากสุด ${hi} · OT รวม ${otAll} เวร"><span style="--c:#0891b2"><small>เฉลี่ย</small><b>${avg.toFixed(1)}</b></span><span style="--c:#64748b"><small>น้อยสุด</small><b>${lo}</b></span><span style="--c:#7c3aed"><small>มากสุด</small><b>${hi}</b></span><span style="--c:#dc2626"><small>OT</small><b>${otAll}</b></span>${otAll ? '<span class="sb-key"><i></i>= OT</span>' : ''}</div>
     <div class="lb-chart" style="--avg:${(avg * 100 / maxT).toFixed(1)}">${cols}<div class="lb-avg" title="ค่าเฉลี่ย ${avg.toFixed(1)} เวร"></div></div>
     <div class="lr-leg">${leg}</div>`;
 }
@@ -17488,7 +17529,7 @@ function accDetailHTML(nid) {
   const roleOpts = sel => ['head', 'nurse'].concat(sel === 'deputy' ? ['deputy'] : []).map(r => `<option value="${r}"${sel === r ? ' selected' : ''}>${ROLE_LABELS[r]}</option>`).join('');
   const online = supabaseClient && currentUser, adm = isAdmin();
   const dz = (acc && adm) ? `<div class="acc-dz-i"><div><b>🚫 ยกเลิกบัญชีเข้าใช้งาน</b><small>ชื่อผู้ใช้/รหัสผ่านเดิมใช้ล็อกอินไม่ได้อีก · รายชื่อและเวรยังอยู่</small></div><button type="button" class="acc-btn bad" data-ev-click="h195" data-ev-click-0="${nid}">ยกเลิกบัญชี</button></div>` : '';
-  const delCard = `<details class="acc-card danger acc-dz"><summary>⚠️ โซนอันตราย <small>ยกเลิกบัญชี · ลบรายชื่อ</small></summary>${dz}<div class="acc-dz-i"><div><b>🗑 ลบรายชื่อนี้</b><small>ลบเวร/ล็อก/เวรโอทีทั้งหมดของคนนี้${acc ? ' และยกเลิกบัญชีด้วย' : ''} · กู้คืนไม่ได้</small></div><button type="button" class="acc-btn bad" data-ev-click="h187" data-ev-click-0="${nid}">ลบรายชื่อ</button></div></details>` + accSaveBarHTML(nid);   /* build .666: UX รอบ 4 — ปุ่มอันตรายรวมในโซนอันตราย (พับไว้) + แถบบันทึกทั้งหมดปุ่มเดียว */
+  const delCard = `<details class="acc-card danger acc-dz"><summary>⚠️ โซนอันตราย <small>ยกเลิกบัญชี · ลบรายชื่อ</small></summary>${dz}<div class="acc-dz-i"><div><b>🗑 ลบรายชื่อนี้</b><small>ลบเวร/ล็อก/เวรโอทีทั้งหมดของคนนี้${acc ? ' และยกเลิกบัญชีด้วย' : ''} · กู้คืนไม่ได้</small></div><button type="button" class="acc-btn bad" data-ev-click="h187" data-ev-click-0="${nid}">ลบรายชื่อ</button></div></details>`;   /* .677: แถบบันทึกย้ายไปบล็อกหัว (accHeadHTML) · build .666: UX รอบ 4 — ปุ่มอันตรายรวมในโซนอันตราย (พับไว้) + แถบบันทึกทั้งหมดปุ่มเดียว */
   if (!adm) return accHeadHTML(n, acc, pos) + accProfileHTML(n, nid, posOpts, isCustomPos) + `<div class="acc-card"><h4>🔐 บัญชีเข้าใช้งาน</h4>${acc ? `<div class="acc-ro"><span>ชื่อผู้ใช้ <b>${q(acc.username)}</b></span><span>บทบาท <b>${q(ROLE_LABELS[acc.role] || acc.role)}</b></span></div>` : '<div class="acc-ro"><span class="acc-pill no">ยังไม่มีบัญชี</span></div>'}</div>` + delCard;
   const accBlock = acc ? `
       <div class="acc-grid">
@@ -17516,7 +17557,7 @@ function accDetailHTML(nid) {
 }
 function accHeadHTML(n, acc, pos) {
   const q = v => mEsc(v == null ? '' : v);
-  return `<div class="acc-dh">${accCanStaff() ? `<button type="button" class="acc-phwrap acc-phbtn" data-ev-click="h197" data-ev-click-0="${n.id}" title="แตะเพื่อเปลี่ยนรูป / ลบรูป">${avatarHTML(n, 'lg ' + (pos.badge || ''))}</button>` : `<span class="acc-phwrap">${avatarHTML(n, 'lg ' + (pos.badge || ''))}</span>`}<div><h3>${q(n.name)}</h3><div class="acc-dsub">${isExt(n) ? `<span class="acc-pill ext">🤝 มาช่วยจาก ${q(n.extWard || 'หน่วยงานอื่น')}</span> ` : ''}${pos.icon || ''} ${q(n.position)}${n.staffCode ? ' · รหัส จนท. ' + q(n.staffCode) : ''} · ${acc ? `<span class="acc-pill ok">${q(acc.username)} · ${q((ROLE_LABELS[acc.role] || acc.role).replace(/\s*\(.*\)/, ''))}</span>` : '<span class="acc-pill no">ยังไม่มีบัญชี</span>'}</div></div></div>`;
+  return `<div class="acc-dh">${accCanStaff() ? `<button type="button" class="acc-phwrap acc-phbtn" data-ev-click="h197" data-ev-click-0="${n.id}" title="แตะเพื่อเปลี่ยนรูป / ลบรูป">${avatarHTML(n, 'lg ' + (pos.badge || ''))}</button>` : `<span class="acc-phwrap">${avatarHTML(n, 'lg ' + (pos.badge || ''))}</span>`}<div><h3>${q(n.name)}</h3><div class="acc-dsub">${isExt(n) ? `<span class="acc-pill ext">🤝 มาช่วยจาก ${q(n.extWard || 'หน่วยงานอื่น')}</span> ` : ''}${pos.icon || ''} ${q(n.position)}${n.staffCode ? ' · รหัส จนท. ' + q(n.staffCode) : ''} · ${acc ? `<span class="acc-pill ok">${q(acc.username)} · ${q((ROLE_LABELS[acc.role] || acc.role).replace(/\s*\(.*\)/, ''))}</span>` : '<span class="acc-pill no">ยังไม่มีบัญชี</span>'}</div></div>${accSaveBarHTML(n.id)}</div>`;
 }
 function accProfileHTML(n, nid, posOpts, isCustomPos) {
   const q = v => mEsc(v == null ? '' : v);
@@ -17572,7 +17613,7 @@ async function accOrphanNote() {
 }
 /* build .666: UX รอบ 4 — ฟอร์มบัญชี: ปุ่ม 💾 บันทึกทั้งหมดปุ่มเดียว (ข้อมูลเฉพาะตัว · ชื่อผู้ใช้/บทบาท · รหัสผ่านใหม่) + ป้าย "ยังไม่บันทึก" */
 const ACC_SEC = { prof: el => /^ap/.test(el.id || el.name || ''), login: el => el.id === 'acU' || el.id === 'acR', pw: el => el.id === 'acNP' };
-function accSaveBarHTML(nid) { return `<div class="acc-savebar" id="accSaveBar"><span class="acc-dirty" id="accDirty">✓ บันทึกแล้ว</span><button type="button" class="acc-btn pri" data-ev-click="h353" data-ev-click-0="${mEsc(nid)}">💾 บันทึกทั้งหมด</button></div>`; }
+function accSaveBarHTML(nid) { return `<div class="acc-savebar" id="accSaveBar"><span class="acc-dirty" id="accDirty">✓ บันทึกแล้ว</span><button type="button" class="acc-btn pri acc-sv" id="accSvBtn" data-ev-click="h353" data-ev-click-0="${mEsc(nid)}" title="บันทึกทั้งหมด" aria-label="บันทึกทั้งหมด"><svg class="acc-sv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg><span class="acc-sv-t">บันทึกทั้งหมด</span></button></div>`; }   /* .677: คอม = ไอคอนเล็กในบล็อกหัว */
 function accFieldDirty(el) {
   if (!el || el.disabled) return false;
   if (el.type === 'checkbox' || el.type === 'radio') return el.checked !== el.defaultChecked;
@@ -17589,6 +17630,7 @@ function accDirtyUI() {
   const t = document.getElementById('accDirty'), bar = document.getElementById('accSaveBar'); if (!t || !bar) return;
   const P = accDirtyParts(), on = Object.keys(P).length > 0, L = { prof: 'ข้อมูลเฉพาะตัว', login: 'ชื่อผู้ใช้/บทบาท', pw: 'รหัสผ่านใหม่' };
   t.textContent = on ? `• ยังไม่บันทึก: ${Object.keys(P).map(k => L[k]).join(' · ')}` : '✓ ไม่มีการแก้ไขค้าง'; bar.classList.toggle('dirty', on);
+  { const b = document.getElementById('accSvBtn'); if (b) b.title = 'บันทึกทั้งหมด — ' + t.textContent.replace(/^[•✓]\s*/, ''); }
 }
 document.addEventListener('input', e => { if (e.target && e.target.closest && e.target.closest('#accDetail')) accDirtyUI(); }, true);
 document.addEventListener('change', e => { if (e.target && e.target.closest && e.target.closest('#accDetail')) accDirtyUI(); }, true);
@@ -20533,8 +20575,7 @@ function swOverviewHTML(yBE, m) {
 function swoBarHTML(yBE, m) {
   return `<div class="swo2-sw swo2-bar swo2-top" id="swoTop"><span class="swo2-seg"><button type="button" class="${swoAll ? '' : 'on'}" data-ev-click="h276">วันที่เลือก</button><button type="button" class="${swoAll ? 'on' : ''}" data-ev-click="h277">ทั้งเดือน</button></span>
       ${(() => { const R = swoDayRows(yBE, m).rows, T = R.length, D = R.filter(r => r.status === 'approved').length;   // build .389: สรุปทั้งเดือน (เดิมอยู่เหนือปฏิทิน)
-        return `<span class="swo2-sum"><span class="swo2-p"><b>${T}</b> รายการ</span><span class="swo2-p ok"><b>${D}</b> อนุมัติแล้ว</span><span class="swo2-p wt"><b>${T - D}</b> รออนุมัติ</span></span>
-        <label class="swo-tg"><input type="checkbox" ${swoOnlyDone ? 'checked' : ''} data-ev-change="h278"> เฉพาะที่อนุมัติแล้ว</label>`; })()}<span class="swo-lg"><i class="wr"></i>รอผู้รับ<i class="wh"></i>รอหัวหน้า<i class="ok"></i>อนุมัติแล้ว<i class="no"></i>ไม่อนุมัติ</span></div>`;
+        return `<span class="swo2-sum"><span class="swo2-p"><b>${T}</b> รายการ</span><span class="swo2-p ok"><b>${D}</b> อนุมัติแล้ว</span><span class="swo2-p wt"><b>${T - D}</b> รออนุมัติ</span></span>`; })()}<span class="swo-lg"><i class="wr"></i>รอผู้รับ<i class="wh"></i>รอหัวหน้า<i class="ok"></i>อนุมัติแล้ว<i class="no"></i>ไม่อนุมัติ<label class="swo-tg swo-tg-lg"><input type="checkbox" ${swoOnlyDone ? 'checked' : ''} data-ev-change="h278"> เฉพาะที่อนุมัติแล้ว</label></span></div>`;   /* .677: เฉพาะที่อนุมัติแล้ว อยู่แถวเดียวกับคำอธิบายสี */
 }
 function swoDotsHTML(L) {   /* build .665: จุดสีสถานะในช่องวัน (สีเดียวกับคำอธิบายใต้ปฏิทินของฉัน) */
   const K = { wait_rcv: 'wr', wait_head: 'wh', approved: 'ok', rejected: 'no', head_rejected: 'no' }, has = {}; L.forEach(r => { const c = K[r.status]; if (c) has[c] = (has[c] || 0) + 1; });
