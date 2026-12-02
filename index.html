@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-XI9/mA8NPfeR3kWsqMVrBBXeH8gh1rs/aa0mmzPIBP8=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-tyk/kxwVvIZzABjSuS7+wpAYYrxeVXQAMaoxUn8/Xfg=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-EWReecu3qxuEAgg5pa3r+i456vEu7Ocx4DJhEMkvl2s=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-+C8eSXQT2qjlj3HXOvmcup2C9eH4QHopI3dMxIbGOII=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -729,8 +729,6 @@ h358:function(event,__el){__dynFn(''+__el.getAttribute('data-ev-click-0')+'',+__
 h359:function(event,__el){drOpenPendingDialog()
 },
 h360:function(event,__el){switchTab('swaps')
-},
-h361:function(event,__el){schedMoveSuggest()
 }};
 function __j(v){return mEsc(JSON.stringify(v));}
 var __DYN_OK={onOTCellClick:1,switchTab:1,openRequirementsModal:1,openHolidayManager:1,openOTSettingsModal:1,drRingPick:1,drHeadGo:1};
@@ -6373,6 +6371,38 @@ html.w3d-full.w3d-mob .w3d{height:var(--w3dH,calc(100dvh - 300px))!important}htm
 <style>/* .673: การ์ด KPI ภาพรวม — ตัวเลขย่อตามความกว้างการ์ด ไม่ถูกตัด · คำอธิบายขึ้นบรรทัดใหม่ได้ */.ig-kpi{container-type:inline-size}.ig-val{font-size:clamp(.95rem,10.5cqi,1.45rem);text-overflow:clip}.ig-sub{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}@container (max-width:190px){.ig-tab{flex-basis:44px}.ig-tab b{font-size:.9rem}.ig-tab span{width:24px;height:24px;font-size:.8rem}}</style>
 <style>/* .673: วันโควตาหยุดเต็ม (Request Day) = สีอำพัน ไม่ซ้ำสีวันหยุด/วันพัก */.drc-day.full:not(#_n){border-color:#f59e0b;background:#fffbeb}.cal19 .drc-day.full:not(#_n),.cal19.fk .drc-day.full:not(#_n){box-shadow:inset 0 0 0 3px #f59e0b}.drc-sn.full:not(#_n){background:#f59e0b!important;color:#fff!important}:root.dk .drc-day.full:not(#_n){border-color:#b45309;background:#3a2a0a}:root.dk .cal19 .drc-day.full:not(#_n){box-shadow:inset 0 0 0 3px #f59e0b}:root.dk .drc-sn.full:not(#_n){background:#d97706!important;color:#fff!important}</style>
 <style>.swo-pgo{margin-top:8px;padding:6px 12px;border-radius:999px;border:1.5px solid #f59e0b;background:#fffbeb;color:#b45309;font-weight:700;cursor:pointer;font:inherit;font-weight:700}:root.dk .swo-pgo{background:rgba(245,158,11,.14);color:#fcd34d}.cell.du-ch-bad{outline:2px dashed #dc2626;outline-offset:-2px}:root.dk .cell.du-ch-bad{outline-color:#fca5a5}</style>
+<style>/* .676: ป้ายอัตรากำลังในป๊อปอัปเลือกเวร */
+.cp-staff{margin:0 0 10px;padding:8px 10px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;text-align:left}
+.cp-sh-t{font-size:.74rem;font-weight:800;color:#334155;margin-bottom:5px}
+.cp-sh-l{display:flex;flex-wrap:wrap;gap:5px}
+.cp-sh{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid transparent}
+.cp-sh b{font-weight:900}
+.cp-sh-n{font-size:.66rem;color:#64748b;margin-top:5px}
+.cp-has-st .cp-b{padding-bottom:16px}
+.cp-st{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);font-size:.58rem;font-weight:800;line-height:1;padding:3px 6px;border-radius:999px;color:#fff;white-space:nowrap;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.cp-st.short,.cp-sh.short{background:#dc2626;color:#fff}
+.cp-st.ok,.cp-sh.ok{background:#16a34a;color:#fff}
+.cp-st.over,.cp-sh.over{background:#d97706;color:#fff}
+.cp-has-st{row-gap:14px}
+:root.dk .cp-staff{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+:root.dk .cp-sh-t{color:#e2e8f0}
+:root.dk .cp-sh-n{color:#94a3b8}
+</style>
+<style>/* .676: มือถือ — สวิตช์ภาพรวม/3D เป็นไอคอนบนแถบบน */
+.m-dv{display:flex;align-items:center;flex-shrink:0}.m-dv:empty{display:none}
+.m-dv .dv-bar{margin:0!important;padding:0!important;display:flex}
+.m-dv .dv-sw{width:auto!important;padding:3px;gap:3px;border-radius:999px;background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.34)!important;box-shadow:none!important}
+.m-dv .dv-sw button{flex:0 0 auto!important;width:34px;height:30px;padding:0!important;justify-content:center;border-radius:999px;color:#fff;background:transparent;box-shadow:none!important}
+.m-dv .dv-sw button span{display:none}
+.m-dv .dv-sw button svg{width:17px;height:17px}
+.m-dv .dv-sw button[aria-pressed="true"]{background:rgba(255,255,255,.9)!important;color:#0c4a6e!important}
+.m-topbar .m-title{min-width:0;flex:1}
+</style>
+<style>/* .676: แถบเมนูล่างมือถือ ซ่อน/แสดงตามการเลื่อน */
+@media (max-width:900px){.m-bottomnav{transition:transform .28s ease,opacity .28s ease!important}
+html.m-nav-hide .m-bottomnav{transform:translateY(calc(100% + 24px))!important;opacity:0!important;pointer-events:none!important}}
+@media (prefers-reduced-motion:reduce){.m-bottomnav{transition:none!important}}
+</style>
 <style id="lgTheme">
 /* ===== build 10.7.6: ✨ Liquid Glass — พื้นผิวโปร่งใสแบบกระจก 3 มิติ · แสงสะท้อนตามนิ้ว/เมาส์ · เอียงตามการสัมผัส/การเอียงเครื่อง ===== */
 #lgBg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:none}
@@ -7069,6 +7099,7 @@ document.addEventListener('DOMContentLoaded', () => { try { authLogoPaint(); con
 <div class="content">
 <div class="m-topbar">
   <div class="m-title"><div class="m-title-main" id="mTitleMain">ตารางเวรพยาบาล</div><div class="m-title-sub" id="mTitleSub"></div></div>
+  <div class="m-dv" id="mDv"></div>
   <button type="button" class="m-online" id="mOnline" data-ev-click="h28" style="display:none" title="จำนวนผู้ใช้งานขณะนี้">👥 <b id="mOnlineCount">0</b></button>
   <span class="m-sync-dot" id="mSyncDot" title="สถานะซิงก์"></span>
   <div class="exp-wrap th-wrap m"><button type="button" class="m-icon-btn th-btn" data-ev-click="h29" aria-label="ธีม"><span class="th-ic">🖥️</span></button>
@@ -7326,7 +7357,6 @@ document.addEventListener('DOMContentLoaded', () => { try { authLogoPaint(); con
             <div class="col-toggles"><button id="tglPos" class="col-tgl on" data-ev-click="h74">ตำแหน่ง</button><button id="tglStats" class="col-tgl on" data-ev-click="h75">สรุปท้ายตาราง</button></div>
             <button class="sched-notes-btn view-only-hide" data-ev-click="h76">👥 เพิ่ม/เอาออกจากตาราง</button>
             <button class="sched-notes-btn view-only-hide" data-ev-click="h77">📝 หมายเหตุ / ผู้ลงนาม</button>
-            <button class="sched-notes-btn view-only-hide" data-ev-click="h361">🔀 แนะนำย้ายคนเกิน → วันที่ขาด</button>
             <button class="sched-notes-btn view-only-hide" id="btnPublishV1" data-ev-click="h78">✅ ยืนยันออกตารางเวร</button>
             <div class="lock-note" id="v1Note"></div>
             <div class="lock-note" id="lockNote"></div>
@@ -7717,7 +7747,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.11.05.675';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.11.05.676';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -9216,8 +9246,7 @@ function initSelectors() {
   selY.innerHTML = '';
   // ปีให้เลือก = ปีที่มีข้อมูลเวร + ปีปัจจุบัน ถึง +6 ปี (รองรับข้อมูลย้อนหลังที่นำเข้าจาก Excel)
   const years = new Set();
-  const nowY = new Date().getFullYear() + 543;
-  for (let y = nowY - 2; y <= nowY + 1; y++) years.add(y);   /* .673: ปีปัจจุบัน −2 ถึง +1 + ปีที่มีข้อมูล (เดิม 2569–2600) */
+  for (let y = 2569; y <= 2600; y++) years.add(y);   /* .676: กลับเป็น 2569–2600 + ปีที่มีข้อมูล */
   years.add(+state.year);
   MONTH_KEYED_SECTIONS.forEach(sec => Object.keys(state[sec] || {}).forEach(key => { const y = parseInt(key, 10); if (y > 2400 && y < 2700) years.add(y); }));
   selY.innerHTML = [...years].filter(y => y > 0).sort((a, b) => a - b).map(y => `<option value="${y}">${y}</option>`).join('');
@@ -9523,6 +9552,7 @@ function tblFit() {
 var curTabPrevScroll = null;
 function switchTab(tabName) {
   try { fpCloseAll(); } catch (e) {}
+  mNavShow();   /* .676 */
   shRestore();   // build .336/.344: คืนหัวเพจเดิมก่อนเปลี่ยนเมนู
   try { const t = document.getElementById('dRingTip'); if (t) t.style.display = 'none'; } catch (e) {}   // build .300
   closeMobileDrawer();
@@ -10077,15 +10107,17 @@ function openCellPicker(nid, d, where, reqOk, swOk) {
   const nm = c => (SHIFT_TYPES[c] || {}).name || '';
   const b = (w, c, lbl, on, cls) => { const sel = (w === 'reg' || w === 'ot') && c && SHIFT_TYPES[c] && !on;   // build .509: เวรเดิม = กะพริบส้ม "เดิม" · กดเวรอื่น = เขียว "ใหม่" + แถบ เดิม → ใหม่ (กดซ้ำ/ยืนยัน = เปลี่ยน)
     return `<button type="button" class="cp-b ${cls || (c ? shiftCls(c) : 'erase')}${on ? ' on' : ''}" ${sel ? `data-ev-click="h112" data-ev-click-0="${id}" data-ev-click-1="${d}" data-ev-click-2="${w}" data-ev-click-3="${c}"` : `data-ev-click="h113" data-ev-click-0="${id}" data-ev-click-1="${d}" data-ev-click-2="${w}" data-ev-click-3="${c}"`}>${lbl}</button>`; };
+  const stf = where === 'reg' ? cpStaffInfo(n, d) : null;
   const regGrid = PICK_REG.map(c => b('reg', c, `${c}<small>${mEsc(nm(c))}</small>`, cur === c)).join('')
     + b('reg', '', '🧹 ลบเวรปกติ', false, 'erase wide');
+  const regGridS = stf ? regGrid.replace(/(<button type="button" class="cp-b [^"]*"[^>]*data-ev-click-3="(ช|บ|ด|ชบ|ชด)">)([\s\S]*?)(<\/button>)/g, (m0, a, c, inner, z) => a + inner + cpStaffTag(stf, n, d, c) + z) : regGrid;
   const otGrid = OT_SHIFT_CODES.map(c => b('ot', c, `${c}<small>OT ${mEsc(nm(c))}</small>`, ot === c, ((SHIFT_TYPES[c] || {}).cls || '') + ' ot')).join('')
     + (ot ? b('ot', '', '🧹 ลบเวร OT', false, 'erase wide') : '')
     + (ot && grpKey(n) !== 'nong' ? b('ot', '+', isCover(nid, d) ? '🤝 เอาป้ายช่วยผู้ช่วยฯ ออก' : '🤝 ติดป้าย ช่วยเวรผู้ช่วยฯ', false, 'aux wide') : '')
     + ((OT_SPLIT_TABLE_ON || OT_PROP_ON) && (shiftParts(reg).length || ot) ? b('ot', '*', '🔴 ทำเป็น OT / คืนเป็นเวรปกติ', false, 'aux wide') : '');
   const works = shiftParts(reg).length || ot;
   const sick = works ? `<div class="cp-grid" style="margin-top:6px">${b('absent', '', '🤒 ขาดงาน / ลากิจ → X แล้วหาคนแทน', false, 'sick wide')}</div>` : '';
-  const regSec = `<div class="cp-sec">📅 เวรปกติ (ตารางเวรหลัก)</div><div class="cp-grid">${regGrid}</div>`;
+  const regSec = `<div class="cp-sec">📅 เวรปกติ (ตารางเวรหลัก)</div>${stf ? cpStaffHead(stf) : ''}<div class="cp-grid${stf ? ' cp-has-st' : ''}">${regGridS}</div>`;
   const otSec = `<div class="cp-sec" style="color:#dc2626">💰 เวร OT (ตารางโอที)</div><div class="cp-grid">${otGrid}</div>`;
   const notes = [];
   if (state.pinMode) notes.push('🔒 โหมดล็อกเซลล์เปิดอยู่ — เวรที่เลือกจะถูก<b>ล็อกเซลล์</b> (เลือกเวรเดิมซ้ำ = ปลดล็อก)');
@@ -10098,6 +10130,28 @@ function openCellPicker(nid, d, where, reqOk, swOk) {
       + `<div class="cp-prev" id="cpPrev" data-reg="${mEsc(cur)}" data-ot="${mEsc(ot)}"></div>`
       + (where === 'ot' ? otSec + regSec : regSec) + sick
       + (notes.length ? `<div class="cp-note">${notes.join('<br>')}</div>` : '') });
+}
+/* .676: ลงเวรเอง — ป้ายอัตรากำลังบนปุ่ม ช/บ/ด/ชบ/ชด (กลุ่มเดียวกัน · ผลหลังเลือก) เป็นคำแนะนำเท่านั้น ลงเกิน/ขาดได้ */
+function cpStaffInfo(n, d) {
+  try { const g = grpKey(n) === 'nong' ? 'nong' : 'jad', q = getDayRequirement(state.year, state.month, d, g);
+    if (!q || !((q.ch || 0) + (q.ba || 0) + (q.du || 0))) return null;
+    const ppl = state.nurses.filter(inRoster()).filter(x => x.active !== false && grpKey(x) === g); if (!ppl.includes(n)) return null;
+    const need = { 'ช': q.ch || 0, 'บ': q.ba || 0, 'ด': q.du || 0 }, left = groupNeedLeft(ppl, d, g), now = Object.assign({}, left);
+    cellsForGroup(n, d, g).forEach(x => { if (includesMorning(x) && headCnt(n, d, 'ช')) left['ช']++; if (includesAfternoon(x) && headCnt(n, d, 'บ')) left['บ']++; if (includesNight(x) && headCnt(n, d, 'ด')) left['ด']++; });
+    return { g, need, left, now };
+  } catch (e) { return null; }
+}
+function cpStaffWord(v) { return v > 0 ? ['short', `ขาด ${v}`] : v < 0 ? ['over', `เกิน ${-v}`] : ['ok', 'ครบ']; }
+function cpStaffTag(st, n, d, c) {
+  const parts = QTYPES.filter(p => (p === 'ช' ? includesMorning : p === 'บ' ? includesAfternoon : includesNight)(c));
+  if (!parts.length) return '';
+  const w = parts.map(p => cpStaffWord(st.left[p] - (st.need[p] && headCnt(n, d, p) ? 1 : 0)));
+  const k = w.some(x => x[0] === 'over') ? 'over' : w.some(x => x[0] === 'short') ? 'short' : 'ok';
+  return `<span class="cp-st ${k}">${w.map(x => x[1]).join('·')}</span>`;
+}
+function cpStaffHead(st) {
+  const it = QTYPES.map(p => { const have = st.need[p] - st.now[p], [k, t] = cpStaffWord(st.now[p]); return `<span class="cp-sh ${k}"><b>${p}</b> ${have}/${st.need[p]} · ${t}</span>`; }).join('');
+  return `<div class="cp-staff"><div class="cp-sh-t">👥 อัตรากำลัง${st.g === 'nong' ? 'ผู้ช่วยฯ' : 'พยาบาล'}วันนี้</div><div class="cp-sh-l">${it}</div><div class="cp-sh-n">ป้ายบนปุ่ม = ผลหลังเลือกเวรนั้น · เป็นคำแนะนำ ลงเกิน/ขาดได้</div></div>`;
 }
 // v.153: ป๊อปอัปตารางโอที — เลือกว่าเวรส่วนไหนของวันนั้นเป็น OT (ตัวแดง) · แก้เวรหลักไม่ได้
 function openRedPicker(nid, d) {
@@ -10730,10 +10784,10 @@ function w3dFit() {   // .635: ภาพ 3D เต็มพื้นที่ถ
   try { if (W3D && W3D.resize) W3D.resize(); } catch (e) {}   // .638: ภาพถึงขอบล่างจอ (ใต้แถบเมนูลอย) · ปุ่มอยู่เหนือแถบเมนู   // .637: มือถือ หักหัวหน้า + แถบเมนูล่าง ไม่ล้นจอ
 }
 function dvMount() {   // .634: สวิตช์ภาพรวม/3D อยู่แถบบนสุดด้านขวา (จอคอม/ไอแพดแนวนอน) · มือถือ = บนสุดของหน้า
-  const slot = document.getElementById('tbDv'), bar = document.querySelector('.dv-bar'); if (!slot || !bar) return;
-  let ph = document.getElementById('dvHome'); if (!ph) { if (slot.contains(bar)) return; ph = document.createElement('i'); ph.id = 'dvHome'; ph.hidden = true; bar.parentNode.insertBefore(ph, bar); }
-  const up = curTabName === 'dashboard' && !isMobileLayout();
-  if (up && bar.parentNode !== slot) slot.appendChild(bar); else if (!up && bar.parentNode === slot) ph.parentNode.insertBefore(bar, ph);
+  const pc = document.getElementById('tbDv'), mb = document.getElementById('mDv'), bar = document.querySelector('.dv-bar'); if (!pc || !bar) return;
+  let ph = document.getElementById('dvHome'); if (!ph) { if (bar.parentNode === pc || bar.parentNode === mb) return; ph = document.createElement('i'); ph.id = 'dvHome'; ph.hidden = true; bar.parentNode.insertBefore(ph, bar); }
+  const onDash = curTabName === 'dashboard', slot = isMobileLayout() ? mb : pc;   /* .676: มือถือ = ไอคอนบนแถบบน แถวเดียวกับชื่อโรงพยาบาล */
+  if (onDash && slot && bar.parentNode !== slot) slot.appendChild(bar); else if ((!onDash || !slot) && bar.parentNode !== ph.parentNode) ph.parentNode.insertBefore(bar, ph);
 }
 function dvSet(v) { try { localStorage.setItem(DV_KEY, v); } catch (e) {} dvApply(); }
 function dvApply() {   // ใช้มุมมองที่เลือกกับหน้าภาพรวม
@@ -16797,56 +16851,6 @@ async function saveAll() {
 }
 
 // v.55: "ล้างตารางเวร" ล้างทั้งตารางเวรหลักและตารางโอทีของเดือนนี้ไปด้วยกัน (ปุ่ม "ล้างตารางโอที" แยกต่างหากถูกตัดออก — ซ้ำซ้อนกับปุ่มนี้)
-/* .673: แนะนำย้ายคนเกิน → วันที่ขาด (เวรเดียวกัน กลุ่มเดียวกัน)
-   ย้ายได้เฉพาะ: เวรเดี่ยว ช/บ/ด ในตารางหลัก · ไม่ใช่หัวหน้าหอ · ไม่ล็อก · ไม่มาจาก Request Day · วันปลายทางเป็นช่องว่าง/X ที่ไม่ได้ขอ · ไม่ผิดกฎ ด → ช / ดึกติดกัน (baDuWhy) */
-function schedMoveFind() {
-  const yBE = state.year, m = state.month, days = daysInMonth(yBE, m), out = [], RA = state.requestApplied || {};
-  const yCE = yBE - 543, reqOff = (nid, d) => drRows.some(r => r.nurse_id === nid && r.req_date === drIso(yCE, m, d));
-  ['jad', 'nong'].forEach(g => {
-    const L = state.nurses.filter(n => (n.active || isExt(n)) && grpKey(n) === g).filter(inRoster()), left = {};
-    for (let d = 1; d <= days; d++) left[d] = groupNeedLeft(L, d, g);
-    const own = L.filter(n => !isExt(n) && !isHeadNurse(n));
-    for (let a = 1; a <= days; a++) ['ช', 'บ', 'ด'].forEach(t => {
-      while (left[a][t] < 0) {
-        let best = null;
-        own.forEach(n => {
-          if (best && best.score >= 100) return;
-          const ka = k(n.id, a); if (getShift(n.id, a) !== t || getOTShift(n.id, a) || isPinned(n.id, a) || RA[ka] === t) return;
-          for (let b = 1; b <= days; b++) {
-            if (b === a || !(left[b][t] > 0)) continue;
-            const cb = getShift(n.id, b) || ''; if (getOTShift(n.id, b) || isPinned(n.id, b) || (cb && cb !== 'X') || RA[k(n.id, b)] !== undefined || reqOff(n.id, b)) continue;
-            const kb = k(n.id, b), oa = state.schedule[ka], ob = state.schedule[kb];
-            state.schedule[ka] = 'X'; state.schedule[kb] = t;
-            let bad = ''; try { bad = baDuWhy(n.id, b, t) || (duChBadAt(n.id, b) || duChBadAt(n.id, b + 1) ? 'ด → ช' : ''); } catch (e) { bad = 'err'; }
-            state.schedule[ka] = oa; if (ob === undefined) delete state.schedule[kb]; else state.schedule[kb] = ob;
-            if (bad) continue;
-            const score = left[b][t] * 10 - Math.abs(b - a);
-            if (!best || score > best.score) best = { n, a, b, t, g, score };
-          }
-        });
-        if (!best) break;
-        out.push(best); left[a][t]++; left[best.b][t]--;
-        own.splice(own.indexOf(best.n), 1); own.push(best.n);   /* กระจายไปหลายคน */
-        if (out.length >= 40) return;
-      }
-    });
-  });
-  return out;
-}
-async function schedMoveSuggest() {
-  if (!hasEditAccess()) return showWarn('ดูได้อย่างเดียว', 'บัญชีนี้ไม่มีสิทธิ์แก้ตารางเวร');
-  if (lockGuard()) return;
-  const L = schedMoveFind();
-  if (!L.length) return showInfo('ไม่มีรายการแนะนำ', 'ไม่พบวัน/เวรที่เกินซึ่งย้ายไปวันที่ขาดได้โดยไม่ผิดกฎ<br><small>(ข้ามหัวหน้าหอ · ช่องล็อก · ช่องจาก Request Day · เวรควบ · ตัวแดง)</small>');
-  const TN = { 'ช': 'เช้า', 'บ': 'บ่าย', 'ด': 'ดึก' };
-  const rows = L.map((x, i) => `<label class="smv-r"><input type="checkbox" data-i="${i}" checked><span><b>${mEsc(mShortName(x.n.name))}</b> <small>${x.g === 'nong' ? 'ผู้ช่วยฯ' : 'พยาบาล'}</small><br>เวร${TN[x.t]} วันที่ <b>${x.a}</b> (เกิน) → วันที่ <b>${x.b}</b> (ขาด) · วันที่ ${x.a} เป็น X</span></label>`).join('');
-  const r = await Swal.fire({ title: '🔀 แนะนำย้ายคนเกิน → วันที่ขาด', width: 560, html: `<div class="smv-note">ย้ายเวรเดิมของคนเดิม (เวรเดียวกัน) · ติ๊กออกรายการที่ไม่ต้องการ · ย้อนกลับได้ด้วย ↶</div><div class="smv-l">${rows}</div>`, showCancelButton: true, confirmButtonText: 'ย้ายที่เลือก', cancelButtonText: 'ยกเลิก',
-    preConfirm: () => [...document.querySelectorAll('.smv-l input:checked')].map(c => +c.getAttribute('data-i')) });
-  if (!r.isConfirmed || !r.value || !r.value.length) return;
-  let n = 0; r.value.forEach(i => { const x = L[i]; if (!x) return; if (getShift(x.n.id, x.a) !== x.t) return; setShift(x.n.id, x.a, 'X'); setShift(x.n.id, x.b, x.t); n++; });
-  try { renderSchedule(); updateBadgeCounts(); } catch (e) {}
-  showInfo('ย้ายแล้ว', `${n} รายการ · กด ↶ เพื่อย้อนกลับ`);
-}
 async function clearAll() {
   if (!hasEditAccess()) return showWarn('ดูได้อย่างเดียว', 'บัญชีนี้ไม่มีสิทธิ์ล้างข้อมูล');
   if (lockGuard()) return;
@@ -17310,9 +17314,13 @@ function presRender() {
   const n = presUsers.length, on = !!presChan && n > 0;
   const a = document.getElementById('onlineCount'), b = document.getElementById('mOnlineCount'), pa = document.getElementById('onlinePill'), pb = document.getElementById('mOnline');
   if (a) a.textContent = n; if (b) b.textContent = n;
-  if (pa) pa.style.display = on ? '' : 'none'; if (pb) pb.style.display = on ? '' : 'none';
+  const see = on && presCanSee();   /* .676: เห็นเฉพาะแอดมิน + หัวหน้าหอ */
+  if (pa) pa.style.display = see ? '' : 'none'; if (pb) pb.style.display = see ? '' : 'none';
+}
+function presCanSee() { const r = currentLocalUser && currentLocalUser.role; return r === 'admin' || r === 'head';
 }
 function presShowList() {
+  if (!presCanSee()) return;
   const RL = { admin: 'แอดมิน', head: 'หัวหน้าหน่วยงาน', deputy: 'หัวหน้าหน่วยงาน', nurse: 'ผู้ใช้งาน' };
   const me = currentUser && currentUser.id;
   const rows = presUsers.slice().sort((x, y) => (y.id === me) - (x.id === me) || String(x.name).localeCompare(String(y.name), 'th'))
@@ -20128,17 +20136,7 @@ function swOkSeen(id) { try { return localStorage.getItem(swOkKey(id)) === '1'; 
 function swOkMark(id) { try { localStorage.setItem(swOkKey(id), '1'); } catch (e) {} }
 function swOkFrom() { const t = drBkkToday(); return `${t.y}-${String(t.m).padStart(2, '0')}-${String(t.d).padStart(2, '0')}`; }
 /* .673: กล่อง "รออนุมัติ" บนภาพรวม (หัวหน้าหน่วยงาน) — แลกเวรที่รอหัวหน้า + Request Day ที่รออนุมัติ */
-function dashInboxHTML() {
-  try { if (!drCanManage()) return '<div class="dash-inbox" hidden></div>';
-    const sw = (swState.status === 'ok' ? swRows : []).filter(r => r.status === 'wait_head').sort((a, b) => (a.req_date < b.req_date ? -1 : a.req_date > b.req_date ? 1 : 0)), dr = drPendingRows();
-    if (!sw.length && !dr.length) return '<div class="dash-inbox" hidden></div>';
-    const dt = iso => { const p = String(iso || '').split('-'); return p.length === 3 ? `${+p[2]}/${+p[1]}/${String(+p[0] + 543).slice(2)}` : ''; };
-    const it = sw.slice(0, 4).map(r => `<button type="button" class="dbi-it" data-ev-click="h140" data-ev-click-0="${r.id}"><span class="dbi-ic">🔁</span><span class="dbi-tx"><b>${mEsc(swoTitle(r))}</b><small>แลกเวร ${dt(r.req_date)}${r.rcv_date && r.rcv_date !== r.req_date ? ' · ' + dt(r.rcv_date) : ''}</small></span><span class="dbi-go">พิจารณา ›</span></button>`).join('');
-    const more = sw.length > 4 ? `<button type="button" class="dbi-more" data-ev-click="h360">ดูแลกเวรทั้งหมด (${sw.length}) ›</button>` : '';
-    const drIt = dr.length ? `<button type="button" class="dbi-it" data-ev-click="h359"><span class="dbi-ic">📝</span><span class="dbi-tx"><b>Request Day รออนุมัติ ${dr.length} รายการ</b><small>${[...new Set(dr.map(r => dt(r.req_date)))].slice(0, 4).join(' · ')}${dr.length > 4 ? ' …' : ''}</small></span><span class="dbi-go">พิจารณา ›</span></button>` : '';
-    return `<div class="dash-inbox"><div class="dbi-h">⏳ รออนุมัติ <b>${sw.length + dr.length}</b></div><div class="dbi-l">${it}${more}${drIt}</div></div>`;
-  } catch (e) { return '<div class="dash-inbox" hidden></div>'; }
-}
+function dashInboxHTML() { return '<div class="dash-inbox" hidden></div>'; }   /* .676: เอากล่องรออนุมัติออก */
 function dashInboxRefresh() { try { const h = dashInboxHTML(); document.querySelectorAll('.dash-inbox').forEach(el => { if (el.outerHTML !== h) el.outerHTML = h; }); } catch (e) {} }
 function swUpdateBadges() {
   setTimeout(dashInboxRefresh, 0);   /* .673 */
@@ -25700,6 +25698,24 @@ function tbMYear(dir) {
   tbMSet(years[i], +state.month);
 }
 function openMobileDrawer() { document.body.classList.add('m-drawer-open'); }
+/* .676: มือถือ — เลื่อนลง = ซ่อนแถบเมนูล่าง · เลื่อนขึ้น/ถึงล่างสุด = แสดง */
+function mNavShow() { document.documentElement.classList.remove('m-nav-hide'); }
+(function () {
+  const last = new WeakMap(), R = document.documentElement;
+  addEventListener('scroll', e => {
+    try {
+      if (!isMobileLayout()) { mNavShow(); return; }
+      const t = e.target, doc = t === document || t === document.documentElement || t === document.body, el = doc ? (document.scrollingElement || R) : t;
+      if (!el || el.nodeType !== 1 || (!doc && (el.closest('.swal2-container,.m-drawer,.exp-menu') || el.scrollHeight - el.clientHeight < 80))) return;
+      if (R.classList.contains('w3d-full') || document.body.classList.contains('m-drawer-open')) { mNavShow(); return; }
+      const y = doc ? (window.scrollY || el.scrollTop) : el.scrollTop, vh = doc ? window.innerHeight : el.clientHeight, p = last.has(el) ? last.get(el) : y;
+      last.set(el, y); if (y === p) return;
+      if (y + vh >= el.scrollHeight - 4 || y < 40 || y - p < -6) mNavShow();
+      else if (y - p > 6) R.classList.add('m-nav-hide');
+    } catch (err) {}
+  }, { passive: true, capture: true });
+  addEventListener('resize', () => { try { if (!isMobileLayout()) mNavShow(); } catch (err) {} });
+})();
 function closeMobileDrawer() { document.body.classList.remove('m-drawer-open'); }
 // ให้ตารางเวร/วันลา ยืดลงไปจนสุดขอบล่างของหน้าจอพอดี (เดิมกำหนดความสูงตายตัว ทำให้เหลือที่ว่างด้านล่าง)
 function fitTablesToViewport() {
