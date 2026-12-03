@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-EWReecu3qxuEAgg5pa3r+i456vEu7Ocx4DJhEMkvl2s=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-iob5k6y36N5EO6i7dtNW6wyAcZ1pn5/2tyQmp4n6pDM=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-q6A/WT/C3lU5l+ejdBRw0PNMYqv4heU0SGoBBJF05Cw=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-vwwsE4stCsZ1Je0DZOKvOdmX+W75GEyAJGzF0fRX9vc=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -505,8 +505,6 @@ h246:function(event,__el){drFestStats()
 h247:function(event,__el){drExtOpen=!drExtOpen;renderRequestDay(false)
 },
 h248:function(event,__el){drUnlockMonth(__v(__el.getAttribute('data-ev-click-0')),__v(__el.getAttribute('data-ev-click-1')))
-},
-h249:function(event,__el){drSaveLockMonth(__v(__el.getAttribute('data-ev-click-0')),__v(__el.getAttribute('data-ev-click-1')))
 },
 h250:function(event,__el){drNewList(__v(__el.getAttribute('data-ev-click-0')),__v(__el.getAttribute('data-ev-click-1')))
 },
@@ -6444,6 +6442,64 @@ html.m-nav-hide .m-bottomnav{transform:translateY(calc(100% + 24px))!important;o
 .swo-lg .swo-tg-lg{margin-left:auto!important;order:0!important;font-size:.72rem;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
 .swo-lg .swo-tg-lg input{margin:0}
 </style>
+<style>/* .678: โหมดล็อก + เอกสาร (แถบบน) และสวิตช์ล็อกตารางเวร = กระจกใส · แลกเวร มือถือย่อ ✓ อนุมัติแล้ว */
+:root:not(.x-) .content-topbar .tb-glass:not(#_n){display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.34);flex:none}
+:root:not(.x-) .content-topbar .tb-glass>.btn-ghost:not(#_n),:root:not(.x-) .content-topbar .tb-glass>.exp-wrap>.btn-ghost:not(#_n){height:34px!important;min-height:0!important;padding:0 12px!important;border-radius:999px!important;background:transparent!important;border:none!important;box-shadow:none!important;color:#fff!important}
+@media (hover:hover){:root:not(.x-) .content-topbar .tb-glass .btn-ghost:not(#_n):hover{background:rgba(255,255,255,.16)!important}}
+:root:not(.x-) .content-topbar .tb-glass .btn-ghost.danger-active:not(#_n){background:rgba(255,255,255,.9)!important;color:#b91c1c!important}
+:root:not(.x-) .content-topbar .tb-glass .btn-ghost.danger-active:not(#_n) *{color:#b91c1c!important;stroke:#b91c1c}
+:root:not(.x-) .content-topbar .tb-glass:has(>.exp-wrap:only-child)>.exp-wrap{display:inline-flex}
+:root:not(.x-) .sub-header .lock-sw:not(#_n){background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.34)!important;color:#fff!important;box-shadow:none!important;min-height:0!important}
+:root:not(.x-) .sub-header .lock-sw:not(#_n) *{color:#fff}
+:root:not(.x-) .sub-header .lock-sw .trk:not(#_n){background:rgba(255,255,255,.28)}
+:root:not(.x-) .sub-header .lock-sw.on .trk:not(#_n){background:#ef4444}
+:root:not(.x-) .sub-header .lock-sw .trk i:not(#_n){background:#fff}
+.swo-tl-s{display:none}
+@media (max-width:640px){.swo-tl-f{display:none}.swo-tl-s{display:inline}}
+/* .678: สวิตช์บนแถบหัว (ทุกเมนู) — สีใหม่ ไม่จมพื้นหลัง: ปิด = รางเข้มขอบขาว · เปิด = เขียว (ล็อก = แดง) · ปุ่มกลมขาว */
+:root:not(.x-) :is(.content-topbar,.sub-header,.mh2-hero) .dr-tgl .knob:not(#_n):not(#_m){width:36px;height:21px;box-sizing:border-box;background:rgba(15,23,42,.42)!important;border:1.5px solid rgba(255,255,255,.9)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+:root:not(.x-) :is(.content-topbar,.sub-header,.mh2-hero) .dr-tgl .knob:not(#_n):not(#_m)::after{top:2px;left:2px;width:14px;height:14px;background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.45)!important}
+:root:not(.x-) :is(.content-topbar,.sub-header,.mh2-hero) .dr-tgl.on .knob:not(#_n):not(#_m){background:#22c55e!important;border-color:#dcfce7!important}
+:root:not(.x-) :is(.content-topbar,.sub-header,.mh2-hero) .dr-tgl.on .knob:not(#_n):not(#_m)::after{left:17px}
+:root:not(.x-) .sub-header .lock-sw .trk:not(#_n):not(#_m){box-sizing:border-box;background:rgba(15,23,42,.42)!important;border:1.5px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+:root:not(.x-) .sub-header .lock-sw .trk i:not(#_n):not(#_m){top:2px;left:2px;background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.45)!important}
+:root:not(.x-) .sub-header .lock-sw.on .trk:not(#_n):not(#_m){background:#ef4444!important;border-color:#fee2e2}
+:root:not(.x-) .sub-header .lock-sw.on .trk i:not(#_n):not(#_m){left:auto;right:2px}
+:root:not(.x-) .sub-header .sr-btn b.pct:not(#_n){font-size:.9rem}
+.sp-glass{display:inline-flex;align-items:center;gap:6px;flex:none}
+/* .678: โหมดกลางวัน — ปุ่ม/ข้อความที่ยุบเข้าเมนู ⋯ (พื้นขาว) ใช้สีเข้ม อ่านออก */
+:root:not(.dk):not(.x-) :is(#schedMenu,.dr-more-pop) :is(.col-toggles,.st-seg,#verSeg,.sp-glass,.dr-tools):not(#_n):not(#_m){background:#f1f5f9!important;border:1px solid #e2e8f0!important}
+:root:not(.dk):not(.x-) :is(#schedMenu,.dr-more-pop) :is(.col-tgl,.dr-tgl,.dr-exp-b,.dr-set-btn,.dr-add-ic,.shift-btn.undo-btn,.sr-btn,#verSeg button:not(.active),.btn-white,.btn-ghost):not(#_n):not(#_m){color:#334155!important}
+:root:not(.dk):not(.x-) :is(#schedMenu,.dr-more-pop) :is(.col-tgl,.dr-tgl,.dr-exp-b,.dr-set-btn,.dr-add-ic,.shift-btn.undo-btn,.sr-btn,#verSeg button:not(.active),.btn-white,.btn-ghost):not(#_n):not(#_m) :is(span,b,small,i,.lbl,.t,.dr-add-lb){color:#334155!important}
+:root:not(.dk):not(.x-) :is(#schedMenu,.dr-more-pop) :is(.col-tgl,.dr-tgl,.dr-exp-b,.dr-set-btn,.dr-add-ic,.shift-btn.undo-btn,.sr-btn,.btn-white,.btn-ghost):not(#_n):not(#_m) svg{stroke:#334155!important;color:#334155!important}
+:root:not(.dk):not(.x-) :is(#schedMenu,.dr-more-pop) .col-tgl.on:not(#_n):not(#_m){background:#fff!important;color:#0f766e!important}
+:root:not(.dk):not(.x-) :is(#schedMenu,.dr-more-pop) .sf-sw:not(#_n):not(#_m){color:#1e293b!important;text-shadow:none!important}
+:root.dk .acc-filters button.on:not(#_n){background:#0e7490;color:#fff;border-color:#0e7490}
+/* .678: ตัวกรองรายชื่อ — ตาราง 3 คอลัมน์ ช่องเท่ากัน · ชื่อซ้าย ตัวเลขขวา */
+.acc-filters:not(#_n){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 10px}
+.acc-filters button:not(#_n){display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;height:32px;padding:0 6px 0 9px;border-radius:10px;font-size:.74rem}
+.acc-filters button .af-t{display:inline-flex;align-items:center;gap:3px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc-filters button .af-t svg{flex:none}
+.acc-filters button i:not(#_n){flex:none;min-width:20px;height:18px;padding:0 5px;border-radius:9px;display:inline-grid;place-items:center;background:rgba(15,23,42,.07);font-size:.7rem;font-weight:800;opacity:1}
+.acc-filters button.on i:not(#_n){background:rgba(255,255,255,.25)}
+:root.dk .acc-filters button i:not(#_n){background:rgba(255,255,255,.08)}
+:root:not(.x-) :is(.content-topbar,.sub-header,.mh2-hero) .sp-glass:not(#_n){gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.34)}
+:root:not(.x-) :is(.content-topbar,.sub-header,.mh2-hero) .sp-glass>:is(.shift-btn,.sr-btn):not(#_n){height:34px!important;min-height:0!important;border-radius:999px!important;margin:0!important;box-shadow:none!important}
+:root:not(.x-) :is(.content-topbar,.sub-header,.mh2-hero) .sp-glass>.sr-btn:not(#_n){background:transparent!important;border:none!important;padding:0 12px!important}
+/* .678: ข้อมูลหน่วยงาน — ที่ตั้ง (จังหวัด · อำเภอ · ตำบล) ช่องเท่ากัน · การ์ดตั้งค่า/เอกสาร สูงเท่ากัน */
+.org-body{align-items:stretch!important}.org-body>.acc-card{height:100%;box-sizing:border-box}.org-set{display:flex;flex-direction:column}.org-set .acc-actions{margin-top:auto}
+.org-loc{border:1px solid #e2e8f0;border-radius:12px;padding:10px;background:rgba(248,250,252,.6)}
+.org-loc-h{font-weight:800;font-size:.84rem;margin-bottom:6px}.org-loc-h small{font-weight:600;color:#64748b;margin-left:4px}
+.org-loc-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.org-loc-g label{min-width:0}.org-loc-g select,.org-loc-g input{width:100%;min-width:0;box-sizing:border-box}
+.org-loc-s{margin-top:6px;font-size:.72rem;color:#64748b}
+/* .678: เพิ่มบุคลากร — การ์ดซ้าย/ขวาสูงเท่ากัน (ปุ่มเพิ่มชิดล่าง) */
+@media (min-width:901px){.fp-ros .fp-grid,.fp-grid:has(#add-name){align-items:stretch!important}.fp-grid:has(#add-name)>.fp-card{height:100%;box-sizing:border-box}.fp-grid:has(#add-name)>.fp-card:first-child .fp-save{margin-top:14px}}
+@media (max-width:900px){:root:not(.x-) .content-topbar .tb-glass:not(#_n){display:none!important}}
+@media (min-width:901px) and (max-width:1250px){.org-loc-g{grid-template-columns:1fr}}
+@media (min-width:1251px){.org-body{grid-template-columns:minmax(320px,420px) 1fr!important}}
+@media (max-width:420px){.org-loc-g{grid-template-columns:1fr}}
+:root.dk .org-loc{border-color:#25324a;background:rgba(255,255,255,.03)}:root.dk .org-loc-h small,:root.dk .org-loc-s{color:#94a3b8}
+</style>
 <style id="lgTheme">
 /* ===== build 10.7.6: ✨ Liquid Glass — พื้นผิวโปร่งใสแบบกระจก 3 มิติ · แสงสะท้อนตามนิ้ว/เมาส์ · เอียงตามการสัมผัส/การเอียงเครื่อง ===== */
 #lgBg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:none}
@@ -7151,7 +7207,7 @@ document.addEventListener('DOMContentLoaded', () => { try { authLogoPaint(); con
   <div class="sh-basic tb-basic">
     <div><label>เดือน</label><select id="selMonth" data-ev-change="h34"></select></div>
     <div><label>ปี (พ.ศ.)</label><select id="selYear" data-ev-change="h34"></select></div>
-    <div class="view-only-hide"><label>&nbsp;</label><button class="btn-white" data-ev-click="h35">📅 วันหยุด <span id="holidayCount">[0]</span></button></div>
+    <div class="view-only-hide"><label>&nbsp;</label><button class="btn-white" data-ev-click="h35">📅 วันหยุด <span id="holidayCount" style="display:none"></span></button></div>
   </div>
   <div class="tb-clock" id="tbClock" title="วันและเวลาปัจจุบัน"><span class="tb-clock-time" id="tbClockTime">--:--:--</span><span class="tb-clock-date" id="tbClockDate"></span></div>
   <div class="tb-spacer"></div>
@@ -7160,6 +7216,7 @@ document.addEventListener('DOMContentLoaded', () => { try { authLogoPaint(); con
      <!-- build .666: UX รอบ 4 — เปิดคู่มือตรงหัวข้อของหน้าที่อยู่ -->
   <div class="exp-wrap th-wrap"><button type="button" class="btn-ghost th-btn" data-ev-click="h36" aria-label="ธีม"><span class="th-ic">🖥️</span></button>
     <div class="exp-menu th-menu" id="thMenu" data-ev-click="h30"><div class="exp-head">ธีม</div><button data-th="light" data-ev-click="h31">☀️ โหมดกลางวัน</button><button data-th="dark" data-ev-click="h32">🌙 โหมดกลางคืน</button></div></div>
+  <div class="tb-glass">   <!-- build .678: โหมดล็อก + เอกสาร = แถบกระจกใสเดียวกัน -->
   <button class="btn-ghost view-only-hide" id="btnPinMode" data-ev-click="h37" title="โหมดล็อก">🔒 <span class="tb-lbl">โหมดล็อก</span> <span id="pinCount">[0]</span></button>
   <div class="exp-wrap full-only" style="display:none">   <!-- build .587: ซ่อนปุ่ม Excel บนแถบบน (ใช้ในหน้าข้อมูลหน่วยงาน) -->
     <button class="btn-ghost" data-ev-click="h38" title="Excel">🟩 <span class="tb-lbl">Excel</span> <span class="caret">▾</span></button>
@@ -7196,6 +7253,7 @@ document.addEventListener('DOMContentLoaded', () => { try { authLogoPaint(); con
       <button class="view-only-hide" data-ev-click="h43">📥 นำเข้าตารางเวรจาก Excel <small>ย้อนหลังได้หลายเดือน</small></button>
       <button class="full-only" data-ev-click="h355">🗂 คลังเอกสารทุกเดือน <small>🏥 ข้อมูลหน่วยงาน</small></button>
     </div>
+  </div>
   </div>
 </div>
 <div class="sub-header">
@@ -7788,7 +7846,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.11.05.677';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.11.05.678';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -8019,6 +8077,34 @@ function baDuWhy(nid, d, code, yBE, m) {   // build .236: กติกาขอ�
 }
 /* .673: ตรวจ ด → ช ทั้งเดือน (ตารางหลัก + OT · ข้ามเดือน) — กันกรณีเข้ามาทางอื่นที่ไม่ผ่าน baDuWhy (Request Day ลงตาราง · นำเข้า Excel · ข้อมูลเก่า) */
 const duChBadAt = (nid, d, yBE, m) => /ช/.test(cellCodeAt(nid, yBE || state.year, m || state.month, d)) && /ด/.test(cellCodeAt(nid, yBE || state.year, m || state.month, d - 1));
+/* build .678: กฎตายตัว ด → ช (ห้ามเด็ดขาด ทุกช่องทาง) — จำลองลงหลายช่อง [{ nid, iso, code }] แล้วคืนค่า → รายการ ด → ช ที่เกิดใหม่ (ว่าง = ลงได้) */
+function duChCellsErr(cells) {
+  const S = state.schedule || (state.schedule = {}), keep = [], pos = [], seen = new Set();
+  const isoP = iso => { const p = drParse(iso); return [p.y + 543, p.m, p.d]; };
+  (cells || []).forEach(c => { if (!c || !c.nid || !c.iso) return; const [y, m, d] = isoP(c.iso); const kk = kFor(y, m, c.nid, d);
+    [[y, m, d], [y, m, d + 1]].forEach(([yy, mm, dd]) => { const t = new Date(yy - 543, mm - 1, dd), Y = t.getFullYear() + 543, M = t.getMonth() + 1, D = t.getDate(), id = c.nid + '|' + Y + '|' + M + '|' + D; if (!seen.has(id)) { seen.add(id); pos.push([c.nid, Y, M, D]); } });
+    keep.push([kk, Object.prototype.hasOwnProperty.call(S, kk), S[kk], c.code]); });
+  const bad = () => pos.filter(([nid, Y, M, D]) => duChBadAt(nid, D, Y, M)).map(x => x.join('|'));
+  const b0 = new Set(bad());
+  keep.forEach(([kk, , , code]) => { if (code && code !== '') S[kk] = code; else delete S[kk]; });
+  let b1; try { b1 = bad(); } finally { keep.slice().reverse().forEach(([kk, had, v]) => { if (had) S[kk] = v; else delete S[kk]; }); }
+  return b1.filter(x => !b0.has(x)).map(x => { const [nid, Y, M, D] = x.split('|'), n = state.nurses.find(q => q.id === nid), pv = new Date(+Y - 543, +M - 1, +D - 1);
+    return `${n ? mShortName(n.name) : ''} ดึกวันที่ ${pv.getDate()} ${M_SHORT_MONTHS[pv.getMonth()]} → เช้าวันที่ ${+D} ${M_SHORT_MONTHS[+M - 1]}`; });
+}
+const DU_CH_MSG = 'ห้ามเด็ดขาด: เวรดึก (24:00–08:00) ต่อเวรเช้าวันรุ่งขึ้นทันที = ทำงานต่อเนื่อง 16 ชม.';
+const duChErrHTML = L => `${DU_CH_MSG}<ul style="text-align:left;margin:8px 0 0 18px">${L.map(t => `<li>${mEsc(t)}</li>`).join('')}</ul>`;
+/* ⚡ จัดเวรอัตโนมัติ: ตรวจรอบสุดท้าย — ช่องที่ ⚡ ลงเองแล้วเกิด ด → ช = ถอดเวรส่วนที่ผิดออก · ช่องที่ลงเอง/Request Day = แจ้งรายชื่อ */
+function duChAutoFix() {
+  const af = state.autoFill || {}, S = state.schedule; let fixed = 0; const left = [];
+  const strip = (kk, t) => { const rest = shiftParts(S[kk] || '').filter(x => x !== t), v = rest.length ? (rest.length === 1 ? rest[0] : joinParts(rest)) : ''; if (v) { S[kk] = v; af[kk] = v; } else { delete S[kk]; delete af[kk]; } };
+  duChScan().forEach(({ n, d }) => { const kc = k(n.id, d), kp = d > 1 ? k(n.id, d - 1) : null;
+    if (!duChBadAt(n.id, d)) return;
+    if (S[kc] && af[kc] === S[kc] && shiftParts(S[kc]).includes('ช') && !isPinned(n.id, d)) { strip(kc, 'ช'); fixed++; }
+    else if (kp && S[kp] && af[kp] === S[kp] && shiftParts(S[kp]).includes('ด') && !isPinned(n.id, d - 1)) { strip(kp, 'ด'); fixed++; }
+    if (duChBadAt(n.id, d)) left.push(`${mShortName(n.name)} ดึกวันที่ ${d - 1} → เช้าวันที่ ${d}`); });
+  if (fixed) state.dirty = true;
+  return { fixed, left };
+}
 function duChScan(yBE, m) { yBE = yBE || state.year; m = m || state.month; const out = [], days = daysInMonth(yBE, m);
   state.nurses.filter(inRoster()).forEach(n => { for (let d = 1; d <= days; d++) if (duChBadAt(n.id, d, yBE, m)) out.push({ n, d }); }); return out; }
 // พยาบาลวิชาชีพชำนาญการ (รวมหัวหน้าหอ) — ต้องมีอย่างน้อย 1 คนทุกเวร ช/บ/ด ทุกวัน (นับตารางหลัก + ตารางโอที)
@@ -8995,7 +9081,8 @@ function renderAccountsPage(mode, boxId) { accBadgeUpdate();
   const all = state.nurses, withAcc = all.filter(n => accOf(n.id)).length;
   const list = accPeople();
   if (!accSel || !state.nurses.some(n => n.id === accSel)) accSel = (list[0] || {}).id || null;
-  const F = [['all', 'ทั้งหมด', all.length], ['has', 'มีบัญชี', withAcc], ['none', 'ยังไม่มีบัญชี', all.length - withAcc], ['jad', '👩‍⚕️ พยาบาล', all.filter(n => !isExt(n) && grpKey(n) === 'jad').length], ['nong', '🤝 ผู้ช่วยฯ/อื่น ๆ', all.filter(n => !isExt(n) && grpKey(n) === 'nong').length], ['ext', '🤝 จากหน่วยงานอื่น', all.filter(isExt).length], ['turn', '🔄 เทิร์นงาน', all.filter(n => n.turn && n.turn.on).length], ['off', 'ปิดใช้งาน', all.filter(n => !n.active).length]];
+  const F0 = [['all', 'ทั้งหมด', all.length], ['has', 'มีบัญชี', withAcc], ['jad', '👩‍⚕️ พยาบาล', all.filter(n => !isExt(n) && grpKey(n) === 'jad').length], ['nong', '🤝 ผู้ช่วยฯ/อื่น ๆ', all.filter(n => !isExt(n) && grpKey(n) === 'nong').length], ['ext', '🤝 จากหน่วยงานอื่น', all.filter(isExt).length], ['turn', '🔄 เทิร์นงาน', all.filter(n => n.turn && n.turn.on).length]];   /* build .678: จัดเรียงตัวกรอง 3 × 2 */
+  const F = ['all', 'has', 'turn', 'jad', 'nong', 'ext'].map(k2 => F0.find(f => f[0] === k2)).filter(Boolean).map(f => f[0] === 'ext' ? [f[0], '🤝 คนนอกหอ', f[2]] : f[0] === 'nong' ? [f[0], '🤝 ผู้ช่วยฯ', f[2]] : f);
   const row = n => { const acc = accOf(n.id), pos = getPosition(n.position);
     return `<button type="button" class="acc-row${n.id === accSel ? ' on' : ''}${n.active ? '' : ' off'}" data-ev-click="h86" data-ev-click-0="${n.id}">
       ${avatarHTML(n, pos.badge || '')}
@@ -9012,7 +9099,7 @@ function renderAccountsPage(mode, boxId) { accBadgeUpdate();
     <div class="acc-body">
       <div class="acc-list">
         <input type="search" class="acc-search" placeholder="🔍 ค้นหา ชื่อ · รหัส จนท. · ชื่อผู้ใช้" value="${mEsc(accQuery)}" data-ev-input="h88">
-        <div class="acc-filters">${F.map(([k2, t, c]) => `<button type="button" class="${accFilter === k2 ? 'on' : ''}" data-ev-click="h90" data-ev-click-0="${k2}">${t} <i>${c}</i></button>`).join('')}</div>
+        <div class="acc-filters">${F.map(([k2, t, c]) => `<button type="button" class="${accFilter === k2 ? 'on' : ''}" data-ev-click="h90" data-ev-click-0="${k2}"><span class="af-t">${t}</span><i>${c}</i></button>`).join('')}</div>
         <div class="acc-rows" id="accRows">${list.map(row).join('') || '<div class="acc-empty">ไม่พบรายชื่อ</div>'}</div>
       </div>
       <div class="acc-detail" id="accDetail">${accDetailHTML(accSel)}</div>
@@ -9637,14 +9724,15 @@ function switchTab(tabName) {
 function renderShiftPalette() {
   const palette = document.getElementById('shiftPalette');
   const lk = monthLocked(), dis = lk ? ' disabled' : '';   // v.152: เลือกเวรจากป๊อปอัปเมื่อคลิกช่อง — ไม่มีปุ่มรหัสเวรบนแถบนี้แล้ว
-  let html = '';
+  let html = '<span class="sp-glass">';   /* build .678: ย้อนกลับ · จัดเวรอัตโนมัติ · กฎการจัดเวร = แถบกระจกใสเดียวกัน */
   html += undoBtnHTML();
   /* .656: ปุ่มล้างตารางย้ายไปท้ายเมนู ⋯ (ไม่อยู่ติด Undo) */
   if (AUTO_SCHED_ON) html += `<button class="shift-btn auto-btn" data-ev-click="h101"${dis} title="เติมเวรในตารางเวรหลักให้ครบอัตรากำลัง">⚡<span class="lbl"> จัดเวรอัตโนมัติ</span></button>`;
   else if (!v1Snap()) html += `<button class="shift-btn auto-btn" data-ev-click="h102"${dis} title="ตารางเวรหลัก 1 (ร่าง): จัดคนที่ไม่ได้ขอ Request Day ลง ช บ ด ชบ ชด ให้ครบอัตรากำลัง · ไม่แตะช่องที่ขอ/ลงไว้แล้ว · ทำงานไม่เกิน 7 วัน แล้วหยุด 1 วัน">⚡<span class="lbl"> จัดเวรอัตโนมัติ</span></button>`
     + `<button class="shift-btn publish-btn" data-ev-click="h103"${dis} title="ยืนยันออกตารางเวรเดือนนี้ — ตาราง 1 ล็อก · ตาราง 2 ใช้แก้ไข/แลกเวร และส่งให้ทุกคนเห็น">✅<span class="lbl"> ยืนยันออกตารางเวร</span></button>`;   // v.182
   if (RULES_ON || HEAD_RULES_ON || NIGHT_STREAK_ON || BA_DU_BAN_ON || DU_CH_BAN_ON || CONSEC_ON) html += `<button class="shift-btn auto-btn chk" data-ev-click="h104" title="${RULES_TEXT().replace(/<[^>]+>/g, '').replace(/"/g, '')}">✅<span class="lbl"> ตรวจกฎ</span></button>`;
-  html += `<button type="button" class="sr-btn" data-ev-click="h105" title="กฎการจัดเวร">${SR_ICON}<span class="lbl">กฎการจัดเวร</span>${(() => { try { const sc = scheduleScore(); return sc.work ? `<b class="pct ${sc.covPct >= 100 ? 'ok' : 'bad'}" title="อัตรากำลังครบ ${sc.f(sc.covPct)}% (ทุกวัน ทุกเวร)"><small style="font-weight:700;opacity:.85">ครบ </small>${sc.f(sc.covPct)}%</b>` : ''; } catch (e) { return ''; } })()}</button>`;   // build .588: ไอคอน + % อัตรากำลังครบ   // build .588: แทน % อัตรากำลัง · ตัด 📆 วันทำการ · ✅ OT ตรง ย้ายไปตารางโอที
+  html += `<button type="button" class="sr-btn" data-ev-click="h105" title="กฎการจัดเวร">${SR_ICON}${(() => { try { const sc = scheduleScore(); return sc.work ? `<b class="pct ${sc.covPct >= 100 ? 'ok' : 'bad'}" title="อัตรากำลังครบ ${sc.f(sc.covPct)}% (ทุกวัน ทุกเวร)">${sc.f(sc.covPct)}%</b>` : ''; } catch (e) { return ''; } })()}</button>`;   // build .588: ไอคอน + % อัตรากำลังครบ   // build .588: แทน % อัตรากำลัง · ตัด 📆 วันทำการ · ✅ OT ตรง ย้ายไปตารางโอที
+  html += '</span>';
   if (state.pinMode) html += `<span class="wd-chip" style="background:#fee2e2;color:#b91c1c">🔒 ล็อกเซลล์ ON</span>`;   // v.172: เอาข้อความแนะนำออก (ประหยัดพื้นที่)
   palette.innerHTML = html;
   renderSchedTopbar();
@@ -9758,9 +9846,10 @@ function updateHolidayBadge() {
   let count = 0;
   for (let d=1; d<=days; d++) if (isHoliday(state.year, state.month, d)) count++;
   const hc = document.getElementById('holidayCount');
-  hc.textContent = '[' + count + ']';
+  void count;   /* build .678: ไม่แสดงตัวเลขวันหยุด — แสดงเฉพาะ ⚠️ เมื่อข้อมูลวันหยุดปีนั้นยังไม่ครบ */
   const warn = holidayCoverageWarning(state.year);
-  hc.textContent += warn ? ' ⚠️' : '';
+  hc.textContent = warn ? '⚠️' : '';
+  hc.style.display = warn ? '' : 'none';
   hc.style.background = warn ? '#d97706' : '';
   if (hc.parentElement) hc.parentElement.title = warn || '';
 }
@@ -10077,7 +10166,7 @@ addEventListener('resize', () => { try { schedMenuPlace(); } catch (e) {} });
 const OVF = { sched: [], dr: [] }, OVF_T = {};
 const OVF_ITEMS = {
   sched: ['#sfBar', '#lockSw', '@nolbl', '#verSeg', '#stBar .sched-group-switch', '#stSlot', '#stBar .st-save', '#stBar .sched-mode-switch'],
-  dr: ['.dr-tools .dr-exp-t', '.dr-head-top > [data-ev-click="h243"]', '.dr-tools [data-ev-click="h247"]', '.dr-tools [data-ev-click="h242"]', '.dr-tools .dr-add-ic', '.dr-tools [data-ev-click="h246"]']   /* .677: 🎉 เทศกาล ยุบเข้า ⋯ เป็นอันดับสุดท้าย */
+  dr: ['.dr-tools .dr-exp-t', '.dr-tools [data-ev-click="h243"]', '.dr-tools [data-ev-click="h247"]', '.dr-tools [data-ev-click="h242"]', '.dr-tools .dr-add-ic', '.dr-tools [data-ev-click="h246"]']   /* .677: 🎉 เทศกาล ยุบเข้า ⋯ เป็นอันดับสุดท้าย */
 };
 function ovfOver(host) { if (host.scrollWidth > host.clientWidth + 1) return true; const bar = host.querySelector('#stBar, .dr-head-top'); if (bar && bar.offsetHeight > 66) return true;   /* ปุ่มถูกบีบจนขึ้นหลายแถว = ล้น */ const sl = host.querySelector('.st-slot'); return !!(sl && !sl.classList.contains('ovf-in') && sl.scrollWidth > sl.clientWidth + 1); }
 function ovfFit(key) {
@@ -10939,8 +11028,24 @@ async function w3dOpen() {
 }
 let W3D_WX = null;   // .637: สภาพอากาศรายชั่วโมง ณ ที่ตั้งโรงพยาบาลของบัญชีนี้ (🏥 ข้อมูลหน่วยงาน → จังหวัด) · Open-Meteo ย้อนหลัง 92 วัน + ล่วงหน้า 16 วัน
 const WX_PROV = 'กรุงเทพมหานคร:13.75,100.50|กระบี่:8.09,98.91|กาญจนบุรี:14.02,99.53|กาฬสินธุ์:16.43,103.51|กำแพงเพชร:16.48,99.52|ขอนแก่น:16.43,102.83|จันทบุรี:12.61,102.10|ฉะเชิงเทรา:13.69,101.08|ชลบุรี:13.36,100.98|ชัยนาท:15.19,100.13|ชัยภูมิ:15.81,102.03|ชุมพร:10.49,99.18|เชียงราย:19.91,99.83|เชียงใหม่:18.79,98.98|ตรัง:7.56,99.61|ตราด:12.24,102.52|ตาก:16.88,99.13|นครนายก:14.21,101.21|นครปฐม:13.82,100.06|นครพนม:17.41,104.78|นครราชสีมา:14.97,102.10|นครศรีธรรมราช:8.43,99.96|นครสวรรค์:15.70,100.14|นนทบุรี:13.86,100.51|นราธิวาส:6.43,101.82|น่าน:18.78,100.78|บึงกาฬ:18.36,103.65|บุรีรัมย์:14.99,103.10|ปทุมธานี:14.02,100.53|ประจวบคีรีขันธ์:11.81,99.80|ปราจีนบุรี:14.05,101.37|ปัตตานี:6.87,101.25|พระนครศรีอยุธยา:14.35,100.57|พะเยา:19.17,99.90|พังงา:8.45,98.53|พัทลุง:7.62,100.08|พิจิตร:16.44,100.35|พิษณุโลก:16.82,100.26|เพชรบุรี:13.11,99.94|เพชรบูรณ์:16.42,101.16|แพร่:18.14,100.14|ภูเก็ต:7.88,98.39|มหาสารคาม:16.18,103.30|มุกดาหาร:16.54,104.72|แม่ฮ่องสอน:19.30,97.97|ยะลา:6.54,101.28|ยโสธร:15.79,104.15|ร้อยเอ็ด:16.05,103.65|ระนอง:9.96,98.64|ระยอง:12.68,101.28|ราชบุรี:13.54,99.82|ลพบุรี:14.80,100.65|ลำปาง:18.29,99.49|ลำพูน:18.58,99.01|เลย:17.49,101.72|ศรีสะเกษ:15.12,104.32|สกลนคร:17.16,104.15|สงขลา:7.19,100.60|สตูล:6.62,100.07|สมุทรปราการ:13.60,100.60|สมุทรสงคราม:13.41,100.00|สมุทรสาคร:13.55,100.27|สระแก้ว:13.82,102.06|สระบุรี:14.53,100.91|สิงห์บุรี:14.89,100.40|สุโขทัย:17.01,99.82|สุพรรณบุรี:14.47,100.12|สุราษฎร์ธานี:9.14,99.33|สุรินทร์:14.88,103.49|หนองคาย:17.88,102.74|หนองบัวลำภู:17.20,102.44|อ่างทอง:14.59,100.45|อำนาจเจริญ:15.86,104.63|อุดรธานี:17.41,102.79|อุตรดิตถ์:17.62,100.10|อุทัยธานี:15.38,100.02|อุบลราชธานี:15.24,104.85'.split('|').map(x => { const [n, c] = x.split(':'), [la, lo] = c.split(','); return { n, la, lo }; });
+const wxClean = v => String(v || '').replace(/[<>"'`]/g, '').replace(/^\s*(ตำบล|แขวง|อำเภอ|เขต|จังหวัด|ต\.|อ\.|จ\.)\s*/, '').trim().slice(0, 40);
+function wxPlaceName(O) { O = O || state.orgInfo || {}; const pv = O.wxProv === 'lcb' ? 'ชลบุรี' : (O.wxProv || ''); return [O.wxTam ? 'ต.' + O.wxTam : '', O.wxAmp ? 'อ.' + O.wxAmp : '', pv ? 'จ.' + pv : ''].filter(Boolean).join(' '); }
+/* build .678: ค้นพิกัดตำบล → อำเภอ (Open-Meteo Geocoding · ภาษาไทย · ไทยเท่านั้น) ต้องอยู่ในจังหวัดที่เลือก · ไม่พบ = ใช้พิกัดจังหวัด */
+async function wxGeocode(prov, amp, tam) {
+  const pv = prov === 'lcb' ? 'ชลบุรี' : prov, inProv = r => String(r.admin1 || '').replace(/^จังหวัด/, '').includes(pv) || (pv === 'กรุงเทพมหานคร' && /กรุงเทพ/.test(String(r.admin1 || '')));
+  const ok = r => r && Number.isFinite(+r.latitude) && Number.isFinite(+r.longitude) && +r.latitude > 4 && +r.latitude < 22 && +r.longitude > 96 && +r.longitude < 107;
+  const find = async name => { const ac = new AbortController(), t = setTimeout(() => ac.abort(), 8000);
+    try { const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=20&language=th&countryCode=TH&format=json`, { signal: ac.signal, credentials: 'omit' }); if (!res.ok) return [];
+      const j = await res.json(); return (Array.isArray(j && j.results) ? j.results : []).filter(r => ok(r) && inProv(r)); } catch (e) { return []; } finally { clearTimeout(t); } };
+  const ampOk = r => !amp || [r.admin2, r.admin3, r.admin4].some(a => a && String(a).replace(/^(อำเภอ|เขต)/, '').includes(amp));
+  if (tam) { const L = await find(tam), r = L.find(ampOk) || (amp ? null : L[0]); if (r) return { la: +r.latitude, lo: +r.longitude, lvl: 'tambon' }; }
+  if (amp) { const L = await find(amp), r = L.find(x => String(x.name || '').replace(/^(อำเภอ|เขต)/, '') === amp) || L[0]; if (r) return { la: +r.latitude, lo: +r.longitude, lvl: 'amphoe' }; }
+  return null;
+}
 function wxLocOf(O) {   // ที่ตั้งสำหรับดึงอากาศ: 'lcb' = รพ.แหลมฉบัง (พิกัดตายตัว) · ชื่อจังหวัด · ยังไม่เลือก + ชื่อมี "แหลมฉบัง" = lcb
   O = O || state.orgInfo || {}; const v = O.wxProv || (/แหลมฉบัง/.test(String(O.hospital || '')) ? 'lcb' : '');
+  { const G = O.wxGeo, la = G && +G.la, lo = G && +G.lo;   /* build .678: พิกัดละเอียดจาก ตำบล/อำเภอ (ค้นตอนบันทึก) */
+    if (G && Number.isFinite(la) && Number.isFinite(lo) && la > 4 && la < 22 && lo > 96 && lo < 107) return { k: 'g:' + la.toFixed(3) + ',' + lo.toFixed(3), la: la.toFixed(4), lo: lo.toFixed(4), name: wxPlaceName(O) }; }
   if (v === 'lcb') return { k: 'lcb', la: '13.08', lo: '100.91', name: 'รพ.แหลมฉบัง' };
   const p = WX_PROV.find(x => x.n === v); return p ? { k: p.n, la: p.la, lo: p.lo, name: 'จ.' + p.n } : null;
 }
@@ -13158,9 +13263,9 @@ const DR_FULLDAY_CAP = { 'ด': 1, 'ช': 2, 'บ': 3 };
 const DR_RULE_DEF = { offRun: { on: true, n: 7 }, festAlt: { on: true }, lastFri: { on: false }, duSolo: { on: true, n: 2 }, duCh: { on: true }, workRun: { on: true, n: 7 }, fullCap: { on: true }, cap: { on: true } };
 const SW_RULE_DEF = { grp: { on: true }, leave: { on: true }, back: { on: true, n: 24 }, dup: { on: true }, wDuCh: { on: true }, wHeadDu: { on: true }, wWork: { on: true, n: 7 }, wOff: { on: true, n: 7 } };
 function ruleOf(def, src, id) { const d = def[id] || { on: true }, x = (src || {})[id] || {}; const n = Number.isFinite(+x.n) && x.n !== '' && x.n != null ? +x.n : d.n; return { on: x.on === undefined ? d.on : !!x.on, n }; }
-const drRule = id => id === 'cap' ? { on: true, n: undefined } : ruleOf(DR_RULE_DEF, (state.requestWindow || {}).rules, id);   /* .673: ขอเวรเกินอัตรากำลัง = ห้ามเด็ดขาด (ปิดไม่ได้) */
+const drRule = id => id === 'cap' || id === 'duCh' ? { on: true, n: undefined } : ruleOf(DR_RULE_DEF, (state.requestWindow || {}).rules, id);   /* .673: ขอเวรเกินอัตรากำลัง = ห้ามเด็ดขาด (ปิดไม่ได้) */
 const drIsLastFri = (y, m, d) => new Date(y, m - 1, d).getDay() === 5 && d + 7 > new Date(y, m, 0).getDate();   // build .612: วันศุกร์สุดท้ายของเดือน
-const swRule = id => ruleOf(SW_RULE_DEF, (state.orgInfo || {}).swRules, id);
+const swRule = id => id === 'wDuCh' ? { on: true, n: undefined } : ruleOf(SW_RULE_DEF, (state.orgInfo || {}).swRules, id);
 // ---- มุมมองหัวหน้าหอ: ตารางแบบเดียวกับตารางเวรหลัก ----
 // ==================== build .217: Request Day (หัวหน้าหอ/แอดมิน) — ติดตามทุกเดือน · สรุป · แนวทางจัดเวร ====================
 const DR_SEEN_KEY = 'smnc_dr_seen' + UNIT_SFX;
@@ -14840,6 +14945,7 @@ function gapOk(n, d, t, relax) {
     if (reg && !shiftParts(reg).length) return false;                       // ลา / หยุด / ประชุม
     if (DOUBLE_SHIFTS.includes(reg) || DOUBLE_SHIFTS.includes(ot0)) return false;
     const pp = shiftParts(reg).concat(shiftParts(ot0)); if (pp.includes(t)) return false;
+    if (baDuWhy(n.id, d, t)) return false;   /* build .678: ห้าม ด → ช เด็ดขาด */
     if (pp.length && !joinParts(pp.concat([t]), n)) return false;                // ไม่ให้เป็น ดบ
     if (HEAD_RULES_ON && isHeadRole(n) && (t === 'ด' || dateOf(d).getDay() === 0)) return false;
     if (!(relax ? afterOffRelaxOk : dayRulesOk)(n.id, d, pp.concat([t]))) return false;   // หยุดมา → ต้องมีเช้า (อนุโลม: บ่ายได้)
@@ -15306,6 +15412,7 @@ async function openRosterManager() {   // build .568: หน้าเต็ม �
   const html = `<div class="fp-grid"><div class="fp-card"><h4>➕ เพิ่มบุคลากร</h4>
       <label class="fl">ชื่อ-นามสกุล</label><input id="add-name" class="fi" placeholder="ชื่อ-นามสกุล">
       <label class="fl">รหัสเจ้าหน้าที่</label><input id="add-code" class="fi" placeholder="เช่น 0905" inputmode="numeric" autocomplete="off">
+      <label class="fl">เบอร์โทรติดต่อ</label><input id="add-tel" class="fi" placeholder="เช่น 081-234-5678" inputmode="tel" autocomplete="off" maxlength="20">
       <label class="fl">ปีที่เริ่มงาน (พ.ศ.) หรือจำนวนปี</label><input id="add-tenure" class="fi" placeholder="เช่น 2564">
       <label class="fl">ตำแหน่ง</label><select id="add-pos" class="fi" data-ev-change="h167">${posOpts}<option value="__custom__">✏️ อื่น ๆ (พิมพ์เอง)...</option></select>
       <input id="add-pos-custom" class="fi" placeholder="พิมพ์ชื่อตำแหน่ง" style="display:none">
@@ -15347,10 +15454,12 @@ function rosAdd() {   // เพิ่มบุคลากรจากหน้�
   if (!staffCode) return showWarn('ยังไม่ครบ', 'กรอกรหัสเจ้าหน้าที่');
   if (!position) return showWarn('ยังไม่ครบ', 'พิมพ์ชื่อตำแหน่ง');
   const dup = state.nurses.find(x => (x.staffCode || '') === staffCode); if (dup) return showWarn('รหัสซ้ำ', `รหัส ${mEsc(staffCode)} ซ้ำกับ ${mEsc(dup.name)}`);
+  const phone = v('add-tel'); if (phone && !/^[0-9+\-\s()]{6,20}$/.test(phone)) return showWarn('เบอร์โทรไม่ถูกต้อง', 'ใช้ตัวเลข และ - + ( ) เท่านั้น');   /* build .678 */
   const ten = parseTenureInput(v('add-tenure')); if (Number.isNaN(ten)) return showWarn('อายุงานไม่ถูกต้อง', 'ใส่ปี พ.ศ. ที่เริ่มงาน หรือจำนวนปี');
   if (position === HEAD_POS) { if (!isAdmin()) return showError('ตำแหน่งหัวหน้าหอผู้ป่วย', 'กำหนดได้โดยแอดมินเท่านั้น'); const ex = headPosHolder(null); if (ex) return showError('เกินขีดจำกัด', `มีหัวหน้าหอผู้ป่วยอยู่แล้ว (${mEsc(ex.name)}) — มีได้ 1 คน`); }
   const id = 'N' + Date.now().toString().slice(-6), nn = { id, name, staffCode, position, order: state.nurses.length + 1, active: true };
   if (ten) nn.startYearBE = ten;
+  if (phone) nn.phone = phone;
   state.nurses.push(nn); state.dirty = true; if (rosNew) rosNew.add(id);
   try { refreshAllViews(); } catch (e) {} try { renderNursesList(); } catch (e) {} try { updateBadgeCounts(); } catch (e) {}
   openRosterManager(); uiToast(`เพิ่ม ${name} · ${staffCode} แล้ว — เปิดในตาราง`);
@@ -15425,7 +15534,14 @@ function renderOrgPage() {
         <div class="acc-grid one">
           <label>ชื่อโรงพยาบาล<input id="orgHosp" value="${q(O.hospital)}" placeholder="เช่น โรงพยาบาลแหลมฉบัง"${can ? '' : ' disabled'}></label>
           <label>ชื่อหอผู้ป่วย / หน่วยงาน<input id="orgWard" value="${q(O.ward)}" placeholder="เช่น หอผู้ป่วยอายุรกรรมชาย"${can ? '' : ' disabled'}></label>
-          <label>จังหวัด (อากาศในหอผู้ป่วย 3D)<select id="orgWx"${can ? '' : ' disabled'}>${(() => { const L = wxLocOf(O), cur = L ? L.k : ''; return `<option value=""${cur ? '' : ' selected'}>— เลือกจังหวัด —</option><option value="lcb"${cur === 'lcb' ? ' selected' : ''}>ชลบุรี · รพ.แหลมฉบัง</option>` + WX_PROV.map(p => `<option value="${q(p.n)}"${cur === p.n ? ' selected' : ''}>${q(p.n)}</option>`).join(''); })()}</select></label>
+          <div class="org-loc"><div class="org-loc-h">สถานที่ตั้งหน่วยงาน</div>
+            <div class="org-loc-g">
+              <label>จังหวัด<select id="orgWx"${can ? '' : ' disabled'}>${(() => { const cur = O.wxProv === 'lcb' ? 'ชลบุรี' : (O.wxProv || (/แหลมฉบัง/.test(String(O.hospital || '')) ? 'ชลบุรี' : '')); return `<option value=""${cur ? '' : ' selected'}>— เลือก —</option>` + WX_PROV.map(p => `<option value="${q(p.n)}"${cur === p.n ? ' selected' : ''}>${q(p.n)}</option>`).join(''); })()}</select></label>
+              <label>อำเภอ<input id="orgAmp" maxlength="40" value="${q(O.wxAmp || (O.wxProv === 'lcb' || (!O.wxProv && /แหลมฉบัง/.test(String(O.hospital || ''))) ? 'ศรีราชา' : ''))}" placeholder="เช่น ศรีราชา"${can ? '' : ' disabled'}></label>
+              <label>ตำบล<input id="orgTam" maxlength="40" value="${q(O.wxTam || (O.wxProv === 'lcb' || (!O.wxProv && /แหลมฉบัง/.test(String(O.hospital || ''))) ? 'ทุ่งสุขลา' : ''))}" placeholder="เช่น ทุ่งสุขลา"${can ? '' : ' disabled'}></label>
+            </div>
+            <div class="org-loc-s">${(() => { const L = wxLocOf(O); if (!L) return 'ยังไม่ได้เลือกจังหวัด — หอผู้ป่วย 3D แสดงช่วงเวลาแบบเดิม'; const lv = O.wxGeo && O.wxGeo.lvl; if (L.k === 'lcb') return `ใช้พิกัด รพ.แหลมฉบัง (${L.la}, ${L.lo})`; const t = lv === 'tambon' ? 'ระดับตำบล' : lv === 'amphoe' ? 'ระดับอำเภอ' : 'ระดับจังหวัด'; return `ใช้พิกัด${t} · ${q(L.name)} (${L.la}, ${L.lo})`; })()}</div>
+          </div>
         </div>
         
         ${can ? `<div class="acc-actions"><button type="button" class="acc-btn pri" data-ev-click="h174">💾 บันทึก</button><button type="button" class="acc-btn" data-ev-click="h49" title="ผู้ควบคุม/ผู้รับรองท้ายเอกสาร และหมายเหตุท้ายตารางของเดือนที่เลือก">✍️ ผู้ลงนาม / หมายเหตุท้ายตาราง</button></div>` : ''}
@@ -15729,7 +15845,7 @@ function renderHelp() {
     ['📅 เลือกเดือน/ปี', 'ตรวจ 📅 วันหยุด และ 👥 อัตรากำลัง ของเดือน'],
     ['⚙️ เปิดรับ Request Day', `ปิดรับวันที่ ${cfg.closeDay} ของเดือนก่อนหน้า · หยุดต่อวัน ≤ ${maxOffTxt}`],
     ['📝 ทุกคนลงคำขอเอง', 'X / VA / เวรที่ต้องการ · ไม่ต้องรออนุมัติ'],
-    ['💾 บันทึก + ล็อก', 'คำขอลงตารางเวรหลัก 1 (ร่าง) · ปิดรับคำขอ'],
+    ['⏰ ปิดรับอัตโนมัติ', 'คำขอลงตารางเวรหลัก 1 (ร่าง) อัตโนมัติ · ถึงวันปิดรับ = ปิดรับคำขอเอง'],
     ['⚡ / ✏️ จัดบนตาราง 1', 'จัดอัตโนมัติ แล้วแก้เองตามต้องการ'],
     ['✅ ยืนยันออกตาราง', 'ตาราง 1 ล็อกถาวร · ทุกคนเห็นตาราง'],
     ['🔁 ระหว่างเดือน', 'แก้เวร/แลกเวร/แจ้งป่วย บนตาราง 2 · คิด OT · ส่งออกเอกสาร'],
@@ -15808,7 +15924,7 @@ function renderHelp() {
       box('ok', '✅ ขอได้', ['X + VA กี่วันก็ได้ต่อเดือน (เช่น ต้นเดือน VA 2 + X 2 · ปลายเดือนขออีก)', `หยุด X/VA ติดกันไม่เกิน ${DR_BLOCK_MAX} วัน`, 'ขอเวรเฉพาะวัน หรือเวรติดวันหยุด', 'แก้/ยกเลิกเองได้จนถึงวันปิดรับ']),
       box('no', '⛔ ขอไม่ได้เมื่อ', [`วันนั้นมีคนขอหยุดครบโควตาของกลุ่มตัวเอง (${maxOffTxt}) — พยาบาลกับผู้ช่วยฯ นับแยกกัน · ไม่นับคนเทิร์นงาน · หัวหน้าหอผู้ป่วย`, 'เวรนั้นเต็มอัตรากำลังแล้ว', 'วันที่หยุดครบโควตาแล้ว → ขอเวรได้จำกัด: <b>ดึก 1 · เช้า 2 · บ่าย 3 คน</b>', 'หยุดติดกันตั้งแต่ 2 วัน แล้วขอ <b>ด</b> เดียววันถัดไป → ได้ตามจำนวนคนหยุดวันนั้น: หยุด 1 คน → 3 · 2 คน → 2 · 3 คน → 1 (เกินจากนั้นขอ ช · บ · ชบ · ชด)', 'ทำให้ทำงานติดกันเกิน 7 วัน', 'ขอเช้าต่อจากดึกวันก่อน']))}
     ${tip('ระบบบอกเหตุผลและรายชื่อคนที่ขอไปแล้วทุกครั้งที่ขอไม่ได้ · ทุกเครื่องเห็นคำขอใหม่ทันที')}
-    ${head ? `<div class="man-note">⭐ หัวหน้าหน่วยงาน: ปฏิทิน — ชี้วันดูรายชื่อ · แตะวันดูรายละเอียดด้านขวา (ขอหยุด · ช บ ด · แยกพยาบาล/ผู้ช่วยฯ) · แก้คำขอ/ลงแทนได้ · 🟩 Excel / 📄 PDF · ⚙️ ตั้งค่ารอบรับคำขอ · 💾 บันทึก + ล็อก · ⭐ ค่าเริ่มต้นหัวหน้าหอ (ช วันทำการ · X อาทิตย์/นักขัตฤกษ์) · 🤝 คนนอกหอ</div>` : ''}`);
+    ${head ? `<div class="man-note">⭐ หัวหน้าหน่วยงาน: ปฏิทิน — ชี้วันดูรายชื่อ · แตะวันดูรายละเอียดด้านขวา (ขอหยุด · ช บ ด · แยกพยาบาล/ผู้ช่วยฯ) · แก้คำขอ/ลงแทนได้ · 🟩 Excel / 📄 PDF · ⚙️ ตั้งค่ารอบรับคำขอ (คำขอลงตารางเวรอัตโนมัติ · ปิดรับเองตามวันที่ตั้ง) · ⭐ ค่าเริ่มต้นหัวหน้าหอ (ช วันทำการ · X อาทิตย์/นักขัตฤกษ์) · 🤝 คนนอกหอ</div>` : ''}`);
   add('req', 'swap', '🔁', 'แลกเวร-รับเวร', 'แลกได้ทุกวันในเดือน · ต้องไม่ติดเงื่อนไขทั้ง 2 ฝ่าย', 'all', `
     ${steps([
       ['แตะเวรของตัวเอง', 'ในปฏิทินหน้า 🔁 แลกเวร-รับเวร'],
@@ -15894,7 +16010,7 @@ function renderHelp() {
     ])}`);
   add('staff', 'accounts', '🔑', 'บัญชีผู้ใช้งาน (แอดมิน)', 'สร้างบัญชี · รีเซ็ตรหัสผ่าน · ยกเลิกบัญชี', 'admin', `
     ${steps([
-      ['เลือกคน', 'ตัวกรอง "ยังไม่มีบัญชี" หาคนที่ต้องสร้าง'],
+      ['เลือกคน', 'ดูป้าย "ยังไม่มีบัญชี" ที่แถวรายชื่อ หาคนที่ต้องสร้าง'],
       ['สร้างบัญชี', 'ชื่อผู้ใช้ · รหัสเริ่มต้น (🎲 สุ่ม) · บทบาท → ระบบทดสอบล็อกอินให้'],
       ['แจ้งเจ้าของบัญชี', '📋 คัดลอกชื่อผู้ใช้ + รหัสผ่าน'],
     ])}
@@ -17333,29 +17449,32 @@ function applyRoleVisibility() {
 }
 
 // ==================== v.196: ผู้ใช้งานขณะนี้ (Supabase Realtime Presence — นับตามบัญชี · หลายแท็บ/หลายเครื่องของบัญชีเดียวกัน = 1 คน) ====================
-let presChan = null, presUsers = [];
+let presUsers = [], presTimer = null, presPullT = null, presVis = null, presOk = false;   /* build .678: ฝั่งฐานข้อมูล — ทุกเครื่องส่งแค่ "ออนไลน์อยู่" (pres_ping) · รายชื่อ/จำนวนอ่านได้เฉพาะแอดมิน + หัวหน้าหอ (pres_list) */
 function presStart() {
-  presStop();
-  if (!supabaseClient || typeof supabaseClient.channel !== 'function' || !currentOrgOwnerId || !currentUser) return;
-  try {
-    presChan = supabaseClient.channel('online-' + currentOrgOwnerId, { config: { presence: { key: currentUser.id } } });
-    presChan.on('presence', { event: 'sync' }, presRender).on('presence', { event: 'join' }, presRender).on('presence', { event: 'leave' }, presRender)
-      .subscribe(async st => {
-        if (st === 'SUBSCRIBED') { try { await presChan.track({ name: (currentLocalUser && (currentLocalUser.displayName || currentLocalUser.username)) || '', role: (currentLocalUser && currentLocalUser.role) || '', at: new Date().toISOString() }); } catch (e) {} presRender(); }
-      });
-  } catch (e) { console.warn('[presence]', e); }
+  presStop(false);
+  if (!supabaseClient || typeof supabaseClient.rpc !== 'function' || !currentUser) return;
+  const ping = () => { if (document.visibilityState === 'hidden') return; try { supabaseClient.rpc('pres_ping').then(() => {}, () => {}); } catch (e) {} };
+  const pull = async () => { if (!presCanSee() || document.visibilityState === 'hidden') return;
+    try { const { data, error } = await supabaseClient.rpc('pres_list'); if (error) throw error;
+      presUsers = (Array.isArray(data) ? data : []).map(u => ({ id: String(u.id || ''), name: String(u.name || ''), role: String(u.role || '') })); presOk = true; }
+    catch (e) { presUsers = []; presOk = false; }
+    presRender(); };
+  ping(); setTimeout(pull, 1500);
+  presTimer = setInterval(ping, 60000); presPullT = setInterval(pull, 30000);
+  presVis = () => { if (document.visibilityState === 'visible') { ping(); setTimeout(pull, 800); } };
+  document.addEventListener('visibilitychange', presVis);
 }
-function presStop() {
-  try { if (presChan && supabaseClient) { try { presChan.untrack(); } catch (e) {} supabaseClient.removeChannel(presChan); } } catch (e) {}
-  presChan = null; presUsers = []; presRender();
+function presStop(leave) {
+  clearInterval(presTimer); clearInterval(presPullT); presTimer = presPullT = null;
+  if (presVis) { document.removeEventListener('visibilitychange', presVis); presVis = null; }
+  if (leave !== false && supabaseClient && currentUser) { try { supabaseClient.rpc('pres_leave').then(() => {}, () => {}); } catch (e) {} }
+  presUsers = []; presOk = false; presRender();
 }
 function presRender() {
-  let st = {}; try { st = presChan && presChan.presenceState ? presChan.presenceState() : {}; } catch (e) {}
-  presUsers = Object.keys(st).map(key => Object.assign({ id: key }, (st[key] && st[key][0]) || {}));
-  const n = presUsers.length, on = !!presChan && n > 0;
+  const n = presUsers.length, on = presOk && n > 0;
   const a = document.getElementById('onlineCount'), b = document.getElementById('mOnlineCount'), pa = document.getElementById('onlinePill'), pb = document.getElementById('mOnline');
   if (a) a.textContent = n; if (b) b.textContent = n;
-  const see = on && presCanSee();   /* .676: เห็นเฉพาะแอดมิน + หัวหน้าหอ */
+  const see = on && presCanSee();   /* .676: เห็นเฉพาะแอดมิน + หัวหน้าหอ · .678: ฐานข้อมูลส่งรายชื่อให้เฉพาะ 2 บทบาทนี้ */
   if (pa) pa.style.display = see ? '' : 'none'; if (pb) pb.style.display = see ? '' : 'none';
 }
 function presCanSee() { const r = currentLocalUser && currentLocalUser.role; return r === 'admin' || r === 'head';
@@ -17483,6 +17602,7 @@ function accFill(id) { const el = document.getElementById(id); if (el) { el.valu
 function accPeek(id) { const el = document.getElementById(id); if (el) el.type = el.type === 'password' ? 'text' : 'password'; }
 function accInitials(name) { const s = String(name || '').replace(/^(นางสาว|น\.ส\.|นาง|นาย|ว่าที่\s*ร\.?ต\.?\s*(หญิง)?)\s*/, '').trim(); return s ? s[0] : '?'; }
 function accPeople() {
+  if (accFilter === 'none' || accFilter === 'off') accFilter = 'all';   /* build .678 */
   const q = accQuery.trim().toLowerCase();
   return [...state.nurses].sort((a, b) => (a.order || 0) - (b.order || 0)).filter(n => {
     const acc = accOf(n.id);
@@ -18373,11 +18493,21 @@ function orgMonthInfo(y, m) {
   const issued = !!((state.schedV1 || {})[key]), locked = !!((state.monthLocks || {})[key]);
   return { cells, people: ppl.size, issued, locked };
 }
-function orgSave() {
+async function orgSave() {
   if (!hasEditAccess() || isRestrictedUser()) return;
-  const h = (document.getElementById('orgHosp').value || '').trim(), w = (document.getElementById('orgWard').value || '').trim(), wx0 = (document.getElementById('orgWx') || {}).value || '', wx = wx0 === 'lcb' || WX_PROV.some(p => p.n === wx0) ? wx0 : '';
-  state.orgInfo = Object.assign({}, state.orgInfo || {}, { hospital: h, ward: w, wxProv: wx });   // .637: wxProv = ที่ตั้งดึงอากาศ 3D   // คงผู้ลงนาม (signers)
-  state.dirty = true; updateSidebarHospitalName(); renderOrgPage(); showSuccess('บันทึกข้อมูลหน่วยงานแล้ว', '');
+  const h = (document.getElementById('orgHosp').value || '').trim(), w = (document.getElementById('orgWard').value || '').trim(), wx0 = (document.getElementById('orgWx') || {}).value || '', wxP = WX_PROV.some(p => p.n === wx0) ? wx0 : '';
+  const amp = wxP ? wxClean((document.getElementById('orgAmp') || {}).value) : '', tam = wxP ? wxClean((document.getElementById('orgTam') || {}).value) : '', O0 = state.orgInfo || {};
+  const lcb = wxP === 'ชลบุรี' && amp === 'ศรีราชา' && tam === 'ทุ่งสุขลา' && /แหลมฉบัง/.test(h);   /* build .678: ที่ตั้ง รพ.แหลมฉบัง = พิกัดตายตัวเดิม */
+  const wxProv = lcb ? 'lcb' : wxP, same = (O0.wxProv || '') === wxProv && (O0.wxAmp || '') === amp && (O0.wxTam || '') === tam;
+  let geo = same ? (O0.wxGeo || null) : null, note = '';
+  if (!same && !lcb && wxP && (amp || tam)) {
+    const btn = document.querySelector('[data-ev-click="h174"]'); if (btn) { btn.disabled = true; btn.textContent = '⏳ กำลังค้นพิกัด…'; }
+    try { const g = await wxGeocode(wxP, amp, tam); if (g) geo = { la: +g.la.toFixed(4), lo: +g.lo.toFixed(4), lvl: g.lvl, at: Date.now() }; } catch (e) {}
+    note = geo ? (geo.lvl === 'tambon' ? 'พบพิกัดระดับตำบล' : 'ไม่พบตำบลนี้ — ใช้พิกัดระดับอำเภอ') : 'ไม่พบตำบล/อำเภอนี้ในจังหวัดที่เลือก — ใช้พิกัดจังหวัด (ตรวจตัวสะกด)';
+  }
+  state.orgInfo = Object.assign({}, O0, { hospital: h, ward: w, wxProv, wxAmp: amp, wxTam: tam, wxGeo: geo });   // .637: wxProv = ที่ตั้งดึงอากาศ 3D · .678: + อำเภอ/ตำบล/พิกัด   // คงผู้ลงนาม (signers)
+  if (!same) { try { W3D_WX = null; } catch (e) {} }
+  state.dirty = true; updateSidebarHospitalName(); renderOrgPage(); showSuccess('บันทึกข้อมูลหน่วยงานแล้ว', note ? mEsc(note) : '');
 }
 async function orgDoc(y, m, kind) {
   const py = state.year, pm = state.month, sw = (y !== py || m !== pm);
@@ -18620,6 +18750,7 @@ function drErrText(e) {
   if (/shift_full/.test(t)) return 'เวรนี้มีผู้ขอครบอัตรากำลังแล้ว (อาจมีผู้ส่งพร้อมกันและบันทึกก่อน) — กรุณาเลือกวัน/เวรใหม่';
   if (/du_ch/.test(t)) return 'ขอเวรต่อเนื่อง 16 ชั่วโมงไม่ได้ (ดึกแล้วต่อเช้าวันรุ่งขึ้น)';
   if (/ba_du/.test(t)) return 'ฐานข้อมูลยังใช้กติกาเดิม (ห้ามบ่ายต่อดึก) — ผู้ดูแลระบบต้องอัปเดตไฟล์ SQL ของ Request Day';
+  if (/du_ch/.test(t)) return 'ห้ามเด็ดขาด: ดึก → เช้าวันถัดไป (ทำงานต่อเนื่อง 16 ชม.)';   /* build .678 */
   if (/work_7/.test(t)) return `ขอเวรติดต่อกันได้ไม่เกิน ${drRule('workRun').n} วัน (ต้องมีวันหยุด 1 วัน)`;
   if (/day_full/.test(t)) return `วันนี้มีผู้ขอ X / VA ครบ ${drCfg().maxOff} คนแล้ว — กรุณาเลือกวันใหม่`;
   if (/need_off_before/.test(t)) return 'ฐานข้อมูลยังเป็นเวอร์ชันเก่า — ผู้ดูแลระบบต้องรัน supabase_day_requests.sql เวอร์ชันใหม่';
@@ -18881,6 +19012,7 @@ function drApplyToSchedule(months) {
   let changed = 0; const notes = [], ovMonths = new Set();
   Object.keys(want).forEach(kk => {
     const code = want[kk], cur = state.schedule[kk], applied = state.requestApplied[kk];
+    if (DR_SHIFT_CODES.includes(code) && cur !== code) { const pk = parseCellKey(kk), ym = kk.slice(0, kk.indexOf('|')).split('-'); if (baDuWhy(pk.nid, pk.d, code, +ym[0], +ym[1])) return; }   /* build .678: ไม่ลงคำขอที่ทำให้เกิด ด → ช */
     if (applied === 'XW' && cur === 'X' && code === 'X') return;                   // v.122: X ที่ขอ = วันหยุดประจำสัปดาห์แล้ว (ไม่เสียคำร้อง)
     const pinReq = () => { if (!state.pinnedShifts) state.pinnedShifts = {}; if (DR_SHIFT_CODES.includes(code)) state.pinnedShifts[kk] = true; else if (DR_SHIFT_CODES.includes(applied)) delete state.pinnedShifts[kk]; };   // v.127: เวรหลังหยุดที่ขอ = ล็อก ⚡ ไม่ย้าย
     if (!cur) { state.schedule[kk] = code; pinReq(); state.requestApplied[kk] = code; changed++; }
@@ -19233,7 +19365,7 @@ async function drSetDayRun(d, code, T, nid, done) {
   catch (e) {
     drRows = before;
     try { await drLoad(); } catch (e2) {}
-    const again = /day_full|shift_full|block_7|limit_7|work_7|ba_du/.test(String((e && e.message) || '')) ? drRequestCheck(nid, T.y, T.m, d, code, drRows.find(r => r.nurse_id === nid && r.req_date === iso) || null) : null;
+    const again = /day_full|shift_full|block_7|limit_7|work_7|ba_du|du_ch/.test(String((e && e.message) || '')) ? drRequestCheck(nid, T.y, T.m, d, code, drRows.find(r => r.nurse_id === nid && r.req_date === iso) || null) : null;
     done();
     return drReject(again ? Object.assign({}, again, { html: again.html + '<div style="margin-top:6px;color:#b45309;font-size:.8rem">มีผู้ส่งคำขอพร้อมกันและบันทึกก่อน</div>' }) : { title: 'ส่งคำขอไม่สำเร็จ', html: drErrText(e) });
   }
@@ -19422,7 +19554,11 @@ function drRequestCheck(nid, y, m, d, code, old) {
   if (DR_SHIFT_CODES.includes(code) && me) {
     { const rq = k2 => { const t = new Date(y, m - 1, d + k2), i2 = drIso(t.getFullYear(), t.getMonth() + 1, t.getDate()); return (drRows.find(r => r.nurse_id === nid && r.req_date === i2) || {}).code || ''; };   // v.195: ห้ามดึกต่อจากบ่าย
       const hasCh = c => shiftParts(c || '').includes('ช');   // build .236: ด วันนี้ (24:00–08:00) → ช วันรุ่งขึ้น = ต่อเนื่อง 16 ชม.
-      const rDC = drRule('duCh').on;
+      const rDC = true;   /* build .678: ห้ามเด็ดขาด (ปิดไม่ได้) */
+      { const adj = k2 => { if (rq(k2)) return ''; const t = new Date(y, m - 1, d + k2), Y = t.getFullYear() + 543, M = t.getMonth() + 1, D = t.getDate(), kk = kFor(Y, M, nid, D), ap = (state.requestApplied || {})[kk];   /* build .678: ตารางเวรวันข้างเคียง (ไม่นับช่องที่มาจากคำขอเดิม) */
+          return ap && (state.schedule || {})[kk] === ap ? '' : cellCodeAt(nid, Y, M, D); };
+        if (hasCh(code) && hasDu(adj(-1))) return { title: 'ขอเช้าต่อจากดึกไม่ได้', html: `วันก่อนหน้าในตารางเวรมี <b>${mEsc(adj(-1))}</b> — ${DU_CH_MSG}` };
+        if (hasDu(code) && hasCh(adj(1))) return { title: 'ขอดึกก่อนเช้าไม่ได้', html: `วันถัดไปในตารางเวรมี <b>${mEsc(adj(1))}</b> — ${DU_CH_MSG}` }; }
       if (rDC && hasCh(code) && hasDu(rq(-1))) return { title: 'ขอเช้าต่อจากดึกไม่ได้', html: `วันก่อนหน้าคุณขอเวร <b>${drLbl(rq(-1))}</b> — ดึกจบ 08:00 ของวันนี้ ขอเวรเช้า (08:00–16:00) ต่อทันทีไม่ได้ เพราะทำงานต่อเนื่อง 16 ชั่วโมง` };
       if (rDC && hasDu(code) && hasCh(rq(1))) return { title: 'ขอดึกก่อนเช้าไม่ได้', html: `วันถัดไปคุณขอเวร <b>${drLbl(rq(1))}</b> ที่มีเช้า — ดึกของวันนี้จบ 08:00 ของวันนั้น ต่อเช้าทันทีไม่ได้ เพราะทำงานต่อเนื่อง 16 ชั่วโมง` }; }
     const wr = drWorkRun(nid, y, m, d, code);
@@ -19812,12 +19948,13 @@ function drRenderGrid(wrap, readOnly) {   // v.139: readOnly = มุมมอ�
       <div class="dr-head-top">
         <h3 style="margin:0">📝<span class="ttl"> Request Day</span></h3>
         <span class="dr-st-grp"><span class="dr-st-chip ${st.w.locked ? 'lk' : st.state}" title="${mEsc(stTxt)}"><i style="background:${stCol}"></i>${st.w.locked ? '🔒 ล็อกแล้ว' : st.state === 'open' ? `เปิดรับ · เหลือ ${st.daysLeft} วัน` : st.state === 'wait' ? 'ยังไม่เปิดรับ' : 'ปิดรับแล้ว'}</span>   <!-- build .668: แถบสถานะเดิมยุบมาอยู่แถวเดียวกับเครื่องมือ (ข้อความเต็มอยู่ใน tooltip) -->
-        ${drRoundWindow(V.y, V.m).locked ? `<button type="button" class="dr-mb-send unlock" data-ev-click="h248" data-ev-click-0="${V.y}" data-ev-click-1="${V.m}" title="ปลดล็อกให้ส่ง/แก้คำขอเดือนนี้ได้อีกครั้ง">🔒 ปลดล็อก</button>` : `<button type="button" class="dr-mb-send" data-ev-click="h249" data-ev-click-0="${V.y}" data-ev-click-1="${V.m}" title="บันทึกคำขอของเดือนนี้ ส่งไปตารางเวร และล็อก — ผู้ใช้อื่นส่ง/แก้คำขอเดือนนี้ไม่ได้อีก">💾 บันทึก + ล็อก</button>`}
+        ${drRoundWindow(V.y, V.m).locked ? `<button type="button" class="dr-mb-send unlock" data-ev-click="h248" data-ev-click-0="${V.y}" data-ev-click-1="${V.m}" title="ปลดล็อกให้ส่ง/แก้คำขอเดือนนี้ได้อีกครั้ง">🔒 ปลดล็อก</button>` : ''}   <!-- build .678: เอาปุ่ม 💾 บันทึก + ล็อก ออก — คำขอลงตารางเวรอัตโนมัติ และปิดรับตามวันที่ตั้งไว้ (ปลดล็อกยังมีสำหรับเดือนที่เคยล็อก) -->
         ${(n => n ? `<button type="button" class="dr-mb-b new dr-bdg" data-ev-click="h250" data-ev-click-0="${V.y}" data-ev-click-1="${V.m}" title="คำขอใหม่ / แก้ไข ${n} รายการ — แตะเพื่อดูรายการ">🆕 ${n}</button>` : '')(drMonthStats(V.y, V.m).fresh)}
         ${(n => n ? `<button type="button" class="dr-mb-b pend dr-bdg" data-ev-click="h251" title="ขอแก้คำร้อง รออนุมัติ ${n} รายการ">⏳ ${n}</button>` : '')(drPendingRows().length)}</span>
         
-        <button type="button" class="dr-tgl${drTlOpen ? ' on' : ''}" data-ev-click="h243" title="แสดง/ซ่อนการ์ดติดตามคำขอทุกเดือน"><span class="knob"></span>📡<span class="t"> ทุกเดือน</span>${tlFresh ? ` <b class="dr-new-b">🆕${tlFresh}</b>` : ''}</button>
+        
         <div class="dr-tools">
+          <button type="button" class="dr-tgl${drTlOpen ? ' on' : ''}" data-ev-click="h243" title="แสดง/ซ่อนการ์ดติดตามคำขอทุกเดือน"><span class="knob"></span>📡<span class="t"> ทุกเดือน</span>${tlFresh ? ` <b class="dr-new-b">🆕${tlFresh}</b>` : ''}</button>   <!-- build .678: 📡 รวมเข้าแถบกระจก -->
           ${drAddSelHTML()}
           <span class="dr-exp dr-exp-t"><button type="button" class="dr-exp-b xl" data-ev-click="h244" title="ดาวน์โหลด Excel">🟩<span class="t"> Excel</span></button><button type="button" class="dr-exp-b pdf" data-ev-click="h245" title="PDF — ดูตัวอย่าง · พิมพ์ · ดาวน์โหลด">📄<span class="t"> PDF</span></button></span>
           <button type="button" class="dr-tgl" data-ev-click="h246" title="สถิติขอหยุดปีใหม่ / สงกรานต์ ย้อนหลัง 5 ปี"><span class="knob"></span>🎉<span class="t"> เทศกาล</span></button>
@@ -20089,21 +20226,6 @@ async function drwSave() {
   showSuccess('บันทึกการตั้งค่า Request Day แล้ว', `ล่วงหน้า ${drwDraft.ahead} เดือน · ปิดรับวันที่ ${drwDraft.closeDay} ของเดือนก่อนหน้าเวร<br>เวร ${drMonthLabel(nx.y, nx.m, true)}: ${drThaiDate(w.open)} – ${drThaiDate(w.close)}`);
   fpClose(true); drwDraft = null; renderRequestDay(true); drUpdateBadges();
 }
-// v.180: หัวหน้าหอ "บันทึก + ล็อก" Request Day ของเดือนเวร → ส่งเข้าตารางเวรหลัก · ปิดรับทันที (เซิร์ฟเวอร์ไม่รับคำขอ/คำขอแก้ไขของเดือนนั้นอีก)
-async function drSaveLockMonth(y, m) {
-  if (!drCanManage()) return;
-  const pend = drRows.filter(r => r.pending && drParse(r.req_date).y === y && drParse(r.req_date).m === m).length;
-  const r = await confirmAct(`💾 บันทึก + ล็อก Request&nbsp;Day เวร ${drMonthLabel(y, m, true)}?`, `คำขอทั้งหมดของเดือนนี้จะถูกส่งไป <b>📅 ตารางเวรหลัก</b> และ <b>ล็อก</b> — พยาบาล/ผู้ใช้อื่นส่งหรือแก้คำขอเดือนนี้ไม่ได้อีก${pend ? `<br><b style="color:#b91c1c">⚠️ ยังมีคำขอแก้ไขรออนุมัติ ${pend} รายการ</b> (ไม่อนุมัติ = ใช้คำขอเดิม)` : ''}<br><small style="color:#64748b">ปลดล็อกได้ภายหลังจากปุ่มเดียวกัน</small>`, 'บันทึก + ล็อก');
-  if (!r.isConfirmed) return;
-  const t = drBkkToday(), yd = new Date(t.y, t.m - 1, t.d - 1), ydIso = drIso(yd.getFullYear(), yd.getMonth() + 1, yd.getDate()), w = drRoundWindow(y, m);
-  state.requestWindow = state.requestWindow || {}; state.requestWindow.rounds = Object.assign({}, state.requestWindow.rounds || {});
-  state.requestWindow.rounds[drMonthKey(y, m)] = { open: w.open < ydIso ? w.open : ydIso, close: ydIso, locked: true };
-  try { drApplyToSchedule([{ y, m }]); } catch (e) { console.warn(e); }
-  state.dirty = true; try { await saveAll(); } catch (e) {}
-  renderRequestDay(false); drUpdateBadges();
-  const res = await Swal.fire({ icon: 'success', title: 'บันทึก + ล็อกแล้ว', html: `Request Day เวร <b>${drMonthLabel(y, m)}</b> ส่งไปตารางเวรหลักแล้ว · ผู้ใช้อื่นส่ง/แก้คำขอเดือนนี้ไม่ได้อีก`, showCancelButton: true, confirmButtonText: '📅 ไปจัดเวรต่อ', cancelButtonText: 'ปิด', confirmButtonColor: '#0891b2' });
-  if (res.isConfirmed) drGoSchedule(y + 543, m);
-}
 async function drUnlockMonth(y, m) {
   if (!drCanManage()) return;
   const r = await confirmAct(`🔓 ปลดล็อก Request&nbsp;Day เวร ${drMonthLabel(y, m, true)}?`, 'ผู้ใช้จะส่ง/แก้คำขอของเดือนนี้ได้อีกครั้ง (ตามช่วงรับคำร้อง)', 'ปลดล็อก');
@@ -20311,10 +20433,14 @@ function swSelfPlan(yBE, m, nid, d, dB, forceCode) {
   if (!suggest) {   // build .267: เลือกเวรแนะนำที่ไม่ติดกติกาก่อน (เดิม / ที่ขาด / อื่น ๆ) — ติดทุกตัว = ใช้ตัวแรก แล้วแจ้งเตือน
     const first = gaps.length ? swSelfSuggest(me, w, gaps) : w;
     const cands = [first, w, ...gaps.map(x => x.t), 'ช', 'บ', 'ด', 'ชบ', 'ชด'].filter((c, i, arr) => c && arr.indexOf(c) === i && !(isHeadRole(me) && shiftParts(c).includes('ด')));
-    suggest = cands.find(c => { const chg = {}; chg[wDay] = 'X'; chg[oDay] = c; return !swRuleWarn(yBE, m, nid, chg, '').length; }) || cands[0] || w;   // build .279: เลือกเวรที่ไม่ติดกติกาก่อน ไม่ห้าม
+    const okDC = c => { const chg = {}; chg[wDay] = 'X'; chg[oDay] = c; return !duChCellsErr(swChgCells(yBE, m, nid, chg)).length; };   /* build .678 */
+    suggest = cands.find(c => { const chg = {}; chg[wDay] = 'X'; chg[oDay] = c; return okDC(c) && !swRuleWarn(yBE, m, nid, chg, '').length; }) || cands.find(okDC) || '';
+    if (!suggest) return fail('ห้ามเด็ดขาด ด → ช — ขึ้นเวรวันนั้นแล้วจะต่อเนื่องกับเวรดึก/เช้าวันข้างเคียง');   // build .279: เลือกเวรที่ไม่ติดกติกาก่อน ไม่ห้าม
   }
+  { const chg = {}; chg[wDay] = 'X'; chg[oDay] = suggest; const L = duChCellsErr(swChgCells(yBE, m, nid, chg)); if (L.length) return fail('ห้ามเด็ดขาด ด → ช: ' + L.join(' · ')); }   /* build .678 */
   return { err: '', wDay, oDay, w, gaps, suggest, surplus: !gaps.length, eff: swStaffEffect(yBE, m, me, wDay, w, oDay, suggest) };
 }
+const swChgCells = (yBE, m, nid, chg) => Object.keys(chg || {}).map(dd => ({ nid, iso: swIsoOf(yBE, m, +dd), code: chg[dd] === 'X' ? 'X' : (chg[dd] || '') }));   /* build .678 */
 function swSelfCheck(yBE, m, nid, d, dB) { return swSelfPlan(yBE, m, nid, d, dB).err; }
 function swCoverTag(r) { const m = SW_TAG_RE.exec((r && r.reason) || ''); return m ? { nid: m[1], iso: m[2], code: m[3] } : null; }
 function swGroupCount(yBE, m, g, day, t, excl) {   // คนที่ขึ้นเวร t ของกลุ่ม g วันนั้น (ผู้ช่วยฯ นับพยาบาลทดแทน 🤝 ด้วย)
@@ -20407,7 +20533,8 @@ function swSelfModes(yBE, m, me, d, x) {
   if (swRule('leave').on && (swIsLeaveCode(a) || swIsLeaveCode(b))) return [];
   for (const dd of [d, x]) { const iso = swIsoOf(yBE, m, dd); if (iso < swMinIso() || (swRule('dup').on && swOpenOn(me, iso))) return []; }
   const pa = shiftParts(a), pb = shiftParts(b), L = [];
-  const push = (sA, sB, label) => { const cd = swAddShift(swRemoveShift(a, sA), sB, n), cx = swAddShift(swRemoveShift(b, sB), sA, n); if (cd === null || cx === null) return; if ((cd || 'X') === (a || 'X') && (cx || 'X') === (b || 'X')) return; if (L.some(o => o.cd === cd && o.cx === cx)) return; L.push({ sA, sB, cd: cd || 'X', cx: cx || 'X', label }); };
+  const push = (sA, sB, label) => { const cd = swAddShift(swRemoveShift(a, sA), sB, n), cx = swAddShift(swRemoveShift(b, sB), sA, n); if (cd === null || cx === null) return;
+    if (duChCellsErr([{ nid: me, iso: swIsoOf(yBE, m, d), code: cd || 'X' }, { nid: me, iso: swIsoOf(yBE, m, x), code: cx || 'X' }]).length) return;   /* build .678 */ if ((cd || 'X') === (a || 'X') && (cx || 'X') === (b || 'X')) return; if (L.some(o => o.cd === cd && o.cx === cx)) return; L.push({ sA, sB, cd: cd || 'X', cx: cx || 'X', label }); };
   if (pa.length && pb.length && a !== b) push(a, b, `⇄ สลับทั้งช่อง (${a} ⇄ ${b})`);
   if (pa.length) [a].concat(pa.length > 1 ? pa : []).forEach(t => push(t, '', `➡️ ย้าย ${swWord(t)} ไปวันที่ ${x}`));
   if (pb.length) [b].concat(pb.length > 1 ? pb : []).forEach(t => push('', t, `⬅️ ย้าย ${swWord(t)} มาวันที่ ${d}`));
@@ -20435,6 +20562,7 @@ function swCheck(yBE, m, nidA, nidB, d, dB, modeKey) {
   const mo = swModeParse(modeKey); if (!mo || !modes.some(o => swModeKey(o) === modeKey)) return 'รูปแบบการแลกไม่ถูกต้อง';
   const x = swAfter(yBE, m, nidA, nidB, d, dB, modeKey);
   if (x.err) return x.err;
+  { const L = duChCellsErr(swChgCells(yBE, m, nidA, x.A).concat(swChgCells(yBE, m, nidB, x.B))); if (L.length) return 'ห้ามเด็ดขาด ด → ช: ' + L.join(' · '); }   /* build .678 */
   // build .264: เลิกจำกัดกลุ่ม — พยาบาล/ผู้ช่วยฯ แลกข้ามกลุ่มได้
   // build .267: หัวหน้าหอขึ้นดึก = เตือน (swWarns)
   const t = drBkkToday(), todayIso = drIso(t.y, t.m, t.d), isoA = swIsoOf(yBE, m, d), isoB = swIsoOf(yBE, m, dB);
@@ -20528,6 +20656,7 @@ async function swInboxDecide(id, ok) {   // build .627: หัวหน้าอ
       const fin = q.cells.map((c, i) => ({ nid: c.nid, iso: c.iso, code: (document.getElementById(`swIbF${id}_${i}`) || {}).value || c.to }));
       const changed = fin.some((c, i) => c.code !== q.cells[i].to);
       if (changed || swIsFull(r)) note = [note, changed ? 'หัวหน้าหอปรับเวร' : ''].filter(Boolean).join(' · ') + ' ' + swTagStr('set', fin) + ' ' + swTagStr('was', q.cells.map(c => ({ nid: c.nid, iso: c.iso, code: c.from })));
+      { const L = duChCellsErr(fin.map(c => ({ nid: c.nid, iso: c.iso, code: c.code === 'X' ? 'X' : (c.code || '') }))); if (L.length) throw new Error('ห้ามเด็ดขาด ด → ช: ' + L.join(' · ')); }   /* build .678 */
       const { error } = await supabaseClient.rpc('swap_head', { p_id: id, p_approve: true, p_sign: swAutoSign(hn), p_name: hn, p_reason: note }); if (error) throw error;
       r.reason = note || r.reason; await swApply(r);
     } else {
@@ -20575,7 +20704,7 @@ function swOverviewHTML(yBE, m) {
 function swoBarHTML(yBE, m) {
   return `<div class="swo2-sw swo2-bar swo2-top" id="swoTop"><span class="swo2-seg"><button type="button" class="${swoAll ? '' : 'on'}" data-ev-click="h276">วันที่เลือก</button><button type="button" class="${swoAll ? 'on' : ''}" data-ev-click="h277">ทั้งเดือน</button></span>
       ${(() => { const R = swoDayRows(yBE, m).rows, T = R.length, D = R.filter(r => r.status === 'approved').length;   // build .389: สรุปทั้งเดือน (เดิมอยู่เหนือปฏิทิน)
-        return `<span class="swo2-sum"><span class="swo2-p"><b>${T}</b> รายการ</span><span class="swo2-p ok"><b>${D}</b> อนุมัติแล้ว</span><span class="swo2-p wt"><b>${T - D}</b> รออนุมัติ</span></span>`; })()}<span class="swo-lg"><i class="wr"></i>รอผู้รับ<i class="wh"></i>รอหัวหน้า<i class="ok"></i>อนุมัติแล้ว<i class="no"></i>ไม่อนุมัติ<label class="swo-tg swo-tg-lg"><input type="checkbox" ${swoOnlyDone ? 'checked' : ''} data-ev-change="h278"> เฉพาะที่อนุมัติแล้ว</label></span></div>`;   /* .677: เฉพาะที่อนุมัติแล้ว อยู่แถวเดียวกับคำอธิบายสี */
+        return `<span class="swo2-sum"><span class="swo2-p"><b>${T}</b> รายการ</span><span class="swo2-p ok"><b>${D}</b> อนุมัติแล้ว</span><span class="swo2-p wt"><b>${T - D}</b> รออนุมัติ</span></span>`; })()}<span class="swo-lg"><i class="wr"></i>รอผู้รับ<i class="wh"></i>รอหัวหน้า<i class="ok"></i>อนุมัติแล้ว<i class="no"></i>ไม่อนุมัติ<label class="swo-tg swo-tg-lg"><input type="checkbox" ${swoOnlyDone ? 'checked' : ''} data-ev-change="h278"> <span class="swo-tl-f">เฉพาะที่อนุมัติแล้ว</span><span class="swo-tl-s">✓ อนุมัติแล้ว</span></label></span></div>`;   /* .677: เฉพาะที่อนุมัติแล้ว อยู่แถวเดียวกับคำอธิบายสี */
 }
 function swoDotsHTML(L) {   /* build .665: จุดสีสถานะในช่องวัน (สีเดียวกับคำอธิบายใต้ปฏิทินของฉัน) */
   const K = { wait_rcv: 'wr', wait_head: 'wh', approved: 'ok', rejected: 'no', head_rejected: 'no' }, has = {}; L.forEach(r => { const c = K[r.status]; if (c) has[c] = (has[c] || 0) + 1; });
@@ -20855,6 +20984,7 @@ async function swBatchSendMulti() {
   const B = swBatch; if (!B) return; const me = swMine(), A = state.nurses.find(n => n.id === me); if (!A) return;
   if (B.rows.some(r => r.v && r.v.err)) return showError('ส่งไม่ได้', 'มีรายการที่ใช้ไม่ได้ (แถวสีแดง)');
   const P = swBatchParts(); if (!P.length) return showInfo('ยังไม่มีการเปลี่ยนแปลง');
+  { const L = duChCellsErr(swBatchNet().map(c => ({ nid: c.nid, iso: c.iso, code: c.to }))); if (L.length) return showError('ส่งไม่ได้ — ผิดกฎ ด → ช', duChErrHTML(L)); }   /* build .678 */
   const bad = P.find(x => x.err); if (bad) return showError('ส่งไม่ได้', mEsc(bad.err));
   const wAll = [...new Set(P.flatMap(x => x.warn || []))];
   const net = swBatchNet(), mo = THAI_MONTHS_SHORT_DOT[B.m - 1];
@@ -20886,6 +21016,7 @@ async function swBatchSend() {
   if (B.multi) return swBatchSendMulti();   // build .540
   if (B.rows.some(r => r.v && r.v.err)) return showError('ส่งไม่ได้', 'มีรายการที่ใช้ไม่ได้ (แถวสีแดง)');
   const net = swBatchNet(); if (!net.length) return showInfo('ยังไม่มีการเปลี่ยนแปลง');
+  { const L = duChCellsErr(net.map(c => ({ nid: c.nid, iso: c.iso, code: c.to }))); if (L.length) return showError('ส่งไม่ได้ — ผิดกฎ ด → ช', duChErrHTML(L)); }   /* build .678 */
   const busy = net.find(c => swOpenOn(c.nid, c.iso)); if (busy) return showError('ส่งไม่ได้', `วันที่ ${swYM(busy.iso)[2]} มีคำขอแลกเวรค้างอยู่`);
   const self = R.id === me, mineNet = net.filter(c => c.nid === me), rNet = net.filter(c => c.nid === R.id && !self);
   const rec = { kind: 'swap', req_name: A.name, req_pos: swPosOf(A), req_date: net[0].iso, req_from: (mineNet[0] || {}).from || '', req_to: (mineNet[0] || {}).to || '', rcv_nid: R.id, rcv_name: R.name, rcv_pos: swPosOf(R), rcv_date: net[net.length - 1].iso, rcv_from: (rNet[0] || mineNet[mineNet.length - 1] || {}).from || '', rcv_to: (rNet[0] || mineNet[mineNet.length - 1] || {}).to || '' };
@@ -21315,6 +21446,8 @@ async function swOpen(id) {
             note = [note, `ไม่จัดทดแทน · ${rs === 'อื่น ๆ' ? tx : rs}${tx && rs !== 'อื่น ๆ' ? ' (' + tx + ')' : ''}`].filter(Boolean).join(' · '); }
           else { Swal.showValidationMessage('เลือก: ให้พยาบาลขึ้นแทน หรือ ไม่จัดทดแทน'); return false; }
         }
+        { const r2 = Object.assign({}, r, { reason: note || r.reason }); if (isSelf && typeof pickCode !== 'undefined' && pickCode) r2.rcv_to = pickCode;   /* build .678: กฎตายตัว ด → ช */
+          const L = duChCellsErr(swFinalCells(r2)); if (L.length) { Swal.showValidationMessage('ห้ามเด็ดขาด ด → ช: ' + L.join(' · ')); return false; } }
         return { sign: swAutoSign(hn), note, cover }; } });
     if (res.isConfirmed && !(await swPastGuard([r.req_date, r.rcv_date], 'การอนุมัติแลกเวร'))) return;   // build .501
     if (res.isConfirmed) {
@@ -21532,8 +21665,15 @@ function swMainMarks(yBE, m) {   // { 'nid|d': { kind, pend, tips[] } } ขอ�
 function swMainEnsureLoaded() {   // โหลดรายการแลกเวรเมื่อเปิดตารางเวร (ครั้งละไม่เกิน 1 นาที)
   try { if (!supabaseClient || typeof swLoad !== 'function' || Date.now() - swMainLoadAt < 60000) return; swMainLoadAt = Date.now(); swLoad().then(() => { try { renderSchedule(); } catch (e) {} }).catch(() => {}); } catch (e) {}
 }
-async function swApply(r) {
+function swFinalCells(r) {   /* build .678: เวรสุดท้ายที่จะลงตาราง 2 ของคำขอ → [{ nid, iso, code }] */
+  if (!r) return [];
+  if (r.req_nid === r.rcv_nid && r.rcv_date && r.rcv_date !== r.req_date && !swIsBatch(r)) return [{ nid: r.req_nid, iso: r.req_date, code: r.req_to || '' }, { nid: r.req_nid, iso: r.rcv_date, code: r.rcv_to || '' }];
+  const set = swTagMap(r, 'set'); if (set) return set.map(c => ({ nid: c.nid, iso: c.iso, code: c.code || '' }));
+  try { return (swCellsAfter(r).cells || []).map(c => ({ nid: c.nid, iso: c.iso, code: c.to === 'X' ? 'X' : (c.to || '') })); } catch (e) { return []; }
+}
+async function swApply(r, quiet) {
   if (!drCanManage() || r.kind !== 'swap') return false;
+  { const L = duChCellsErr(swFinalCells(r)); if (L.length) { if (!quiet) { try { showError('ลงตาราง 2 ไม่ได้ — ผิดกฎ ด → ช', duChErrHTML(L) + '<br><small>ถอนการอนุมัติ หรือปรับเวรสุดท้ายให้ไม่ต่อเนื่อง</small>'); } catch (e) {} } return false; } }   /* build .678 */
   const swBefore = Object.assign({}, state.schedule);   // build .374: จำช่องที่เปลี่ยนจากการแลกเวร
   try { return await swApply0(r); } finally { const a = state.schedule; new Set(Object.keys(swBefore).concat(Object.keys(a))).forEach(kk => { if ((swBefore[kk] || '') !== (a[kk] || '')) swEditKeys.add(kk); }); }
 }
@@ -21553,7 +21693,7 @@ async function swApply0(r) {
 }
 // อนุมัติจากเครื่องอื่นแล้ว แต่ยังไม่สลับ (เช่น อนุมัติจากมือถือแล้วเน็ตหลุด) → เครื่องหัวหน้าสลับให้เองเมื่อเวรยังตรงกับตอนขอ
 async function swAutoApply() {
-  for (const r of swRows.filter(x => x.status === 'approved' && !x.applied && x.kind === 'swap')) if (swCurrentOk(r)) await swApply(r);
+  for (const r of swRows.filter(x => x.status === 'approved' && !x.applied && x.kind === 'swap')) if (swCurrentOk(r)) await swApply(r, true);
 }
 // ---- หัวหน้าหอบันทึก "เปลี่ยนเวร" (เช่น อัตรากำลังเกิน สั่งหยุดเป็น X) ----
 // build .272: หัวหน้าหอแก้ไข/ยกเลิก "บันทึกเปลี่ยนเวร" ที่บันทึกไปแล้ว — คืนเวรเดิม (req_from) ในตาราง 2
@@ -21648,6 +21788,7 @@ async function swHlSave() {
   if (H.rn && H.rn === H.nid && H.rIso === H.iso) return showInfo('ผู้รับแลกเป็นคนเดียวกันวันเดียวกัน — เลือกคนหรือวันอื่น');
   const v = { nid: H.nid, iso: H.iso, code: H.code, note: H.note, sign: swAutoSign(hn), rnid: H.rn, rIso: H.rIso, rCode: H.rCode };
   const n = state.nurses.find(x => x.id === v.nid), [y, m, d] = swYM(v.iso);
+  { const L = duChCellsErr([{ nid: v.nid, iso: v.iso, code: v.code || '' }].concat(v.rnid ? [{ nid: v.rnid, iso: v.rIso, code: v.rCode || '' }] : [])); if (L.length) return showError('บันทึกไม่ได้ — ผิดกฎ ด → ช', duChErrHTML(L)); }   /* build .678 */
   if (!(await swPastGuard([v.iso, v.rnid ? v.rIso : null, old && old.req_date, old && old.rcv_date], old ? 'การแก้ไขบันทึกเปลี่ยนเวร' : 'การบันทึกเปลี่ยนเวร'))) return;
   if (old) {
     if (old.req_nid === v.nid && old.req_date === v.iso && old.req_to === v.code && swStripTag(old.note || '') === v.note && (old.rcv_nid || '') === (v.rnid || '') && (!v.rnid || (old.rcv_date === v.rIso && old.rcv_to === v.rCode))) return showInfo('ไม่มีอะไรเปลี่ยน');
@@ -21928,7 +22069,7 @@ const SR_DEF = [
   { g: 'หัวหน้าหอในอัตรากำลัง', c: '#0891b2', head: 1, items: [
     { id: 'headNoCount', t: 'กำหนดการนับตามวันและเวร', set: true } ] } ];   // build .597 · .602: set = ตั้งค่าการนับ (ไม่ใช่กฎตรวจ)   // build .597: set = ตั้งค่าการนับ (ไม่ใช่กฎตรวจ)
 const SR_ALL = SR_DEF.flatMap(g => g.items), SR_CHK = SR_ALL.filter(it => !it.set);
-function srGet() { const o = (state.orgInfo || {}).schedRules; return o && typeof o === 'object' ? o : {}; }
+function srGet() { const o = (state.orgInfo || {}).schedRules, b = o && typeof o === 'object' ? o : {}; return Object.assign({}, b, { duCh: Object.assign({}, b.duCh || {}, { on: true }) }); }   /* build .678: ตรวจ ด → ช เสมอ */
 function srOnCount() { const R = srGet(); return SR_CHK.filter(it => (R[it.id] || {}).on).length; }
 // ตรวจตารางเวรหลักของเดือนที่เปิดอยู่ตามค่าที่ตั้ง → { id: [ 'ข้อความ', ... ] }
 function srCheck(R) {
@@ -21970,12 +22111,12 @@ const SR_DRR = [
   { id: 'festAlt', t: 'หยุดเทศกาลสลับช่วง' },
   { id: 'lastFri', t: 'X/VA วันศุกร์ท้ายเดือน' } ];   // build .612
 const SR_SWN = [
+  { id: 'wDuCh', t: 'ดึก → เช้าวันถัดไป' },   /* build .678: ย้ายจาก "เตือน" มาเป็น "ห้ามเสมอ" */
   { id: 'grp', t: 'แลกข้ามกลุ่ม' },
   { id: 'leave', t: 'แลกวันลา / ติดภารกิจ' },
   { id: 'back', t: 'แลกย้อนหลัง · หัวหน้าหอ', u: 'เดือน', mn: 0, mx: 24 },
   { id: 'dup', t: 'คำขอซ้อนวันเดียวกัน' } ];
 const SR_SWW = [
-  { id: 'wDuCh', t: 'ดึก → เช้าวันถัดไป' },
   { id: 'wHeadDu', t: 'หัวหน้าหอขึ้นเวรดึก' },
   { id: 'wWork', t: 'ทำงานติดกันเกิน', u: 'วัน', mn: 1, mx: 31 },
   { id: 'wOff', t: 'หยุดติดกันเกิน', u: 'วัน', mn: 1, mx: 31 } ];
@@ -22004,9 +22145,9 @@ function srHTML() {
     if (g.head) { const H = D.headNoCount, on = H.on, nC = srHeadN();   // build .602: ตั้งค่าวัน/เวรในป๊อปอัป
       return `<div class="sr-card" style="--c:${g.c}"><header><b>${g.g}</b><span>${on ? `นับ ${nC}/${HEAD_DAYS.length * 2}` : '0/1'}</span></header><div class="sr-row${on ? ' on' : ''}"><span class="sr-t">${g.items[0].t}</span>${srSw('s', 'headNoCount', on, 'set', ro)}</div><div class="sr-row${on ? ' on' : ''}"><span class="sr-t">วันและเวรที่นับ</span><button type="button" class="btn-white sr-lk" data-ev-click="h319"${ro || (on ? '' : ' disabled')}>ตั้งค่า</button></div></div>`; }
     return `<div class="sr-card" style="--c:${g.c}"><header><b>${g.g}</b><span>${k}/${g.items.length}</span></header>${g.items.map(it => { const x = D[it.id], r = srRes[it.id];
-      return `<div class="sr-row${x.on ? ' on' : ''}"><span class="sr-t">${it.t}${x.on && !it.set ? `<button type="button" class="sr-res ${r.length ? 'bad' : 'ok'}" data-ev-click="h320" data-ev-click-0="${it.id}">${r.length ? `ติด ${r.length}` : '✓'}</button>` : ''}</span>${it.n != null ? srNum('s', it.id, x.n, it.u, 0, 99, ro) : ''}${srSw('s', it.id, x.on, it.set ? 'set' : 'chk', ro)}</div>`; }).join('')}</div>`; };
+      return `<div class="sr-row${x.on ? ' on' : ''}"><span class="sr-t">${it.t}${x.on && !it.set ? `<button type="button" class="sr-res ${r.length ? 'bad' : 'ok'}" data-ev-click="h320" data-ev-click-0="${it.id}">${r.length ? `ติด ${r.length}` : '✓'}</button>` : ''}</span>${it.n != null ? srNum('s', it.id, x.n, it.u, 0, 99, ro) : ''}${it.id === 'duCh' ? '<small style="opacity:.75;margin-right:4px">(ห้ามเสมอ)</small>' : ''}${srSw('s', it.id, it.id === 'duCh' ? true : x.on, it.set ? 'set' : 'chk', it.id === 'duCh' ? ' disabled' : ro)}</div>`; }).join('')}</div>`; };
   const cardR = (t, c, items, path, src, kind) => `<div class="sr-card" style="--c:${c}"><header><b>${t}</b><span>${cnt(src, items.map(i => i.id))}/${items.length}</span></header>${items.map(it => { const x = src[it.id];
-      const lk = path === 'r' && it.id === 'cap';   /* .673: ห้ามเสมอ */
+      const lk = (path === 'r' && (it.id === 'cap' || it.id === 'duCh')) || (path === 'w' && it.id === 'wDuCh');   /* .673: ห้ามเสมอ · .678: ด → ช */
       return `<div class="sr-row${x.on || lk ? ' on' : ''}"><span class="sr-t">${it.t}${lk ? ' <small style="opacity:.75">(ห้ามเสมอ)</small>' : ''}</span>${it.u ? srNum(path, it.id, x.n, it.u, it.mn, it.mx, ro) : ''}${srSw(path, it.id, lk ? true : x.on, kind, ro || lk)}</div>`; }).join('')}</div>`;
   const f = R.fest, fm = v => v.split('-').reverse().join('/');
   const drSet = `<div class="sr-card" style="--c:#d97706"><header><b>รอบรับคำขอ</b><span>5</span></header>
@@ -24471,10 +24612,11 @@ async function runAutoScheduleV4() {
   try { Swal.fire({ title: '⚡ กำลังจัดเวร…', html: `ลองจัด ${AUTO_TRIES} แบบ แล้วเลือกแบบที่ดีที่สุด`, allowOutsideClick: false, showConfirmButton: false, didOpen: () => Swal.showLoading() }); } catch (e) {}
   await new Promise(ok => setTimeout(ok, 60));
   let res; AUTO_SR = true; try { res = autoRunBest(activePeople, r.value.mode, people); } finally { AUTO_SR = false; }   // build .598
+  let dcx = { fixed: 0, left: [] }; try { dcx = duChAutoFix(); } catch (e) { console.warn('[duChAutoFix]', e); }   /* build .678: กฎตายตัว ด → ช */
   const list = res.list;
   refreshAllViews();
   const extra = `<div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:8px 10px;margin-bottom:8px">
-    ${excludedNames.length ? `<div style="color:#64748b;margin-bottom:4px">⏸ ไม่ได้จัดเวรให้ ${excludedNames.length} คน: ${excludedNames.join(', ')}</div>` : ''}${res.headParity && res.headParity.length ? `<div style="color:#0f766e;margin-bottom:4px">👩‍⚕️ ${res.headParity[0]}</div>` : ''}${MIN_STAFF_ON ? (belowMinTotal() ? `<div style="color:#dc2626;margin-bottom:4px;font-weight:700">⚠ พยาบาลต่ำกว่าขั้นต่ำ (3 คน/เวร) ${belowMinTotal()} ช่อง — ใช้คนนอกหอ หรือคลิกช่องว่างในวงแหวนเพื่อจัดเอง</div>` : `<div style="color:#0f766e;margin-bottom:4px">✅ ทุกเวรถึงอัตรากำลังขั้นต่ำ (พยาบาล ≥ 3 คน)</div>`) : ''}${res.mainOnly ? `<div style="color:#0e7490;margin-bottom:4px">📅 จัดเฉพาะตารางเวรหลัก — รวมเวรเข้าตารางหลัก ${res.mainOnly.moved} ช่อง · ตารางโอทีว่าง${res.mainOnly.kept ? ` (เหลือ ${res.mainOnly.kept} ช่องที่รวมไม่ได้ เช่น วันลา + OT)` : ''}</div>` : ''}${res.extReleased && res.extReleased.length ? `<div style="color:#c2410c;margin-bottom:4px">🤝 คนในหอขึ้นครบแล้ว — ปล่อยเวรคนนอกหอที่เกิน ${res.extReleased.length} เวร: ${res.extReleased.slice(0, 8).join(', ')}${res.extReleased.length > 8 ? ' …' : ''}</div>` : ''}ใส่เวรเพิ่ม <b>${res.filled}</b> ช่อง${res.lvlBalanced ? ` · เฉลี่ยพยาบาลปฏิบัติการ/พยาบาลวิชาชีพในแต่ละเวร (สลับ ${res.lvlBalanced} ครั้ง)` : ''}${res.toOT ? ` · ย้ายส่วนที่เกินวันทำการไปตารางโอที <b style="color:#dc2626">${res.toOT}</b> เวร` : ''}${res.gapOT ? ` · เติมเวรที่ขาดเป็น OT <b style="color:#dc2626">${res.gapOT}</b> เวร` : ''}${res.otEqualized ? ` · เฉลี่ย OT ให้เท่ากัน (ย้าย ${res.otEqualized} เวร)` : ''}${res.weeklyOff && res.weeklyOff.length ? `<br><b style="color:#475569">🗓 กำหนดวันหยุดประจำสัปดาห์ (X) ${res.weeklyOff.filter(x => /: \d+ \(/.test(x)).length} วัน</b> <span style="color:#64748b">(วางยืดหยุ่นตามวันลา/VA ของแต่ละคน ให้ขึ้นติดกันไม่เกิน 6 วัน · ไม่รวมหัวหน้าหอ · อ้างอิงเดือนก่อน)</span>${res.weeklyOff.some(x => x.includes('เพิ่ม X')) ? `<div style="font-size:.74rem;color:#64748b">${res.weeklyOff.filter(x => x.includes('เพิ่ม X')).join('<br>')}</div>` : ''}` : ''}${res.propMoved ? `<br><b style="color:#dc2626">💰 ลงเวร OT ตามสูตร (รวมเวร − วันทำการ) กระจาย ช/บ/ด ตามสัดส่วนของแต่ละคน</b> <span style="color:#7f1d1d">(ย้าย ${res.propMoved} ช่อง)</span>` : ''}${res.headPlan && res.headPlan.length ? `<br><b style="color:#0e7490">⭐ หัวหน้าหอรับ OT บ่ายวันทำการ + OT เช้า-บ่ายวันเสาร์ ${res.headPlan.length} ช่อง</b> <span style="color:#155e75">(คนอื่นว่างไปเติมเวรดึก)</span>` : ''}${res.repaired && res.repaired.length ? `<br><b style="color:#0e7490">🔧 ซ่อมช่องที่ขาด (ย้ายเวรวันก่อนให้คนอื่น · ตามกฎ) ${res.repaired.length} เวร</b><div style="font-size:.74rem;color:#155e75;max-height:90px;overflow:auto">${res.repaired.join('<br>')}</div>` : ''}${res.relaxOT && res.relaxOT.length ? `<br><b style="color:#b45309">⚖️ รอบอนุโลม (คนไม่พอ) เติมเพิ่ม ${res.relaxOT.length} เวร</b><div style="font-size:.74rem;color:#92400e;max-height:90px;overflow:auto">${res.relaxOT.join('<br>')}</div>` : ''}${res.cover && res.cover.length ? `<br><b style="color:#7c3aed">🤝 ผู้ช่วยฯ/อื่น ๆ ไม่พอ → โยกพยาบาลเข้าไปทดแทนให้ครบอัตรากำลังผู้ช่วยฯ ก่อน ${res.cover.length} เวร</b> <span style="color:#6d28d9">(ได้ค่า OT และค่าบ่ายดึกอัตราพยาบาล)</span><div style="font-size:.74rem;color:#5b21b6;max-height:90px;overflow:auto">${res.cover.join('<br>')}</div>` : ''} · แบ่งเวรปกติ/OT ตามสูตรวันทำการ (ช${otQuota(hospFormWorkingDays(state.year, state.month)).join(' บ').replace(/ บ(\d+)$/, ' ด$1')})${res.doubles ? ` (ควบเวร ${res.doubles} ช่อง)` : ''}${res.relaxed.length ? `<br><b style="color:#b45309">อัตรากำลังไม่พอ → อนุญาตขึ้นติดกัน ${SCHED_RULES.maxConsecRelaxed} วัน ${res.relaxed.length} ครั้ง</b> (สัปดาห์ละ 1 คน ไม่ซ้ำคนเดิม)<div style="font-size:.74rem;color:#92400e">${res.relaxed.join('<br>')}</div>` : ''}${res.seniorOT && res.seniorOT.length ? `<br><b style="color:#b45309">⭐ เวรที่ไม่มีพยาบาลชำนาญการ → จัดชำนาญการขึ้นในตารางโอที ${res.seniorOT.length} เวร</b><div style="font-size:.74rem;color:#92400e">${res.seniorOT.join('<br>')}</div>` : ''}${res.seniorMiss && res.seniorMiss.length ? `<br><b style="color:#b91c1c">ยังไม่มีชำนาญการ ${res.seniorMiss.length} เวร</b><div style="font-size:.74rem;color:#991b1b">${res.seniorMiss.join('<br>')}</div>` : ''}${res.vaUsed.length ? `<br><b style="color:#0369a1">คนว่างไม่พอ → ให้คนที่มี VA (งดเช้า) ขึ้น บ/ด ${res.vaUsed.length} เวร</b><div style="font-size:.74rem;color:#075985">${res.vaUsed.join('<br>')}</div>` : ''}${res.heads.length ? `<br><b style="color:#b45309">อัตรากำลังไม่พอ → หัวหน้าหอขึ้นเช้าวันเสาร์/วันหยุด ${res.heads.length} ครั้ง</b><div style="font-size:.74rem;color:#92400e">${res.heads.join('<br>')}</div>` : ''}${res.short.length ? `<br><b style="color:#b45309">อัตรากำลังไม่พอ ${res.short.length} รายการ</b><div style="font-size:.74rem;color:#92400e;max-height:90px;overflow:auto">${res.short.join(' · ')}</div>` : ''}</div>`;
+    ${dcx.fixed ? `<div style="color:#b45309;margin-bottom:4px">🚫 ถอดเวรที่ผิดกฎ ด → ช ออก ${dcx.fixed} ช่อง (ช่องนั้นอาจขาดคน — ลงคนอื่นแทนได้)</div>` : ''}${dcx.left.length ? `<div style="color:#b91c1c;font-weight:700;margin-bottom:4px">⚠️ ยังมี ด → ช จากเวรที่ลงเอง/Request Day ${dcx.left.length} จุด: ${mEsc(dcx.left.join(' · '))} — แก้ก่อนยืนยันออกตาราง</div>` : ''}${excludedNames.length ? `<div style="color:#64748b;margin-bottom:4px">⏸ ไม่ได้จัดเวรให้ ${excludedNames.length} คน: ${excludedNames.join(', ')}</div>` : ''}${res.headParity && res.headParity.length ? `<div style="color:#0f766e;margin-bottom:4px">👩‍⚕️ ${res.headParity[0]}</div>` : ''}${MIN_STAFF_ON ? (belowMinTotal() ? `<div style="color:#dc2626;margin-bottom:4px;font-weight:700">⚠ พยาบาลต่ำกว่าขั้นต่ำ (3 คน/เวร) ${belowMinTotal()} ช่อง — ใช้คนนอกหอ หรือคลิกช่องว่างในวงแหวนเพื่อจัดเอง</div>` : `<div style="color:#0f766e;margin-bottom:4px">✅ ทุกเวรถึงอัตรากำลังขั้นต่ำ (พยาบาล ≥ 3 คน)</div>`) : ''}${res.mainOnly ? `<div style="color:#0e7490;margin-bottom:4px">📅 จัดเฉพาะตารางเวรหลัก — รวมเวรเข้าตารางหลัก ${res.mainOnly.moved} ช่อง · ตารางโอทีว่าง${res.mainOnly.kept ? ` (เหลือ ${res.mainOnly.kept} ช่องที่รวมไม่ได้ เช่น วันลา + OT)` : ''}</div>` : ''}${res.extReleased && res.extReleased.length ? `<div style="color:#c2410c;margin-bottom:4px">🤝 คนในหอขึ้นครบแล้ว — ปล่อยเวรคนนอกหอที่เกิน ${res.extReleased.length} เวร: ${res.extReleased.slice(0, 8).join(', ')}${res.extReleased.length > 8 ? ' …' : ''}</div>` : ''}ใส่เวรเพิ่ม <b>${res.filled}</b> ช่อง${res.lvlBalanced ? ` · เฉลี่ยพยาบาลปฏิบัติการ/พยาบาลวิชาชีพในแต่ละเวร (สลับ ${res.lvlBalanced} ครั้ง)` : ''}${res.toOT ? ` · ย้ายส่วนที่เกินวันทำการไปตารางโอที <b style="color:#dc2626">${res.toOT}</b> เวร` : ''}${res.gapOT ? ` · เติมเวรที่ขาดเป็น OT <b style="color:#dc2626">${res.gapOT}</b> เวร` : ''}${res.otEqualized ? ` · เฉลี่ย OT ให้เท่ากัน (ย้าย ${res.otEqualized} เวร)` : ''}${res.weeklyOff && res.weeklyOff.length ? `<br><b style="color:#475569">🗓 กำหนดวันหยุดประจำสัปดาห์ (X) ${res.weeklyOff.filter(x => /: \d+ \(/.test(x)).length} วัน</b> <span style="color:#64748b">(วางยืดหยุ่นตามวันลา/VA ของแต่ละคน ให้ขึ้นติดกันไม่เกิน 6 วัน · ไม่รวมหัวหน้าหอ · อ้างอิงเดือนก่อน)</span>${res.weeklyOff.some(x => x.includes('เพิ่ม X')) ? `<div style="font-size:.74rem;color:#64748b">${res.weeklyOff.filter(x => x.includes('เพิ่ม X')).join('<br>')}</div>` : ''}` : ''}${res.propMoved ? `<br><b style="color:#dc2626">💰 ลงเวร OT ตามสูตร (รวมเวร − วันทำการ) กระจาย ช/บ/ด ตามสัดส่วนของแต่ละคน</b> <span style="color:#7f1d1d">(ย้าย ${res.propMoved} ช่อง)</span>` : ''}${res.headPlan && res.headPlan.length ? `<br><b style="color:#0e7490">⭐ หัวหน้าหอรับ OT บ่ายวันทำการ + OT เช้า-บ่ายวันเสาร์ ${res.headPlan.length} ช่อง</b> <span style="color:#155e75">(คนอื่นว่างไปเติมเวรดึก)</span>` : ''}${res.repaired && res.repaired.length ? `<br><b style="color:#0e7490">🔧 ซ่อมช่องที่ขาด (ย้ายเวรวันก่อนให้คนอื่น · ตามกฎ) ${res.repaired.length} เวร</b><div style="font-size:.74rem;color:#155e75;max-height:90px;overflow:auto">${res.repaired.join('<br>')}</div>` : ''}${res.relaxOT && res.relaxOT.length ? `<br><b style="color:#b45309">⚖️ รอบอนุโลม (คนไม่พอ) เติมเพิ่ม ${res.relaxOT.length} เวร</b><div style="font-size:.74rem;color:#92400e;max-height:90px;overflow:auto">${res.relaxOT.join('<br>')}</div>` : ''}${res.cover && res.cover.length ? `<br><b style="color:#7c3aed">🤝 ผู้ช่วยฯ/อื่น ๆ ไม่พอ → โยกพยาบาลเข้าไปทดแทนให้ครบอัตรากำลังผู้ช่วยฯ ก่อน ${res.cover.length} เวร</b> <span style="color:#6d28d9">(ได้ค่า OT และค่าบ่ายดึกอัตราพยาบาล)</span><div style="font-size:.74rem;color:#5b21b6;max-height:90px;overflow:auto">${res.cover.join('<br>')}</div>` : ''} · แบ่งเวรปกติ/OT ตามสูตรวันทำการ (ช${otQuota(hospFormWorkingDays(state.year, state.month)).join(' บ').replace(/ บ(\d+)$/, ' ด$1')})${res.doubles ? ` (ควบเวร ${res.doubles} ช่อง)` : ''}${res.relaxed.length ? `<br><b style="color:#b45309">อัตรากำลังไม่พอ → อนุญาตขึ้นติดกัน ${SCHED_RULES.maxConsecRelaxed} วัน ${res.relaxed.length} ครั้ง</b> (สัปดาห์ละ 1 คน ไม่ซ้ำคนเดิม)<div style="font-size:.74rem;color:#92400e">${res.relaxed.join('<br>')}</div>` : ''}${res.seniorOT && res.seniorOT.length ? `<br><b style="color:#b45309">⭐ เวรที่ไม่มีพยาบาลชำนาญการ → จัดชำนาญการขึ้นในตารางโอที ${res.seniorOT.length} เวร</b><div style="font-size:.74rem;color:#92400e">${res.seniorOT.join('<br>')}</div>` : ''}${res.seniorMiss && res.seniorMiss.length ? `<br><b style="color:#b91c1c">ยังไม่มีชำนาญการ ${res.seniorMiss.length} เวร</b><div style="font-size:.74rem;color:#991b1b">${res.seniorMiss.join('<br>')}</div>` : ''}${res.vaUsed.length ? `<br><b style="color:#0369a1">คนว่างไม่พอ → ให้คนที่มี VA (งดเช้า) ขึ้น บ/ด ${res.vaUsed.length} เวร</b><div style="font-size:.74rem;color:#075985">${res.vaUsed.join('<br>')}</div>` : ''}${res.heads.length ? `<br><b style="color:#b45309">อัตรากำลังไม่พอ → หัวหน้าหอขึ้นเช้าวันเสาร์/วันหยุด ${res.heads.length} ครั้ง</b><div style="font-size:.74rem;color:#92400e">${res.heads.join('<br>')}</div>` : ''}${res.short.length ? `<br><b style="color:#b45309">อัตรากำลังไม่พอ ${res.short.length} รายการ</b><div style="font-size:.74rem;color:#92400e;max-height:90px;overflow:auto">${res.short.join(' · ')}</div>` : ''}</div>`;
   Swal.fire({ title: '⚡ จัดเวรเรียบร้อย', width: 720, html: rulesReportHTML(list, extra), confirmButtonColor: '#0891b2', confirmButtonText: 'ปิด' });
 }
 
