@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-q6A/WT/C3lU5l+ejdBRw0PNMYqv4heU0SGoBBJF05Cw=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-pk9qV+hCg10A3WYi+FhFWbBQZSnGzKduqWO5GTIT+CU=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-KxLAx46xV+IZ76B7ZWlcdUai/9Ya+1y1xw9N8fgd2sw=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-1f6hxzobHIDgb7zo2Hy1CYMxz0O3TKnvv8qsEqTArKE=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -343,6 +343,8 @@ h165:function(event,__el){try{localStorage.setItem('smnc_unit_active','main')}ca
 h166:function(event,__el){document.getElementById('ot-custom-rate').disabled=!this.checked
 },
 h167:function(event,__el){document.getElementById('add-pos-custom').style.display = this.value==='__custom__' ? 'block' : 'none'
+},
+h168b:function(event,__el){const i=document.getElementById('add-pass');if(i)i.type=i.type==='password'?'text':'password';
 },
 h168:function(event,__el){rosAdd()
 },
@@ -6477,6 +6479,17 @@ html.m-nav-hide .m-bottomnav{transform:translateY(calc(100% + 24px))!important;o
 :root:not(.dk):not(.x-) :is(#schedMenu,.dr-more-pop) .col-tgl.on:not(#_n):not(#_m){background:#fff!important;color:#0f766e!important}
 :root:not(.dk):not(.x-) :is(#schedMenu,.dr-more-pop) .sf-sw:not(#_n):not(#_m){color:#1e293b!important;text-shadow:none!important}
 :root.dk .acc-filters button.on:not(#_n){background:#0e7490;color:#fff;border-color:#0e7490}
+/* .682: เพิ่มบุคลากร — บัญชีเข้าใช้งาน (แอดมิน) */
+.acc-stats{align-items:center}.acc-stats .acc-addu{height:26px;padding:0 12px;border-radius:999px;border:1px solid #16a34a;background:#22c55e;color:#fff;font:inherit;font-weight:800;font-size:.78rem;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center}
+:root:not(.x-) :is(.content-topbar,.sub-header) .acc-stats .acc-addu:not(#_n):not(#_m){background:linear-gradient(180deg,rgba(74,222,128,.62),rgba(22,163,74,.5))!important;border:1px solid rgba(187,247,208,.75)!important;color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 8px rgba(22,163,74,.35)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);min-height:0!important}
+@media (hover:hover){:root:not(.x-) :is(.content-topbar,.sub-header) .acc-stats .acc-addu:not(#_n):not(#_m):hover{background:linear-gradient(180deg,rgba(74,222,128,.78),rgba(22,163,74,.66))!important}}
+:root:not(.x-) :is(.content-topbar,.sub-header) .acc-stats .acc-addu:not(#_n):not(#_m):active{background:linear-gradient(180deg,rgba(34,197,94,.85),rgba(21,128,61,.8))!important}   /* .682: สวิตช์ บัญชีผู้ใช้+ แยกเดี่ยว ต่อจากสเตตัสบัญชี */
+.ros-acc{margin-top:12px;padding:10px 12px 12px;border:1px dashed #a5b4fc;border-radius:12px;background:rgba(238,242,255,.55)}
+.ros-acc-h{font-weight:800;font-size:.9rem;cursor:pointer;list-style:none;display:flex;align-items:center;gap:4px}.ros-acc-h::-webkit-details-marker{display:none}.ros-acc-h::after{content:'▾';margin-left:auto;opacity:.6;transition:transform .2s}.ros-acc[open] .ros-acc-h::after{transform:rotate(180deg)}.ros-acc[open] .ros-acc-h{margin-bottom:2px}
+@media (min-width:901px){.fp-grid:has(#add-name)>.fp-card:first-child{overflow-y:auto;max-height:calc(100dvh - 150px)}}.ros-acc-h small{font-weight:500;color:#64748b}
+.ros-acc .fl:first-of-type{margin-top:4px}
+.ros-pw{position:relative;display:block}.ros-pw .fi{padding-right:46px}.ros-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;background:none;cursor:pointer;font-size:1rem;opacity:.7}
+:root.dk .ros-acc{border-color:#3b4a73;background:rgba(99,102,241,.08)}:root.dk .fp-card .fl:not(#_n){color:#cbd5e1!important;opacity:1}:root.dk .ros-acc-h small{color:#94a3b8}
 /* .678: ตัวกรองรายชื่อ — ตาราง 3 คอลัมน์ ช่องเท่ากัน · ชื่อซ้าย ตัวเลขขวา */
 .acc-filters:not(#_n){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 10px}
 .acc-filters button:not(#_n){display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;height:32px;padding:0 6px 0 9px;border-radius:10px;font-size:.74rem}
@@ -6502,6 +6515,18 @@ html.m-nav-hide .m-bottomnav{transform:translateY(calc(100% + 24px))!important;o
 @media (max-width:420px){.org-loc-g{grid-template-columns:1fr}}
 :root.dk .org-loc{border-color:#25324a;background:rgba(255,255,255,.03)}:root.dk .org-loc-h small,:root.dk .org-loc-s{color:#94a3b8}
 </style>
+<style>/* .682: ปุ่มเลือกตารางเวร 1 / 2 / ⇄ ใหม่ = ปุ่มกลมในแถบกระจก · เลือกแล้ว = พื้นขาว · ร่าง = ส้มเงากระจก มีจุดกะพริบ · ยังใช้ไม่ได้ = จางพอเห็น */
+:root:not(.x-) #verSeg:not(#_n) button:not(#_m){width:36px;min-width:36px!important;height:34px!important;padding:0!important;border-radius:999px!important;display:inline-flex;align-items:center;justify-content:center;font-size:.98rem;font-weight:900;line-height:1;position:relative;color:#fff!important;background:transparent!important;box-shadow:none!important;transition:background .15s,transform .15s}
+:root:not(.x-) #verSeg:not(#_n) button#verBtnC:not(#_m){font-size:1.05rem;font-weight:700}
+:root:not(.x-) #verSeg:not(#_n) button.active:not(.draft):not(#_m){background:rgba(255,255,255,.92)!important;color:#0f172a!important;box-shadow:0 2px 6px rgba(2,6,23,.25)!important}
+:root:not(.x-) #verSeg:not(#_n) button.draft:not(#_m){background:linear-gradient(180deg,#fcd34d,#f59e0b)!important;border:1px solid rgba(254,243,199,.8)!important;color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 8px rgba(217,119,6,.4)!important}
+:root:not(.x-) #verSeg:not(#_n) button.draft:not(#_m)::after{content:"";position:absolute;top:2px;right:3px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(217,119,6,.9);animation:vsDot 1.6s ease-in-out infinite}
+@keyframes vsDot{50%{opacity:.35}}
+:root:not(.x-) #verSeg:not(#_n) button:disabled:not(#_m){opacity:.5!important;color:rgba(255,255,255,.85)!important}
+@media (hover:hover){:root:not(.x-) #verSeg:not(#_n) button:not(.active):not(:disabled):not(#_m):hover{background:rgba(255,255,255,.18)!important}}
+:root:not(.x-) #verSeg:not(#_n) button:not(:disabled):not(#_m):active{transform:scale(.94)}
+:root:not(.dk):not(.x-) :is(#schedMenu,.dr-more-pop) #verSeg:not(#_n) button:not(.active):not(.draft):not(#_m){color:#334155!important}
+@media (prefers-reduced-motion:reduce){:root:not(.x-) #verSeg button.draft::after{animation:none}}</style>
 <style id="lgTheme">
 /* ===== build 10.7.6: ✨ Liquid Glass — พื้นผิวโปร่งใสแบบกระจก 3 มิติ · แสงสะท้อนตามนิ้ว/เมาส์ · เอียงตามการสัมผัส/การเอียงเครื่อง ===== */
 #lgBg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:none}
@@ -7848,7 +7873,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.11.05.681';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.11.05.682';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -9091,10 +9116,10 @@ function renderAccountsPage(mode, boxId) { accBadgeUpdate();
       <span class="acc-rt"><b>${mEsc(n.name)}</b><small>${n.staffCode ? 'รหัส ' + mEsc(n.staffCode) + ' · ' : ''}${mEsc(n.position || '')}${isExt(n) ? ` · <em class="acc-ext">🤝 ${mEsc(n.extWard || 'หน่วยงานอื่น')}</em>` : ''}${n.turn && n.turn.on ? ` · <em class="acc-turnb">🔄 เทิร์นงาน${n.turn.note ? ' ' + mEsc(n.turn.note) : ''}</em>` : ''}</small></span>
       ${acc ? `<span class="acc-pill ok">${mEsc(acc.username)}</span>` : '<span class="acc-pill no">ยังไม่มีบัญชี</span>'}</button>`; };
   box.innerHTML = `<div class="acc-head">
-      <div class="acc-title"><h2>${staff ? '👥 พยาบาล / บุคลากร' : '🔑 บัญชีผู้ใช้งาน'}</h2><div class="acc-stats"><span>ทั้งหมด <b>${all.length}</b></span><span class="ok">มีบัญชี <b>${withAcc}</b></span><span class="no">ยังไม่มี <b>${all.length - withAcc}</b></span></div></div>
+      <div class="acc-title"><h2>${staff ? '👥 พยาบาล / บุคลากร' : '🔑 บัญชีผู้ใช้งาน'}</h2><div class="acc-stats"><span>ทั้งหมด <b>${all.length}</b></span><span class="ok">มีบัญชี <b>${withAcc}</b></span><span class="no">ยังไม่มี <b>${all.length - withAcc}</b></span>${staff ? '' : `<button type="button" class="acc-addu" data-ev-click="h87" title="เพิ่มบุคลากร + บัญชีผู้ใช้งาน">บัญชีผู้ใช้+</button>`}</div></div>
       <div class="acc-tools">
         ${adm && !staff ? `<button type="button" class="acc-btn admin" data-ev-click="h58" title="บัญชีแอดมิน — เปลี่ยนชื่อผู้ใช้/รหัสผ่านของผู้ดูแลระบบ"><b class="adm-a">A</b><span class="t"> บัญชีแอดมิน</span></button>` : ''}
-        <button type="button" class="acc-btn" data-ev-click="h87" title="เพิ่ม/เอาออกจากตารางจัดเวรหลายคนพร้อมกัน">👥<span class="t"> เพิ่ม/เอาออกจากตาราง</span></button>
+        ${staff ? `<button type="button" class="acc-btn" data-ev-click="h87" title="เพิ่ม/เอาออกจากตารางจัดเวรหลายคนพร้อมกัน">👥<span class="t"> เพิ่ม/เอาออกจากตาราง</span></button>` : ''}
         ${adm ? `<button type="button" class="acc-btn" data-ev-click="h89" title="ดึงข้อมูลบัญชีล่าสุดจากคลาวด์">🔄</button>` : ''}
       </div></div>
     <div id="accOrphan"></div>
@@ -15416,6 +15441,10 @@ async function openRosterManager() {   // build .568: หน้าเต็ม �
       <label class="fl">ปีที่เริ่มงาน (พ.ศ.) หรือจำนวนปี</label><input id="add-tenure" class="fi" placeholder="เช่น 2564">
       <label class="fl">ตำแหน่ง</label><select id="add-pos" class="fi" data-ev-change="h167">${posOpts}<option value="__custom__">✏️ อื่น ๆ (พิมพ์เอง)...</option></select>
       <input id="add-pos-custom" class="fi" placeholder="พิมพ์ชื่อตำแหน่ง" style="display:none">
+      ${isAdmin() ? `<details class="ros-acc"><summary class="ros-acc-h">🔑 บัญชีเข้าใช้งาน <small>(ไม่บังคับ)</small></summary>
+        <label class="fl">ชื่อผู้ใช้</label><input id="add-user" class="fi" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40">
+        <label class="fl">รหัสผ่าน</label><span class="ros-pw"><input id="add-pass" class="fi" type="password" autocomplete="new-password" placeholder="อย่างน้อย 8 ตัวอักษร"><button type="button" class="ros-eye" aria-label="แสดงรหัสผ่าน" data-ev-click="h168b">👁</button></span>
+        <label class="fl">บทบาท</label><select id="add-role" class="fi">${['nurse', 'head'].map(r => `<option value="${r}"${deriveDefaultRole(defPos) === r ? ' selected' : ''}>${ROLE_LABELS[r]}</option>`).join('')}</select></details>` : ''}
       <button type="button" class="fp-save" data-ev-click="h168">เพิ่ม · เปิดในตารางทันที</button></div>
     <div class="fp-card"><div class="ros-tools"><button type="button" class="btn-white" data-ev-click="h169">เปิดทั้งหมด</button><button type="button" class="btn-white" data-ev-click="h170">ปิดทั้งหมด</button><input type="search" placeholder="🔍 ค้นหาชื่อ / รหัส" data-ev-input="h171"></div>
       <div class="ros-list">${groups.filter(g => g[1].length).map(([tt, a]) => `<div class="ros-grp">${tt} · ${a.length} คน <small style="font-weight:400;color:#64748b">(เปิด ${a.filter(n => n.active).length})</small></div>${a.map(row).join('')}`).join('')}</div>
@@ -15447,7 +15476,7 @@ function rosSave() {
   state.dirty = true; refreshAllViews(); try { renderNursesList(); } catch (e) {} updateBadgeCounts();
   showSuccess('บันทึกแล้ว', `เพิ่มเข้าตาราง ${added} คน · เอาออก ${removed} คน${cleared ? ` · ลบเวร ${cleared} ช่อง` : ''}`);
 }
-function rosAdd() {   // เพิ่มบุคลากรจากหน้าเดียวกัน (เดิม = ป๊อปอัป "เพิ่มพยาบาล")
+async function rosAdd() {   // เพิ่มบุคลากรจากหน้าเดียวกัน (เดิม = ป๊อปอัป "เพิ่มพยาบาล") · build .682: แอดมินกำหนดบัญชีเข้าใช้งานได้ในขั้นตอนเดียว
   const v = id => ((document.getElementById(id) || {}).value || '').trim();
   const name = v('add-name'), staffCode = v('add-code'), posSel = v('add-pos'), position = posSel === '__custom__' ? v('add-pos-custom') : posSel;
   if (!name) return showWarn('ยังไม่ครบ', 'กรอกชื่อ-นามสกุล');
@@ -15457,12 +15486,35 @@ function rosAdd() {   // เพิ่มบุคลากรจากหน้�
   const phone = v('add-tel'); if (phone && !/^[0-9+\-\s()]{6,20}$/.test(phone)) return showWarn('เบอร์โทรไม่ถูกต้อง', 'ใช้ตัวเลข และ - + ( ) เท่านั้น');   /* build .678 */
   const ten = parseTenureInput(v('add-tenure')); if (Number.isNaN(ten)) return showWarn('อายุงานไม่ถูกต้อง', 'ใส่ปี พ.ศ. ที่เริ่มงาน หรือจำนวนปี');
   if (position === HEAD_POS) { if (!isAdmin()) return showError('ตำแหน่งหัวหน้าหอผู้ป่วย', 'กำหนดได้โดยแอดมินเท่านั้น'); const ex = headPosHolder(null); if (ex) return showError('เกินขีดจำกัด', `มีหัวหน้าหอผู้ป่วยอยู่แล้ว (${mEsc(ex.name)}) — มีได้ 1 คน`); }
+  const accU = isAdmin() ? v('add-user') : '', accP = isAdmin() ? ((document.getElementById('add-pass') || {}).value || '') : '', accR = (document.getElementById('add-role') || {}).value === 'head' ? 'head' : 'nurse';
+  if (accU || accP) {
+    if (!accU) return showWarn('ยังไม่ครบ', 'กรอกชื่อผู้ใช้ (หรือเว้นว่างทั้งชื่อผู้ใช้และรหัสผ่าน)');
+    const uErr = validateUsername(accU); if (uErr) return showWarn('ชื่อผู้ใช้ไม่ถูกต้อง', uErr);
+    if (accP.length < 8) return showWarn('รหัสผ่านสั้นเกินไป', 'อย่างน้อย 8 ตัวอักษร');
+    if (findAuthUser(accU)) return showWarn('ชื่อผู้ใช้ซ้ำ', 'มีชื่อผู้ใช้นี้อยู่แล้ว');
+    if (!supabaseClient || !currentUser) return showError('ต้องเชื่อมต่ออินเทอร์เน็ต', 'การสร้างบัญชีต้องเชื่อมต่อระบบคลาวด์');
+  }
   const id = 'N' + Date.now().toString().slice(-6), nn = { id, name, staffCode, position, order: state.nurses.length + 1, active: true };
   if (ten) nn.startYearBE = ten;
   if (phone) nn.phone = phone;
   state.nurses.push(nn); state.dirty = true; if (rosNew) rosNew.add(id);
   try { refreshAllViews(); } catch (e) {} try { renderNursesList(); } catch (e) {} try { updateBadgeCounts(); } catch (e) {}
-  openRosterManager(); uiToast(`เพิ่ม ${name} · ${staffCode} แล้ว — เปิดในตาราง`);
+  openRosterManager();
+  if (!accU) { uiToast(`เพิ่ม ${name} · ${staffCode} แล้ว — เปิดในตาราง`); return; }
+  Swal.fire({ title: 'กำลังสร้างบัญชี...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+  try {
+    const newId = await createNurseAccountInCloud({ username: accU, password: accP, role: accR, nurseId: id, displayName: name });
+    state.authUsers = (state.authUsers || []).filter(u => u.nurseId !== id && u.id !== newId);
+    state.authUsers.push({ id: newId, username: accU, role: accR, nurseId: id, displayName: name, active: true });
+    state.dirty = true;
+    const ok = await verifyAccountLogin(accU, accP);
+    Swal.close(); accLastPw = { nid: id, u: accU, p: accP };
+    if (ok.ok) Swal.fire({ icon: 'success', title: 'เพิ่มบุคลากร + สร้างบัญชีแล้ว', html: `${mEsc(name)} · ${mEsc(staffCode)}<br>ชื่อผู้ใช้ <b>${mEsc(accU)}</b> · รหัสผ่าน <b>${mEsc(accP)}</b> · ${mEsc(ROLE_LABELS[accR] || accR)}`, showDenyButton: true, denyButtonText: '📋 คัดลอก', confirmButtonText: 'ตกลง' }).then(r => { if (r.isDenied) accCopy(); });
+    else showError('เพิ่มบุคลากรแล้ว · สร้างบัญชีแล้ว แต่ทดสอบล็อกอินไม่ผ่าน', loginVerifyFailHtml(ok));
+  } catch (e) {
+    Swal.close();
+    showError('เพิ่มบุคลากรแล้ว แต่สร้างบัญชีไม่สำเร็จ', (e && e.message === 'CONFIRM_EMAIL_ON' ? CONFIRM_EMAIL_FIX_HTML : mEsc((e && e.message) || 'เกิดข้อผิดพลาด')) + '<br><small>สร้างบัญชีภายหลังได้ที่ 🔑 บัญชีผู้ใช้งาน</small>');
+  }
 }
 
 
