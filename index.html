@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-q6A/WT/C3lU5l+ejdBRw0PNMYqv4heU0SGoBBJF05Cw=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-wMp18doDmmuAqjpPoYqhBWkZ4wXfzCptKnzrFJExfbo=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-q6A/WT/C3lU5l+ejdBRw0PNMYqv4heU0SGoBBJF05Cw=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-pk9qV+hCg10A3WYi+FhFWbBQZSnGzKduqWO5GTIT+CU=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -6467,6 +6467,8 @@ html.m-nav-hide .m-bottomnav{transform:translateY(calc(100% + 24px))!important;o
 :root:not(.x-) .sub-header .lock-sw.on .trk i:not(#_n):not(#_m){left:auto;right:2px}
 :root:not(.x-) .sub-header .sr-btn b.pct:not(#_n){font-size:.9rem}
 .sp-glass{display:inline-flex;align-items:center;gap:6px;flex:none}
+/* .681: บัญชีของฉัน (แอดมิน) — เหลือ 2 การ์ด วางคู่กัน */
+.set-grid>.set-col:not(#_n){display:contents}.set-grid>.set-key:not(#_n){margin:0}
 /* .678: โหมดกลางวัน — ปุ่ม/ข้อความที่ยุบเข้าเมนู ⋯ (พื้นขาว) ใช้สีเข้ม อ่านออก */
 :root:not(.dk):not(.x-) :is(#schedMenu,.dr-more-pop) :is(.col-toggles,.st-seg,#verSeg,.sp-glass,.dr-tools):not(#_n):not(#_m){background:#f1f5f9!important;border:1px solid #e2e8f0!important}
 :root:not(.dk):not(.x-) :is(#schedMenu,.dr-more-pop) :is(.col-tgl,.dr-tgl,.dr-exp-b,.dr-set-btn,.dr-add-ic,.shift-btn.undo-btn,.sr-btn,#verSeg button:not(.active),.btn-white,.btn-ghost):not(#_n):not(#_m){color:#334155!important}
@@ -7846,7 +7848,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.11.05.680';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.11.05.681';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -13572,9 +13574,7 @@ function renderUnitsPage() {
     <div class="un-grid">${all.map(card).join('')}</div></div>`;
 }
 // build 10.4.3: แอดมินกำลังอยู่หน่วยงานอื่น → ชิปชื่อหน่วยงานในแถบเมนู (แตะไปหน้าหลังบ้าน)
-document.addEventListener('DOMContentLoaded', () => { try { if (!UNIT_SFX) return; const sb = document.querySelector('.sidebar-header, .sidebar .brand, .sidebar'); if (!sb) return;
-  const c = document.createElement('button'); c.type = 'button'; c.className = 'unit-chip'; c.textContent = '🏢 ' + UNIT_ACTIVE.name; c.onclick = () => { try { switchTab('units'); } catch (e) {} };
-  const ref = document.querySelector('.app-ver-row'); if (ref && ref.parentNode) ref.parentNode.insertBefore(c, ref.nextSibling); else sb.insertBefore(c, sb.firstChild); } catch (e) {} });
+/* build .681: เอาชิป 🏢 ชื่อหน่วยงาน (ไปหน้าจัดการข้อมูลเดิม) ออก */
 // build 10.4.2: หน้าล็อกอินของหน่วยงานที่สลับมา — บอกชื่อหน่วยงาน + กลับหน่วยงานหลักได้ (กันติดค้างเมื่อยังไม่มีบัญชีในหน่วยงานนั้น)
 document.addEventListener('DOMContentLoaded', () => { try { const el = document.getElementById('authUnit'); if (!el || !UNIT_SFX) return;
   el.style.display = ''; el.innerHTML = `🏢 <b>${mEsc(UNIT_ACTIVE.name)}</b><button type="button" data-ev-click="h165">↩ แผนกหลัก</button>`; } catch (e) {} });
@@ -17993,20 +17993,9 @@ function renderSettingsPage() {
         <div class="ret-pin-err" id="setBkErr"></div>
         <div class="set-act"><button type="button" class="acc-btn pri" id="setBkSave">🗝️ บันทึกรหัสผ่าน</button></div></div>
       </div>
-      <div class="ret-sec set-pinsec set-key k3"><h4>🔐 รหัสเข้าจัดการข้อมูล <small>(ตัวเลข 6 หลัก)</small></h4><p class="set-desc">ใช้เข้าเมนู 🏢 จัดการข้อมูลโรงพยาบาล (สำรอง/กู้คืน · ล้างข้อมูลเก่า)</p>
-        <div class="set-st ${retPinIsDefault() ? 'warn' : 'ok'}">${retPinIsDefault() ? '⚠️ ยังไม่ได้ตั้งรหัสของแผนกนี้' : '✅ ตั้งรหัสของแผนกนี้แล้ว'}</div>
-        <div class="set-pins" id="setPins">${retPinIsDefault() ? '' : pinFieldHTML('old', 'รหัสปัจจุบัน')}${pinFieldHTML('new', 'รหัสใหม่')}${pinFieldHTML('new2', 'ยืนยันรหัสใหม่')}${pinPadHTML()}</div>
-        <div class="ret-pin-err" id="setPinErr"></div>
-        <div class="set-act"><button type="button" class="acc-btn pri" id="setPinSave">🔐 ${retPinIsDefault() ? 'ตั้งรหัส' : 'เปลี่ยนรหัส'}</button></div></div>
     </div></div>`;
   const $ = id => document.getElementById(id);
-  pinWidget($('setPins'), { onChange: () => { $('setPinErr').textContent = ''; } });
-  $('setPinSave').onclick = async () => { const o = retPinIsDefault() ? RET_PIN_DEF : (pinVals.old || ''),   /* build .666: ยังไม่ได้ตั้งรหัส = ไม่ต้องกรอกรหัสปัจจุบัน */ n = pinVals.new || '', n2 = pinVals.new2 || '', er = m => { $('setPinErr').textContent = m; };
-    if (!/^\d{6}$/.test(n)) return er('รหัสใหม่ต้องเป็นตัวเลข 6 หลัก'); if (n !== n2) return er('ยืนยันรหัสใหม่ไม่ตรงกัน'); if (n === RET_PIN_DEF) return er('ใช้รหัสอื่นที่ไม่ใช่ 123456');
-    { const r = await retPinSet(o, n); if (r === '') { try { sessionStorage.removeItem(retUnlockKey()); } catch (e) {} showSuccess('เปลี่ยนรหัสแล้ว', ''); return renderSettingsPage(); } if (r !== null) return er(r); }   // build .604: เก็บรหัสที่เซิร์ฟเวอร์
-    if (!(await retPinCheck(o))) return er('รหัสปัจจุบันไม่ถูกต้อง');
-    state.retention = Object.assign({}, state.retention || {}, { pin: await retPinHash(n), pinAt: new Date().toISOString() }); state.dirty = true; try { await persistAll(); } catch (e) {}
-    try { sessionStorage.removeItem(retUnlockKey()); } catch (e) {} showSuccess('เปลี่ยนรหัสแล้ว', ''); renderSettingsPage(); };
+  /* build .681: เอาการ์ด 🔐 รหัสเข้าจัดการข้อมูล 6 หลักออก — ตั้ง/เปลี่ยนที่ระบบหลังบ้าน */
   $('setAdmSave').onclick = () => { const p1 = $('setAdmPw').value, p2 = $('setAdmPw2').value, er = $('setAdmErr'); if (er) er.textContent = '';   /* .656: ยืนยันรหัสผ่านแอดมิน กันพิมพ์ผิดแล้วล็อกตัวเองออก */
     if ((p1 || p2) && p1 !== p2) { if (er) er.textContent = 'รหัสผ่านใหม่ทั้ง 2 ช่องไม่ตรงกัน'; try { $('setAdmPw2').focus(); } catch (e) {} return; }
     adminCredSave($('setAdmUser').value.trim(), p1); };
