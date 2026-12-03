@@ -7177,7 +7177,7 @@ document.addEventListener('DOMContentLoaded', () => { try { authLogoPaint(); con
     <button class="tab-btn full-only" data-tab="nurses" data-ev-click="h15">👥 พยาบาล <span class="badge" id="badgeNurses">0</span></button>
     <button class="tab-btn full-only" data-tab="org" data-ev-click="h16">🏥 ข้อมูลหน่วยงาน</button>
     <button class="tab-btn" data-tab="help" data-ev-click="h17">📖 คู่มือ</button>
-    <!-- จัดการข้อมูลโรงพยาบาล ย้ายไปที่ระบบหลังบ้าน (Hospital-Admin) -->
+    <button class="tab-btn admin-only" data-tab="units" data-ev-click="h18">🏢 จัดการข้อมูลโรงพยาบาล</button>
   </nav>
   <div class="sidebar-section-label m-only">เครื่องมือ</div>
   <div class="m-tools m-only">
@@ -16040,6 +16040,7 @@ function renderHelp() {
     ].filter(Boolean))}
     ${head ? tip('นำเข้าไฟล์เก่าที่มีรหัส "ป" → ระบบถามว่าหมายถึงประชุมหรือป่วย · ไฟล์ใหม่ใช้ P = ป่วย') : ''}`);
   add('docs', 'pdfwin', '🖨', 'หน้าต่าง PDF — พิมพ์ & ดาวน์โหลด', 'ตั้งขนาดตัวอักษร · กระดาษ · ขอบ · ซูม', 'all', tip('ใช้ได้กับทุกปุ่ม 📄 PDF') + `<div class="man-box info" style="font-size:.84rem;line-height:1.7">ตั้ง <b>ขนาดตัวอักษร (pt) · ขนาดตาราง (%) · ขนาดกระดาษ · แนวตั้ง/แนวนอน · การย่อ/ขยาย (พอดีหน้า / พอดีความกว้าง) · ขอบสำเร็จรูป ปกติ / แคบ / กว้าง / ไม่มีขอบ หรือใส่เอง</b> · เส้นขอบในตัวอย่าง · ↺ ค่าเริ่มต้น · ตัวอย่างเปลี่ยนทันที — ซูม − / + / พอดี (คอม: Ctrl + ลูกกลิ้งเมาส์) · 🖨 พิมพ์ · ⬇️ ดาวน์โหลด PDF · จำค่าที่ตั้งแยกตามเอกสาร</div>`);
+  add('docs', 'datamg', '🗄️', 'จัดการข้อมูลโรงพยาบาล', 'พื้นที่จัดเก็บ · ไฟล์สำรอง/กู้คืน · ล้างข้อมูลเก่า (รหัส 6 หลัก)', 'head', `<div class="man-box warn" style="font-size:.84rem;line-height:1.7">เมนู จัดการข้อมูลโรงพยาบาล → โรงพยาบาล → การ์ดของแต่ละแผนก → 🗄️ จัดการข้อมูล → ใส่รหัส 6 หลัก (แผนกที่ยังไม่มีรหัส: ใส่ครั้งแรก = ตั้งรหัส · แอดมินเปลี่ยนได้ที่ ⚙️ บัญชีของฉัน → ตั้งค่า · ปลดล็อกแล้วใช้ได้ 15 นาที) · แต่ละแผนกแยกอิสระ · ดูพื้นที่จัดเก็บ · ข้อมูลการเชื่อมต่อ · ↩️ กู้คืนการล้างครั้งล่าสุด / 📂 กู้คืนจากไฟล์สำรอง (ใส่คืนเฉพาะรายการที่ไม่มีอยู่) · ตั้ง "เก็บย้อนหลัง" แยกหมวด (ตารางเวร/OT · แลกเวร · Request Day · อื่น ๆ) · 🧹 ล้างตอนนี้ / ล้างแบบเลือกเดือนเอง (พิมพ์ ลบ เพื่อยืนยัน · ดาวน์โหลดไฟล์สำรองก่อน) · ⏰ ล้างอัตโนมัติเดือนละครั้งตามวัน/เวลาที่ตั้ง · ไม่ลบเดือนปัจจุบัน/อนาคต และข้อมูลหลัก · ลบ Request Day/แลกเวร ต้องรัน supabase_data_retention.sql ครั้งแรก</div>`);
   add('docs', 'holiday', '📅', 'วันหยุดราชการ', 'มีผลกับวันทำการ อัตรากำลัง และ OT', 'head', tiles([
     ['📆', 'ข้อมูลครบ', `ปี ${HOLIDAY_DATA_COMPLETE_YEARS[0]}–${HOLIDAY_DATA_COMPLETE_YEARS[HOLIDAY_DATA_COMPLETE_YEARS.length - 1]}`],
     ['➕', 'เพิ่ม/ลบเอง', 'ปุ่ม 📅 วันหยุด ที่หัวเว็บ'],
