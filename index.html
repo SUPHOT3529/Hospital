@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-KxLAx46xV+IZ76B7ZWlcdUai/9Ya+1y1xw9N8fgd2sw=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-1f6hxzobHIDgb7zo2Hy1CYMxz0O3TKnvv8qsEqTArKE=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-mifqXEm1WxkN1DyJb8lsdvubR9TFOQNiy9lzxmh7Mng=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-iUrUVfzeUxrswNcMVG8b60XEDfhgNxkpHlVhTWXevek=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -729,6 +729,8 @@ h358:function(event,__el){__dynFn(''+__el.getAttribute('data-ev-click-0')+'',+__
 h359:function(event,__el){drOpenPendingDialog()
 },
 h360:function(event,__el){switchTab('swaps')
+},
+h361:function(event,__el){closeMobileDrawer();switchTab('adminapp')
 }};
 function __j(v){return mEsc(JSON.stringify(v));}
 var __DYN_OK={onOTCellClick:1,switchTab:1,openRequirementsModal:1,openHolidayManager:1,openOTSettingsModal:1,drRingPick:1,drHeadGo:1};
@@ -7117,6 +7119,127 @@ html.dk .drn-row{background:#1e293b;border-color:#334155}html.dk .drn-d{backgrou
 :root.dk #authGate .auth-card{box-shadow:none}
 :root.dk #authGate .auth-card::after{background:radial-gradient(circle at 0 0,transparent 33px,#0f172a 34px)}
 }
+/* build .683: 🛠️ ADMIN APP — แชตกับแอดมินผู้ผลิตแอพ */
+body:not(.role-am) .am-only{display:none!important}
+.am-head .am-ht{display:flex;align-items:center;gap:12px;min-width:0}
+.am-head .am-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;box-shadow:0 6px 16px rgba(99,102,241,.3);flex:none}
+.am-head .am-ic svg{width:22px;height:22px}
+.am-head b{display:block;font-size:1.15rem;font-weight:800;color:#0f172a;letter-spacing:.2px}
+.am-head small{display:block;font-size:.78rem;color:#64748b;margin-top:1px}
+.am-st{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;padding:5px 11px;border-radius:999px;background:#f1f5f9;color:#475569;border:1px solid #e2e8f0}
+.am-st i{width:8px;height:8px;border-radius:50%;background:#94a3b8;flex:none}
+.am-st.ok i{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}.am-st.bad i{background:#ef4444}
+.am-wrap{display:flex;flex-direction:column;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 2px 10px rgba(15,23,42,.05);overflow:hidden;min-height:340px}
+.am-list{flex:1 1 auto;overflow-y:auto;padding:16px 16px 8px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,#f8fafc,#f1f5f9);overscroll-behavior:contain}
+.am-day{align-self:center;margin:8px 0 4px;font-size:.72rem;font-weight:700;color:#475569;background:#e2e8f0;padding:3px 12px;border-radius:999px}
+.am-row{display:flex;flex-direction:column;max-width:min(78%,560px)}
+.am-row.me{align-self:flex-end;align-items:flex-end}.am-row.mk{align-self:flex-start;align-items:flex-start}
+.am-who{font-size:.7rem;font-weight:700;color:#64748b;margin:4px 6px 2px}
+.am-row.mk .am-who{color:#4f46e5}
+.am-bub{padding:9px 13px;border-radius:16px;font-size:.92rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+.am-row.me .am-bub{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;border-bottom-right-radius:5px}
+.am-row.mk .am-bub{background:#fff;color:#0f172a;border:1px solid #e2e8f0;border-bottom-left-radius:5px}
+.am-t{font-size:.66rem;color:#94a3b8;margin:2px 6px 0}
+.am-empty{margin:auto;text-align:center;color:#64748b;font-size:.88rem;line-height:1.7;padding:24px 12px}
+.am-empty .am-eic{font-size:38px;display:block;margin-bottom:6px}
+.am-err{margin:8px 12px 0;padding:9px 12px;border-radius:12px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:.82rem;font-weight:700}
+.am-comp{display:flex;align-items:flex-end;gap:10px;padding:10px 12px;border-top:1px solid #e2e8f0;background:#fff}
+.am-comp textarea{flex:1 1 auto;resize:none;min-height:44px;max-height:160px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:14px;font:inherit;font-size:.92rem;line-height:1.5;background:#fff;color:#0f172a;outline:none}
+.am-comp textarea:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+.am-cb{display:flex;flex-direction:column;align-items:center;gap:3px}
+.am-cb small{font-size:.64rem;color:#94a3b8}
+.am-send{width:46px;height:46px;min-height:46px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;background:linear-gradient(180deg,rgba(74,222,128,.95),rgba(22,163,74,.95));box-shadow:0 4px 12px rgba(22,163,74,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+.am-send svg{width:20px;height:20px;margin-left:-2px}
+.am-send:disabled{opacity:.45;cursor:default;box-shadow:none}
+.am-note{font-size:.72rem;color:#64748b;padding:0 14px 10px;background:#fff}
+#appSidebar .tab-btn .badge#badgeAm{background:#ef4444!important;color:#fff!important;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+#mBadgeAm{min-width:8px!important;width:9px;height:9px!important;padding:0!important;font-size:0!important;line-height:0!important;border-radius:50%}
+:root.dk .am-head b{color:#e2e8f0}:root.dk .am-head small{color:#94a3b8}
+:root.dk .am-st{background:#1e293b;color:#cbd5e1;border-color:#334155}
+:root.dk .am-wrap{background:#111a2e;border-color:#25324a}
+:root.dk .am-list{background:linear-gradient(180deg,#0b1220,#0f172a)}
+:root.dk .am-day{background:#1e293b;color:#cbd5e1}
+:root.dk .am-row.mk .am-bub{background:#1e293b;color:#e2e8f0;border-color:#334155}
+:root.dk .am-row.mk .am-who{color:#a5b4fc}:root.dk .am-who{color:#94a3b8}
+:root.dk .am-empty{color:#94a3b8}
+:root.dk .am-err{background:rgba(127,29,29,.35);border-color:#7f1d1d;color:#fecaca}
+:root.dk .am-comp,:root.dk .am-note{background:#111a2e;border-color:#25324a}
+:root.dk .am-comp textarea{background:#0f172a;color:#e2e8f0;border-color:#475569}
+:root.dk .am-note{color:#94a3b8}
+@media (max-width:900px){.am-row{max-width:86%}.am-head .am-ic{width:38px;height:38px;border-radius:12px}.am-list{padding:12px 10px 6px}.am-comp{padding:8px}}
+/* build .683: ✉️ กล่องจดหมาย ADMIN APP */
+.am-head{flex-wrap:wrap;gap:10px}
+.am-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#f1f5f9;border:1px solid #e2e8f0;margin-left:auto}
+.am-seg button{position:relative;min-height:36px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#475569;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.am-seg button.on{background:#fff;color:#0f172a;box-shadow:0 1px 4px rgba(15,23,42,.15)}
+.am-seg .am-sd{position:absolute;top:5px;right:7px;width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 2px #fff}
+.am-ml-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #e2e8f0;background:#fff}
+.am-ml-bar .am-ml-t{flex:1 1 auto;min-width:0;font-weight:800;font-size:.95rem;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.am-ml-bar small{color:#64748b;font-weight:600}
+.am-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.am-btn.pri{border:1px solid rgba(187,247,208,.75);color:#fff;background:linear-gradient(180deg,rgba(74,222,128,.95),rgba(22,163,74,.95));box-shadow:0 3px 10px rgba(22,163,74,.3),inset 0 1px 0 rgba(255,255,255,.45)}
+.am-btn.icon{width:38px;padding:0;font-size:1.1rem}
+.am-btn:disabled{opacity:.5;cursor:default}
+.am-ml{flex:1 1 auto;overflow-y:auto;background:#f8fafc;overscroll-behavior:contain}
+.am-mi{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border:0;border-bottom:1px solid #e2e8f0;background:#fff;font:inherit;color:inherit;cursor:pointer}
+.am-mi:hover{background:#f8fafc}
+.am-mi .am-mic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e0f2fe;font-size:17px}
+.am-mi.mk .am-mic{background:#ede9fe}
+.am-mi .am-mb{display:block;flex:1 1 auto;min-width:0}
+.am-mi .am-ms{display:flex;gap:8px;align-items:baseline}
+.am-mi .am-ms b{flex:1 1 auto;min-width:0;font-size:.92rem;font-weight:600;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.am-mi.unread .am-ms b{font-weight:800}
+.am-mi .am-ms time{flex:none;font-size:.72rem;color:#64748b}
+.am-mi .am-mp{display:block;font-size:.8rem;color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.am-mi .am-mt{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.am-tag{font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#f1f5f9;color:#475569}
+.am-tag.new{background:#ef4444;color:#fff}.am-tag.rep{background:#ede9fe;color:#5b21b6}
+.am-form{flex:1 1 auto;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.am-form label{font-size:.8rem;font-weight:700;color:#334155}
+.am-form input[type=text],.am-form textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:12px;font:inherit;font-size:.92rem;background:#fff;color:#0f172a;outline:none}
+.am-form input[type=text]:focus,.am-form textarea:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+.am-form textarea{min-height:150px;resize:vertical;line-height:1.55}
+.am-att{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.am-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:34px;padding:4px 6px 4px 10px;border-radius:10px;background:#f1f5f9;border:1px solid #e2e8f0;font-size:.78rem;color:#0f172a}
+.am-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+.am-chip small{color:#64748b;flex:none}
+.am-chip button{flex:none;width:26px;height:26px;min-height:26px;border:0;border-radius:50%;background:#e2e8f0;color:#334155;cursor:pointer;font-weight:800}
+.am-chip.err{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+.am-hint{font-size:.72rem;color:#64748b;line-height:1.5}
+.am-rd{flex:1 1 auto;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:12px;background:#f8fafc;overscroll-behavior:contain}
+.am-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.am-card.mk{border-left:4px solid #6366f1}.am-card.me{border-left:4px solid #0ea5e9}
+.am-card .am-ch{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}
+.am-card .am-ch b{font-size:.86rem;color:#0f172a}.am-card .am-ch time{font-size:.72rem;color:#64748b;flex:none}
+.am-card .am-cb2{font-size:.92rem;line-height:1.6;color:#0f172a;white-space:pre-wrap;overflow-wrap:anywhere}
+.am-files{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.am-file{display:inline-flex;align-items:center;gap:8px;min-height:40px;max-width:100%;padding:6px 12px;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font:inherit;font-size:.8rem;cursor:pointer;text-align:left}
+.am-file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}.am-file small{color:#64748b;flex:none}
+.am-file.gone{opacity:.55;cursor:default}
+.am-thumb{width:96px;height:96px;border-radius:12px;border:1px solid #cbd5e1;background:#e2e8f0 center/cover no-repeat;cursor:zoom-in;padding:0;display:grid;place-items:center;font-size:.7rem;color:#64748b}
+.am-reply{border-top:1px solid #e2e8f0;background:#fff;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.am-reply textarea{width:100%;box-sizing:border-box;min-height:64px;max-height:180px;resize:vertical;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:12px;font:inherit;font-size:.92rem;background:#fff;color:#0f172a;outline:none}
+.am-reply textarea:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+.am-rrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.am-rrow .am-sp{flex:1 1 auto}
+.am-imgv{max-width:100%;max-height:70vh;border-radius:10px}
+:root.dk .am-seg{background:#1e293b;border-color:#334155}:root.dk .am-seg button{color:#cbd5e1}:root.dk .am-seg button.on{background:#e2e8f0;color:#0f172a}
+:root.dk .am-seg .am-sd{box-shadow:0 0 0 2px #1e293b}
+:root.dk .am-ml-bar,:root.dk .am-mi,:root.dk .am-form,:root.dk .am-reply,:root.dk .am-card{background:#111a2e;border-color:#25324a}
+:root.dk .am-ml-bar .am-ml-t,:root.dk .am-mi .am-ms b,:root.dk .am-card .am-ch b,:root.dk .am-card .am-cb2,:root.dk .am-chip,:root.dk .am-file{color:#e2e8f0}
+:root.dk .am-ml,:root.dk .am-rd{background:#0b1220}
+:root.dk .am-mi:hover{background:#16213a}
+:root.dk .am-mi .am-mic{background:#0c4a6e}:root.dk .am-mi.mk .am-mic{background:#3b0764}
+:root.dk .am-btn{background:#1e293b;border-color:#475569;color:#e2e8f0}
+:root.dk .am-btn.pri{color:#fff;background:linear-gradient(180deg,rgba(74,222,128,.75),rgba(22,163,74,.75));border-color:rgba(187,247,208,.45)}
+:root.dk .am-form label{color:#cbd5e1}
+:root.dk .am-form input[type=text],:root.dk .am-form textarea,:root.dk .am-reply textarea{background:#0f172a;color:#e2e8f0;border-color:#475569}
+:root.dk .am-tag{background:#1e293b;color:#cbd5e1}:root.dk .am-tag.new{background:#dc2626;color:#fff}:root.dk .am-tag.rep{background:#3b0764;color:#ddd6fe}
+:root.dk .am-chip,:root.dk .am-file{background:#1e293b;border-color:#334155}:root.dk .am-chip button{background:#334155;color:#e2e8f0}
+:root.dk .am-chip.err{background:rgba(127,29,29,.35);border-color:#7f1d1d;color:#fecaca}
+:root.dk .am-thumb{background-color:#1e293b;border-color:#334155}
+:root.dk .am-hint,:root.dk .am-mi .am-mp,:root.dk .am-mi .am-ms time,:root.dk .am-card .am-ch time,:root.dk .am-ml-bar small{color:#94a3b8}
+@media (pointer:coarse){.am-seg button,.am-btn,.am-file{min-height:42px}.am-btn.icon{width:42px}.am-chip button{width:32px;height:32px;min-height:32px}}
+@media (max-width:900px){.am-st.ok{display:none}.am-seg{margin-left:0;width:100%}.am-seg button{flex:1 1 0}.am-chip span,.am-file span{max-width:150px}.am-thumb{width:84px;height:84px}}
 </style>
 <script>/* build .603: โลโก้โรงพยาบาลบนหน้าเข้าสู่ระบบ — จากรูปประจำตัวโรงพยาบาลของลิงก์นี้ (จัดการข้อมูลโรงพยาบาล) */
 function authLogoKey() { try { return hospLogoKey(unitHospId(UNIT_ACTIVE)); } catch (e) { return 'hosp'; } }
@@ -7203,6 +7326,7 @@ document.addEventListener('DOMContentLoaded', () => { try { authLogoPaint(); con
     <button class="tab-btn full-only" data-tab="leaves" data-ev-click="h14" style="display:none">🏖 วันลา <span class="badge" id="badgeLeaves">0</span></button>
     <button class="tab-btn full-only" data-tab="nurses" data-ev-click="h15">👥 พยาบาล <span class="badge" id="badgeNurses">0</span></button>
     <button class="tab-btn full-only" data-tab="org" data-ev-click="h16">🏥 ข้อมูลหน่วยงาน</button>
+    <button class="tab-btn am-only" data-tab="adminapp" data-ev-click="h361">🛠 ADMIN APP <span class="badge am-badge" id="badgeAm" style="display:none">0</span></button>
     <button class="tab-btn" data-tab="help" data-ev-click="h17">📖 คู่มือ</button>
     <!-- จัดการข้อมูลโรงพยาบาล ย้ายไปที่ระบบหลังบ้าน (Hospital-Admin) -->
   </nav>
@@ -7525,6 +7649,7 @@ document.addEventListener('DOMContentLoaded', () => { try { authLogoPaint(); con
   <section id="tab-swaps" class="tab-panel"><div id="swapWrap"></div></section>
   <section id="tab-org" class="tab-panel"><div class="acc-page" id="orgPage"></div></section>
   <section id="tab-accounts" class="tab-panel"><div class="acc-page" id="accPage"></div></section>
+  <section id="tab-adminapp" class="tab-panel"><div class="acc-page am-page" id="amPage"></div></section>
   <section id="tab-units" class="tab-panel"><div id="unitsPage"></div></section>
   <section id="tab-settings" class="tab-panel"><div id="setPage"></div></section>
   <section id="tab-myinfo" class="tab-panel"><div id="miPage"></div></section>
@@ -7538,7 +7663,7 @@ document.addEventListener('DOMContentLoaded', () => { try { authLogoPaint(); con
   <button class="m-nav-btn" data-mtab="requests" data-ev-click="h12"><span class="ico">📝</span><span><span class="mn-full">Request Day</span><span class="mn-short">Request</span></span><i class="m-nav-badge" id="mBadgeReq" style="display:none"></i></button>
   <button class="m-nav-btn" data-mtab="swaps" data-ev-click="h13"><span class="ico">🔁</span><span>แลกเวร</span><i class="m-nav-badge" id="mBadgeSwap" style="display:none"></i></button>
   <button class="m-nav-btn nurse-only" data-mtab="help" data-ev-click="h17"><span class="ico">📖</span><span>คู่มือ</span></button>
-  <button class="m-nav-btn" data-mtab="__menu" data-ev-click="h27"><span class="ico">☰</span><span>เมนู</span></button>
+  <button class="m-nav-btn" data-mtab="__menu" data-ev-click="h27"><span class="ico">☰</span><span>เมนู</span><i class="m-nav-badge" id="mBadgeAm" style="display:none">●</i></button>
 </nav>
 </div>
 <script>
@@ -7873,7 +7998,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.11.05.682';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.11.05.683';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -9633,7 +9758,7 @@ function syncSubHeader() {
 // build .568: หน้าเต็ม (แทนป๊อปอัป) — แสดงในแท็บที่เปิดอยู่ · ปุ่ม ‹ กลับ ปุ่มเดียว
 let fpCur = null;
 // build .631: หน้าย่อยแบบเดียวกันทุกหน้า — หัว (‹ กลับ · เมนู › หัวข้อ) ติดบนจอ · ท้าย (ยกเลิก · บันทึก) ติดล่างจอ · ยังไม่บันทึก = ถามก่อนออก
-const FP_MENU = { dashboard: 'ภาพรวม', schedule: 'ตารางเวร', ot: 'ตารางโอที', requests: 'Request Day', swaps: 'แลกเวร-รับเวร', accounts: 'บัญชีผู้ใช้งาน', nurses: 'พยาบาล', org: 'ข้อมูลหน่วยงาน', units: 'จัดการข้อมูลโรงพยาบาล', help: 'คู่มือ', myinfo: 'บัญชีของฉัน', settings: 'ตั้งค่า' };
+const FP_MENU = { adminapp: 'ADMIN APP', dashboard: 'ภาพรวม', schedule: 'ตารางเวร', ot: 'ตารางโอที', requests: 'Request Day', swaps: 'แลกเวร-รับเวร', accounts: 'บัญชีผู้ใช้งาน', nurses: 'พยาบาล', org: 'ข้อมูลหน่วยงาน', units: 'จัดการข้อมูลโรงพยาบาล', help: 'คู่มือ', myinfo: 'บัญชีของฉัน', settings: 'ตั้งค่า' };
 const fpStack = [];   // build .631: หน้าย่อยซ้อน (เปิดจากหน้าย่อยอีกหน้า) → ‹ กลับ ย้อนไปหน้าที่เข้ามา
 function fpOpen(key, title, html, onClose, opt) {
   opt = opt || {};
@@ -9715,6 +9840,7 @@ function switchTab(tabName) {
   if (tabName === 'accounts' && !isAdmin()) tabName = 'dashboard';   // build .208: เฉพาะแอดมิน
   if (tabName === 'dashboard') setTimeout(dashEnterFx, 0);   /* .674: การ์ดภาพรวมวิ่งเข้าจากซ้าย */
   if (tabName === 'units' && !isAdmin()) tabName = 'dashboard';   // build 10.4.1
+  if (tabName === 'adminapp' && !amCan()) tabName = 'dashboard';   /* build .683: ADMIN APP เฉพาะแอดมิน + หัวหน้าหอ */
   if (tabName === 'settings' && !isAdmin()) tabName = 'dashboard';   // build 10.8.9
   if (typeof retPageOn !== 'undefined' && retPageOn && tabName !== 'units') { retPageOn = false; try { retLockNow(); } catch (e) {} }   // build 11.1.3: เปลี่ยนเมนู = ออกจากจัดการข้อมูลและล็อก
   if (tabName === 'nurses' && isAdmin()) tabName = 'accounts';   // build .230: แอดมินใช้ 🔑 บัญชีผู้ใช้งาน (ข้อมูลชุดเดียวกับ 👥 พยาบาล)
@@ -9739,6 +9865,7 @@ function switchTab(tabName) {
   if (tabName === 'org') { renderOrgPage(); setTimeout(() => fxEnter('#tab-org .org-kpi'), 0); }   /* .674: การ์ดสรุปสไลด์เฟด */   // build .214
   if (tabName === 'units') { unHospSel = null; renderUnitsPage(); }   // build 10.4.1 · .583: เริ่มที่รายการโรงพยาบาล
   if (tabName === 'settings') renderSettingsPage();   // build 10.8.9
+  if (tabName === 'adminapp') amRender();   /* build .683 */
   if (tabName === 'dashboard') setTimeout(() => { try { dashFit(); } catch (e) {} }, 80);   // build .503
   if (tabName === 'myinfo') renderMyInfoPage();   // build 10.9.9
   if (tabName === 'accounts') { renderAccountsPage('admin', 'accPage'); if (supabaseClient && currentUser) syncAuthUsersFromCloud().then(ok => { if (ok) renderAccountsPage(); }); }   // build .208
@@ -14275,6 +14402,7 @@ const OT_PAY_BLOCKS = 30, OT_PAY_FIRST = 6, OT_PAY_TOTAL_ROW = 66;
 const OT_PAY_SIGN_CELLS = { jad: { c: ['B71', 'B72', 'B73'], r: ['K71', 'G72', 'J73'], a: ['AB71', 'AC72', 'AC73'], ap: ['              ', '       '] }, nong: { c: ['B71', 'B72', 'B73'], r: ['J71', 'F72', 'I73'], a: ['AB71', 'AC72', 'AC73'], ap: ['        ', '        '] } };   /* .673: + ผู้อนุมัติ (a) · ap = ช่องว่างนำหน้าตามแม่แบบ */
 // ==================== build .250: ชุดไอคอน UI แบบเส้น (สไตล์ Lucide · ISC) แทนอีโมจิที่ปุ่ม/เมนู/สวิตช์ — สีตามตัวอักษร ชัดเท่ากันทุกเครื่อง ====================
 const UI_ICONS = {
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
   home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
   calendar: '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
   chart: '<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>',
@@ -14325,7 +14453,7 @@ const UI_ICONS = {
   external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
   pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>'
 };
-const UI_EMOJI = { '🏠': 'home', '📅': 'calendar', '🗓': 'calendar', '📊': 'chart', '🟩': 'xls', '💰': 'money', '🔀': 'shuffle', '⇄': 'swap', '↶': 'undo', '↺': 'undo', '🗑': 'trash', '⚡': 'zap', '✅': 'checkc', '✓': 'check', '✕': 'x', '📝': 'pencil', '✏️': 'pencil', '✍️': 'pen', '🔁': 'repeat', '🔄': 'refresh', '👥': 'users', '👤': 'user', '🏥': 'building', '🏢': 'building', '📖': 'book', '🔒': 'lock', '🔓': 'unlock', '💾': 'save', '⚙️': 'settings', '⭐': 'star', '🔑': 'key', '📄': 'file', '📋': 'clip', '📥': 'inbox', '📨': 'mail', '👁': 'eye', '➕': 'plus', '🩺': 'steth', '👩‍⚕️': 'steth', '🏖': 'umbrella', '🚫': 'ban', '🚪': 'logout', '📦': 'pkg', '📡': 'tower', '🤝': 'handshake', '🧹': 'eraser', '🧮': 'calc', '☰': 'menu', '📁': 'folder', '🚀': 'rocket', '🛟': 'lifebuoy', '📚': 'layers', '↗': 'external' };
+const UI_EMOJI = { '🛠': 'wrench', '🏠': 'home', '📅': 'calendar', '🗓': 'calendar', '📊': 'chart', '🟩': 'xls', '💰': 'money', '🔀': 'shuffle', '⇄': 'swap', '↶': 'undo', '↺': 'undo', '🗑': 'trash', '⚡': 'zap', '✅': 'checkc', '✓': 'check', '✕': 'x', '📝': 'pencil', '✏️': 'pencil', '✍️': 'pen', '🔁': 'repeat', '🔄': 'refresh', '👥': 'users', '👤': 'user', '🏥': 'building', '🏢': 'building', '📖': 'book', '🔒': 'lock', '🔓': 'unlock', '💾': 'save', '⚙️': 'settings', '⭐': 'star', '🔑': 'key', '📄': 'file', '📋': 'clip', '📥': 'inbox', '📨': 'mail', '👁': 'eye', '➕': 'plus', '🩺': 'steth', '👩‍⚕️': 'steth', '🏖': 'umbrella', '🚫': 'ban', '🚪': 'logout', '📦': 'pkg', '📡': 'tower', '🤝': 'handshake', '🧹': 'eraser', '🧮': 'calc', '☰': 'menu', '📁': 'folder', '🚀': 'rocket', '🛟': 'lifebuoy', '📚': 'layers', '↗': 'external' };
 const UI_EMOJI_RE = new RegExp('^(\\s*)(' + Object.keys(UI_EMOJI).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\uFE0F?', '');
 function uiIconSvg(name) { return `<svg class="ui-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UI_ICONS[name] || ''}</svg>`; }
 const UI_ICON_SEL = 'button,.tab-btn,.m-nav-btn,.ico,[role="button"],.sw-vsw,.dr-mode,.btn-white,.btn-ghost';
@@ -17513,6 +17641,9 @@ function applyRoleVisibility() {
   document.querySelectorAll('[data-tab="nurses"]').forEach(b => b.classList.toggle('hide-admin', role === 'admin'));   // build .230
   if (role === 'admin' && document.getElementById('tab-nurses') && document.getElementById('tab-nurses').classList.contains('active')) switchTab('accounts');
   document.body.classList.toggle('role-admin', role === 'admin');
+  document.body.classList.toggle('role-am', amCan());   /* build .683: ADMIN APP */
+  if (!amCan() && document.getElementById('tab-adminapp') && document.getElementById('tab-adminapp').classList.contains('active')) switchTab('dashboard');
+  setTimeout(amPollUnread, 4000);
   document.body.classList.toggle('role-restricted', restricted);
   document.body.classList.toggle('view-only-mode', !isFull);
   const activeTab = document.querySelector('.tab-panel.active');
@@ -25914,6 +26045,310 @@ async function retAutoCheck() {
   } catch (e) { console.warn('[retention]', e); } finally { retAutoBusy = false; }
 }
 setTimeout(retAutoCheck, 25000); setInterval(retAutoCheck, 10 * 60000);
+
+// ════════════════════ build .683: 🛠️ ADMIN APP — แชตกับแอดมินผู้ผลิตแอพ (ระบบหลังบ้าน · Edge Function ward-msg) ════════════════════
+/* เห็นเฉพาะแอดมิน + หัวหน้าหอ (admin/head) · ข้อความเก็บที่ Supabase หลังบ้าน · ผู้ผลิตได้แจ้งเตือนทาง LINE · ตอบกลับ = จุดแดงที่เมนู */
+const AM_FN = 'https://tpzvdkniinxvqdgjewzi.supabase.co/functions/v1/ward-msg';
+const AM_MAX = 2000;
+const AM_ERR = { unknown_dept: 'แผนกนี้ยังไม่ได้ลงทะเบียนในระบบหลังบ้าน — แจ้งผู้ผลิตแอพให้เพิ่มแผนกก่อน', forbidden: 'ใช้ได้เฉพาะแอดมินและหัวหน้าหอผู้ป่วย', auth: 'เซสชันหมดอายุ — ออกจากระบบแล้วเข้าใหม่', no_auth: 'เซสชันหมดอายุ — ออกจากระบบแล้วเข้าใหม่',
+  rate_limited: 'ส่งถี่เกินไป — ไม่เกิน 15 ข้อความ / 10 นาที รอสักครู่แล้วลองใหม่', empty: 'พิมพ์ข้อความก่อนส่ง', dept_off: 'แผนกนี้ถูกปิดใช้งานในระบบหลังบ้าน', net: 'เชื่อมต่อระบบหลังบ้านไม่ได้ — ตรวจอินเทอร์เน็ตแล้วลองใหม่' };
+let amMsgs = [], amLoaded = false, amErr = '', amBusy = false, amLoading = false, amUnread = 0, amLastPoll = 0, amUnChat = 0, amUnMail = 0;
+let amMode = (() => { try { return localStorage.getItem('smnc_am_mode') === 'mail' ? 'mail' : 'chat'; } catch (e) { return 'chat'; } })();
+const amCan = () => !!(currentLocalUser && ['admin', 'head'].includes(currentLocalUser.role));
+async function amCall(action, extra) {
+  if (!supabaseClient || !currentUser) throw new Error('no_auth');
+  let jwt = ''; try { const { data } = await supabaseClient.auth.getSession(); jwt = (data && data.session && data.session.access_token) || ''; } catch (e) {}
+  if (!jwt) throw new Error('no_auth');
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), 15000);
+  let r = null, j = {};
+  try { r = await fetch(AM_FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit', signal: ac.signal,
+      body: JSON.stringify(Object.assign({ action, url: SUPABASE_URL, jwt, ward: String((state.orgInfo && state.orgInfo.ward) || '').slice(0, 120) }, extra || {})) });
+    try { j = await r.json(); } catch (e) { j = {}; }
+  } catch (e) { throw new Error('net'); } finally { clearTimeout(t); }
+  if (!r.ok || !j || !j.ok) { const k = j && j.error; throw new Error(AM_ERR[k] ? k : 'net'); }
+  return j;
+}
+function amBadge(chat, mail) {
+  if (chat != null) amUnChat = Math.max(0, +chat || 0);
+  if (mail != null) amUnMail = Math.max(0, +mail || 0);
+  amUnread = amUnChat + amUnMail;
+  document.querySelectorAll('#amPage .am-seg button').forEach(b => { const d = b.querySelector('.am-sd'); if (d) d.style.display = (b.dataset.m === 'mail' ? amUnMail : amUnChat) ? '' : 'none'; });
+  const s = document.getElementById('badgeAm'), m = document.getElementById('mBadgeAm');
+  if (s) { s.style.display = amUnread ? '' : 'none'; s.textContent = amUnread > 9 ? '9+' : String(amUnread); }
+  if (m) m.style.display = amUnread ? '' : 'none';
+}
+async function amPollUnread() {
+  if (!amCan() || !currentUser || document.hidden) { if (!amCan()) amBadge(0, 0); return; }
+  if (curTabName === 'adminapp' && amMode === 'chat') return amLoad(true);
+  if (curTabName === 'adminapp' && amMode === 'mail' && !amMv.open && !amMv.compose) return amMailLoad(true);
+  if (Date.now() - amLastPoll < 20000) return; amLastPoll = Date.now();   /* กันเรียกถี่ (เปลี่ยนสิทธิ์/สลับแอปซ้ำ ๆ) */
+  try { const j = await amCall('unread'); amBadge(j.unread, j.mail_unread); } catch (e) {}
+}
+setInterval(() => { if (curTabName !== 'adminapp') amPollUnread(); }, 60000);
+setInterval(() => { if (curTabName === 'adminapp' && !document.hidden && amMode === 'chat') amLoad(true); }, 15000);
+setInterval(() => { if (curTabName === 'adminapp' && !document.hidden && amMode === 'mail' && !amMv.compose) (amMv.open ? amMailOpen(amMv.open, true) : amMailLoad(true)); }, 30000);
+setInterval(() => { if (curTabName === 'adminapp' && !document.hidden) { amLastPoll = 0; amPollUnreadOther(); } }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) amPollUnread(); });
+const amDay = d => `${d.getDate()} ${M_SHORT_MONTHS[d.getMonth()]} ${d.getFullYear() + 543}`;
+const amTime = d => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+function amPaint(stick) {
+  const L = document.getElementById('amList'); if (!L) return;
+  const atEnd = L.scrollHeight - L.scrollTop - L.clientHeight < 60;
+  const st = document.getElementById('amSt');
+  if (st) { st.className = 'am-st ' + (amErr ? 'bad' : amLoaded ? 'ok' : ''); st.innerHTML = `<i></i>${amErr ? 'เชื่อมต่อไม่ได้' : amLoaded ? 'เชื่อมต่อแล้ว' : 'กำลังเชื่อมต่อ…'}`; }
+  let h = '', lastDay = '';
+  amMsgs.forEach(m => {
+    const d = new Date(m.created_at), day = isNaN(d) ? '' : amDay(d), me = m.sender === 'ward';
+    if (day && day !== lastDay) { h += `<div class="am-day">${day}</div>`; lastDay = day; }
+    h += `<div class="am-row ${me ? 'me' : 'mk'}"><span class="am-who">${me ? mEsc(m.sender_name || 'หน่วยงาน') : '🛠 ผู้ผลิตแอพ'}</span><div class="am-bub">${mEsc(m.body || '')}</div><span class="am-t">${isNaN(d) ? '' : amTime(d)}${me && m.read_at ? ' · อ่านแล้ว' : ''}</span></div>`;
+  });
+  if (!amMsgs.length) h = amLoaded || amErr ? `<div class="am-empty"><span class="am-eic">💬</span>ยังไม่มีข้อความ<br>สอบถาม แจ้งปัญหา หรือขอฟีเจอร์ใหม่ ถึงผู้ผลิตแอพได้ที่นี่</div>` : `<div class="am-empty">⏳ กำลังโหลดข้อความ…</div>`;
+  if (amErr) h = `<div class="am-err">⚠️ ${mEsc(AM_ERR[amErr] || AM_ERR.net)}</div>` + h;
+  L.innerHTML = h;
+  if (stick || atEnd) L.scrollTop = L.scrollHeight;
+}
+async function amLoad(silent) {
+  if (amLoading || !amCan()) return; amLoading = true;
+  const had = amMsgs.length, lastId = had ? amMsgs[had - 1].id : 0;
+  try {
+    const j = await amCall('list'); amMsgs = Array.isArray(j.msgs) ? j.msgs : []; amLoaded = true; amErr = '';
+    if (amMsgs.some(m => m.sender === 'maker' && !m.read_at)) { try { await amCall('read'); } catch (e) {} }
+    amBadge(0, null);
+  } catch (e) { amErr = e.message || 'net'; }
+  finally { amLoading = false; }
+  const changed = !silent || amMsgs.length !== had || (amMsgs.length && amMsgs[amMsgs.length - 1].id !== lastId);
+  if (changed || amErr) amPaint(!silent || amMsgs.length !== had);
+}
+async function amPollUnreadOther() { if (!amCan()) return; try { const j = await amCall('unread'); amBadge(amMode === 'chat' ? null : j.unread, amMode === 'mail' ? null : j.mail_unread); } catch (e) {} }
+function amFit() {
+  const w = document.querySelector('#amPage .am-wrap'); if (!w || !w.offsetParent) return;
+  const top = w.getBoundingClientRect().top, mob = isMobileLayout(), nav = mob ? ((document.querySelector('.m-bottomnav') || {}).offsetHeight || 70) + 14 : 18;
+  w.style.height = Math.max(340, Math.round(window.innerHeight - top - nav)) + 'px';
+}
+addEventListener('resize', () => { if (curTabName === 'adminapp') amFit(); });
+async function amSend() {
+  const ta = document.getElementById('amIn'), b = document.getElementById('amSend'); if (!ta || amBusy) return;
+  const body = ta.value.replace(/\r\n?/g, '\n').trim();
+  if (!body) { ta.focus(); return; }
+  if (body.length > AM_MAX) return showWarn('ข้อความยาวเกินไป', `ไม่เกิน ${AM_MAX.toLocaleString()} ตัวอักษร`);
+  amBusy = true; if (b) b.disabled = true;
+  try { const j = await amCall('send', { body }); if (j.msg) amMsgs.push(j.msg); amLoaded = true; amErr = ''; ta.value = ''; amInput(); amPaint(true); }
+  catch (e) { const k = e.message || 'net'; if (k === 'unknown_dept' || k === 'forbidden' || k === 'dept_off') { amErr = k; amPaint(); } showWarn('ส่งไม่สำเร็จ', mEsc(AM_ERR[k] || AM_ERR.net)); }
+  finally { amBusy = false; if (b) b.disabled = !(ta.value.trim()); }
+}
+function amInput() {
+  const ta = document.getElementById('amIn'), c = document.getElementById('amCnt'), b = document.getElementById('amSend'); if (!ta) return;
+  ta.style.height = 'auto'; ta.style.height = Math.min(160, Math.max(44, ta.scrollHeight + 3)) + 'px';
+  if (c) c.textContent = `${ta.value.length.toLocaleString()}/${AM_MAX.toLocaleString()}`;
+  if (b && !amBusy) b.disabled = !ta.value.trim();
+}
+
+/* ───── ✉️ กล่องจดหมาย: หัวเรื่อง + ข้อความ + แนบรูป/ไฟล์ (≤5 ไฟล์ · ไฟล์ละ ≤10 MB · ไฟล์แนบเก็บ 6 เดือน) ───── */
+const AM_MAIL_MAXF = 5, AM_MAIL_MAXB = 10 * 1024 * 1024, AM_MAIL_BODY = 5000, AM_MAIL_SUBJ = 150;
+const AM_MAIL_EXT = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'heic', 'heif', 'pdf', 'txt', 'csv', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx'];
+const AM_MAIL_ACCEPT = AM_MAIL_EXT.map(e => '.' + e).join(',') + ',image/*';
+Object.assign(AM_ERR, { not_found: 'ไม่พบจดหมายนี้', file_gone: 'ไฟล์นี้ถูกลบแล้ว (เก็บไว้ 6 เดือน)', file_missing: 'อัปโหลดไฟล์ไม่สำเร็จ — ลองแนบใหม่', too_big: 'ไฟล์ใหญ่เกิน 10 MB', bad_type: 'ชนิดไฟล์นี้ส่งไม่ได้', too_many_files: 'แนบได้ไม่เกิน 5 ไฟล์ต่อฉบับ', no_subject: 'ใส่หัวเรื่องก่อนส่ง', storage: 'ที่เก็บไฟล์ขัดข้อง — ลองใหม่อีกครั้ง', upload: 'อัปโหลดไฟล์ไม่สำเร็จ — ตรวจอินเทอร์เน็ตแล้วลองใหม่' });
+const amMv = { list: [], loaded: false, err: '', open: 0, mail: null, items: [], files: [], compose: false, draft: { subject: '', body: '' }, reply: '', att: [], busy: false, loading: false };
+const amBlob = new Map();   /* id ไฟล์ → blob URL (รูปตัวอย่าง) */
+function amSegBind(box) {
+  box.querySelectorAll('.am-seg button').forEach(b => b.addEventListener('click', () => {
+    const m = b.dataset.m; if (m === amMode) return;
+    amMode = m; try { localStorage.setItem('smnc_am_mode', m); } catch (e) {}
+    amRender();
+  }));
+}
+const amFsz = n => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+const amFext = n => ((/\.([a-z0-9]{1,5})$/i.exec(String(n || '')) || [])[1] || '').toLowerCase();
+const amFico = (name, mime) => { const e = amFext(name); return /^image\//.test(mime || '') || ['jpg', 'jpeg', 'png', 'webp', 'gif', 'heic', 'heif'].includes(e) ? '🖼️' : e === 'pdf' ? '📕' : ['doc', 'docx'].includes(e) ? '📘' : ['xls', 'xlsx', 'csv'].includes(e) ? '📗' : ['ppt', 'pptx'].includes(e) ? '📙' : '📄'; };
+const amWhen = iso => { const d = new Date(iso); if (isNaN(d)) return ''; const t = new Date(); return d.toDateString() === t.toDateString() ? amTime(d) : amDay(d); };
+async function amMailLoad(silent) {
+  if (amMv.loading || !amCan()) return; amMv.loading = true;
+  const before = JSON.stringify(amMv.list.map(m => [m.id, m.last_at, m.unread]));
+  try { const j = await amCall('mail_list'); amMv.list = Array.isArray(j.mails) ? j.mails : []; amMv.loaded = true; amMv.err = ''; amBadge(null, amMv.list.reduce((a, m) => a + (+m.unread || 0), 0)); }
+  catch (e) { amMv.err = e.message || 'net'; }
+  finally { amMv.loading = false; }
+  if (!silent || before !== JSON.stringify(amMv.list.map(m => [m.id, m.last_at, m.unread])) || amMv.err) { if (amMode === 'mail' && !amMv.open && !amMv.compose) amMailPaint(); }
+}
+async function amMailOpen(id, silent) {
+  amMv.open = id; amMv.compose = false;
+  if (!silent) { amMv.mail = null; amMv.items = []; amMv.files = []; amMv.reply = ''; amMv.att = []; amMailPaint(); }
+  try {
+    const j = await amCall('mail_get', { mail_id: id });
+    if (amMv.open !== id) return;
+    const changed = !amMv.mail || amMv.items.length !== (j.items || []).length;
+    amMv.mail = j.mail; amMv.items = j.items || []; amMv.files = j.files || []; amMv.err = '';
+    const it = amMv.list.find(m => m.id === id); if (it && it.unread) { it.unread = 0; amBadge(null, amMv.list.reduce((a, m) => a + (+m.unread || 0), 0)); }
+    if (changed || !silent) amMailPaint();
+  } catch (e) { if (amMv.open !== id) return; amMv.err = e.message || 'net'; if (!silent) amMailPaint(); }
+}
+function amAttHtml() {
+  return amMv.att.map((a, i) => `<span class="am-chip${a.err ? ' err' : ''}" title="${mEsc(a.name)}">${amFico(a.name, a.type)} <span>${mEsc(a.name)}</span><small>${a.err ? mEsc(a.err) : amFsz(a.size)}</small><button type="button" data-rm="${i}" aria-label="เอาไฟล์ ${mEsc(a.name)} ออก">×</button></span>`).join('');
+}
+function amMailPaint() {
+  const w = document.getElementById('amMailWrap'); if (!w) return;
+  const st = document.getElementById('amSt');
+  if (st) { st.className = 'am-st ' + (amMv.err ? 'bad' : amMv.loaded ? 'ok' : ''); st.innerHTML = `<i></i>${amMv.err ? 'เชื่อมต่อไม่ได้' : amMv.loaded ? 'เชื่อมต่อแล้ว' : 'กำลังเชื่อมต่อ…'}`; }
+  const err = amMv.err ? `<div class="am-err">⚠️ ${mEsc(AM_ERR[amMv.err] || AM_ERR.net)}</div>` : '';
+  const pick = `<input type="file" id="amFile" multiple accept="${AM_MAIL_ACCEPT}" hidden>`;
+  const hint = `<div class="am-hint">📎 แนบได้ ${AM_MAIL_MAXF} ไฟล์ · ไฟล์ละไม่เกิน 10 MB · รูป, PDF, Word, Excel, PowerPoint, TXT/CSV · รูปใหญ่ถูกย่อให้อัตโนมัติ · ไฟล์แนบเก็บไว้ 6 เดือน</div>`;
+  if (amMv.compose) {
+    w.innerHTML = `<div class="am-ml-bar"><button type="button" class="am-btn icon" id="amBack" aria-label="กลับ">‹</button><div class="am-ml-t">✉️ เขียนจดหมายถึงผู้ผลิตแอพ</div></div>${err}
+      <div class="am-form"><label for="amSubj">หัวเรื่อง</label><input type="text" id="amSubj" maxlength="${AM_MAIL_SUBJ}" placeholder="เช่น ขอเพิ่มรายงานสรุปเวรรายปี" value="${mEsc(amMv.draft.subject)}">
+        <label for="amBody">ข้อความ</label><textarea id="amBody" maxlength="${AM_MAIL_BODY}" placeholder="รายละเอียด…">${mEsc(amMv.draft.body)}</textarea>
+        <div class="am-att" id="amAtt">${amAttHtml()}</div>${hint}
+        <div class="am-rrow"><button type="button" class="am-btn" id="amPick">📎 แนบรูป / ไฟล์</button><span class="am-sp"></span><button type="button" class="am-btn pri" id="amMailSend">ส่งจดหมาย</button></div>${pick}</div>`;
+  } else if (amMv.open) {
+    const m = amMv.mail;
+    const cards = amMv.items.map(it => {
+      const me = it.sender === 'ward', d = new Date(it.created_at);
+      const fs = amMv.files.filter(f => f.item_id === it.id);
+      const fh = fs.map(f => { const img = /^image\/(jpeg|png|webp|gif)$/.test(f.mime || ''); if (f.purged_at) return `<span class="am-file gone">${amFico(f.name, f.mime)} <span>${mEsc(f.name)}</span><small>ลบแล้ว</small></span>`;
+        return img ? `<button type="button" class="am-thumb" data-img="${f.id}" title="${mEsc(f.name)}" aria-label="ดูรูป ${mEsc(f.name)}" ${amBlob.has(f.id) ? `style="background-image:url('${amBlob.get(f.id)}')"` : ''}>${amBlob.has(f.id) ? '' : '⏳'}</button>`
+          : `<button type="button" class="am-file" data-dl="${f.id}" title="ดาวน์โหลด ${mEsc(f.name)}">${amFico(f.name, f.mime)} <span>${mEsc(f.name)}</span><small>${amFsz(+f.size || 0)} ⬇</small></button>`; }).join('');
+      return `<div class="am-card ${me ? 'me' : 'mk'}"><div class="am-ch"><b>${me ? '👤 ' + mEsc(it.sender_name || 'หน่วยงาน') : '🛠 ผู้ผลิตแอพ'}</b><time>${isNaN(d) ? '' : amDay(d) + ' ' + amTime(d)}${me && it.read_at ? ' · อ่านแล้ว' : ''}</time></div>${it.body ? `<div class="am-cb2">${mEsc(it.body)}</div>` : ''}${fh ? `<div class="am-files">${fh}</div>` : ''}</div>`;
+    }).join('');
+    w.innerHTML = `<div class="am-ml-bar"><button type="button" class="am-btn icon" id="amBack" aria-label="กลับไปกล่องจดหมาย">‹</button><div class="am-ml-t">${m ? mEsc(m.subject) : 'กำลังเปิด…'}</div></div>${err}
+      <div class="am-rd" id="amRd">${m ? cards : '<div class="am-empty">⏳ กำลังโหลดจดหมาย…</div>'}</div>
+      ${m ? `<div class="am-reply"><textarea id="amReply" maxlength="${AM_MAIL_BODY}" placeholder="พิมพ์ตอบกลับ…" aria-label="ตอบกลับ">${mEsc(amMv.reply)}</textarea><div class="am-att" id="amAtt">${amAttHtml()}</div>
+        <div class="am-rrow"><button type="button" class="am-btn" id="amPick">📎 แนบ</button><span class="am-sp"></span><button type="button" class="am-btn pri" id="amMailSend">ตอบกลับ</button></div>${pick}</div>` : ''}`;
+    const rd = document.getElementById('amRd'); if (rd) rd.scrollTop = rd.scrollHeight;
+    amMailThumbs();
+  } else {
+    const rows = amMv.list.map(m => { const un = +m.unread || 0, mk = m.last_sender === 'maker';
+      return `<button type="button" class="am-mi${un ? ' unread' : ''}${mk ? ' mk' : ''}" data-open="${m.id}"><span class="am-mic">${mk ? '🛠' : '✉️'}</span><span class="am-mb"><span class="am-ms"><b>${mEsc(m.subject)}</b><time>${amWhen(m.last_at)}</time></span><span class="am-mp">${mEsc(m.snippet || '')}</span>
+        <span class="am-mt">${un ? `<span class="am-tag new">ใหม่ ${un}</span>` : ''}${mk ? '<span class="am-tag rep">ผู้ผลิตตอบแล้ว</span>' : ''}${m.files ? `<span class="am-tag">📎 ${m.files}</span>` : ''}${m.count > 1 ? `<span class="am-tag">💬 ${m.count}</span>` : ''}</span></span></button>`; }).join('');
+    w.innerHTML = `<div class="am-ml-bar"><div class="am-ml-t">กล่องจดหมาย <small>${amMv.list.length ? amMv.list.length + ' ฉบับ' : ''}</small></div><button type="button" class="am-btn pri" id="amNew">✉️ เขียนจดหมาย</button></div>${err}
+      <div class="am-ml">${rows || (amMv.loaded || amMv.err ? `<div class="am-empty"><span class="am-eic">📭</span>ยังไม่มีจดหมาย<br>ส่งรายละเอียดปัญหา ภาพหน้าจอ หรือเอกสาร ถึงผู้ผลิตแอพได้ที่นี่</div>` : '<div class="am-empty">⏳ กำลังโหลด…</div>')}</div>`;
+  }
+  amMailBind(w);
+}
+function amMailBind(w) {
+  const q = id => w.querySelector('#' + id);
+  if (q('amBack')) q('amBack').addEventListener('click', () => { if (amMv.compose) { const s = q('amSubj'), b = q('amBody'); if (s) amMv.draft = { subject: s.value, body: b.value }; } amMv.compose = false; amMv.open = 0; amMv.mail = null; amMv.att = []; amMv.err = ''; amMailPaint(); amMailLoad(true); });
+  if (q('amNew')) q('amNew').addEventListener('click', () => { amMv.compose = true; amMv.open = 0; amMv.att = []; amMv.err = ''; amMailPaint(); const s = q('amSubj') || document.getElementById('amSubj'); if (s && !matchMedia('(pointer:coarse)').matches) s.focus(); });
+  w.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => amMailOpen(+b.dataset.open)));
+  if (q('amPick')) q('amPick').addEventListener('click', () => q('amFile').click());
+  if (q('amFile')) q('amFile').addEventListener('change', e => { amMailAddFiles(e.target.files); e.target.value = ''; });
+  w.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => { amMv.att.splice(+b.dataset.rm, 1); amMailAttRefresh(); }));
+  if (q('amReply')) q('amReply').addEventListener('input', e => { amMv.reply = e.target.value; });
+  if (q('amSubj')) q('amSubj').addEventListener('input', e => { amMv.draft.subject = e.target.value; });
+  if (q('amBody')) q('amBody').addEventListener('input', e => { amMv.draft.body = e.target.value; });
+  if (q('amMailSend')) q('amMailSend').addEventListener('click', amMailSend);
+  w.querySelectorAll('[data-dl]').forEach(b => b.addEventListener('click', () => amMailDownload(+b.dataset.dl)));
+  w.querySelectorAll('[data-img]').forEach(b => b.addEventListener('click', () => amMailView(+b.dataset.img)));
+}
+function amMailAttRefresh() {
+  const a = document.getElementById('amAtt'); if (!a) return;
+  a.innerHTML = amAttHtml();
+  a.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => { amMv.att.splice(+b.dataset.rm, 1); amMailAttRefresh(); }));
+}
+function amMailAddFiles(list) {
+  const arr = Array.from(list || []);
+  for (const f of arr) {
+    if (amMv.att.length >= AM_MAIL_MAXF) { showWarn('แนบไฟล์ได้ไม่เกิน 5 ไฟล์', 'ต่อจดหมาย 1 ฉบับ'); break; }
+    const ext = amFext(f.name);
+    if (!AM_MAIL_EXT.includes(ext)) { showWarn('ชนิดไฟล์นี้ส่งไม่ได้', mEsc(f.name) + '<br>รองรับ: รูป, PDF, Word, Excel, PowerPoint, TXT/CSV'); continue; }
+    const isImg = ['jpg', 'jpeg', 'png', 'webp'].includes(ext);
+    if (f.size > AM_MAIL_MAXB && !isImg) { showWarn('ไฟล์ใหญ่เกิน 10 MB', mEsc(f.name) + ' (' + amFsz(f.size) + ')'); continue; }
+    amMv.att.push({ file: f, name: f.name, size: f.size, type: f.type || '' });
+  }
+  amMailAttRefresh();
+}
+/* ย่อรูป: ด้านยาว ≤ 2000 px · JPEG 85% (เฉพาะรูปใหญ่กว่า 1.5 MB หรือ > 2000 px) */
+async function amShrink(a) {
+  const ext = amFext(a.name);
+  if (!['jpg', 'jpeg', 'png', 'webp'].includes(ext)) return a.file;
+  try {
+    const bmp = await createImageBitmap(a.file);
+    const big = Math.max(bmp.width, bmp.height);
+    if (a.file.size <= 1.5 * 1048576 && big <= 2000) { bmp.close && bmp.close(); return a.file; }
+    const k = Math.min(1, 2000 / big), c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height); bmp.close && bmp.close();
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+    if (!blob || blob.size >= a.file.size) return a.file;
+    return new File([blob], a.name.replace(/\.[a-z0-9]+$/i, '') + '.jpg', { type: 'image/jpeg' });
+  } catch (e) { return a.file; }
+}
+async function amMailSend() {
+  if (amMv.busy) return;
+  const isNew = amMv.compose;
+  const subject = isNew ? String((document.getElementById('amSubj') || {}).value || '').trim() : '';
+  const body = String((document.getElementById(isNew ? 'amBody' : 'amReply') || {}).value || '').replace(/\r\n?/g, '\n').trim();
+  if (isNew && !subject) { showWarn('ใส่หัวเรื่องก่อนส่ง'); return; }
+  if (!body && !amMv.att.length) { showWarn('พิมพ์ข้อความหรือแนบไฟล์ก่อนส่ง'); return; }
+  const btn = document.getElementById('amMailSend'); amMv.busy = true; if (btn) { btn.disabled = true; btn.textContent = '⏳ กำลังส่ง…'; }
+  try {
+    let ids = [];
+    if (amMv.att.length) {
+      const files = [];
+      for (const a of amMv.att) { const f = await amShrink(a); if (f.size > AM_MAIL_MAXB) throw new Error('too_big'); files.push(f); }
+      const up = await amCall('mail_upload', { files: files.map(f => ({ name: f.name, size: f.size })) });
+      for (let i = 0; i < files.length; i++) {
+        const u = up.uploads[i]; if (btn) btn.textContent = `⏳ อัปโหลด ${i + 1}/${files.length}…`;
+        const fd = new FormData(); fd.append('cacheControl', '3600'); fd.append('', new Blob([files[i]], { type: u.mime }), u.name);
+        const h = { 'x-upsert': 'false' }; if (up.apikey) h.apikey = up.apikey;
+        let ok = false; try { const r = await fetch(u.url, { method: 'PUT', body: fd, headers: h, credentials: 'omit' }); ok = r.ok; } catch (e) {}
+        if (!ok) throw new Error('upload');
+        ids.push(u.id);
+      }
+      if (btn) btn.textContent = '⏳ กำลังส่ง…';
+    }
+    const j = await amCall('mail_send', isNew ? { subject, body, file_ids: ids } : { mail_id: amMv.open, body, file_ids: ids });
+    amMv.att = []; amMv.reply = '';
+    if (isNew) { amMv.draft = { subject: '', body: '' }; amMv.compose = false; }
+    Swal.fire({ icon: 'success', title: 'ส่งจดหมายแล้ว', toast: true, position: 'top-end', timer: 1800, showConfirmButton: false });
+    await amMailOpen(j.mail_id);
+  } catch (e) {
+    const k = e.message || 'net';
+    showWarn('ส่งไม่สำเร็จ', mEsc(AM_ERR[k] || AM_ERR.net));
+  } finally { amMv.busy = false; const b2 = document.getElementById('amMailSend'); if (b2) { b2.disabled = false; b2.textContent = amMv.compose ? 'ส่งจดหมาย' : 'ตอบกลับ'; } }
+}
+async function amMailBlob(id) {
+  if (amBlob.has(id)) return amBlob.get(id);
+  const j = await amCall('mail_file', { file_id: id });
+  const r = await fetch(j.url, { credentials: 'omit' }); if (!r.ok) throw new Error('file_gone');
+  const u = URL.createObjectURL(await r.blob()); amBlob.set(id, u); return u;
+}
+async function amMailThumbs() {
+  const btns = Array.from(document.querySelectorAll('#amRd .am-thumb[data-img]')).filter(b => !amBlob.has(+b.dataset.img));
+  for (const b of btns) { const id = +b.dataset.img; try { const u = await amMailBlob(id); const el = document.querySelector(`#amRd .am-thumb[data-img="${id}"]`); if (el) { el.style.backgroundImage = `url('${u}')`; el.textContent = ''; } } catch (e) { const el = document.querySelector(`#amRd .am-thumb[data-img="${id}"]`); if (el) el.textContent = '⚠️'; } }
+}
+async function amMailView(id) {
+  const f = amMv.files.find(x => x.id === id); if (!f) return;
+  try { const u = await amMailBlob(id);
+    Swal.fire({ title: mEsc(f.name), html: `<img class="am-imgv" src="${u}" alt="">`, width: 'min(96vw, 900px)', showCancelButton: true, confirmButtonText: '⬇ ดาวน์โหลด', cancelButtonText: 'ปิด' })
+      .then(r => { if (r.isConfirmed) amMailSave(u, f.name); });
+  } catch (e) { showWarn('เปิดรูปไม่ได้', mEsc(AM_ERR[e.message] || AM_ERR.net)); }
+}
+function amMailSave(u, name) { const a = document.createElement('a'); a.href = u; a.download = name || 'file'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 0); }
+async function amMailDownload(id) {
+  const f = amMv.files.find(x => x.id === id); if (!f) return;
+  const b = document.querySelector(`#amRd [data-dl="${id}"] small`), t = b ? b.textContent : '';
+  if (b) b.textContent = '⏳';
+  try { amMailSave(await amMailBlob(id), f.name); } catch (e) { showWarn('ดาวน์โหลดไม่ได้', mEsc(AM_ERR[e.message] || AM_ERR.net)); }
+  finally { if (b) b.textContent = t; }
+}
+function amRender() {
+  const box = document.getElementById('amPage'); if (!box) return;
+  if (!amCan()) { box.innerHTML = ''; return; }
+  const ward = (state.orgInfo && String(state.orgInfo.ward || '').trim()) || 'หน่วยงานนี้';
+  const touch = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+  const seg = `<div class="am-seg" role="tablist"><button type="button" data-m="chat" class="${amMode === 'chat' ? 'on' : ''}" role="tab" aria-selected="${amMode === 'chat'}">💬 แชต<i class="am-sd" style="display:none"></i></button><button type="button" data-m="mail" class="${amMode === 'mail' ? 'on' : ''}" role="tab" aria-selected="${amMode === 'mail'}">✉️ จดหมาย<i class="am-sd" style="display:none"></i></button></div>`;
+  const headHtml = `<div class="acc-head am-head"><div class="am-ht"><span class="am-ic">${typeof uiIconSvg === 'function' ? uiIconSvg('wrench') : '🛠'}</span><div><b>ADMIN APP</b><small>ติดต่อแอดมินผู้ผลิตแอพ · ${mEsc(ward)}</small></div></div>${seg}<span class="am-st" id="amSt"><i></i>กำลังเชื่อมต่อ…</span></div>`;
+  if (amMode === 'mail') { box.innerHTML = headHtml + `<div class="am-wrap" id="amMailWrap"></div>`; amSegBind(box); amBadge(null, null); amMailPaint(); setTimeout(amFit, 0); if (!amMv.open && !amMv.compose) amMailLoad(false); else if (amMv.open) amMailOpen(amMv.open, true); return; }
+  box.innerHTML = headHtml + `
+    <div class="am-wrap"><div class="am-list" id="amList" role="log" aria-live="polite"></div>
+      <div class="am-comp"><textarea id="amIn" rows="1" maxlength="${AM_MAX}" placeholder="พิมพ์ข้อความถึงผู้ผลิตแอพ…" aria-label="ข้อความถึงผู้ผลิตแอพ"></textarea>
+        <div class="am-cb"><button type="button" class="am-send" id="amSend" title="ส่ง${touch ? '' : ' (Enter · ขึ้นบรรทัดใหม่ Shift+Enter)'}" aria-label="ส่งข้อความ" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></button><small id="amCnt">0/${AM_MAX.toLocaleString()}</small></div></div>
+      <div class="am-note">เห็นเฉพาะแอดมินและหัวหน้าหอผู้ป่วย · ผู้ผลิตแอพได้รับแจ้งเตือนทาง LINE · ตอบกลับแล้วมีจุดแดงที่เมนู 🛠 ADMIN APP</div></div>`;
+  const ta = document.getElementById('amIn');
+  ta.addEventListener('input', amInput);
+  ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !touch) { e.preventDefault(); amSend(); } });
+  document.getElementById('amSend').addEventListener('click', amSend);
+  amSegBind(box); amBadge(null, null);
+  amPaint(true); setTimeout(amFit, 0); amLoad(false);
+}
 
 // ════════════════════ หมวด 10 · หน้าจอ · แถบเมนู · มือถือ ════════════════════
 // v.201: สวิตช์ปี + แถบเลื่อนเลือกเดือน (ใช้ select เดิมที่ซ่อนไว้เป็นค่าจริง)
