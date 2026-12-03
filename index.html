@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-mifqXEm1WxkN1DyJb8lsdvubR9TFOQNiy9lzxmh7Mng=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-iUrUVfzeUxrswNcMVG8b60XEDfhgNxkpHlVhTWXevek=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-mifqXEm1WxkN1DyJb8lsdvubR9TFOQNiy9lzxmh7Mng=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-fdSYojZ5l1ccc8jHn7p0GIXxm/lzJ8zcfph11hQsg2A=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -7998,7 +7998,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.11.05.683';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.11.05.684';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -26316,17 +26316,23 @@ async function amMailThumbs() {
 }
 async function amMailView(id) {
   const f = amMv.files.find(x => x.id === id); if (!f) return;
+  let opened = false;
   try { const u = await amMailBlob(id);
-    Swal.fire({ title: mEsc(f.name), html: `<img class="am-imgv" src="${u}" alt="">`, width: 'min(96vw, 900px)', showCancelButton: true, confirmButtonText: '⬇ ดาวน์โหลด', cancelButtonText: 'ปิด' })
-      .then(r => { if (r.isConfirmed) amMailSave(u, f.name); });
+    Swal.fire({ title: mEsc(f.name), html: `<img class="am-imgv" src="${u}" alt="">`, width: 'min(96vw, 900px)', showCancelButton: true, confirmButtonText: '⬇ ดาวน์โหลด', cancelButtonText: 'ปิด',
+      didOpen: () => { const cb = Swal.getConfirmButton(); if (cb && pdsIOS()) cb.addEventListener('click', () => { opened = amMailOpenTab(u); }, true); } })
+      .then(r => { if (r.isConfirmed && !opened) amMailSave(u, f.name); });
   } catch (e) { showWarn('เปิดรูปไม่ได้', mEsc(AM_ERR[e.message] || AM_ERR.net)); }
 }
-function amMailSave(u, name) { const a = document.createElement('a'); a.href = u; a.download = name || 'file'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 0); }
+/* .684: iPad/iPhone — กด "ดู" ในหน้าต่างดาวน์โหลดของ Safari จะเปิดไฟล์ทับแท็บแอป → เปิดไฟล์ในแท็บใหม่แทน (เปิดแท็บตอนกดทันที กันถูกบล็อกป๊อปอัป) */
+function amMailOpenTab(u) { try { const w = window.open(u, '_blank'); return !!w; } catch (e) { return false; } }
+function amMailPreTab() { if (!pdsIOS()) return null; try { const w = window.open('', '_blank'); if (w) { try { w.document.title = 'กำลังเปิดไฟล์…'; w.document.body.textContent = '⏳ กำลังเปิดไฟล์…'; } catch (e) {} } return w || null; } catch (e) { return null; } }
+function amMailSave(u, name, w) { if (w && !w.closed) { try { w.location.href = u; return; } catch (e) { try { w.close(); } catch (e2) {} } } const a = document.createElement('a'); a.href = u; a.download = name || 'file'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 0); }
 async function amMailDownload(id) {
   const f = amMv.files.find(x => x.id === id); if (!f) return;
   const b = document.querySelector(`#amRd [data-dl="${id}"] small`), t = b ? b.textContent : '';
   if (b) b.textContent = '⏳';
-  try { amMailSave(await amMailBlob(id), f.name); } catch (e) { showWarn('ดาวน์โหลดไม่ได้', mEsc(AM_ERR[e.message] || AM_ERR.net)); }
+  const w = amMailPreTab();
+  try { amMailSave(await amMailBlob(id), f.name, w); } catch (e) { if (w) { try { w.close(); } catch (e2) {} } showWarn('ดาวน์โหลดไม่ได้', mEsc(AM_ERR[e.message] || AM_ERR.net)); }
   finally { if (b) b.textContent = t; }
 }
 function amRender() {
