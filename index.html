@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-mifqXEm1WxkN1DyJb8lsdvubR9TFOQNiy9lzxmh7Mng=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-UjdCYXxEzdpCgztYKYpna5udQa48xr0dsPRhCIEiPPM=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-mifqXEm1WxkN1DyJb8lsdvubR9TFOQNiy9lzxmh7Mng=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-tIBSqZczhdWy8hVlDaQhNhPSv2XUUw74Pkv9q0vqmV0=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -8024,7 +8024,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.08.696';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.08.702';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -13913,6 +13913,7 @@ function legacyOTRedFlags(n, op) {
   return op.map(x => x === r);
 }
 function getRedParts(nid, d) {
+  { const s0 = getShift(nid, d) || ''; if (s0 === 'T' || s0 === 'ป') return []; }   // .701 T (ประชุม) · .702 ป (ป่วย) = นับ 1 เวร ไม่เป็นตัวแดง/OT เด็ดขาด
   { const n0 = nurseById(nid); if (n0 && isExt(n0)) return shiftParts(getShift(nid, d) || '');   // build .213: คนจากหน่วยงานอื่น ทุกเวรที่ขึ้นเป็นเวรโอที (ตัวแดง)
     if (headFixed(n0)) return headRuleRed(n0, d);   // build .362
     if (n0 && HEAD_RED_ORDER_ON && isHeadRole(n0) && isRestDay(state.year, state.month, d)) return shiftParts(getShift(nid, d) || '');   // build .228: หัวหน้าหอขึ้นวันหยุด (เสาร์ อาทิตย์ นักขัตฤกษ์) = OT ตัวแดงเสมอ (จัดเอง · ⚡ · แลกเวร · Request Day)
@@ -14583,7 +14584,7 @@ async function buildOTPayFormXlsx(kind) {
     const sGray = getCell('F5').getAttribute('s'), sWhite = getCell('H5').getAttribute('s');   // แม่แบบ: วันที่ 1 = เทา · วันที่ 3 = ขาว
     for (let d = 1; d <= 31; d++) getCell(colLetter(5 + d) + '5').setAttribute('s', d <= days && isRestDay(state.year, state.month, d) ? sGray : sWhite);
   }
-  const payTop = { 'Va': 'Va', 'x': '', 'T': 'ป', 'ML': 'ลาคลอด' };
+  const payTop = { 'Va': 'Va', 'x': '', 'T': 'ช', 'ML': 'ลาคลอด' };   // .700: ประชุม T = ช
   let total = 0;
   people.forEach((n, i) => {
     const r1 = OT_PAY_FIRST + i * 2, r2 = r1 + 1;
@@ -16099,11 +16100,11 @@ function renderHelp() {
     ${warn('กฎตายตัว — ห้าม <b>ด วันนี้ → ช / ชบ / ชด พรุ่งนี้</b> (ดึก 24:00–08:00 จบแล้วเข้าเช้าทันที = 16 ชม.) ปิดไม่ได้ · ใช้ทุกช่องทาง: ลงเวรเอง (ตารางหลัก + OT) · ⚡ จัดอัตโนมัติ · หาคนแทน · แลกเวร/รับเวร/สลับเวร · บันทึกเปลี่ยนเวร · Request Day — รวมข้ามเดือน · ช่องเดิมที่ผิดกฎ (นำเข้า Excel / ข้อมูลเก่า) มี<b>กรอบเส้นประแดง</b> ให้แก้ · <b>บ → ด วันรุ่งขึ้น</b> และ <b>ชด</b> ทำได้ (พัก ≥ 8 ชม.)')}`);
   add('sched', 'sick', '🤒', 'ป่วย / ขาดงาน — หาคนแทน', 'เปลี่ยนเป็น P หรือ X แล้วให้ระบบเสนอคนแทน', 'head', `
     ${steps([
-      ['คลิกช่องเวรของคนนั้น', 'เลือก <b style="color:#dc2626">P</b> ป่วย หรือ 🤒 ขาดงาน/ลากิจ (= X)'],
+      ['คลิกช่องเวรของคนนั้น', 'เลือก <b style="color:#dc2626">ป</b> ป่วย หรือ 🤒 ขาดงาน/ลากิจ (= X)'],
       ['เลือกคนแทน', 'ระบบเสนอทีละเวร: คนที่หยุด → สลับวันหยุด → ควบเวร → ย้ายเวร → คนนอกหอ · ไม่เสนอคนที่ขึ้นแล้วจะเกิด ด → ช'],
       ['ดูผลก่อนตัดสินใจ', 'แสดงติดกันกี่วัน/กี่เวรหลังลง'],
     ])}
-    ${tip('คลิก P / X 🤒 ซ้ำ = ยกเลิก คืนเวรเดิม · ป่วยนับในยอดรวมแต่ไม่คิด OT')}`);
+    ${tip('คลิก ป / X 🤒 ซ้ำ = ยกเลิก คืนเวรเดิม · ป่วยนับในยอดรวมแต่ไม่คิด OT')}`);
   const staffRows = RJ.map(o => ['👩‍⚕️ พยาบาล', o.lbl, num(o.q[0]), num(o.q[1]), num(o.q[2])]).concat(RN.map(o => ['🤝 ผู้ช่วยฯ', o.lbl, num(o.q[0]), num(o.q[1]), num(o.q[2])]));
   add('sched', 'staff', '📊', `อัตรากำลัง — ${THAI_MONTHS[state.month - 1]} ${state.year}`, 'จำนวนคนที่ต้องมีต่อเวร (ค่าที่ตั้งไว้จริง)', 'head', `
     ${mTbl(['กลุ่ม', 'วัน', 'ช', 'บ', 'ด'], staffRows, 'keep')}
@@ -16556,8 +16557,10 @@ const nameClose = (a, b) => a === b || (Math.min(a.length, b.length) >= 8 && lev
 // รหัสในไฟล์ → รหัสเวรของโปรแกรม
 // v.200: หน้าจอแสดงรหัสป่วยเป็น P ทุกที่ (ข้อมูลภายใน/ฐานข้อมูลยังเก็บเป็น "ป" — ไม่ต้องย้ายข้อมูล)
 // แปลงเฉพาะ "ป" ที่อยู่โดด ๆ เป็นรหัส (เช่น ป · ป→X · X/ป · "ป ป่วย") — คำไทยที่มี ป ปนอยู่ไม่ถูกแตะ
+const SICK_DISP_P = false;   // .697: true = แสดงรหัสป่วยเป็น P บนหน้าจอ (แบบ v.200)
 const SICK_DISP_RE = /(^|[\s→\/·(,:⏳+\-])ป(?=$|[\s→\/·),:+\-])/g;
 function sickDispNode(t) {
+  if (!SICK_DISP_P) return;   // .697: แสดง ป ตามรหัสจริง
   const v = t.nodeValue; if (!v || v.indexOf('ป') < 0) return;
   const pe = t.parentElement; if (pe && (pe.closest('script,style,textarea,input,[contenteditable],.no-p'))) return;
   const nv = v.replace(/ว\/ด\/ป/g, '\u0001').replace(SICK_DISP_RE, '$1P').replace(/\u0001/g, 'ว/ด/ป'); if (nv !== v) t.nodeValue = nv;   // build .245: หัวคอลัมน์ ว/ด/ป ไม่ใช่รหัสป่วย
@@ -25051,7 +25054,7 @@ function hospFormCodes(nid, d) {
   const red = getRedParts(nid, d);   // v.153: ตัวแดงบนเวรหลัก
   const opp = toParts(ot), fl = legacyOTRedFlags(nurseById(nid), opp);   // v.202: วันควบของคนทั่วไป แดงได้เวรเดียว (เหมือนตารางเวร)
   const items = toParts(reg).map(c => [c, red.includes(c)]).concat(opp.map((c, i) => [c, fl[i]]));
-  const disp = { 'VA': 'Va', 'V': 'V', 'X': 'x', 'ป': 'P' };   // v.199: ป่วย = P ในแบบฟอร์ม (ป ใช้กับประชุม T ในใบเบิก OT)
+  const disp = { 'VA': 'Va', 'V': 'V', 'X': 'x', 'ป': 'ป', 'T': 'ช' };   // .700: เอกสาร — ป่วย = ป · ประชุม T = ช   // v.199: ป่วย = P ในแบบฟอร์ม (ป ใช้กับประชุม T ในใบเบิก OT)
   const rows = [[], []];   // v.175: แก้บั๊ก — เดิมช่องชนกัน (3+ ส่วนในวันเดียว) จะ "หาย" เงียบ ๆ ตอนนี้รวมแสดงในแถวเดียวกันแทน (คั่นด้วย /)
   items.forEach(([c, isOT]) => {
     const row = (c === 'บ' || c === 'ด') ? 1 : 0;
@@ -25347,7 +25350,7 @@ async function drawScheduleFormCanvas(opts = {}) {
       const reg = getShift(n.id, d) || getLeave(n.id, d) || '', ot = getOTShift(n.id, d) || '';
       const rp = shiftParts(reg), op = shiftParts(ot), red = otDoc ? getRedParts(n.id, d) : [];
       rp.concat(op).forEach(t => cnt[t]++);
-      if (isVA(reg)) cnt['ช']++;                              // VA นับเป็นเวร (ช่อง ช) — ไม่คิด OT
+      if (isVA(reg) || reg === 'T' || reg === 'ป') cnt['ช']++;   // .698: T (ประชุม) · ป (ป่วย) = เท่ากับเวร ช 1 เวรในเอกสาร                              // VA นับเป็นเวร (ช่อง ช) — ไม่คิด OT
       cells.push({ reg, ot, rp, op, red });
     }
     const oc = computeOTForNurse(n.id), sp = oc.split || {};
@@ -25401,7 +25404,7 @@ async function drawScheduleFormCanvas(opts = {}) {
     stat = payDoc ? [Math.max(36, mw(rows.map(r => r.ot || ''), BS) + 12), Math.max(84, mw(rows.map(r => r.amt ? money(r.amt) : ''), BS) + 16, mw([money(sumA)], BS, true) + 16), 92, 124]
       : [0, 1, 2, 3].map(q => Math.max(30, mw(rows.map(r => [r.cnt['ช'], r.cnt['บ'], r.cnt['ด'], r.ot][q] || ''), BS) + 8));
     dayW = (W - sum(cw) - sum(stat)) / days;
-    if (dayW >= mw(['ช', 'บ', 'ด', 'x', 'P', 'va'].concat(pairs), BS) + 5 || BS <= 9) break;
+    if (dayW >= mw(['ช', 'บ', 'ด', 'x', 'ป', 'va'].concat(pairs), BS) + 5 || BS <= 9) break;
     BS = Math.max(10, BS - 0.5);
   }
   const statTot = sum(stat);
@@ -25442,8 +25445,10 @@ async function drawScheduleFormCanvas(opts = {}) {
         const morning = parts.find(q => q.p === 'ช'), low = parts.filter(q => q.p !== 'ช');
         const put = (q, y, x2) => { g.fillStyle = q.ot ? RED : '#000'; fontPx(CF); text(q.p, x2 == null ? cx : x2, y); g.fillStyle = '#000'; };   // .688: ตัวบางทุกตัว ขนาดเท่ากัน (แดง = สีเท่านั้น)
         if (isVA(reg)) { fontPx(CF); text('va', cx, ry + top); }   // v.159: va อยู่ระดับเดียวกับ ช (บรรทัดบน) ทุกกรณี
-        else if (!parts.length && reg) { const regTxt = reg === 'ป' ? 'P' : reg === 'X' ? 'x' : reg; /* build .506: แสดง x (วันหยุด) เหมือนไฟล์ Excel */
-          if (reg === 'ป') put({ p: 'P', ot: true }, ry + RH / 2); else { fontPx(CF); text(regTxt, cx, ry + RH / 2); } }
+        else if (!parts.length && reg) { const regTxt = reg === 'X' ? 'x' : reg; /* build .506: แสดง x (วันหยุด) เหมือนไฟล์ Excel */
+          if (reg === 'ป') put({ p: 'ป', ot: false }, ry + RH / 2);   /* .699: ป่วย = ป ตัวดำ (เท่ากับ 1 เวร) */
+          else if (reg === 'T') put({ p: 'ช', ot: false }, ry + top);   /* .700: ประชุม T = ลงเอกสารเป็น ช (T ใช้บนหน้าจอ: ตารางเวร 1–2 · Request Day) */
+          else { fontPx(CF); text(regTxt, cx, ry + RH / 2); } }
         if (morning) put(morning, ry + top);
         if (low.length === 1) put(low[0], ry + bot);
         else if (low.length > 1) { fontPx(CF); const ws = low.map(q => g.measureText(q.p).width), gap = CF * 0.08, tw = ws.reduce((a, b) => a + b, 0) + gap * (low.length - 1); let xx = cx - tw / 2; low.forEach((q, j) => { put(q, ry + bot, xx + ws[j] / 2); xx += ws[j] + gap; }); }
