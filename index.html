@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-mifqXEm1WxkN1DyJb8lsdvubR9TFOQNiy9lzxmh7Mng=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-fdSYojZ5l1ccc8jHn7p0GIXxm/lzJ8zcfph11hQsg2A=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-mifqXEm1WxkN1DyJb8lsdvubR9TFOQNiy9lzxmh7Mng=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-CRMFFDkmoJZ2Ny/c2yU/clDaTeDl8JOe4vqMpdCZuHQ=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -2970,6 +2970,21 @@ tr.drg-nong td.sticky-col{background:#fdf2f8}
 .dr-exp-b{border:1px solid #a5f3fc;background:#fff;color:#0e7490;border-radius:10px;padding:6px 12px;font-family:inherit;font-weight:800;font-size:.8rem;cursor:pointer}
 .dr-exp-b.xl{background:#0e7490;border-color:#0e7490;color:#fff}.dr-exp-b.pdf{background:#dc2626;border-color:#dc2626;color:#fff}
 .drc2{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:14px;align-items:start}
+/* .689: ประวัติกิจกรรม Request Day — ตารางแบบบันทึกการแลกเวร */
+.drl-card{margin-top:14px}
+.drl-t td{white-space:nowrap;vertical-align:middle}.drl-t td.drl-nm{text-align:left}
+.drl-c{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:26px;padding:0 6px;border-radius:7px;font-weight:700;font-size:.8rem;border:1px solid rgba(0,0,0,.08)}
+.drl-dash{color:#94a3b8}.drl-dl{color:#dc2626;font-weight:700}
+.drl-a,.drl-s{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:700;background:#e2e8f0;color:#334155}
+.drl-a.ok,.drl-s.ok{background:#dcfce7;color:#166534}.drl-a.df,.drl-s.df{background:#e0e7ff;color:#3730a3}.drl-a.wt,.drl-s.wt{background:#fee2e2;color:#b91c1c}.drl-a.ch,.drl-s.ch{background:#fef3c7;color:#92400e}.drl-a.dl,.drl-s.dl{background:#f1f5f9;color:#dc2626}
+.drl-t tr.k-pend td{background:rgba(254,226,226,.35)}
+.drl-more{margin-top:10px;width:100%;padding:7px 14px;border:1px dashed #94a3b8;border-radius:10px;background:transparent;color:#475569;font:inherit;font-size:.82rem;cursor:pointer}
+:root.dk .drl-t tr.k-pend td{background:rgba(127,29,29,.25)}:root.dk .drl-more{color:#cbd5e1}
+/* .688: กลุ่มขนาดตัวอักษร (หน้าต่าง PDF) */
+.pds-fz3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:2px;padding:6px;border:1px solid #e2e8f0;border-radius:10px;background:rgba(148,163,184,.08)}
+.pds-fz3 .swp-f{font-weight:500;font-size:.7rem;white-space:nowrap}
+.pds-fz3 .swp-f input{text-align:center}
+:root.dk .pds-fz3{border-color:#25324a}
 .drc2-l{min-width:0}.drc2-r{position:sticky;top:12px;padding:14px;max-height:calc(100vh - 40px);overflow:auto}
 @media (max-width:1100px){.drc2{grid-template-columns:1fr}.drc2-r{position:static;max-height:none}}
 .drc2 .drc-day{cursor:pointer;min-height:92px}.drc2 .drc-day.sel{box-shadow:0 0 0 3px #6366f1;z-index:1}
@@ -7392,8 +7407,8 @@ document.addEventListener('DOMContentLoaded', () => { try { authLogoPaint(); con
       <div class="exp-row"><span>🤝 ผู้ช่วยฯ</span><button type="button" class="xb pdf" data-ev-click="h46">PDF</button><button type="button" class="xb xls full-only" data-ev-click="h354" data-ev-click-0="xH-nong">Excel</button></div>
       <div class="exp-row full-only"><span>👥 ทุกคน (แบบโปรแกรม)</span><button type="button" class="xb xls" data-ev-click="h354" data-ev-click-0="xAll">Excel</button></div>
       <div class="exp-sep full-only"></div><div class="exp-head full-only">💰 ตารางโอที · เบิก OT</div>
-      <div class="exp-row full-only"><span>👩‍⚕️ พยาบาล</span><button type="button" class="xb pdf" data-ev-click="h47">PDF</button><button type="button" class="xb xls" data-ev-click="h354" data-ev-click-0="xO-jad">Excel</button><button type="button" class="xb pay" data-ev-click="h354" data-ev-click-0="pay-jad" title="PDF หลักฐานการจ่ายเงิน OT">🪙 จ่ายเงิน</button></div>
-      <div class="exp-row full-only"><span>🤝 ผู้ช่วยฯ</span><button type="button" class="xb pdf" data-ev-click="h48">PDF</button><button type="button" class="xb xls" data-ev-click="h354" data-ev-click-0="xO-nong">Excel</button><button type="button" class="xb pay" data-ev-click="h354" data-ev-click-0="pay-nong" title="PDF หลักฐานการจ่ายเงิน OT">🪙 จ่ายเงิน</button></div>
+      <div class="exp-row full-only"><span>👩‍⚕️ พยาบาล</span><button type="button" class="xb pdf" data-ev-click="h47">PDF</button><button type="button" class="xb xls" data-ev-click="h354" data-ev-click-0="xO-jad">Excel</button><button type="button" class="xb pay" data-ev-click="h354" data-ev-click-0="pay-jad" title="PDF คิดค่าโอที">🪙 คิดค่าโอที</button><button type="button" class="xb pay" data-ev-click="h354" data-ev-click-0="bd-jad" title="PDF คิดค่า บ+ด">🌙 คิดค่า บ+ด</button></div>
+      <div class="exp-row full-only"><span>🤝 ผู้ช่วยฯ</span><button type="button" class="xb pdf" data-ev-click="h48">PDF</button><button type="button" class="xb xls" data-ev-click="h354" data-ev-click-0="xO-nong">Excel</button><button type="button" class="xb pay" data-ev-click="h354" data-ev-click-0="pay-nong" title="PDF คิดค่าโอที">🪙 คิดค่าโอที</button><button type="button" class="xb pay" data-ev-click="h354" data-ev-click-0="bd-nong" title="PDF คิดค่า บ+ด">🌙 คิดค่า บ+ด</button></div>
       <div class="exp-sep full-only"></div><div class="exp-head full-only">📝 Request Day</div>
       <div class="exp-row full-only"><span>📝 คำขอทั้งเดือน</span><button type="button" class="xb pdf" data-ev-click="h354" data-ev-click-0="rdV">PDF</button><button type="button" class="xb xls" data-ev-click="h354" data-ev-click-0="rdX">Excel</button></div>
       <div class="exp-sep full-only"></div><div class="exp-head full-only">🔁 แบบบันทึกการแลกเวร</div>
@@ -7998,7 +8013,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.11.05.684';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.08.693';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -15696,8 +15711,8 @@ function renderOrgPage() {
           <div class="org-jr"><span>🤝 ผู้ช่วยฯ</span>${b('pdf-nong', 'PDF', 'PDF ตารางเวร (ผู้ช่วยฯ) — ดูตัวอย่าง · พิมพ์ · ดาวน์โหลด', 'pdf')}${b('xH-nong', 'Excel', 'แบบฟอร์มตารางเวรของหอ (Nurse Aide)', 'xls')}</div>
           <div class="org-jr"><span>👥 ทุกคน (เวร+OT)</span>${b('xAll', 'Excel', 'ตารางเวร + OT ทุกคน (แบบของโปรแกรม)', 'xls')}</div></div>
         <div class="org-job"><div class="org-jh">💰 ตารางโอที · เบิก OT</div>
-          <div class="org-jr"><span>👩‍⚕️ พยาบาล</span>${b('ot-jad', 'PDF', 'PDF ตารางโอที (พยาบาล)', 'pdf')}${b('xO-jad', 'Excel', 'Excel แบบฟอร์มเบิก OT (Nurse)', 'xls')}${b('pay-jad', '🪙 จ่ายเงิน', 'PDF หลักฐานการจ่ายเงิน OT (พยาบาล)', 'pay')}</div>
-          <div class="org-jr"><span>🤝 ผู้ช่วยฯ</span>${b('ot-nong', 'PDF', 'PDF ตารางโอที (ผู้ช่วยฯ)', 'pdf')}${b('xO-nong', 'Excel', 'Excel แบบฟอร์มเบิก OT (Nurse Aide)', 'xls')}${b('pay-nong', '🪙 จ่ายเงิน', 'PDF หลักฐานการจ่ายเงิน OT (ผู้ช่วยฯ)', 'pay')}</div></div>
+          <div class="org-jr"><span>👩‍⚕️ พยาบาล</span>${b('ot-jad', 'PDF', 'PDF ตารางโอที (พยาบาล)', 'pdf')}${b('xO-jad', 'Excel', 'Excel แบบฟอร์มเบิก OT (Nurse)', 'xls')}${b('pay-jad', '🪙 คิดค่าโอที', 'PDF คิดค่าโอที (พยาบาล)', 'pay')}${b('bd-jad', '🌙 คิดค่า บ+ด', 'PDF คิดค่า บ+ด (พยาบาล)', 'pay')}</div>
+          <div class="org-jr"><span>🤝 ผู้ช่วยฯ</span>${b('ot-nong', 'PDF', 'PDF ตารางโอที (ผู้ช่วยฯ)', 'pdf')}${b('xO-nong', 'Excel', 'Excel แบบฟอร์มเบิก OT (Nurse Aide)', 'xls')}${b('pay-nong', '🪙 คิดค่าโอที', 'PDF คิดค่าโอที (ผู้ช่วยฯ)', 'pay')}${b('bd-nong', '🌙 คิดค่า บ+ด', 'PDF คิดค่า บ+ด (ผู้ช่วยฯ)', 'pay')}</div></div>
         <div class="org-job"><div class="org-jh">📝 Request Day</div>
           <div class="org-jr"><span>📝 คำขอทั้งเดือน</span>${b('rd', 'PDF', 'PDF คำขอวันหยุด/เวร (Request Day) ของเดือนนี้', 'pdf')}${b('rdX', 'Excel', 'Excel คำขอวันหยุด/เวร (Request Day) ของเดือนนี้', 'xls')}</div></div>
         <div class="org-job"><div class="org-jh">🔁 แบบบันทึกการแลกเวร</div>
@@ -16367,7 +16382,7 @@ async function buildHospitalFormXlsx(kind) {
   try { ensureHeadRedOrder(); } catch (e) {}   // build .211: ตัวแดงหัวหน้าหอตามลำดับ ก่อนออกเอกสาร
   if (typeof JSZip === 'undefined') throw new Error('ไลบรารีสร้างไฟล์ Excel ยังโหลดไม่เสร็จ กรุณาลองใหม่อีกครั้ง');
   const tpl = HOSP_FORM_TEMPLATES[kind];
-  const people = state.nurses.filter(inRoster()).filter(extShown).filter(hasMonthDuty).filter(n => hospFormGroupOf(n) === kind).sort((a, b) => a.order - b.order);   // build .393: ไม่มีเวรทั้งเดือน = ไม่ใส่ในเอกสาร
+  const people = state.nurses.filter(inRoster()).filter(extShown).filter(n => hasMonthDuty(n) || (n.active !== false && !isExt(n))).filter(n => hospFormGroupOf(n) === kind).sort((a, b) => a.order - b.order);   // build .393: ไม่มีเวรทั้งเดือน = ไม่ใส่ในเอกสาร
   if (people.length > HOSP_FORM_BLOCKS) throw new Error(`แบบฟอร์มรองรับได้สูงสุด ${HOSP_FORM_BLOCKS} คน (กลุ่มนี้มี ${people.length} คน)`);
   const zip = await JSZip.loadAsync(b64ToBytes(tpl.b64));
   const styler = await xlsxRedStyler(zip);
@@ -18717,6 +18732,7 @@ async function orgDoc(y, m, kind) {
       case 'xH-jad': await exportHospitalForm('jad'); break;
       case 'xH-nong': await exportHospitalForm('nong'); break;
       case 'pay-jad': case 'pay-nong': await exportSchedulePDF('download', { ot: true, pay: true, group: kind.endsWith('nong') ? 'nong' : 'jad' }); break;   /* .660 */
+      case 'bd-jad': case 'bd-nong': await exportSchedulePDF('download', { ot: true, pay: true, bd: true, group: kind.endsWith('nong') ? 'nong' : 'jad' }); break;   /* .691: คิดค่า บ+ด */
       case 'xO-jad': await exportOTPayForms('jad'); break;
       case 'xO-nong': await exportOTPayForms('nong'); break;
       case 'xAll': await exportSchedule('xlsx'); break;
@@ -19049,7 +19065,9 @@ async function drLoad(months) {
   catch (e) { console.warn('[RequestDay] load error:', e); drState = { status: 'error', setupMissing: drIsSetupError(e), error: e }; drUpdateBadges(); return false; }
   if (seq < drLoadDone) return true;   // v.184: ผลโหลดที่เก่ากว่า (มาถึงช้า) ไม่ทับข้อมูลใหม่
   drLoadDone = seq;
-  drRows = drRows.filter(r => r.req_date < from || r.req_date > to).concat(rows.map(drRowMap));
+  { const nr = rows.map(drRowMap), byK = new Map(nr.map(r => [r.nurse_id + '|' + r.req_date, r]));   /* .687: ประวัติกิจกรรม — ยกเลิก/เปลี่ยนคำขอที่พบตอนโหลดใหม่ */
+    if (drLoadRange) drRows.forEach(r => { if (r.req_date < from || r.req_date > to || r.req_date < drLoadRange[0] || r.req_date > drLoadRange[1]) return; const n = byK.get(r.nurse_id + '|' + r.req_date); if (!n) drLogPush('del', r); else if (n.code !== r.code && !n.pending) drLogPush('chg', n, r.code); });
+    drRows = drRows.filter(r => r.req_date < from || r.req_date > to).concat(nr); }
   drRtLog = drRtLog.filter(x => Date.now() - x.t < 120000); drRtLog.forEach(x => { if (x.t >= t0) drRtApplyRows(x.q); });   // build .594: Realtime ที่มาระหว่างโหลด ใส่ซ้ำ (ไม่หาย)
   drLastSync = Date.now(); drLoadRange = [from, to];
   drAfterRows(lo, hi);
@@ -19247,7 +19265,10 @@ function drRtApplyRows(q) {   // build .594: ใส่แถวจาก Realtim
   for (const p of q) { const o = p.old, n = p.new;
     if (p.eventType === 'DELETE' ? !(key(o) || (o && o.id != null)) : !key(n)) return null; }
   const drop = (pred) => { drRows = drRows.filter(x => { if (!pred(x)) return true; if (inR(x.req_date)) touched.add(x.req_date.slice(0, 7)); return false; }); };
-  q.forEach(p => { const o = p.old, n = p.eventType === 'DELETE' ? null : p.new;
+  q.forEach(p => { const o = p.old, n = p.eventType === 'DELETE' ? null : p.new;   /* .687: บันทึกประวัติ ยกเลิก/เปลี่ยนคำขอ */
+    try { const was = drRows.find(x => (o && o.id != null && x.id === String(o.id)) || (n && n.id != null && x.id === String(n.id)) || (o && o.nurse_id != null && x.nurse_id === String(o.nurse_id) && x.req_date === String(o.req_date).slice(0, 10)));
+      if (was && !n) drLogPush('del', was); else if (was && n && n.code !== was.code && !n.pending) drLogPush('chg', drRowMap(n), was.code); } catch (e) {}
+
     if (o && o.id != null) drop(x => x.id === String(o.id));
     if (key(o)) { const nid = String(o.nurse_id), d = String(o.req_date).slice(0, 10); drop(x => x.nurse_id === nid && x.req_date === d); }
     if (n) { const nid = String(n.nurse_id), d = String(n.req_date).slice(0, 10); if (n.id != null) drop(x => x.id === String(n.id)); drop(x => x.nurse_id === nid && x.req_date === d);
@@ -19879,6 +19900,43 @@ function drDayReqs(V, d) {
   return drRows.filter(r => r.req_date === iso && !r.dflt).map(r => ({ r, n: state.nurses.find(x => x.id === r.nurse_id) })).filter(o => o.n)
     .sort((a, b) => (DR_REQ_CODES.indexOf(a.r.code) - DR_REQ_CODES.indexOf(b.r.code)) || (a.n.order - b.n.order));
 }
+// ==================== .687: ประวัติกิจกรรม Request Day (หัวหน้าหอ/แอดมิน) ====================
+// ขอ / ค่าเริ่มต้น / ขอแก้ไขรออนุมัติ = จากฐานข้อมูล (created_at · pend_at) · ยกเลิก / เปลี่ยน = บันทึกในเครื่องนี้ตอนพบการเปลี่ยนแปลง (เก็บ 90 วัน)
+var drLogMore = false, drLogMem = null;
+const DRL_COL = { X: ['#e2e8f0', '#334155'], VA: ['#bbf7d0', '#166534'], ML: ['#fff', '#000'], 'ป': ['#fecaca', '#b91c1c'], 'ช': ['#fde68a', '#92400e'], 'บ': ['#fbcfe8', '#9d174d'], 'ด': ['#c7d2fe', '#3730a3'], 'ชบ': ['#fed7aa', '#9a3412'], 'ชด': ['#ddd6fe', '#5b21b6'] };
+function drLogGet() { if (drLogMem) return drLogMem; try { drLogMem = JSON.parse(localStorage.getItem('smnc_drlog') || '[]'); } catch (e) { drLogMem = []; } if (!Array.isArray(drLogMem)) drLogMem = []; return drLogMem; }
+function drLogPush(k, r, from) {
+  if (!r || !r.nurse_id || !r.req_date || !drCanManage()) return;
+  const L = drLogGet(), now = Date.now(), sig = [k, r.nurse_id, r.req_date, r.code, from || ''].join('|');
+  if (L.some(x => x.s === sig && now - x.t < 600000)) return;
+  L.unshift({ s: sig, t: now, k, r: { nurse_id: r.nurse_id, req_date: r.req_date, code: r.code }, from: from || null });
+  drLogMem = L.filter(x => now - x.t < 90 * 864e5).slice(0, 400);
+  try { localStorage.setItem('smnc_drlog', JSON.stringify(drLogMem)); } catch (e) {}
+}
+function drLogFmt(ts) { const d = new Date(ts); if (isNaN(d)) return ''; return `${d.getDate()} ${M_SHORT_MONTHS[d.getMonth()]} ${String(d.getFullYear() + 543).slice(-2)} · ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
+function drLogItems(V) {
+  const inM = iso => { const p = drParse(iso); return p.y === V.y && p.m === V.m; }, out = [];
+  drRows.forEach(r => { if (!inM(r.req_date)) return; if (r.at) out.push({ t: r.at, k: r.dflt ? 'dflt' : 'add', r }); if (r.pending && r.pend_at) out.push({ t: r.pend_at, k: 'pend', r }); });
+  drLogGet().forEach(x => { if (x.r && inM(x.r.req_date)) out.push(x); });
+  return out.filter(x => !isNaN(new Date(x.t))).sort((a, b) => new Date(b.t) - new Date(a.t));
+}
+function drLogHTML(V) {   /* .689: แบบตาราง (เหมือนแบบบันทึกการแลกเวร) */
+  const it = drLogItems(V), known = new Map(state.nurses.map(n => [n.id, n])), N = drLogMore ? 400 : 15, nm = c => DR_NAMES[c] || c;
+  const chip = c => { if (!c) return '<span class="drl-dash">—</span>'; const col = DRL_COL[c] || ['#e2e8f0', '#334155']; return `<span class="drl-c" style="background:${col[0]}!important;color:${col[1]}!important" title="${mEsc(nm(c))}">${mEsc(drLbl(c))}</span>`; };
+  const ACT = { add: ['ขอใหม่', 'ok'], dflt: ['ค่าเริ่มต้นหัวหน้าหอ', 'df'], pend: ['ขอแก้ไข', 'wt'], chg: ['เปลี่ยนคำขอ', 'ch'], del: ['ยกเลิกคำขอ', 'dl'] };
+  const ST = { add: 'รับคำขอแล้ว', dflt: 'ลงแทนแล้ว', pend: 'รออนุมัติ', chg: 'แก้ไขแล้ว', del: 'ยกเลิกแล้ว' };
+  const row = (x, i) => { const n = known.get(x.r.nurse_id), p = drParse(x.r.req_date), d = new Date(x.t), c = x.r.code, a = ACT[x.k] || ['', ''];
+    const from = x.k === 'chg' ? x.from : x.k === 'pend' || x.k === 'del' ? c : '', to = x.k === 'chg' || x.k === 'add' || x.k === 'dflt' ? c : x.k === 'pend' ? (x.r.pend_code || '') : '';
+    return `<tr class="drl-r k-${x.k}"><td>${i + 1}</td><td>${d.getDate()} ${M_SHORT_MONTHS[d.getMonth()]} ${String(d.getFullYear() + 543).slice(-2)}</td><td>${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} น.</td>
+      <td>${n && n.staffCode ? mEsc(n.staffCode) : '—'}</td><td class="drl-nm">${n ? mEsc(mShortName(n.name)) : 'ไม่พบรายชื่อ'}</td>
+      <td><span class="drl-a ${a[1]}">${a[0]}</span></td><td>${p.d} ${M_SHORT_MONTHS[p.m - 1]} ${String(p.y + 543).slice(-2)}</td><td>${from ? chip(from) : (x.k === 'pend' ? '' : '<span class="drl-dash">—</span>')}</td><td>${x.k === 'pend' && !x.r.pend_code ? '<span class="drl-dl">ยกเลิก</span>' : chip(to)}</td>
+      <td><span class="drl-s ${a[1]}">${ST[x.k] || ''}</span></td></tr>`; };
+  return `<div class="card drl-card" id="drLogCard"><div class="sw-sec sw-rec-h"><span>🕘 ประวัติกิจกรรม Request Day · ${THAI_MONTHS[V.m - 1]} ${V.y + 543} <small style="font-weight:600;color:#64748b">(${it.length} รายการ · ล่าสุดอยู่บน)</small></span></div>
+    <div class="schedule-wrapper"><table class="sw-rec drl-t"><thead><tr><th rowspan="2">ที่</th><th colspan="2">บันทึกเมื่อ</th><th colspan="2">ผู้ขอ</th><th colspan="4">รายละเอียดคำขอ</th><th rowspan="2">สถานะ</th></tr>
+      <tr><th>ว/ด/ป</th><th>เวลา</th><th>รหัส</th><th>ชื่อ สกุล</th><th>กิจกรรม</th><th>วันที่ขอ</th><th>จาก</th><th>เป็น</th></tr></thead>
+      <tbody>${it.length ? it.slice(0, N).map(row).join('') : '<tr><td colspan="10" class="m-empty">ยังไม่มีกิจกรรม Request Day ในเดือนนี้</td></tr>'}</tbody></table></div>
+    ${it.length > 15 ? `<button type="button" class="drl-more" id="drLogMore">${drLogMore ? '▲ ย่อ' : `▼ แสดงทั้งหมด (${it.length})`}</button>` : ''}</div>`;
+}
 function drCalHTML(V) {
   const yBE = V.y + 543, days = daysInMonth(yBE, V.m), first = new Date(V.y, V.m - 1, 1).getDay(), cfg = drCfg();
   const t = drBkkToday(); if (!drCalSel || drCalSel > days) drCalSel = (t.y === V.y && t.m === V.m) ? t.d : 1;
@@ -19967,14 +20025,15 @@ async function drDrawCanvas(D) {
   const { yBE, V, days, groups, code, dow } = D;
   const W = 1600, S = 2, cw = [34, 236], st = [36, 36, 38, 42], stT = st.reduce((a, b) => a + b, 0);
   const dayW = (W - cw[0] - cw[1] - stT) / days, x0 = 0;
-  const TT = 78, HH = 48, GH = 30, RH = 30, QH = 28, NOTE = 70;
+  const FZ = window.docFsZ || {}, SB = FZ.b || window.docFontScale || 1, SH = FZ.h || SB, SF = FZ.f || SB, gB = Math.max(1, SB);   /* .690: ขนาด 3 ส่วน หัวเรื่อง · ตาราง · ท้ายเอกสาร */
+  const TT = Math.round(28 + 50 * SH), HH = Math.round(48 * gB), GH = Math.round(30 * gB), RH = Math.round(30 * gB), QH = Math.round(28 * gB), NOTE = Math.round(70 * Math.max(1, SF));
   let rowsN = 0; const qRows = [];
   groups.forEach(G => { rowsN += G.ppl.length; const isOff = (n, d) => ['X', 'VA'].includes(code(n.id, d));
     qRows.push(G.ppl.some(n => [...Array(days)].some((_, j) => isOff(n, j + 1) && !drOffCounted(n.id, drIso(V.y, V.m, j + 1))))); });
   const H = TT + HH + groups.length * GH + rowsN * RH + groups.reduce((a, G, i) => a + QH * (qRows[i] ? 2 : 1), 0) + NOTE;
   const cv = document.createElement('canvas'); cv.width = (W + 2) * S; cv.height = (H + 2) * S;   // build 10.5.3: +2px กันเส้นขอบขวา/ล่างถูกตัด
   const g = cv.getContext('2d'); g.scale(S, S); g.fillStyle = '#fff'; g.fillRect(0, 0, W + 2, H + 2); g.textBaseline = 'alphabetic';
-  const font = (px, b) => { g.font = `${b ? 700 : 400} ${px * FS * (window.docFontScale || 1)}px ${FONT}`; };   // build 10.5.7: ขนาดตัวอักษรตามที่ตั้ง
+  let ZK = SB; const font = (px, b) => { g.font = `${b ? 700 : 400} ${px * FS * ZK}px ${FONT}`; };   // build 10.5.7 · .690: ตามส่วนที่กำลังวาด
   const text = (t, x, y, al, col) => { t = String(t); g.fillStyle = col || '#000'; g.textAlign = 'left';
     const w = g.measureText(t).width, m = g.measureText('0กบ'), a = m.actualBoundingBoxAscent, d = m.actualBoundingBoxDescent;
     const off = (isFinite(a) && isFinite(d) && a > 0) ? (a - d) / 2 : 5, xx = al === 'left' ? x : al === 'right' ? x - w : x - w / 2;
@@ -19984,48 +20043,51 @@ async function drDrawCanvas(D) {
   const cBg = c => (DRC_COL[c] || drcCol(c)) + '38', cFg = c => DRC_COL[c] || drcCol(c);
   const dx = j => cw[0] + cw[1] + j * dayW, sx = i => cw[0] + cw[1] + days * dayW + st.slice(0, i).reduce((a, b) => a + b, 0);
   // หัวเรื่อง
-  font(17, true); text(`${D.title} ประจำเดือน ${THAI_MONTHS[V.m - 1]} พ.ศ. ${yBE}`, W / 2, 22);
-  font(14, false); text(D.org, W / 2, 52, 'center', '#000');
+  ZK = SH; fit(`${D.title} ประจำเดือน ${THAI_MONTHS[V.m - 1]} พ.ศ. ${yBE}`, 17, true, W - 20); text(`${D.title} ประจำเดือน ${THAI_MONTHS[V.m - 1]} พ.ศ. ${yBE}`, W / 2, 22 * SH);
+  fit(D.org, 14, false, W - 20); text(D.org, W / 2, 52 * SH, 'center', '#000'); ZK = SB;
+  const fitAll = (L, px, mw) => { let z = px; font(z); while (z > 6 && L.some(t => g.measureText(String(t)).width > mw)) { z -= 0.25; font(z); } return z; };   /* .690: ตัวอักษรในตารางขนาดเดียวกันทั้งหมด (ตัวบาง) */
+  const allCodes = new Set(); groups.forEach(G => G.ppl.forEach(n => { for (let d = 1; d <= days; d++) { const c = code(n.id, d); if (c) allCodes.add(c); } }));
+  const BZ = Math.min(fitAll(groups.flatMap(G => G.ppl.map(n => n.name)), 13.5, cw[1] - 14), fitAll([...allCodes, '99'], 13.5, dayW - 4), fitAll(['999'], 13.5, Math.min(...st) - 4));
   let y = TT;
   // หัวตาราง
   rect(0, y, cw[0], HH); font(14, true); text('ที่', cw[0] / 2, y + HH / 2);
   rect(cw[0], y, cw[1], HH); text('ชื่อ - นามสกุล', cw[0] + cw[1] / 2, y + HH / 2);
   for (let j = 0; j < days; j++) { const d = j + 1; rect(dx(j), y, dayW, HH, isRestDay(yBE, V.m, d) ? '#e5e7eb' : null);
-    font(13, true); text(d, dx(j) + dayW / 2, y + 16); font(10.5, false); text(dow(d), dx(j) + dayW / 2, y + 35, 'center', '#334155'); }
-  ['X', 'VA', 'เวร', 'รวม'].forEach((t, i) => { rect(sx(i), y, st[i], HH); font(13, true); text(t, sx(i) + st[i] / 2, y + HH / 2); });
+    fit('30', 13, true, dayW - 3); text(d, dx(j) + dayW / 2, y + HH * 0.33); fit(dow(d), 10.5, false, dayW - 3); text(dow(d), dx(j) + dayW / 2, y + HH * 0.73, 'center', '#334155'); }
+  ['X', 'VA', 'เวร', 'รวม'].forEach((t, i) => { rect(sx(i), y, st[i], HH); fit(t, 13, true, st[i] - 4); text(t, sx(i) + st[i] / 2, y + HH / 2); });
   y += HH;
   groups.forEach((G, gi) => {
     rect(0, y, W, GH, '#f8fafc'); font(14, true); text(`${G.label} (${G.ppl.length} คน)`, 10, y + GH / 2, 'left'); y += GH;
     G.ppl.forEach((n, i) => { let x = 0, va = 0, sh = 0;
-      rect(0, y, cw[0], RH); font(13, false); text(i + 1, cw[0] / 2, y + RH / 2);
-      rect(cw[0], y, cw[1], RH); fit(n.name, 13.5, false, cw[1] - 14); text(n.name, cw[0] + 8, y + RH / 2, 'left');
+      rect(0, y, cw[0], RH); font(BZ); text(i + 1, cw[0] / 2, y + RH / 2);
+      rect(cw[0], y, cw[1], RH); font(BZ); text(n.name, cw[0] + 8, y + RH / 2, 'left');
       for (let j = 0; j < days; j++) { const d = j + 1, c = code(n.id, d); if (c === 'X') x++; else if (c === 'VA') va++; else if (c) sh++;
         const off = c === 'X' || c === 'VA', nc = off && !drOffCounted(n.id, drIso(V.y, V.m, d));
         rect(dx(j), y, dayW, RH, c ? cBg(c) : isRestDay(yBE, V.m, d) ? '#f3f4f6' : null);
-        if (c) { fit(c, 12.5, true, dayW - 4); const r = text(c, dx(j) + dayW / 2, y + RH / 2, 'center', nc ? '#7e22ce' : cFg(c));
+        if (c) { font(BZ); const r = text(c, dx(j) + dayW / 2, y + RH / 2, 'center', nc ? '#7e22ce' : cFg(c));
           if (nc) { g.fillStyle = '#7e22ce'; g.fillRect(r.x, y + RH - 7, r.w, 1.5); } } }
-      [x, va, sh, x + va + sh].forEach((v, k) => { rect(sx(k), y, st[k], RH); font(13, k === 3); if (v) text(v, sx(k) + st[k] / 2, y + RH / 2); });
+      [x, va, sh, x + va + sh].forEach((v, k) => { rect(sx(k), y, st[k], RH); font(BZ); if (v) text(v, sx(k) + st[k] / 2, y + RH / 2); });
       y += RH; });
     const mx = drOffMax(drCfg(), G.g), isOff = (n, d) => ['X', 'VA'].includes(code(n.id, d)), cnt = (d, ok) => G.ppl.filter(n => isOff(n, d) && drOffCounted(n.id, drIso(V.y, V.m, d)) === ok).length;
-    const qRow = (label, ok, col) => { rect(0, y, cw[0] + cw[1], QH); font(12.5, true); text(label, cw[0] + cw[1] - 8, y + QH / 2, 'right', col);
-      for (let j = 0; j < days; j++) { const c = cnt(j + 1, ok), over = ok && mx && c > mx; rect(dx(j), y, dayW, QH); if (c) { font(12.5, true); text(c, dx(j) + dayW / 2, y + QH / 2, 'center', over ? '#dc2626' : col); } }
+    const qRow = (label, ok, col) => { rect(0, y, cw[0] + cw[1], QH); fit(label, BZ, false, cw[0] + cw[1] - 12); text(label, cw[0] + cw[1] - 8, y + QH / 2, 'right', col);
+      for (let j = 0; j < days; j++) { const c = cnt(j + 1, ok), over = ok && mx && c > mx; rect(dx(j), y, dayW, QH); if (c) { font(BZ); text(c, dx(j) + dayW / 2, y + QH / 2, 'center', over ? '#dc2626' : col); } }
       rect(sx(0), y, stT, QH); y += QH; };
     qRow(`X + VA นับโควตา${mx ? ` (สูงสุด ${mx})` : ''}`, true, '#000');
     if (qRows[gi]) qRow('X + VA ไม่นับโควตา', false, '#7e22ce');
   });
   // หมายเหตุ + ตัวอย่างสี
-  y += 14; let lx = 0; font(12.5, true); lx += text('หมายเหตุ:', lx, y + 10, 'left').w + 8;
-  ['X', 'VA', 'ช', 'บ', 'ด', 'ชบ', 'ชด'].forEach(kc => { const w = 34; rect(lx, y, w, 20, cBg(kc)); font(12, true); text(kc, lx + w / 2, y + 10, 'center', cFg(kc)); lx += w + 5; });
+  ZK = SF; const nh = 20 * Math.max(1, SF); y += 14; let lx = 0; font(12.5, true); lx += text('หมายเหตุ:', lx, y + nh / 2, 'left').w + 8;
+  ['X', 'VA', 'ช', 'บ', 'ด', 'ชบ', 'ชด'].forEach(kc => { const w = 34 * Math.max(1, SF); rect(lx, y, w, nh, cBg(kc)); font(12); text(kc, lx + w / 2, y + nh / 2, 'center', cFg(kc)); lx += w + 5; });
   font(12, false); lx += 6;
   const parts = [['X = หยุด · VA = ลาพักผ่อน · ช บ ด ชบ ชด = ขอเวร · ', '#000'], ['ม่วงขีดเส้นใต้', '#7e22ce'], [' = X/VA ไม่นับโควตา (หัวหน้าหอผู้ป่วย · เทิร์นงาน) · ', '#000'], ['แดง', '#dc2626'], [' = เกินโควตา · ช่องพื้นเทา = วันหยุด', '#000']];
-  parts.forEach(([t, c]) => { const r = text(t, lx, y + 10, 'left', c); lx += r.w; });
+  parts.forEach(([t, c]) => { const r = text(t, lx, y + nh / 2, 'left', c); lx += r.w; });
   return cv;
 }
 async function drExportPDF(mode) {   // build 10.5.7: หน้าต่างตั้งค่า PDF กลาง (ตัวอักษร · ขนาดตาราง · กระดาษ · ขอบ · ซูม)
   if (drExportMiss(['jspdf'])) return;
   const D = drExportData();
-  return pdsDialog({ title: '📄 Request Day · PDF', key: 'reqday', def: { fs: 14, scale: 100, size: 'A4', orient: 'landscape', mt: 15, mb: 15, ml: 15, mr: 15 },
-    build: async c => { window.docFontScale = c.fs / 14; try { return [await drDrawCanvas(D)]; } finally { window.docFontScale = 0; } },
+  return pdsDialog({ title: '📄 Request Day · PDF', key: 'reqday690', def: { fs: 12, fh: 14, ff: 12, scale: 100, size: 'A4', orient: 'landscape', mt: 5, mb: 5, ml: 5, mr: 5, mN: [15, 15, 15, 15] },   /* .690 */
+    build: async c => { window.docFontScale = c.fs / 14; window.docFsZ = { b: c.fs / 14, h: c.fh / 14, f: c.ff / 14 }; try { return [await drDrawCanvas(D)]; } finally { window.docFontScale = 0; window.docFsZ = null; } },
     name: () => `RequestDay_${THAI_MONTHS[D.V.m - 1]}_${D.yBE}.pdf` });
 }
 // build 10.1.8: เอกสาร Request Day ของเดือนที่เลือกในหน้าข้อมูลหน่วยงาน (โหลดคำขอของเดือนนั้นก่อน แล้วคืนมุมมองเดิม)
@@ -20161,10 +20223,12 @@ function drRenderGrid(wrap, readOnly) {   // v.139: readOnly = มุมมอ�
       ${drExtOpen ? drExtCardHTML(V) : ''}
       ${drNotice()}
     </div>
-    ${drCalHTML(V)}`;
+    ${drCalHTML(V)}
+    ${drLogHTML(V)}`;
   { const ht = wrap.querySelector('.dr-head-top'), sl = document.getElementById('shLeft');   // build .336: ย้ายแถบเครื่องมือขึ้นแถบบน
     if (ht && sl && curTabName === 'requests') { sl.innerHTML = ''; sl.appendChild(ht); const card = wrap.querySelector('.dr-head-card'); if (card && !card.textContent.trim()) card.remove(); } syncSubHeader();
     { const t = document.querySelector('.dr-more-tgl'); if (t) t.onclick = drMoreToggle; } ovfFit('dr'); ovfQueue('dr');   /* .660 */ { const o = document.querySelector('#drAddSel option[value=""]'); if (o && drCalSel) o.textContent = `➕ ลงคำขอแทน · วันที่ ${drCalSel}`; } }
+  { const lm = document.getElementById('drLogMore'); if (lm) lm.onclick = () => { drLogMore = !drLogMore; const c = document.getElementById('drLogCard'); if (c) { c.outerHTML = drLogHTML(V); const l2 = document.getElementById('drLogMore'); if (l2) l2.onclick = lm.onclick; } }; }   // .687
   drCenterSlider();
   { const tl = document.getElementById('drTimeline'), on = tl && tl.querySelector('.drt-m.on'); if (tl && on) tl.scrollLeft = Math.max(0, on.offsetLeft - (tl.clientWidth - on.offsetWidth) / 2); }
   setTimeout(fitTablesToViewport, 0);
@@ -22017,7 +22081,7 @@ async function swBuildPDF(g, c) {
   const M = swMonth || { yBE: state.year, m: state.month }, rows = swDocCells(g), FONT = '"' + (pdfThaiFont() || 'TH Sarabun New') + '", Sarabun, sans-serif';
   const SZ = { A4: [210, 297], A3: [297, 420], A5: [148, 210], Letter: [215.9, 279.4], Legal: [215.9, 355.6] }, [a, b] = SZ[c.size] || SZ.A4;
   const pw = c.orient === 'portrait' ? a : b, ph = c.orient === 'portrait' ? b : a, aw = pw - c.ml - c.mr, tw = aw * c.scale / 100, x0 = c.ml + (aw - tw) / 2;
-  const K = 10, PT = 0.3528, fs = c.fs * PT, lh = fs * 1.15, pad = 0.6, cw = SW_COLW.map(w => tw * w / 100), cx = i => cw.slice(0, i).reduce((p, v) => p + v, 0);
+  const K = 10, PT = 0.3528, fs = c.fs * PT, hm = (c.fh || c.fs + 4) * PT, fm = (c.ff || c.fs) * PT, lh = fs * 1.15, pad = 0.6, cw = SW_COLW.map(w => tw * w / 100), cx = i => cw.slice(0, i).reduce((p, v) => p + v, 0);
   const meas = document.createElement('canvas').getContext('2d');
   const fnt = (ctx, mm, bold) => { ctx.font = `${bold ? 700 : 400} ${(mm * K).toFixed(2)}px ${FONT}`; };
   const seg = t => { try { return [...new Intl.Segmenter('th', { granularity: 'word' }).segment(t)].map(x => x.segment); } catch (e) { return [...t]; } };
@@ -22030,11 +22094,12 @@ async function swBuildPDF(g, c) {
   const head2 = SW_HEAD2.map((t, i) => wrap(t, cw[i + 1] - pad * 2, fs, true)), hH2 = Math.max(...head2.map(l => l.length)) * lh + pad * 2, HH = h1 + hH2;
   const cells = rows.map(r => r.map(v => [v]));   // build .504: ชื่อ / ตำแหน่ง / หมายเหตุ อยู่บรรทัดเดียว (ย่อตัวอักษรให้พอดีช่อง)
   const rh = cells.map(r => Math.max(minH, Math.max(...r.map(l => l.length)) * lh + pad * 2));
-  const tT = c.fs * 1.25 * PT * 1.3 + (c.fs + 1) * PT * 1.3 + 2, legH0 = Math.max(9, c.fs - 2) * PT * 1.6 + 2;
+  const tT = hm * 1.55 + hm * 0.85 * 1.45 + 2, legH0 = fm * 0.9 * 1.6 + 2;   /* .690: หัวเรื่อง / ท้ายเอกสาร ตั้งแยก */
   // build .500: ช่องลงชื่อหัวหน้าหน่วยงาน (หน้าสุดท้าย · ฝั่งขวา) — เหมือนไฟล์ Excel
   let sg = null; try { sg = getDocSigners(await getHospFormText()).controller; } catch (e) {}
   const sigL = ['ลงชื่อ ...................................................................', `( ${(sg && sg.name) || '.......................................................'} )`, (sg && sg.pos1) || 'หัวหน้าหน่วยงาน'].concat(sg && sg.pos2 ? [sg.pos2] : [], ['ว/ด/ป ........... / ........... / ...........']);
-  const sigLH = fs * 1.5, sigH = 4 + sigL.length * sigLH, legH = legH0 + sigH;
+  const sigLH = fm * 1.5, sigH = 4 + sigL.length * sigLH, legH = legH0 + sigH;
+  let BZ = fs; cells.forEach(r => r.forEach((l, k) => l.forEach(t => { if (t) BZ = Math.min(BZ, fitOne(t, cw[k] - pad * (SW_COL_L.includes(k) ? 3 : 2), fs, false)); })));   /* .690: ตัวอักษรในตารางขนาดเดียวกันทั้งหมด */
   const pages = []; let cur = [], used = tT + HH;
   rh.forEach((h, i) => { if (cur.length && used + h > ph - c.mt - c.mb - (i === rh.length - 1 ? legH : 0)) { pages.push(cur); cur = []; used = tT + HH; } cur.push(i); used += h; });
   pages.push(cur);
@@ -22050,19 +22115,19 @@ async function swBuildPDF(g, c) {
       const off = (isFinite(A) && isFinite(D) && A > 0) ? (A - D) / 2 / K : mm * 0.3, xx = al === 'l' ? x : x - w / 2; g2.fillText(t, xx * K, (y + off) * K); };
     const box = (x, y, w, h, fill) => { const X = Math.round(x * K), Y = Math.round(y * K), X2 = Math.round((x + w) * K), Y2 = Math.round((y + h) * K);
       if (fill) { g2.fillStyle = fill; g2.fillRect(X, Y, X2 - X, Y2 - Y); } g2.strokeStyle = '#000'; g2.lineWidth = LW; g2.strokeRect(X, Y, X2 - X, Y2 - Y); };
-    const cellTxt = (lines, x, y, w, h, left, mm, bold) => { const y0 = y + (h - lines.length * lh) / 2 + lh / 2; lines.forEach((t, j) => { const z = left ? fitOne(t, w - pad * 3, mm, bold) : fitOne(t, w - pad * 2, mm, bold); txt(t, left ? x + pad * 2 : x + w / 2, y0 + j * lh, left ? 'l' : 'c', z, bold); }); };
-    txt(title, tw / 2, c.fs * 1.25 * PT * 0.7, 'c', fitOne(title, tw, (c.fs + 4) * PT, true), true);
-    txt(unit, tw / 2, c.fs * 1.25 * PT * 1.3 + (c.fs + 1) * PT * 0.7, 'c', (c.fs + 1) * PT, false);
+    const cellTxt = (lines, x, y, w, h, left, mm, bold, fix) => { const y0 = y + (h - lines.length * lh) / 2 + lh / 2; lines.forEach((t, j) => { const z = fix ? fix : left ? fitOne(t, w - pad * 3, mm, bold) : fitOne(t, w - pad * 2, mm, bold); txt(t, left ? x + pad * 2 : x + w / 2, y0 + j * lh, left ? 'l' : 'c', z, bold); }); };
+    txt(title, tw / 2, hm * 0.8, 'c', fitOne(title, tw, hm, true), true);
+    txt(unit, tw / 2, hm * 1.55 + hm * 0.85 * 0.7, 'c', fitOne(unit, tw, hm * 0.85, false), false);
     let y = tT; const G = '#f1f5f9';
     box(0, y, cw[0], HH, G); cellTxt(['ที่'], 0, y, cw[0], HH, false, fs, true);
     [[1, 6, 'ผู้ขอแลกเวร'], [7, 6, 'ผู้รับแลกเวร'], [13, 3, 'ลงชื่อ']].forEach(([s0, n, t]) => { const w = cw.slice(s0, s0 + n).reduce((p, v) => p + v, 0); box(cx(s0), y, w, h1, G); cellTxt([t], cx(s0), y, w, h1, false, fs, true); });
     box(cx(16), y, cw[16], HH, G); cellTxt(['หมายเหตุ'], cx(16), y, cw[16], HH, false, fs, true);
     head2.forEach((l, i) => { box(cx(i + 1), y + h1, cw[i + 1], hH2, G); cellTxt(l, cx(i + 1), y + h1, cw[i + 1], hH2, false, fs, true); });
     y += HH;
-    ids.forEach(i => { cells[i].forEach((l, k) => { box(cx(k), y, cw[k], rh[i]); if (l.join('')) cellTxt(l, cx(k), y, cw[k], rh[i], SW_COL_L.includes(k), fs, false); }); y += rh[i]; });
-    if (last) { const lm = Math.max(9, c.fs - 2) * PT; txt('หมายเหตุ  ' + SW_NOTE_LEGEND, 0, y + 1 + lm * 0.8, 'l', lm, false);
+    ids.forEach(i => { cells[i].forEach((l, k) => { box(cx(k), y, cw[k], rh[i]); if (l.join('')) cellTxt(l, cx(k), y, cw[k], rh[i], SW_COL_L.includes(k), fs, false, BZ); }); y += rh[i]; });
+    if (last) { const lm = fm * 0.9; txt('หมายเหตุ  ' + SW_NOTE_LEGEND, 0, y + 1 + lm * 0.8, 'l', lm, false);
       const sx = cx(9) + cw.slice(9, 16).reduce((p, v) => p + v, 0) / 2, sy = y + legH0 + 4 + sigLH * 0.5;
-      sigL.forEach((t, j) => txt(t, sx, sy + j * sigLH, 'c', fitOne(t, cw.slice(9, 16).reduce((p, v) => p + v, 0), fs, false), false)); }
+      sigL.forEach((t, j) => txt(t, sx, sy + j * sigLH, 'c', fitOne(t, cw.slice(9, 16).reduce((p, v) => p + v, 0), fm, false), false)); }
     canvases.push(cv); const url = cv.toDataURL('image/png'); if (!pi) firstImg = url;
     if (pi) pdf.addPage([Math.min(pw, ph), Math.max(pw, ph)], c.orient === 'portrait' ? 'portrait' : 'landscape');
     pdf.addImage(url, 'PNG', x0 - PD / K, c.mt - PD / K, cv.width / K, cv.height / K, undefined, 'FAST');   // build .615: บีบอัดภาพ (ไม่เสียคุณภาพ)
@@ -22072,7 +22137,7 @@ async function swBuildPDF(g, c) {
 async function swPrintPDF(g) {   // build 10.5.7: ใช้หน้าต่างตั้งค่า PDF กลาง (ซูมตัวอย่างได้)
   g = g === 'nong' ? 'nong' : 'jad';
   const M = swMonth || { yBE: state.year, m: state.month };
-  return pdsDialog({ title: '🖨 แบบบันทึกการแลกเวร · PDF', key: 'swap', def: swPrintCfg(), build: async c => (await swBuildPDF(g, c)).canvases,
+  return pdsDialog({ title: '🖨 แบบบันทึกการแลกเวร · PDF', key: 'swap690', def: Object.assign(swPrintCfg(), { fs: 12, fh: 16, ff: 12, mt: 5, mb: 5, ml: 5, mr: 5, mN: [10, 10, 8, 8] }),   /* .690 */ build: async c => (await swBuildPDF(g, c)).canvases,
     name: () => `แบบบันทึกการแลกเวร_${g === 'nong' ? 'ผู้ช่วยพยาบาล' : 'พยาบาล'}_${THAI_MONTHS[M.m - 1]}_${M.yBE}.pdf` });
 }
 async function swExportExcel(g) {   // build 10.5.4: สร้างไฟล์เอง (ไม่ใช้แม่แบบเดิม) — ช่อง/เส้น/ขนาด สม่ำเสมอ · มีลำดับที่ · ช่องลงชื่อ 3 ช่อง · ไม่มีเส้นเกิน
@@ -22893,7 +22958,7 @@ async function exportOTExcel() {
 // v.90: PDF โอที = แบบฟอร์มเดียวกับ PDF ตารางเวร (ตัวแดง = OT) + ท้ายตาราง OT ช/บ/ด · ค่าบ่ายดึก · ค่า OT
 function exportOTPDF(mode) { return exportSchedulePDF(mode === 'preview' ? 'preview' : 'download', { ot: true }); }
 // build 10.5.7: รายงาน OT — วาดเป็นภาพ (ขนาดตัวอักษรตามที่ตั้ง) แล้วใช้หน้าต่างตั้งค่า PDF กลาง (หน้ายาว → แบ่งหน้า)
-async function otReportCanvas(fk) {
+async function otReportCanvas(fk, fh, ff) {   /* .690: fh/ff = ขนาดหัวเรื่อง / ท้ายเอกสาร (เท่าของเดิม) */
     // Build PDF container with header + OT table + signature footer
     const container = document.createElement('div');
     container.style.cssText = 'position:absolute;left:-99999px;top:0;background:#fff;padding:24px 30px;width:1000px;font-family:"TH Sarabun New","Noto Sans Thai","IBM Plex Sans Thai",sans-serif;color:#0f172a';
@@ -22911,12 +22976,12 @@ async function otReportCanvas(fk) {
       ppl.forEach((n, i) => {
         const ot = computeOTForNurse(n.id), sp = ot.split, ty = tenureYears(n);
         go += ot.otUnits; ga += ot.amount; gb += sp.bdPay;
-        rowsHtml += `<tr><td style="${td}">${i+1}</td><td style="${td};text-align:left;font-weight:500">${n.name}</td><td style="${td};text-align:left;font-size:11px">${docPosOf(n)}</td>
+        rowsHtml += `<tr><td style="${td}">${i+1}</td><td style="${td};text-align:left">${n.name}</td><td style="${td};text-align:left">${docPosOf(n)}</td>
           <td style="${td}">${ty === null ? '-' : ty}</td><td style="${td};white-space:nowrap">${fmtCBD(sp.cnt)}</td><td style="${td}">${ot.workDays}</td>
-          <td style="${td};font-weight:700;color:#b91c1c">${ot.otUnits}</td><td style="${td}">${ot.rate.toLocaleString()}</td>
-          <td style="${td};text-align:right;font-weight:700;color:${ot.amount>0?'#b91c1c':'#94a3b8'}">${ot.amount.toLocaleString()}</td>
+          <td style="${td};color:#b91c1c">${ot.otUnits}</td><td style="${td}">${ot.rate.toLocaleString()}</td>
+          <td style="${td};text-align:right;color:${ot.amount>0?'#b91c1c':'#94a3b8'}">${ot.amount.toLocaleString()}</td>
           <td style="${td}">${sp.bdShifts}</td><td style="${td};text-align:right">${sp.bdPay.toLocaleString()}</td>
-          <td style="${td};text-align:right;font-weight:700">${(ot.amount + sp.bdPay).toLocaleString()}</td></tr>`;
+          <td style="${td};text-align:right">${(ot.amount + sp.bdPay).toLocaleString()}</td></tr>`;
       });
       rowsHtml += `<tr style="background:#f8fafc;font-weight:700"><td colspan="6" style="${td};text-align:right">รวม${label}</td><td style="${td};color:#b91c1c">${go}</td><td style="${td}"></td><td style="${td};text-align:right;color:#b91c1c">${ga.toLocaleString()}</td><td style="${td}"></td><td style="${td};text-align:right">${gb.toLocaleString()}</td><td style="${td};text-align:right">${(ga+gb).toLocaleString()}</td></tr>`;
       to += go; ta += ga; tb += gb;
@@ -22958,16 +23023,17 @@ async function otReportCanvas(fk) {
         </div>
       </div>
     `;
-    if (fk && fk !== 1) { container.style.fontSize = (16 * fk) + 'px'; container.style.width = Math.round(1000) + 'px';
-      container.innerHTML = container.innerHTML.replace(/font-size:\s*([\d.]+)px/g, (m, v) => `font-size:${(+v * fk).toFixed(2)}px`); }
+    { const Hh = container.innerHTML, i1 = Hh.indexOf('<table'), i2 = Hh.indexOf('</table>') + 8, sc = (t, k) => k && k !== 1 ? t.replace(/font-size:\s*([\d.]+)px/g, (m, v) => `font-size:${(+v * k).toFixed(2)}px`) : t;   /* .690: ปรับ 3 ส่วนแยกกัน */
+      container.style.width = '1000px'; if (fk && fk !== 1) container.style.fontSize = (16 * fk) + 'px';
+      container.innerHTML = sc(Hh.slice(0, i1), fh || fk) + sc(Hh.slice(i1, i2), fk) + sc(Hh.slice(i2), ff || fk); }
     document.body.appendChild(container);
     const dk = document.documentElement.classList.contains('dk'); if (dk) document.documentElement.classList.remove('dk');   // build 10.6.5: เอกสารพื้นขาวเสมอ (ไม่ใช้ธีมมืด)
     try { return await html2canvas(container, { scale: 2, backgroundColor: '#fff' }); } finally { document.body.removeChild(container); if (dk) document.documentElement.classList.add('dk'); }
 }
 async function exportOTReportPDF(mode) {
   if (typeof html2canvas === 'undefined') return showError('สร้าง PDF ไม่ได้', 'ไลบรารีแปลงหน้าเป็นภาพยังโหลดไม่เสร็จ — ลองใหม่อีกครั้ง');
-  return pdsDialog({ title: '📄 รายงาน OT · PDF', key: 'otreport', def: { fs: 14, scale: 100, size: 'A4', orient: 'portrait', mt: 8, mb: 8, ml: 8, mr: 8, fit: 'width' },
-    build: async c => [await otReportCanvas(c.fs / 14)], name: () => `OT_${THAI_MONTHS[state.month-1]}_${state.year}.pdf` });
+  return pdsDialog({ title: '📄 รายงาน OT · PDF', key: 'otreport690', def: { fs: 12, fh: 14, ff: 12, scale: 100, size: 'A4', orient: 'portrait', mt: 5, mb: 5, ml: 5, mr: 5, mN: [8, 8, 8, 8], fit: 'width' },   /* .690 */
+    build: async c => [await otReportCanvas(c.fs / 14, c.fh / 14, c.ff / 14)], name: () => `OT_${THAI_MONTHS[state.month-1]}_${state.year}.pdf` });
 }
 
 // ════════════════════ หมวด 08 · ⚡ จัดเวรอัตโนมัติ ════════════════════
@@ -25232,11 +25298,10 @@ function bahtText(num) {   /* .660: จำนวนเงินเป็นต�
   return (b ? rd(b) + 'บาท' : '') + (st ? rd(st) + 'สตางค์' : 'ถ้วน');
 }
 async function drawScheduleFormCanvas(opts = {}) {
-  const payDoc = !!opts.pay, otDoc = !!opts.ot || payDoc;   /* .661: payDoc = ตาราง OT + ท้ายตาราง รวมวัน · จำนวนเงิน · วัน เดือน ปี · ลายมือชื่อผู้รับเงิน */
+  const bdDoc = !!opts.bd, payDoc = !!opts.pay || bdDoc, otDoc = !!opts.ot || payDoc;   /* .691: bdDoc = คิดค่า บ+ด (แบบฟอร์มเดียวกับคิดค่าโอที) · .661: payDoc = ตาราง OT + ท้ายตาราง รวมวัน · จำนวนเงิน · วัน เดือน ปี · ลายมือชื่อผู้รับเงิน */
   await docFontReady();
   const TH = pdfThaiFont();
   const FONT = '"' + TH + '", Sarabun, "Noto Sans Thai", sans-serif';
-  const FS = TH ? 1.3 : 1;                                   // TH Sarabun ตัวเล็กกว่า Sarabun ที่ขนาดเดียวกัน
   try { await Promise.all(['400 20px Sarabun', '700 20px Sarabun'].map(f => document.fonts.load(f))); } catch (e) {}
   const f = await getHospFormText();
   const days = daysInMonth(state.year, state.month), monthName = THAI_MONTHS[state.month - 1], wd = hospFormWorkingDays(state.year, state.month);
@@ -25244,7 +25309,7 @@ async function drawScheduleFormCanvas(opts = {}) {
   const agency = f.agency || (state.orgInfo.hospital ? 'ส่วนราชการ ' + state.orgInfo.hospital : '');
   const notes = monthNoteLines(getSchedGroup() === 'nong' ? 'nong' : 'jad');   // build 10.1.1: หมายเหตุแยกพยาบาล/ผู้ช่วยฯ
   const signers = getDocSigners(f);
-  const people = state.nurses.filter(inRoster()).filter(extShown).filter(hasMonthDuty).filter(inSchedGroup).sort((a, b) => a.order - b.order);
+  const people = state.nurses.filter(inRoster()).filter(extShown).filter(n => hasMonthDuty(n) || (!otDoc && n.active !== false && !isExt(n))).filter(inSchedGroup).sort((a, b) => a.order - b.order);   // .693: ตารางเวร — บุคลากรในหอทุกคนมีชื่อ (แม้ยังไม่ได้ขอ Request Day / ยังไม่มีเวร)
   const rows = people.map(n => {
     const cells = [], cnt = { 'ช': 0, 'บ': 0, 'ด': 0 };
     for (let d = 1; d <= days; d++) {
@@ -25254,26 +25319,31 @@ async function drawScheduleFormCanvas(opts = {}) {
       if (isVA(reg)) cnt['ช']++;                              // VA นับเป็นเวร (ช่อง ช) — ไม่คิด OT
       cells.push({ reg, ot, rp, op, red });
     }
-    const oc = computeOTForNurse(n.id); return { n, cells, cnt, ot: oc.otUnits, amt: oc.amount || 0, rate: oc.rate || 0 };
+    const oc = computeOTForNurse(n.id), sp = oc.split || {};
+    return bdDoc ? { n, cells, cnt, ot: sp.bdShifts || 0, amt: sp.bdPay || 0, rate: sp.bdRate || 0 } : { n, cells, cnt, ot: oc.otUnits, amt: oc.amount || 0, rate: oc.rate || 0 };
   });
-  // ── ขนาด (px) บนผืนผ้าใบสัดส่วนพื้นที่พิมพ์ A4 แนวนอน 257 × 170 มม. ──
-  const W = 1600, PAGE_RATIO = (window.docPageRatio > 0.5 ? window.docPageRatio : 277 / 190), S = 2;   // build .358 · 10.1.7: สั่งพิมพ์ใช้สัดส่วนพื้นที่พิมพ์ที่ตั้งไว้   // build .358: สัดส่วนคอลัมน์ตามแบบฟอร์มกระดาษของหอ
-  // build 10.1.2: ตัวอักษร TH Sarabun 14 pt (ตาราง 277 มม. = 1600 px → 14 pt ≈ 28.5 px) · ช่องชื่อ/ตำแหน่งกว้างขึ้นให้ชื่อเต็มอ่านได้
-  const PT = px => px / FS, P14 = 26.5;   // build 10.1.3: เนื้อตาราง 13 pt (ชื่อ · ตำแหน่ง · ช บ ด · ตัวเลข) · หัวเรื่อง/หัวตาราง/ท้ายตาราง/ลงนาม = ขนาดเดิม V 10
-  const cw = payDoc ? [38, 42, 206, 168, 40] : [44, 46, 252, 214], stat = payDoc ? [40, 100, 92, 124] : [32, 32, 32, 36], statTot = stat.reduce((a, b) => a + b, 0), nRows = people.length + (payDoc ? 1 : 0);
-  const dayW = (W - cw.reduce((a, b) => a + b, 0) - statTot) / days;
-  const titleH = 100, H1 = 34, H2 = 24, NOTE_LH = 24, SIG_LH = 26;
+  const money = v => Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const sumA = rows.reduce((a, r) => a + (r.amt || 0), 0);
+  // ── .687: ขนาดตัวอักษร 3 ส่วน (pt จริงบนกระดาษเมื่อพอดีความกว้าง) — หัวเรื่อง · ตาราง · ท้ายเอกสาร ──
+  const W = 1600, PAGE_RATIO = (window.docPageRatio > 0.5 ? window.docPageRatio : 277 / 190), S = 2;
+  const FZ = window.docFsPt || {}, PTPX = (window.docPrintW > 40 ? W / window.docPrintW : W / 277) * 0.35278 * (TH ? 1 : 1 / 1.3);
+  const HP = (FZ.h || 12) * PTPX, FP = (FZ.f || 11) * PTPX, BP = (FZ.b || 14 * (window.docFontScale || 1)) * PTPX;
+  const TLH = HP * 1.36, titleY = HP * 0.75, titleH = Math.round(titleY + TLH * 2 + TLH * 0.9);
+  const H1 = Math.round(Math.max(34, BP * 1.3)), H2 = Math.round(Math.max(24, BP * 1.0));
+  const NOTE_LH = Math.round(FP * 1.25), SIG_LH = Math.round(FP * 1.36), bandTop = Math.round(FP * 1.6), payGap = Math.round(FP * 1.75);
+  const nRows = people.length + (payDoc ? 1 : 0);
   const sigLines = 1 + Math.max(signers.controller.lines.length, signers.certifier.lines.length);
   const sigLinesP = payDoc ? 1 + Math.max(signers.controller.lines.length, signers.certifier.lines.length, signers.approver.lines.length) : 0;
-  const bandH = payDoc ? NOTE_LH * 2 + 34 + SIG_LH * sigLinesP + 24 : Math.max(notes.length * NOTE_LH, SIG_LH * sigLines) + 30;
+  const bandH = bandTop + (payDoc ? NOTE_LH * 2 + payGap + SIG_LH * sigLinesP : Math.max(notes.length * NOTE_LH, SIG_LH * sigLines)) + 8;
   const pageH = Math.round(W / PAGE_RATIO);
-  const RH = Math.max(30, Math.min(64, Math.floor((pageH - titleH - H1 - H2 - bandH) / Math.max(1, nRows))));
+  const RH = Math.max(28, Math.min(64, Math.floor((pageH - titleH - H1 - H2 - bandH) / Math.max(1, nRows))));
   const tableH = H1 + H2 + RH * nRows;
   const H = Math.max(pageH, titleH + tableH + bandH + 10);
   const cv = document.createElement('canvas'); cv.width = W * S; cv.height = H * S;
   const g = cv.getContext('2d'); g.scale(S, S);
   g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.fillStyle = '#000'; g.strokeStyle = '#000'; g.textBaseline = 'alphabetic';
-  const font = (px, bold) => { g.font = `${bold ? 700 : 400} ${px * FS * (window.docFontScale || 1)}px ${FONT}`; };   // build 10.5.7: ขนาดตัวอักษรตามที่ตั้ง
+  const fontPx = (px, bold) => { g.font = `${bold ? 700 : 400} ${px}px ${FONT}`; };
+  const curPx = () => parseFloat((g.font.match(/([\d.]+)px/) || [0, 14])[1]);
   const text = (t, x, y, align) => {
     t = String(t); g.textAlign = 'left'; g.direction = 'ltr';
     const w = g.measureText(t).width, m = g.measureText('0กบ'), asc = m.actualBoundingBoxAscent, desc = m.actualBoundingBoxDescent;
@@ -25281,82 +25351,103 @@ async function drawScheduleFormCanvas(opts = {}) {
     const x0 = align === 'left' ? x : align === 'right' ? x - w : x - w / 2;
     const bw = window.docBW && g.fillStyle === '#ff0000'; if (bw) g.fillStyle = '#000';   /* .657: พิมพ์ขาวดำ = ตัวแดงเป็นตัวดำขีดเส้นใต้ */
     g.fillText(t, x0, y + off);
-    if (bw) { const fp = parseFloat((g.font.match(/([\d.]+)px/) || [0, 14])[1]), lw = Math.max(1, fp * 0.075); g.fillRect(x0, y + off + fp * 0.14, w, lw); g.fillStyle = '#ff0000'; }
+    if (g._fb) { const fp = curPx(); g.save(); g.lineWidth = Math.max(0.7, fp * 0.05); g.lineJoin = 'round'; g.strokeStyle = g.fillStyle; g.strokeText(t, x0, y + off); g.restore(); }   /* .687: ตัวแดงหนาชัด (เส้นขอบตัวอักษร — iPad บางเครื่องไม่ทำตัวหนาให้) */
+    if (bw) { const fp = curPx(), lw = Math.max(1, fp * 0.075); g.fillRect(x0, y + off + fp * 0.14, w, lw); g.fillStyle = '#ff0000'; }
   };
-  const fit = (t, px, bold, maxW) => { let s = px; font(s, bold); while (s > 7 && g.measureText(String(t)).width > maxW) { s -= 0.5; font(s, bold); } };
+  const fitPx = (t, px, bold, maxW) => { let s = px; fontPx(s, bold); while (s > 7 && g.measureText(String(t)).width > maxW) { s -= 0.5; fontPx(s, bold); } return s; };
   const box = (x, y, w, h, fill) => { if (fill) { g.fillStyle = fill; g.fillRect(x, y, w, h); g.fillStyle = '#000'; } g.lineWidth = 1; g.strokeRect(x, y, w, h); };
   const clip = (x, y, w, h, fn) => { g.save(); g.beginPath(); g.rect(x + 1, y + 1, w - 2, h - 2); g.clip(); fn(); g.restore(); };
   const RED = '#ff0000';   // build .240: แดงสดอ่านชัด (เดิม #c00000 ใกล้ดำ)
-  // ── หัวเรื่อง (แบบเติมคำ) ──
-  font(17, true);
-  text(payDoc ? 'หลักฐานการจ่ายเงินค่าตอบแทนการปฏิบัติงานนอกเวลาราชการ วันหยุดราชการ' : `${otDoc ? 'ตารางเวรโอที (OT) ประจำเดือน' : 'ตารางเวรประจำเดือน'} ........${monthName}........ (...${wd}... วันทำการ)`, W / 2, 16);
-  if (agency) { if (payDoc) font(17); text(agency, W / 2, 46); }
-  text(payDoc ? `หน่วยงาน .........${ward}............ประจำเดือน ....${monthName}.... ${state.year}` : `หน่วยงาน .....${ward}..... ประจำเดือน ...${monthName}.... ${state.year}...`, W / 2, agency ? 76 : 46);
-  // ── หัวตาราง ──
+  // ── .687: ตัวอักษรในตารางขนาดเดียวกันทั้งหมด — ความกว้างช่องปรับตามข้อความ · ถ้าช่องวันแคบเกิน ย่อทั้งตารางเท่ากัน ──
+  const colVals = k => rows.map((r, i) => [i + 1, r.n.staffCode || '', r.n.name, docPosOf(r.n) || '', r.rate || ''][k]);
+  const mw = (arr, px, bold) => { fontPx(px, bold); return arr.reduce((a, v) => Math.max(a, v === '' || v == null ? 0 : g.measureText(String(v)).width), 0); };
+  const sum = a => a.reduce((x, y) => x + y, 0);
+  const pairs = []; rows.forEach(r => r.cells.forEach(({ rp, op }) => { const lo = rp.concat(op).filter(p => p !== 'ช'); if (lo.length > 1 && !pairs.includes(lo.join(''))) pairs.push(lo.join('')); }));   // .688: ช่องที่มี 2 ตัวล่าง (เช่น ดบ) ต้องพอดีขนาดเต็ม
+  let BS = Math.min(BP, RH * 0.767), cw, stat, dayW;   // ช บ ด 2 บรรทัดต้องไม่ชนกัน
+  for (let k = 0; k < 120; k++) {
+    cw = [Math.max(42, mw(colVals(0), BS) + 12), Math.max(40, mw(colVals(1), BS) + 12), Math.max(140, mw(colVals(2), BS) + 14), Math.max(110, mw(colVals(3), BS) + 14)];
+    if (payDoc) cw.push(Math.max(36, mw(colVals(4), BS) + 12));
+    stat = payDoc ? [Math.max(36, mw(rows.map(r => r.ot || ''), BS) + 12), Math.max(84, mw(rows.map(r => r.amt ? money(r.amt) : ''), BS) + 16, mw([money(sumA)], BS, true) + 16), 92, 124]
+      : [0, 1, 2, 3].map(q => Math.max(30, mw(rows.map(r => [r.cnt['ช'], r.cnt['บ'], r.cnt['ด'], r.ot][q] || ''), BS) + 8));
+    dayW = (W - sum(cw) - sum(stat)) / days;
+    if (dayW >= mw(['ช', 'บ', 'ด', 'x', 'P', 'va'].concat(pairs), BS) + 5 || BS <= 9) break;
+    BS = Math.max(10, BS - 0.5);
+  }
+  const statTot = sum(stat);
+  // ── หัวเรื่อง (แบบเติมคำ) — ขนาด "หัวเรื่อง" ──
+  const tLine = (t, y, bold) => { fitPx(t, HP, bold, W - 20); text(t, W / 2, y); };
+  tLine(bdDoc ? 'หลักฐานการจ่ายเงินค่าตอบแทนการปฏิบัติงานเวรบ่าย - เวรดึก' : payDoc ? 'หลักฐานการจ่ายเงินค่าตอบแทนการปฏิบัติงานนอกเวลาราชการ วันหยุดราชการ' : `${otDoc ? 'ตารางเวรโอที (OT) ประจำเดือน' : 'ตารางเวรประจำเดือน'} ........${monthName}........ (...${wd}... วันทำการ)`, titleY, true);
+  if (agency) tLine(agency, titleY + TLH, !payDoc);
+  tLine(payDoc ? `หน่วยงาน .........${ward}............ประจำเดือน ....${monthName}.... ${state.year}` : `หน่วยงาน .....${ward}..... ประจำเดือน ...${monthName}.... ${state.year}...`, titleY + TLH * (agency ? 2 : 1), !payDoc);
+  // ── หัวตาราง — ย่อตามความกว้างช่อง ไม่ล้นบรรทัด ──
   const ty = titleH, xs = [0]; cw.forEach(w => xs.push(xs[xs.length - 1] + w));
   const X0 = xs[cw.length], dayX = d => X0 + (d - 1) * dayW, statX = i => X0 + days * dayW + stat.slice(0, i).reduce((a, b) => a + b, 0);
-  [['ลำดับ', 'ที่'], ['รหัส', 'จนท.'], ['ชื่อ - สกุล'], ['ตำแหน่ง']].concat(payDoc ? [['อัตรา']] : []).forEach((ls, i) => {
-    box(xs[i], ty, cw[i], H1 + H2);
-    if (ls.length === 2) { fit(ls[0], 15, false, cw[i] - 4); text(ls[0], xs[i] + cw[i] / 2, ty + (H1 + H2) / 2 - 10); fit(ls[1], 15, false, cw[i] - 4); text(ls[1], xs[i] + cw[i] / 2, ty + (H1 + H2) / 2 + 11); }
-    else { font(15); text(ls[0], xs[i] + cw[i] / 2, ty + (H1 + H2) / 2); }
-  });
-  box(X0, ty, days * dayW, H1); font(15); text('วันที่ปฏิบัติงานนอกเวลาราชการ', X0 + days * dayW / 2, ty + H1 / 2);
-  if (payDoc) [['รวม', 'วัน'], ['จำนวนเงิน'], ['วัน เดือน ปี'], ['ลายมือชื่อ', 'ผู้รับเงิน']].forEach((ls, i) => { box(statX(i), ty, stat[i], H1 + H2); font(15); if (ls.length === 2) { text(ls[0], statX(i) + stat[i] / 2, ty + (H1 + H2) / 2 - 11); text(ls[1], statX(i) + stat[i] / 2, ty + (H1 + H2) / 2 + 11); } else text(ls[0], statX(i) + stat[i] / 2, ty + (H1 + H2) / 2); });
-  else { box(statX(0), ty, statTot, H1); font(15); text('รวม', statX(0) + statTot / 2, ty + H1 / 2); }
-  for (let d = 1; d <= days; d++) { const rest = isRestDay(state.year, state.month, d); box(dayX(d), ty + H1, dayW, H2, rest ? '#7f7f7f' : null); fit(String(d), 14, false, dayW - 3); text(d, dayX(d) + dayW / 2, ty + H1 + H2 / 2); }
-  if (!payDoc) ['ช', 'บ', 'ด', 'OT'].forEach((t, i) => { box(statX(i), ty + H1, stat[i], H2); fit(t, 14, false, stat[i] - 3); text(t, statX(i) + stat[i] / 2, ty + H1 + H2 / 2); });
-  // ── แถวข้อมูล ──
-  const top = RH * 0.28, bot = RH * 0.74, CF = PT(Math.min(P14, RH * 0.46 / 0.6));   // build 10.2.1: ช บ ด = 13 pt เท่าชื่อ-สกุล (ย่อเฉพาะแถวเตี้ยมากจนตัวอักษร 2 บรรทัดชนกัน)   // ขนาดรหัสเวร 2 บรรทัด (สูงสุด 14 pt)
+  const HH = H1 + H2, h2 = Math.min(BS, (HH - 6) / 2.2), lg = Math.min(h2 * 1.08, (HH - 6) / 2);
+  const hdr = (ls, x, y, w, h) => { if (ls.length === 2) { const s2 = Math.min(fitPx(ls[0], h2, false, w - 6), fitPx(ls[1], h2, false, w - 6)); fontPx(s2); text(ls[0], x + w / 2, y + h / 2 - lg / 2 - 1); text(ls[1], x + w / 2, y + h / 2 + lg / 2 + 1); }
+    else { fitPx(ls[0], Math.min(BS, h * 0.72), false, w - 6); text(ls[0], x + w / 2, y + h / 2); } };
+  [['ลำดับ', 'ที่'], ['รหัส', 'จนท.'], ['ชื่อ - สกุล'], ['ตำแหน่ง']].concat(payDoc ? [['อัตรา']] : []).forEach((ls, i) => { box(xs[i], ty, cw[i], HH); hdr(ls, xs[i], ty, cw[i], HH); });
+  box(X0, ty, days * dayW, H1); hdr([bdDoc ? 'วันที่ปฏิบัติงาน' : 'วันที่ปฏิบัติงานนอกเวลาราชการ'], X0, ty, days * dayW, H1);
+  if (payDoc) [bdDoc ? ['รวม', 'เวร'] : ['รวม', 'วัน'], ['จำนวนเงิน'], ['วัน เดือน ปี'], ['ลายมือชื่อ', 'ผู้รับเงิน']].forEach((ls, i) => { box(statX(i), ty, stat[i], HH); hdr(ls, statX(i), ty, stat[i], HH); });
+  else { box(statX(0), ty, statTot, H1); hdr(['รวม'], statX(0), ty, statTot, H1); }
+  const dn = fitPx('30', Math.min(BS * 0.9, H2 * 0.8), false, dayW - 3);   // เลขวันขนาดเดียวกันทุกช่อง
+  for (let d = 1; d <= days; d++) { const rest = isRestDay(state.year, state.month, d); box(dayX(d), ty + H1, dayW, H2, rest ? '#7f7f7f' : null); fontPx(dn); text(d, dayX(d) + dayW / 2, ty + H1 + H2 / 2); }
+  if (!payDoc) ['ช', 'บ', 'ด', 'OT'].forEach((t, i) => { box(statX(i), ty + H1, stat[i], H2); hdr([t], statX(i), ty + H1, stat[i], H2); });
+  // ── แถวข้อมูล — ตัวอักษรขนาด BS เท่ากันทุกช่อง ──
+  const top = RH * 0.28, bot = RH * 0.74, CF = BS;
   rows.forEach((r, i) => {
-    const ry = ty + H1 + H2 + i * RH, n = r.n;
+    const ry = ty + H1 + H2 + i * RH, n = r.n; let bdLeft = r.ot || 0;
     [i + 1, n.staffCode || '', n.name, docPosOf(n) || ''].concat(payDoc ? [r.rate || ''] : []).forEach((t, c) => {
       box(xs[c], ry, cw[c], RH);
-      clip(xs[c], ry, cw[c], RH, () => { fit(t, PT(P14), false, cw[c] - 8); text(t, c === 2 || c === 3 ? xs[c] + 4 : xs[c] + cw[c] / 2, ry + RH / 2, c === 2 || c === 3 ? 'left' : 'center'); });
+      clip(xs[c], ry, cw[c], RH, () => { fontPx(BS); text(t, c === 2 || c === 3 ? xs[c] + 6 : xs[c] + cw[c] / 2, ry + RH / 2, c === 2 || c === 3 ? 'left' : 'center'); });
     });
     r.cells.forEach(({ reg, ot, rp, op, red }, k) => {
       const x = dayX(k + 1), cx = x + dayW / 2; box(x, ry, dayW, RH);
       clip(x, ry, dayW, RH, () => {
+        if (bdDoc) { const f2 = legacyOTRedFlags(r.n, op), sh = [];   /* .692: เฉพาะ บ/ด ตัวดำ (ไม่ใช่ OT) เรียงตามวัน จนครบจำนวนที่ได้ค่าบ่าย-ดึก */
+          rp.map(p => ({ p, ot: red.includes(p) })).concat(op.map((p, i) => ({ p, ot: f2[i] }))).forEach(q => { if (!q.ot && (q.p === 'บ' || q.p === 'ด') && bdLeft > 0) { sh.push(q.p); bdLeft--; } });
+          if (sh.length) { fontPx(CF); const t = sh.join(''); text(t, cx, ry + RH / 2); } return; }
         const fl = otDoc ? legacyOTRedFlags(r.n, op) : op.map(() => true);   // v.202: แดงเวรเดียวในวันควบ (ยกเว้นหัวหน้าหอ)
         const parts = rp.map(p => ({ p, ot: red.includes(p) })).concat(op.map((p, i) => ({ p, ot: fl[i] })));   // v.157: PDF โอที — ตัวแดงตามที่กำหนดในตารางโอที
         const morning = parts.find(q => q.p === 'ช'), low = parts.filter(q => q.p !== 'ช');
-        const put = (q, y) => { g.fillStyle = q.ot ? RED : '#000'; font(CF, q.ot); text(q.p, cx, y); g.fillStyle = '#000'; };   // ตัวแดง = หนา
-        if (isVA(reg)) { font(CF); text('va', cx, ry + top); }   // v.159: va อยู่ระดับเดียวกับ ช (บรรทัดบน) ทุกกรณี
-        else if (!parts.length && reg) { const regTxt = reg === 'ป' ? 'P' : reg === 'X' ? 'x' : reg; /* build .506: แสดง x (วันหยุด) เหมือนไฟล์ Excel */ fit(regTxt, CF, false, dayW - 4); if (reg === 'ป') font(CF, true); g.fillStyle = reg === 'ป' ? RED : '#000'; text(regTxt, cx, ry + RH / 2); g.fillStyle = '#000'; }
+        const put = (q, y, x2) => { g.fillStyle = q.ot ? RED : '#000'; fontPx(CF); text(q.p, x2 == null ? cx : x2, y); g.fillStyle = '#000'; };   // .688: ตัวบางทุกตัว ขนาดเท่ากัน (แดง = สีเท่านั้น)
+        if (isVA(reg)) { fontPx(CF); text('va', cx, ry + top); }   // v.159: va อยู่ระดับเดียวกับ ช (บรรทัดบน) ทุกกรณี
+        else if (!parts.length && reg) { const regTxt = reg === 'ป' ? 'P' : reg === 'X' ? 'x' : reg; /* build .506: แสดง x (วันหยุด) เหมือนไฟล์ Excel */
+          if (reg === 'ป') put({ p: 'P', ot: true }, ry + RH / 2); else { fontPx(CF); text(regTxt, cx, ry + RH / 2); } }
         if (morning) put(morning, ry + top);
         if (low.length === 1) put(low[0], ry + bot);
-        else if (low.length > 1) { low.forEach((q, j) => { font(CF * 0.8, q.ot); g.fillStyle = q.ot ? RED : '#000'; text(q.p, cx + (j - (low.length - 1) / 2) * 11, ry + bot); }); g.fillStyle = '#000'; }
+        else if (low.length > 1) { fontPx(CF); const ws = low.map(q => g.measureText(q.p).width), gap = CF * 0.08, tw = ws.reduce((a, b) => a + b, 0) + gap * (low.length - 1); let xx = cx - tw / 2; low.forEach((q, j) => { put(q, ry + bot, xx + ws[j] / 2); xx += ws[j] + gap; }); }
       });
     });
-    if (payDoc) { const money = v => Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      [r.ot || '', r.amt ? money(r.amt) : '', '', ''].forEach((v, k) => { box(statX(k), ry, stat[k], RH); if (v !== '') { fit(String(v), PT(P14), false, stat[k] - 10); text(v, k === 1 ? statX(k) + stat[k] - 6 : statX(k) + stat[k] / 2, ry + RH / 2, k === 1 ? 'right' : 'center'); } }); }
-    else [r.cnt['ช'], r.cnt['บ'], r.cnt['ด'], r.ot].forEach((v, k) => { box(statX(k), ry, stat[k], RH); if (v) { fit(String(v), PT(P14), false, stat[k] - 3); text(v, statX(k) + stat[k] / 2, ry + RH / 2); } });
+    if (payDoc) [r.ot || '', r.amt ? money(r.amt) : '', '', ''].forEach((v, k) => { box(statX(k), ry, stat[k], RH); if (v !== '') { fontPx(BS); text(v, k === 1 ? statX(k) + stat[k] - 8 : statX(k) + stat[k] / 2, ry + RH / 2, k === 1 ? 'right' : 'center'); } });
+    else [r.cnt['ช'], r.cnt['บ'], r.cnt['ด'], r.ot].forEach((v, k) => { box(statX(k), ry, stat[k], RH); if (v) { fontPx(BS); text(v, statX(k) + stat[k] / 2, ry + RH / 2); } });
   });
   if (payDoc) {   /* .661: แถวรวมท้ายตาราง */
-    const ry = ty + H1 + H2 + people.length * RH, sumA = rows.reduce((a, r) => a + (r.amt || 0), 0), lw = statX(1);
-    box(0, ry, lw, RH); font(PT(P14), true); text('รวม', lw / 2, ry + RH / 2);
+    const ry = ty + H1 + H2 + people.length * RH, lw = statX(1);
+    box(0, ry, lw, RH); fontPx(BS, true); text('รวม', lw / 2, ry + RH / 2);
     [1, 2, 3].forEach(k => { box(statX(k), ry, stat[k], RH); });
-    if (sumA) { const v = Number(sumA).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); fit(v, PT(P14), true, stat[1] - 10); text(v, statX(1) + stat[1] - 6, ry + RH / 2, 'right'); }
-    opts._sumA = sumA;
+    if (sumA) { fontPx(BS, true); text(money(sumA), statX(1) + stat[1] - 8, ry + RH / 2, 'right'); }
   }
   g.lineWidth = 1.4; g.strokeRect(0.7, ty, W - 1.4, tableH);
-  // ── ท้ายตาราง: หมายเหตุ (ซ้าย) · ผู้ควบคุม (กลาง) · ผู้รับรอง (ขวา) ──
-  let bandY = ty + tableH + 30;
+  // ── ท้ายตาราง — ขนาด "ท้ายเอกสาร": หมายเหตุ (ซ้าย) · ผู้ควบคุม (กลาง) · ผู้รับรอง (ขวา) ──
+  let bandY = ty + tableH + bandTop;
   if (payDoc) {   /* .660: ตามแบบ Excel หลักฐานการจ่ายเงิน — จำนวนเงินตัวอักษร · คำรับรอง · ผู้ลงนาม 3 คน */
-    const sumA = opts._sumA || 0, lx = X0 + 4; font(15);
-    text('รวมจ่ายเงินทั้งหมด (ตัวอักษร)', lx, bandY, 'left'); text(`( - ${sumA ? bahtText(sumA) : '.........................................'} - )`, X0 + days * dayW * 0.52, bandY);
-    text('ขอรับรองว่าผู้รับเงินค่าตอบแทนได้ปฏิบัติงานนอกเวลาราชการและวันหยุดราชการจริง', lx, bandY + NOTE_LH + 4, 'left');
-    bandY += NOTE_LH * 2 + 34;
+    const lx = Math.max(X0, W * 0.2) + 4; fontPx(FP);
+    text('รวมจ่ายเงินทั้งหมด (ตัวอักษร)', lx, bandY, 'left');
+    const amtT = `( - ${sumA ? bahtText(sumA) : '.........................................'} - )`, amtX = Math.max(lx + g.measureText('รวมจ่ายเงินทั้งหมด (ตัวอักษร)').width + 30 + g.measureText(amtT).width / 2, X0 + days * dayW * 0.52);
+    text(amtT, amtX, bandY);
+    text(bdDoc ? 'ขอรับรองว่าผู้รับเงินค่าตอบแทนได้ปฏิบัติงานเวรบ่าย - เวรดึกจริง' : 'ขอรับรองว่าผู้รับเงินค่าตอบแทนได้ปฏิบัติงานนอกเวลาราชการและวันหยุดราชการจริง', lx, bandY + NOTE_LH + 4, 'left');
+    bandY += NOTE_LH * 2 + payGap;
   }
-  font(14); if (!payDoc) notes.forEach((t, k) => clip(0, bandY - NOTE_LH / 2 + k * NOTE_LH - 1, W * 0.34, NOTE_LH + 2, () => text(t, 2, bandY + k * NOTE_LH, 'left')));
-  const drawSig = (s, cx) => {
-    font(14.5); const a = '(ลงชื่อ)', dotsW = 230, b = s.role, wa = g.measureText(a).width, wb = g.measureText(b).width, x0 = cx - (wa + dotsW + wb) / 2;
+  fontPx(FP * 0.97); if (!payDoc) notes.forEach((t, k) => clip(0, bandY - NOTE_LH / 2 + k * NOTE_LH - 1, W * 0.34, NOTE_LH + 2, () => text(t, 2, bandY + k * NOTE_LH, 'left')));
+  const drawSig = (s, cx, room) => {
+    fontPx(FP); const a = '(ลงชื่อ)', b = s.role, wa = g.measureText(a).width, wb = g.measureText(b).width, dotsW = Math.max(80, Math.min(FP * 12, room - wa - wb - 10)), x0 = cx - (wa + dotsW + wb) / 2;
     text(a, x0, bandY, 'left');
-    g.save(); g.setLineDash([1.5, 3.5]); g.lineWidth = 1; g.beginPath(); g.moveTo(x0 + wa + 4, bandY + 6); g.lineTo(x0 + wa + dotsW - 4, bandY + 6); g.stroke(); g.restore();
+    g.save(); g.setLineDash([1.5, 3.5]); g.lineWidth = 1; g.beginPath(); g.moveTo(x0 + wa + 4, bandY + FP * 0.3); g.lineTo(x0 + wa + dotsW - 4, bandY + FP * 0.3); g.stroke(); g.restore();
     text(b, x0 + wa + dotsW, bandY, 'left');
     s.lines.forEach((t, k) => text(t, x0 + wa + dotsW / 2, bandY + SIG_LH * (k + 1)));
   };
-  if (payDoc) { drawSig(signers.controller, W * 0.19); drawSig(signers.certifier, W * 0.51); drawSig(signers.approver, W * 0.83); }
-  else { drawSig(signers.controller, W * 0.45); drawSig(signers.certifier, W * 0.79); }
+  if (payDoc) { drawSig(signers.controller, W * 0.19, W * 0.32); drawSig(signers.certifier, W * 0.51, W * 0.32); drawSig(signers.approver, W * 0.83, W * 0.32); }
+  else { drawSig(signers.controller, W * 0.47, W * 0.3); drawSig(signers.certifier, W * 0.8, W * 0.3); }
   return cv;
 }
 async function drawScheduleDocCanvas(opts = {}) {
@@ -25542,20 +25633,20 @@ async function exportSchedulePDF(mode, opts = {}) {
   // build 10.5.7: หน้าต่างตั้งค่า PDF กลาง — ตารางเวร/OT วาดใหม่ตามสัดส่วนพื้นที่พิมพ์ · ขนาดตัวอักษรตามที่ตั้ง
   const myN = (() => { try { return isRestrictedUser() ? state.nurses.find(n => n.id === drMyNid()) : null; } catch (e) { return null; } })();
   const grp = opts.group === 'nong' || opts.group === 'jad' ? opts.group : myN ? (hospFormGroupOf(myN) === 'nong' ? 'nong' : 'jad') : (getSchedGroup() === 'nong' ? 'nong' : 'jad');
-  const canOT = !(typeof isRestrictedUser === 'function' && isRestrictedUser()), kindOf = c => canOT && (c.sw.kind === 'ot' || c.sw.kind === 'pay') ? c.sw.kind : 'reg', grpOf = c => c.sw.grp === 'nong' ? 'nong' : 'jad';
-  const label = c => `${kindOf(c) === 'pay' ? 'หลักฐานจ่ายเงิน OT' : kindOf(c) === 'ot' ? 'ตาราง OT' : 'ตารางเวร+OT'} (${grpOf(c) === 'nong' ? 'ผู้ช่วยพยาบาล' : 'พยาบาล'})`;
+  const canOT = !(typeof isRestrictedUser === 'function' && isRestrictedUser()), kindOf = c => canOT && ['ot', 'pay', 'bd'].includes(c.sw.kind) ? c.sw.kind : 'reg', grpOf = c => c.sw.grp === 'nong' ? 'nong' : 'jad';
+  const label = c => `${kindOf(c) === 'bd' ? 'คิดค่า บ+ด' : kindOf(c) === 'pay' ? 'คิดค่าโอที' : kindOf(c) === 'ot' ? 'ตาราง OT' : 'ตารางเวร+OT'} (${grpOf(c) === 'nong' ? 'ผู้ช่วยพยาบาล' : 'พยาบาล'})`;
   const draft = !((state.schedV1 || {})[state.year + '-' + state.month]);   // build 10.6.4: ยังไม่ออกตาราง → ลายน้ำ "ร่าง"
-  return pdsDialog({ draft, title: '📄 ' + label({ sw: { kind: opts.pay ? 'pay' : opts.ot ? 'ot' : 'reg', grp } }) + ' · PDF', titleOf: c => '📄 ' + label(c) + ' · PDF', key: 'sched', def: { fs: 14, scale: 100, size: 'A4', orient: 'landscape', mt: 10, mb: 10, ml: 10, mr: 10 },
-    switches: [{ id: 'grp', value: grp, opts: [['jad', '👩‍⚕️ พยาบาล'], ['nong', '🤝 ผู้ช่วยพยาบาล']] }].concat(canOT ? [{ id: 'kind', value: opts.pay ? 'pay' : opts.ot ? 'ot' : 'reg', opts: [['reg', '📅 ตารางเวร'], ['ot', '💰 ตาราง OT'], ['pay', '🪙 จ่ายเงิน OT']] }]   /* .661: เอกสารเบิกจ่ายเงิน OT */ : []),
+  return pdsDialog({ draft, title: '📄 ' + label({ sw: { kind: opts.bd ? 'bd' : opts.pay ? 'pay' : opts.ot ? 'ot' : 'reg', grp } }) + ' · PDF', titleOf: c => '📄 ' + label(c) + ' · PDF', key: 'sched687', def: { fs: 12, fh: 12, ff: 11, scale: 100, size: 'A4', orient: 'landscape', mt: 5, mb: 5, ml: 5, mr: 5, mN: [10, 10, 10, 10] },   /* .687: ค่าเริ่มต้น ตัวอักษร 12 pt · ขอบแคบ · หัวเรื่อง/ท้ายเอกสารตั้งแยก */
+    switches: [{ id: 'grp', value: grp, opts: [['jad', '👩‍⚕️ พยาบาล'], ['nong', '🤝 ผู้ช่วยพยาบาล']] }].concat(canOT ? [{ id: 'kind', value: opts.bd ? 'bd' : opts.pay ? 'pay' : opts.ot ? 'ot' : 'reg', opts: [['reg', '📅 ตารางเวร'], ['ot', '💰 ตาราง OT'], ['pay', '🪙 คิดค่าโอที'], ['bd', '🌙 คิดค่า บ+ด']] }]   /* .661: เอกสารเบิกจ่ายเงิน OT */ : []),
     build: async c => { const [pw, ph] = pdsPage(c), aw = (pw - c.ml - c.mr) * c.scale / 100, ah = ph - c.mt - c.mb, g = grpOf(c);
-      window.docPageRatio = aw / ah; window.docFontScale = c.fs / 14; schedGroupOverride = g;
-      try { return [await drawScheduleDocCanvas(Object.assign({}, opts, { ot: kindOf(c) !== 'reg', pay: kindOf(c) === 'pay' }))]; } finally { window.docPageRatio = 0; window.docFontScale = 0; schedGroupOverride = null; } },
-    name: c => `${kindOf(c) === 'pay' ? 'หลักฐานจ่ายเงินOT' : kindOf(c) === 'ot' ? 'ตารางOT' : 'ตารางเวร+OT'}${grpOf(c) === 'nong' ? '_Nurse Aide' : '_Nurse'}_${THAI_MONTHS[state.month-1]}_${state.year}.pdf` });
+      window.docPageRatio = aw / ah; window.docFontScale = c.fs / 14; window.docFsPt = { b: c.fs, h: c.fh, f: c.ff }; window.docPrintW = aw; schedGroupOverride = g;
+      try { return [await drawScheduleDocCanvas(Object.assign({}, opts, { ot: kindOf(c) !== 'reg', pay: kindOf(c) === 'pay', bd: kindOf(c) === 'bd' }))]; } finally { window.docPageRatio = 0; window.docFontScale = 0; window.docFsPt = null; window.docPrintW = 0; schedGroupOverride = null; } },
+    name: c => `${kindOf(c) === 'bd' ? 'คิดค่าบ+ด' : kindOf(c) === 'pay' ? 'คิดค่าโอที' : kindOf(c) === 'ot' ? 'ตารางOT' : 'ตารางเวร+OT'}${grpOf(c) === 'nong' ? '_Nurse Aide' : '_Nurse'}_${THAI_MONTHS[state.month-1]}_${state.year}.pdf` });
 }
 function pdsPage(c) { const [a, b] = PDS_SZ[c.size] || PDS_SZ.A4; return c.orient === 'portrait' ? [a, b] : [b, a]; }
 function pdsCfg(key, def) { try { return Object.assign({}, def, JSON.parse(localStorage.getItem('smnc_pdfcfg_' + key) || '{}')); } catch (e) { return Object.assign({}, def); } }
 // build 10.6.4: ขอบสำเร็จรูป (ปกติ · แคบ · กว้าง · ไม่มีขอบ)
-function pdsMarginPresets(def) { return [['n', 'ปกติ', [def.mt, def.mb, def.ml, def.mr]], ['s', 'แคบ', [5, 5, 5, 5]], ['w', 'กว้าง', [20, 20, 20, 20]], ['z', 'ไม่มีขอบ', [0, 0, 0, 0]]]; }
+function pdsMarginPresets(def) { return [['n', 'ปกติ', def.mN || [def.mt, def.mb, def.ml, def.mr]], ['s', 'แคบ', [5, 5, 5, 5]], ['w', 'กว้าง', [20, 20, 20, 20]], ['z', 'ไม่มีขอบ', [0, 0, 0, 0]]]; }
 // วางภาพลงหน้ากระดาษ: กว้าง = พื้นที่พิมพ์ × ขนาดตาราง % · จัดกลางแนวนอน · ชิดขอบบน
 // fit 'page' = ย่อให้พอดี 1 หน้า · 'width' = เต็มความกว้าง สูงเกิน → ต่อหน้าถัดไป
 function pdsLayout(c, canvases) {
@@ -25619,8 +25710,8 @@ async function pdsDialog(o) {
   const $ = id => document.getElementById(id);
   const read = () => { const n = (id, d, mn, mx) => { const x = parseFloat($(id).value); return isFinite(x) ? Math.min(mx, Math.max(mn, x)) : d; };
     return { sw: Object.assign({}, swv), fs: n('pdsFs', def.fs, 8, 24), scale: n('pdsSc', 100, 40, 100), size: $('pdsSz').value, orient: $('pdsOr').value, fit: $('pdsFit').value === 'width' ? 'width' : 'page',
-      mt: n('pdsMt', 10, 0, 40), mb: n('pdsMb', 10, 0, 40), ml: n('pdsMl', 10, 0, 40), mr: n('pdsMr', 10, 0, 40), wm: !!($('pdsWm') && $('pdsWm').checked), clr: ($('pdsClr') && $('pdsClr').value === 'bw') ? 'bw' : 'color' }; };
-  const layKey = c => JSON.stringify([c.sw, c.fs, c.scale, c.size, c.orient, c.fit, c.mt, c.mb, c.ml, c.mr, c.clr]);
+      mt: n('pdsMt', 10, 0, 40), mb: n('pdsMb', 10, 0, 40), ml: n('pdsMl', 10, 0, 40), mr: n('pdsMr', 10, 0, 40), fh: $('pdsFh') ? n('pdsFh', def.fh, 8, 28) : undefined, ff: $('pdsFf') ? n('pdsFf', def.ff, 8, 28) : undefined, wm: !!($('pdsWm') && $('pdsWm').checked), clr: ($('pdsClr') && $('pdsClr').value === 'bw') ? 'bw' : 'color' }; };
+  const layKey = c => JSON.stringify([c.sw, c.fs, c.fh, c.ff, c.scale, c.size, c.orient, c.fit, c.mt, c.mb, c.ml, c.mr, c.clr]);
   const render = async c => { const k = layKey(c); if (last && k === lastKey) return last; let cvs; window.docBW = c.clr === 'bw'; try { cvs = await o.build(c); } finally { window.docBW = false; } if (c.clr === 'bw') cvs = cvs.map(pdsGray); last = pdsLayout(c, cvs); lastKey = k; return last; };   /* .657: สี / ขาวดำ */
   const mpMark = () => { const c = read(), v = [c.mt, c.mb, c.ml, c.mr].join(); document.querySelectorAll('#pdsMp button').forEach(b => { const p = MP.find(x => x[0] === b.dataset.p); b.classList.toggle('on', !!p && p[2].join() === v); }); };
   const paint = () => { const box = $('pdsPrev'); if (!box || !box._pages) return; const c = Object.assign({}, box._cfg, { wm: read().wm }), [pw, ph] = pdsPage(c), base = MOB ? (box.clientWidth - 18) / pw : Math.min((box.clientWidth - 24) / pw, (box.clientHeight - 24) / ph), k = base * zoom, wm = c.wm ? pdsWatermark(c) : '';
@@ -25632,10 +25723,10 @@ async function pdsDialog(o) {
   const MOB = !!(window.matchMedia && matchMedia('(max-width:900px)').matches);   // build 11.0.2: มือถือ = ดูตาราง + ดาวน์โหลดเท่านั้น (ไม่มีตั้งค่า/พิมพ์)
   const r = await Swal.fire({ title: o.title, width: MOB ? '96vw' : 'min(1400px, 97vw)', showConfirmButton: !MOB, showCancelButton: true, showDenyButton: true, confirmButtonText: '🖨 พิมพ์', denyButtonText: '⬇️ ดาวน์โหลด PDF', denyButtonColor: '#16a34a', cancelButtonText: MOB ? 'ปิด' : 'ยกเลิก', confirmButtonColor: '#0891b2', customClass: { container: 'prn-top', popup: MOB ? 'pds-mob pds-top' : 'pds-top' },
     html: `<div class="swp"><div class="swp-l">
-      ${num('pdsFs', c0.fs, 'ขนาดตัวอักษร (pt)', 8, 24)}${num('pdsSc', c0.scale, 'ขนาดตาราง (%)', 40, 100)}
+      ${def.fh != null ? `<div class="swp-f pds-full pds-fz">ขนาดตัวอักษร (pt)<span class="pds-fz3">${num('pdsFs', c0.fs, 'ตาราง', 8, 24)}${num('pdsFh', c0.fh != null ? c0.fh : def.fh, 'หัวเรื่อง', 8, 28)}${num('pdsFf', c0.ff != null ? c0.ff : def.ff, 'ท้ายเอกสาร', 8, 28)}</span></div>${num('pdsSc', c0.scale, 'ขนาดตาราง (%)', 40, 100)}` : num('pdsFs', c0.fs, 'ขนาดตัวอักษร (pt)', 8, 24) + num('pdsSc', c0.scale, 'ขนาดตาราง (%)', 40, 100)}   <!-- .688: กลุ่มขนาดตัวอักษร 3 ช่อง -->
       <label class="swp-f">ขนาดกระดาษ<select id="pdsSz">${Object.keys(PDS_SZ).map(k => op(k, c0.size, k)).join('')}</select></label>
-      <label class="swp-f">การวางกระดาษ<select id="pdsOr">${op('landscape', c0.orient, 'แนวนอน')}${op('portrait', c0.orient, 'แนวตั้ง')}</select></label>
-      <label class="swp-f pds-full">สี<select id="pdsClr" title="ขาวดำ: ตัวแดงพิมพ์เป็นตัวดำขีดเส้นใต้">${op('color', c0.clr === 'bw' ? 'bw' : 'color', 'สี')}${op('bw', c0.clr === 'bw' ? 'bw' : 'color', 'ขาวดำ')}</select></label>
+      <label class="swp-f${def.fh != null ? ' pds-full' : ''}">การวางกระดาษ<select id="pdsOr">${op('landscape', c0.orient, 'แนวนอน')}${op('portrait', c0.orient, 'แนวตั้ง')}</select></label>
+      <div class="swp-f pds-full">สี<span class="swo2-seg pds-mp" id="pdsClrSeg" title="ขาว-ดำ: ตัวแดงพิมพ์เป็นตัวดำหนาขีดเส้นใต้"><button type="button" data-c="color" class="${c0.clr === 'bw' ? '' : 'on'}">🎨 สี</button><button type="button" data-c="bw" class="${c0.clr === 'bw' ? 'on' : ''}">⚫ ขาว-ดำ</button></span><input type="hidden" id="pdsClr" value="${c0.clr === 'bw' ? 'bw' : 'color'}"></div>
       <label class="swp-f pds-full">การย่อ / ขยาย<select id="pdsFit">${op('page', c0.fit, 'พอดีหน้า (ย่อให้อยู่ใน 1 หน้า)')}${op('width', c0.fit, 'พอดีความกว้าง (ยาวเกิน → ต่อหน้าถัดไป)')}</select></label>
       <div class="swp-f pds-full">ขอบกระดาษ<span class="swo2-seg pds-mp" id="pdsMp">${MP.map(([k, t]) => `<button type="button" data-p="${k}">${t}</button>`).join('')}</span></div>
       ${num('pdsMt', c0.mt, 'ขอบบน (มม.)', 0, 40, 0.5)}${num('pdsMb', c0.mb, 'ขอบล่าง (มม.)', 0, 40, 0.5)}${num('pdsMl', c0.ml, 'ขอบซ้าย (มม.)', 0, 40, 0.5)}${num('pdsMr', c0.mr, 'ขอบขวา (มม.)', 0, 40, 0.5)}
@@ -25645,7 +25736,9 @@ async function pdsDialog(o) {
     </div><div class="pds-r"><div class="pds-zb">${SW.length ? `<span class="pds-sws" id="pdsSws">${swHTML()}</span>` : ''}<button type="button" id="pdsZo" title="ซูมออก">−</button><b id="pdsZl">100%</b><button type="button" id="pdsZi" title="ซูมเข้า">+</button><button type="button" id="pdsZf" title="พอดีกรอบ">พอดี</button></div>
       <div class="pds-box" id="pdsPrev"></div></div></div>`,
     didOpen: () => { if (!MOB) { const zb = document.querySelector('.pds-top .pds-zb'), ac = document.querySelector('.pds-top > .swal2-actions'); if (zb && ac) zb.appendChild(ac); }   // build .622: ปุ่มพิมพ์/ดาวน์โหลด/ยกเลิก อยู่แถวเดียวกับแถบเลือก + ซูม
-      ['pdsFs', 'pdsSc', 'pdsSz', 'pdsOr', 'pdsFit', 'pdsClr', 'pdsMt', 'pdsMb', 'pdsMl', 'pdsMr'].forEach(id => { $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
+      ['pdsFs', 'pdsFh', 'pdsFf', 'pdsSc', 'pdsSz', 'pdsOr', 'pdsFit', 'pdsMt', 'pdsMb', 'pdsMl', 'pdsMr'].forEach(id => { if (!$(id)) return; $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
+      const clrSet = v => { $('pdsClr').value = v; document.querySelectorAll('#pdsClrSeg button').forEach(b => b.classList.toggle('on', b.dataset.c === v)); };   /* .687: สี / ขาว-ดำ เป็นปุ่มเลือก */
+      $('pdsClrSeg').addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (!b || $('pdsClr').value === b.dataset.c) return; clrSet(b.dataset.c); draw(); });
       const z = v => { zoom = Math.min(4, Math.max(0.5, Math.round(v * 100) / 100)); paint(); };
       $('pdsZo').onclick = () => z(zoom - 0.25); $('pdsZi').onclick = () => z(zoom + 0.25); $('pdsZf').onclick = () => z(1);
       $('pdsPrev').addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); z(zoom + (e.deltaY < 0 ? 0.1 : -0.1)); }, { passive: false });
@@ -25655,7 +25748,7 @@ async function pdsDialog(o) {
       const sws = $('pdsSws'); if (sws) sws.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; const id = b.parentNode.dataset.sw; if (swv[id] === b.dataset.v) return;
         swv[id] = b.dataset.v; sws.innerHTML = swHTML(); if (o.titleOf) { const t = Swal.getTitle(); if (t) t.textContent = o.titleOf({ sw: swv }); } draw(); });
       if (o.titleOf) { const t = Swal.getTitle(); if (t) t.textContent = o.titleOf({ sw: swv }); }
-      $('pdsReset').onclick = () => { [['pdsFs', def.fs], ['pdsSc', def.scale], ['pdsSz', def.size], ['pdsOr', def.orient], ['pdsFit', def.fit], ['pdsMt', def.mt], ['pdsMb', def.mb], ['pdsMl', def.ml], ['pdsMr', def.mr]].forEach(([id, v]) => { $(id).value = v; }); if ($('pdsWm')) $('pdsWm').checked = !!o.draft; draw(); };
+      $('pdsReset').onclick = () => { clrSet('color'); [['pdsFh', def.fh], ['pdsFf', def.ff]].forEach(([id, v]) => { if ($(id)) $(id).value = v; }); [['pdsFs', def.fs], ['pdsSc', def.scale], ['pdsSz', def.size], ['pdsOr', def.orient], ['pdsFit', def.fit], ['pdsMt', def.mt], ['pdsMb', def.mb], ['pdsMl', def.ml], ['pdsMr', def.mr]].forEach(([id, v]) => { $(id).value = v; }); if ($('pdsWm')) $('pdsWm').checked = !!o.draft; draw(); };
       draw(); },
     preConfirm: () => read(), preDeny: () => read() });
   if (!r.isConfirmed && !r.isDenied) return;
