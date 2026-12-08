@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-mifqXEm1WxkN1DyJb8lsdvubR9TFOQNiy9lzxmh7Mng=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-CRMFFDkmoJZ2Ny/c2yU/clDaTeDl8JOe4vqMpdCZuHQ=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-mifqXEm1WxkN1DyJb8lsdvubR9TFOQNiy9lzxmh7Mng=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-UjdCYXxEzdpCgztYKYpna5udQa48xr0dsPRhCIEiPPM=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -2970,16 +2970,27 @@ tr.drg-nong td.sticky-col{background:#fdf2f8}
 .dr-exp-b{border:1px solid #a5f3fc;background:#fff;color:#0e7490;border-radius:10px;padding:6px 12px;font-family:inherit;font-weight:800;font-size:.8rem;cursor:pointer}
 .dr-exp-b.xl{background:#0e7490;border-color:#0e7490;color:#fff}.dr-exp-b.pdf{background:#dc2626;border-color:#dc2626;color:#fff}
 .drc2{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:14px;align-items:start}
-/* .689: ประวัติกิจกรรม Request Day — ตารางแบบบันทึกการแลกเวร */
+/* .694: ประวัติกิจกรรม Request Day — ตารางพอดีจอ · 5 รายการ เลื่อนขึ้นลง */
 .drl-card{margin-top:14px}
-.drl-t td{white-space:nowrap;vertical-align:middle}.drl-t td.drl-nm{text-align:left}
-.drl-c{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:26px;padding:0 6px;border-radius:7px;font-weight:700;font-size:.8rem;border:1px solid rgba(0,0,0,.08)}
+.drl-sc{max-height:calc(var(--drl-rh,44px) * 5 + 40px);overflow-y:auto;overflow-x:hidden;border-radius:12px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.drl-card.all .drl-sc{max-height:none}
+.drl-t{width:100%!important;min-width:0!important;table-layout:fixed;font-size:.8rem}
+.drl-t col.c-no{width:5%}.drl-t col.c-tm{width:14%}.drl-t col.c-nm{width:24%}.drl-t col.c-ac{width:13%}.drl-t col.c-dt{width:11%}.drl-t col.c-ft{width:17%}.drl-t col.c-st{width:16%}
+.drl-t thead th{position:sticky;top:0;z-index:1;padding:7px 4px;font-size:.78rem}
+.drl-t td{padding:5px 4px;height:var(--drl-rh,42px);box-sizing:border-box;vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drl-t td small{display:block;font-size:.7rem;color:#64748b;line-height:1.15}
+.drl-t td.drl-nm{text-align:left}.drl-t td.drl-nm small{color:#94a3b8}
+.drl-ft{white-space:nowrap}.drl-ft i{font-style:normal;color:#94a3b8;margin:0 3px}
+.drl-c{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:22px;padding:0 5px;border-radius:6px;font-weight:700;font-size:.74rem;border:1px solid rgba(0,0,0,.08);vertical-align:middle}
 .drl-dash{color:#94a3b8}.drl-dl{color:#dc2626;font-weight:700}
-.drl-a,.drl-s{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:700;background:#e2e8f0;color:#334155}
+.drl-a,.drl-s{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:2px 7px;border-radius:999px;font-size:.72rem;font-weight:700;background:#e2e8f0;color:#334155;vertical-align:middle}
 .drl-a.ok,.drl-s.ok{background:#dcfce7;color:#166534}.drl-a.df,.drl-s.df{background:#e0e7ff;color:#3730a3}.drl-a.wt,.drl-s.wt{background:#fee2e2;color:#b91c1c}.drl-a.ch,.drl-s.ch{background:#fef3c7;color:#92400e}.drl-a.dl,.drl-s.dl{background:#f1f5f9;color:#dc2626}
 .drl-t tr.k-pend td{background:rgba(254,226,226,.35)}
 .drl-more{margin-top:10px;width:100%;padding:7px 14px;border:1px dashed #94a3b8;border-radius:10px;background:transparent;color:#475569;font:inherit;font-size:.82rem;cursor:pointer}
+@media (max-width:700px){.drl-t{font-size:.72rem}.drl-t .drl-no{display:none}.drl-t col.c-no{width:0}.drl-t col.c-tm{width:16%}.drl-t col.c-nm{width:25%}.drl-t col.c-ft{width:18%}.drl-a,.drl-s{padding:2px 5px;font-size:.66rem}}
 :root.dk .drl-t tr.k-pend td{background:rgba(127,29,29,.25)}:root.dk .drl-more{color:#cbd5e1}
+/* .696: เมนู 📄 เอกสาร — ขยายกว้างตามปุ่ม ชื่อแถว (พยาบาล/ผู้ช่วยฯ) ไม่ถูกบัง · จอแคบ ปุ่มตกบรรทัดใหม่ */
+.exp-docs{width:max-content;max-width:calc(100vw - 16px)}.exp-docs .exp-row{flex-wrap:wrap;row-gap:5px}.exp-docs .exp-row>span{flex:1 0 auto;min-width:max-content;overflow:visible;margin-right:8px}
 /* .688: กลุ่มขนาดตัวอักษร (หน้าต่าง PDF) */
 .pds-fz3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:2px;padding:6px;border:1px solid #e2e8f0;border-radius:10px;background:rgba(148,163,184,.08)}
 .pds-fz3 .swp-f{font-weight:500;font-size:.7rem;white-space:nowrap}
@@ -8013,7 +8024,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.08.693';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.08.696';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -19067,7 +19078,7 @@ async function drLoad(months) {
   drLoadDone = seq;
   { const nr = rows.map(drRowMap), byK = new Map(nr.map(r => [r.nurse_id + '|' + r.req_date, r]));   /* .687: ประวัติกิจกรรม — ยกเลิก/เปลี่ยนคำขอที่พบตอนโหลดใหม่ */
     if (drLoadRange) drRows.forEach(r => { if (r.req_date < from || r.req_date > to || r.req_date < drLoadRange[0] || r.req_date > drLoadRange[1]) return; const n = byK.get(r.nurse_id + '|' + r.req_date); if (!n) drLogPush('del', r); else if (n.code !== r.code && !n.pending) drLogPush('chg', n, r.code); });
-    drRows = drRows.filter(r => r.req_date < from || r.req_date > to).concat(nr); }
+    drRows = drRows.filter(r => r.req_date < from || r.req_date > to).concat(nr); try { drLogDirty(); } catch (e) {} }
   drRtLog = drRtLog.filter(x => Date.now() - x.t < 120000); drRtLog.forEach(x => { if (x.t >= t0) drRtApplyRows(x.q); });   // build .594: Realtime ที่มาระหว่างโหลด ใส่ซ้ำ (ไม่หาย)
   drLastSync = Date.now(); drLoadRange = [from, to];
   drAfterRows(lo, hi);
@@ -19267,7 +19278,7 @@ function drRtApplyRows(q) {   // build .594: ใส่แถวจาก Realtim
   const drop = (pred) => { drRows = drRows.filter(x => { if (!pred(x)) return true; if (inR(x.req_date)) touched.add(x.req_date.slice(0, 7)); return false; }); };
   q.forEach(p => { const o = p.old, n = p.eventType === 'DELETE' ? null : p.new;   /* .687: บันทึกประวัติ ยกเลิก/เปลี่ยนคำขอ */
     try { const was = drRows.find(x => (o && o.id != null && x.id === String(o.id)) || (n && n.id != null && x.id === String(n.id)) || (o && o.nurse_id != null && x.nurse_id === String(o.nurse_id) && x.req_date === String(o.req_date).slice(0, 10)));
-      if (was && !n) drLogPush('del', was); else if (was && n && n.code !== was.code && !n.pending) drLogPush('chg', drRowMap(n), was.code); } catch (e) {}
+      if (was && !n) drLogPush('del', was); else if (was && n && n.code !== was.code && !n.pending) drLogPush('chg', drRowMap(n), was.code); drLogDirty(); } catch (e) {}
 
     if (o && o.id != null) drop(x => x.id === String(o.id));
     if (key(o)) { const nid = String(o.nurse_id), d = String(o.req_date).slice(0, 10); drop(x => x.nurse_id === nid && x.req_date === d); }
@@ -19906,7 +19917,7 @@ var drLogMore = false, drLogMem = null;
 const DRL_COL = { X: ['#e2e8f0', '#334155'], VA: ['#bbf7d0', '#166534'], ML: ['#fff', '#000'], 'ป': ['#fecaca', '#b91c1c'], 'ช': ['#fde68a', '#92400e'], 'บ': ['#fbcfe8', '#9d174d'], 'ด': ['#c7d2fe', '#3730a3'], 'ชบ': ['#fed7aa', '#9a3412'], 'ชด': ['#ddd6fe', '#5b21b6'] };
 function drLogGet() { if (drLogMem) return drLogMem; try { drLogMem = JSON.parse(localStorage.getItem('smnc_drlog') || '[]'); } catch (e) { drLogMem = []; } if (!Array.isArray(drLogMem)) drLogMem = []; return drLogMem; }
 function drLogPush(k, r, from) {
-  if (!r || !r.nurse_id || !r.req_date || !drCanManage()) return;
+  if (!r || !r.nurse_id || !r.req_date || !drCanManage() || !drLogNoDb) return;   // .695: มีตารางในฐานข้อมูลแล้ว = ไม่ต้องบันทึกในเครื่อง
   const L = drLogGet(), now = Date.now(), sig = [k, r.nurse_id, r.req_date, r.code, from || ''].join('|');
   if (L.some(x => x.s === sig && now - x.t < 600000)) return;
   L.unshift({ s: sig, t: now, k, r: { nurse_id: r.nurse_id, req_date: r.req_date, code: r.code }, from: from || null });
@@ -19915,27 +19926,47 @@ function drLogPush(k, r, from) {
 }
 function drLogFmt(ts) { const d = new Date(ts); if (isNaN(d)) return ''; return `${d.getDate()} ${M_SHORT_MONTHS[d.getMonth()]} ${String(d.getFullYear() + 543).slice(-2)} · ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
 function drLogItems(V) {
-  const inM = iso => { const p = drParse(iso); return p.y === V.y && p.m === V.m; }, out = [];
+  const inM = iso => { const q = drParse(iso); return q.y === V.y && q.m === V.m; }, key = V.y + '-' + V.m, db = drLogDb[key];
+  if (db && db.rows) return db.rows.map(r => { const pend = r.act === 'pend' || r.act === 'rej';   /* .695: จากฐานข้อมูล (บันทึกโดยเซิร์ฟเวอร์ — ทุกเครื่องเห็นเหมือนกัน) */
+    return { t: r.at, k: r.act, r: { nurse_id: String(r.nurse_id), req_date: String(r.req_date).slice(0, 10), code: pend ? (r.from_code || '') : r.code, pend_code: pend ? r.code : null }, from: r.from_code }; });
+  const out = [];
   drRows.forEach(r => { if (!inM(r.req_date)) return; if (r.at) out.push({ t: r.at, k: r.dflt ? 'dflt' : 'add', r }); if (r.pending && r.pend_at) out.push({ t: r.pend_at, k: 'pend', r }); });
   drLogGet().forEach(x => { if (x.r && inM(x.r.req_date)) out.push(x); });
   return out.filter(x => !isNaN(new Date(x.t))).sort((a, b) => new Date(b.t) - new Date(a.t));
 }
-function drLogHTML(V) {   /* .689: แบบตาราง (เหมือนแบบบันทึกการแลกเวร) */
-  const it = drLogItems(V), known = new Map(state.nurses.map(n => [n.id, n])), N = drLogMore ? 400 : 15, nm = c => DR_NAMES[c] || c;
+var drLogDb = {}, drLogNoDb = false, drLogBusy = {};
+async function drLogFetch(V, force) {   /* .695: โหลดประวัติของเดือนที่เลือกจากตาราง day_request_log */
+  if (drLogNoDb || !supabaseClient || !currentUser || !drCanManage()) return;
+  const key = V.y + '-' + V.m, cur = drLogDb[key]; if (drLogBusy[key] || (!force && cur && !cur.dirty && Date.now() - cur.t < 20000)) return;
+  drLogBusy[key] = true;
+  try { const last = new Date(V.y, V.m, 0).getDate();
+    const { data, error } = await supabaseClient.from('day_request_log').select('nurse_id,req_date,act,code,from_code,at').gte('req_date', drIso(V.y, V.m, 1)).lte('req_date', drIso(V.y, V.m, last)).order('at', { ascending: false }).order('id', { ascending: false }).limit(5000);
+    if (error) { if (/day_request_log|42P01|PGRST205|does not exist|schema cache/i.test(String(error.message || '') + ' ' + String(error.code || ''))) drLogNoDb = true; else console.warn('[RequestDay] log', error); return; }
+    drLogDb[key] = { t: Date.now(), rows: data || [] };
+    const c = document.getElementById('drLogCard'); if (c && drView && drView.y === V.y && drView.m === V.m) { const sc = c.querySelector('.drl-sc'), st = sc ? sc.scrollTop : 0; c.outerHTML = drLogHTML(V); drLogBind(); const s2 = document.querySelector('#drLogCard .drl-sc'); if (s2) s2.scrollTop = st; }
+  } catch (e) { console.warn('[RequestDay] log', e); } finally { drLogBusy[key] = false; }
+}
+function drLogDirty() { Object.values(drLogDb).forEach(x => { x.dirty = true; }); }
+function drLogBind() { const lm = document.getElementById('drLogMore'); if (lm) lm.onclick = () => { drLogMore = !drLogMore; const c = document.getElementById('drLogCard'); if (c) { c.classList.toggle('all', drLogMore); const n = c.querySelectorAll('tbody tr').length; lm.textContent = drLogMore ? '▲ ย่อ (แสดง 5 รายการ)' : `▼ แสดงทั้งหมด (${n})`; if (!drLogMore) { const sc = c.querySelector('.drl-sc'); if (sc) sc.scrollTop = 0; } } }; }
+function drLogHTML(V) {   /* .694: ตารางพอดีจอ (ไม่เลื่อนซ้าย-ขวา) · เดือนที่เลือก · แสดง 5 รายการ เลื่อนขึ้นลงดูต่อ / กดแสดงทั้งหมด */
+  const it = drLogItems(V), known = new Map(state.nurses.map(n => [n.id, n])), nm = c => DR_NAMES[c] || c;
   const chip = c => { if (!c) return '<span class="drl-dash">—</span>'; const col = DRL_COL[c] || ['#e2e8f0', '#334155']; return `<span class="drl-c" style="background:${col[0]}!important;color:${col[1]}!important" title="${mEsc(nm(c))}">${mEsc(drLbl(c))}</span>`; };
-  const ACT = { add: ['ขอใหม่', 'ok'], dflt: ['ค่าเริ่มต้นหัวหน้าหอ', 'df'], pend: ['ขอแก้ไข', 'wt'], chg: ['เปลี่ยนคำขอ', 'ch'], del: ['ยกเลิกคำขอ', 'dl'] };
-  const ST = { add: 'รับคำขอแล้ว', dflt: 'ลงแทนแล้ว', pend: 'รออนุมัติ', chg: 'แก้ไขแล้ว', del: 'ยกเลิกแล้ว' };
+  const ACT = { add: ['ขอใหม่', 'ok'], dflt: ['ค่าเริ่มต้น', 'df'], pend: ['ขอแก้ไข', 'wt'], chg: ['เปลี่ยน', 'ch'], rej: ['ขอแก้ไข', 'dl'], del: ['ยกเลิก', 'dl'] };
+  const ST = { add: 'รับคำขอแล้ว', dflt: 'ลงแทนแล้ว', pend: 'รออนุมัติ', chg: 'แก้ไขแล้ว', rej: 'ไม่อนุมัติ', del: 'ยกเลิกแล้ว' };
   const row = (x, i) => { const n = known.get(x.r.nurse_id), p = drParse(x.r.req_date), d = new Date(x.t), c = x.r.code, a = ACT[x.k] || ['', ''];
-    const from = x.k === 'chg' ? x.from : x.k === 'pend' || x.k === 'del' ? c : '', to = x.k === 'chg' || x.k === 'add' || x.k === 'dflt' ? c : x.k === 'pend' ? (x.r.pend_code || '') : '';
-    return `<tr class="drl-r k-${x.k}"><td>${i + 1}</td><td>${d.getDate()} ${M_SHORT_MONTHS[d.getMonth()]} ${String(d.getFullYear() + 543).slice(-2)}</td><td>${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} น.</td>
-      <td>${n && n.staffCode ? mEsc(n.staffCode) : '—'}</td><td class="drl-nm">${n ? mEsc(mShortName(n.name)) : 'ไม่พบรายชื่อ'}</td>
-      <td><span class="drl-a ${a[1]}">${a[0]}</span></td><td>${p.d} ${M_SHORT_MONTHS[p.m - 1]} ${String(p.y + 543).slice(-2)}</td><td>${from ? chip(from) : (x.k === 'pend' ? '' : '<span class="drl-dash">—</span>')}</td><td>${x.k === 'pend' && !x.r.pend_code ? '<span class="drl-dl">ยกเลิก</span>' : chip(to)}</td>
-      <td><span class="drl-s ${a[1]}">${ST[x.k] || ''}</span></td></tr>`; };
-  return `<div class="card drl-card" id="drLogCard"><div class="sw-sec sw-rec-h"><span>🕘 ประวัติกิจกรรม Request Day · ${THAI_MONTHS[V.m - 1]} ${V.y + 543} <small style="font-weight:600;color:#64748b">(${it.length} รายการ · ล่าสุดอยู่บน)</small></span></div>
-    <div class="schedule-wrapper"><table class="sw-rec drl-t"><thead><tr><th rowspan="2">ที่</th><th colspan="2">บันทึกเมื่อ</th><th colspan="2">ผู้ขอ</th><th colspan="4">รายละเอียดคำขอ</th><th rowspan="2">สถานะ</th></tr>
-      <tr><th>ว/ด/ป</th><th>เวลา</th><th>รหัส</th><th>ชื่อ สกุล</th><th>กิจกรรม</th><th>วันที่ขอ</th><th>จาก</th><th>เป็น</th></tr></thead>
-      <tbody>${it.length ? it.slice(0, N).map(row).join('') : '<tr><td colspan="10" class="m-empty">ยังไม่มีกิจกรรม Request Day ในเดือนนี้</td></tr>'}</tbody></table></div>
-    ${it.length > 15 ? `<button type="button" class="drl-more" id="drLogMore">${drLogMore ? '▲ ย่อ' : `▼ แสดงทั้งหมด (${it.length})`}</button>` : ''}</div>`;
+    const live = x.k !== 'pend' || drRows.some(q => q.pending && q.nurse_id === x.r.nurse_id && q.req_date === x.r.req_date), kk = live ? x.k : 'pendx';   /* .695: ขอแก้ไขที่ตัดสินแล้ว = ไม่แดง */
+    const pd = x.k === 'pend' || x.k === 'rej', from = x.k === 'chg' ? x.from : pd || x.k === 'del' ? c : '', to = x.k === 'chg' || x.k === 'add' || x.k === 'dflt' ? c : pd ? (x.r.pend_code || '') : '';
+    const nmT = n ? mShortName(n.name) : 'ไม่พบรายชื่อ';   // .695: ชื่ออย่างเดียว (ไม่แสดงรหัส)
+    return `<tr class="drl-r k-${kk}"><td class="drl-no">${i + 1}</td><td class="drl-tm">${d.getDate()} ${M_SHORT_MONTHS[d.getMonth()]} ${String(d.getFullYear() + 543).slice(-2)}<small>${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} น.</small></td>
+      <td class="drl-nm" title="${mEsc(nmT)}">${mEsc(nmT)}</td>
+      <td><span class="drl-a ${a[1]}">${a[0]}</span></td><td>${p.d} ${M_SHORT_MONTHS[p.m - 1]}</td>
+      <td class="drl-ft">${from ? chip(from) : ''}${from && x.k !== 'del' ? '<i>→</i>' : ''}${(x.k === 'pend' || x.k === 'rej') && !x.r.pend_code ? '<span class="drl-dl">ยกเลิก</span>' : x.k === 'del' ? '' : chip(to)}</td>
+      <td><span class="drl-s ${live ? a[1] : 'df'}">${live ? (ST[x.k] || '') : 'ส่งคำขอแล้ว'}</span></td></tr>`; };
+  return `<div class="card drl-card${drLogMore ? ' all' : ''}" id="drLogCard"><div class="sw-sec sw-rec-h"><span>🕘 ประวัติกิจกรรม Request Day · ${THAI_MONTHS[V.m - 1]} ${V.y + 543} <small style="font-weight:600;color:#64748b">(${it.length} รายการ · ล่าสุดอยู่บน)</small></span></div>
+    <div class="drl-sc"><table class="sw-rec drl-t"><colgroup><col class="c-no"><col class="c-tm"><col class="c-nm"><col class="c-ac"><col class="c-dt"><col class="c-ft"><col class="c-st"></colgroup>
+      <thead><tr><th class="drl-no">ที่</th><th>บันทึกเมื่อ</th><th>ผู้ขอ</th><th>กิจกรรม</th><th>วันที่ขอ</th><th>จาก → เป็น</th><th>สถานะ</th></tr></thead>
+      <tbody>${it.length ? it.map(row).join('') : '<tr><td colspan="7" class="m-empty">ยังไม่มีกิจกรรม Request Day ในเดือนนี้</td></tr>'}</tbody></table></div>
+    ${it.length > 5 ? `<button type="button" class="drl-more" id="drLogMore">${drLogMore ? '▲ ย่อ (แสดง 5 รายการ)' : `▼ แสดงทั้งหมด (${it.length})`}</button>` : ''}</div>`;
 }
 function drCalHTML(V) {
   const yBE = V.y + 543, days = daysInMonth(yBE, V.m), first = new Date(V.y, V.m - 1, 1).getDay(), cfg = drCfg();
@@ -20228,7 +20259,7 @@ function drRenderGrid(wrap, readOnly) {   // v.139: readOnly = มุมมอ�
   { const ht = wrap.querySelector('.dr-head-top'), sl = document.getElementById('shLeft');   // build .336: ย้ายแถบเครื่องมือขึ้นแถบบน
     if (ht && sl && curTabName === 'requests') { sl.innerHTML = ''; sl.appendChild(ht); const card = wrap.querySelector('.dr-head-card'); if (card && !card.textContent.trim()) card.remove(); } syncSubHeader();
     { const t = document.querySelector('.dr-more-tgl'); if (t) t.onclick = drMoreToggle; } ovfFit('dr'); ovfQueue('dr');   /* .660 */ { const o = document.querySelector('#drAddSel option[value=""]'); if (o && drCalSel) o.textContent = `➕ ลงคำขอแทน · วันที่ ${drCalSel}`; } }
-  { const lm = document.getElementById('drLogMore'); if (lm) lm.onclick = () => { drLogMore = !drLogMore; const c = document.getElementById('drLogCard'); if (c) { c.outerHTML = drLogHTML(V); const l2 = document.getElementById('drLogMore'); if (l2) l2.onclick = lm.onclick; } }; }   // .687
+  drLogBind(); drLogFetch(V);   // .687
   drCenterSlider();
   { const tl = document.getElementById('drTimeline'), on = tl && tl.querySelector('.drt-m.on'); if (tl && on) tl.scrollLeft = Math.max(0, on.offsetLeft - (tl.clientWidth - on.offsetWidth) / 2); }
   setTimeout(fitTablesToViewport, 0);
@@ -25767,10 +25798,11 @@ const RET_CATS = [
     pfx: ['schedule', 'leaves', 'pinnedShifts', 'otSchedule', 'otCover', 'otRed', 'festOT', 'autoFill', 'requestApplied'], mon: ['schedV1', 'monthLocks', 'monthNotes', 'reqByMonth', 'headRedOrder', 'otRedInit'] },
   { id: 'swap', ic: '🔁', t: 'แลกเวร-รับเวร', d: 'คำขอแลก/สลับเวรที่อนุมัติแล้ว (ฐานข้อมูล shift_swaps)', db: 'swap' },
   { id: 'req', ic: '📝', t: 'Request Day', d: 'คำขอวันหยุด/เวรรายวัน (ฐานข้อมูล day_requests) · รอบเปิดรับรายเดือน', db: 'req', rounds: true },
+  { id: 'drlog', ic: '🕘', t: 'ประวัติกิจกรรม Request Day', d: 'ขอ · ขอแก้ไข · เปลี่ยน · ยกเลิก (ฐานข้อมูล day_request_log) · นับจากวันที่บันทึก', db: 'drlog', opts: [[3, '3 เดือน'], [6, '6 เดือน'], [12, '12 เดือน'], [24, '24 เดือน']] },   /* .695 */
   { id: 'other', ic: '🧩', t: 'ข้อมูลอื่น ๆ', d: 'แจ้งป่วย/ขาดงาน · แผนวันหยุดล่วงหน้า · ประวัติเครื่องที่ล็อกอิน (เกิน 30 วัน) · รูปของคนที่ไม่อยู่ในรายชื่อแล้ว', pfx: ['absence', 'weeklyOff'], sess: true, photos: true }
 ];
 const RET_KEEP_OPTS = [[3, '3 เดือน'], [6, '6 เดือน'], [12, '12 เดือน'], [24, '24 เดือน'], [36, '36 เดือน'], [0, 'เก็บทั้งหมด (ไม่ลบ)']];
-const RET_DEF = { keep: { sched: 24, swap: 12, req: 12, other: 6 }, auto: { on: false, day: 1, time: '02:00', date: '', repeat: 'month' } };
+const RET_DEF = { keep: { sched: 24, swap: 12, req: 12, drlog: 6, other: 6 }, auto: { on: false, day: 1, time: '02:00', date: '', repeat: 'month' } };
 // build 11.0.3: ล้างอัตโนมัติ — กำหนด วัน/เดือน/ปี + เวลา · ทำครั้งเดียว / ทุกเดือน / ทุกปี
 function retAutoBase(a) { let d = a.date; if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '')) { const t = new Date(); d = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(Math.min(28, a.day || 1)).padStart(2, '0')}`; }
   const [y, m, dd] = d.split('-').map(Number), [hh, mi] = String(a.time || '02:00').split(':').map(Number); return new Date(y, m - 1, dd, hh || 0, mi || 0, 0); }
@@ -25800,16 +25832,17 @@ function retStateRange() { let lo = null, hi = null; RET_CATS.forEach(c => (c.pf
 // ฐานข้อมูล Request Day / แลกเวร
 async function retDbCount(kind, beforeIso) {
   if (!supabaseClient || !currentUser) return null;
-  const tb = kind === 'req' ? 'day_requests' : 'shift_swaps';
-  try { let q = supabaseClient.from(tb).select('req_date', { count: 'exact', head: true }); if (beforeIso) q = q.lt('req_date', beforeIso); const { count, error } = await q; return error ? null : (count || 0); } catch (e) { return null; }
+  const tb = kind === 'drlog' ? 'day_request_log' : kind === 'req' ? 'day_requests' : 'shift_swaps', col = kind === 'drlog' ? 'at' : 'req_date';   // .695
+  try { let q = supabaseClient.from(tb).select(col, { count: 'exact', head: true }); if (beforeIso) q = q.lt(col, beforeIso); const { count, error } = await q; return error ? null : (count || 0); } catch (e) { return null; }
 }
 async function retDbRows(kind, beforeIso) {   // สำเนาสำรองก่อนลบ
-  const tb = kind === 'req' ? 'day_requests' : 'shift_swaps', all = [];
-  for (let from = 0; from < 50000; from += 1000) { const { data, error } = await supabaseClient.from(tb).select('*').lt('req_date', beforeIso).order('req_date').range(from, from + 999); if (error) throw error; all.push(...(data || [])); if (!data || data.length < 1000) break; }
+  const tb = kind === 'drlog' ? 'day_request_log' : kind === 'req' ? 'day_requests' : 'shift_swaps', col = kind === 'drlog' ? 'at' : 'req_date', all = [];   // .695
+  for (let from = 0; from < 50000; from += 1000) { const { data, error } = await supabaseClient.from(tb).select('*').lt(col, beforeIso).order(col).range(from, from + 999); if (error) throw error; all.push(...(data || [])); if (!data || data.length < 1000) break; }
   return all;
 }
 async function retDbPurge(kind, beforeIso) {
   // ① ฟังก์ชันฝั่งฐานข้อมูล (supabase_data_retention.sql) · ② ลบตรง (ถ้าสิทธิ์ RLS อนุญาต)
+  if (kind === 'drlog') { const { error, count } = await supabaseClient.from('day_request_log').delete({ count: 'exact' }).lt('at', beforeIso); if (error) return { n: 0, via: 'direct', setup: true, err: error }; try { drLogDirty(); } catch (e) {} return { n: count || 0, via: 'direct' }; }   // .695: ลบตรง (RLS: แอดมิน/หัวหน้า)
   const r = await supabaseClient.rpc('admin_purge_data', { p_kind: kind, p_before: beforeIso });
   if (!r.error) return { n: +r.data || 0, via: 'rpc' };
   const missing = /admin_purge_data|PGRST202|42883|Could not find the function/i.test(String(r.error.message || '') + ' ' + String(r.error.code || ''));
@@ -25880,7 +25913,7 @@ async function retRestore(b, srcLabel) {
   Object.entries(b.state).forEach(([sec, o]) => {
     if (sec === 'requestWindowRounds') { state.requestWindow = state.requestWindow || {}; const r = state.requestWindow.rounds = state.requestWindow.rounds || {}; Object.keys(o || {}).forEach(k => { if (!(k in r)) { r[k] = o[k]; put++; } }); return; }
     state[sec] = state[sec] || {}; Object.keys(o || {}).forEach(k => { if (!(k in state[sec])) { state[sec][k] = o[k]; put++; } }); });
-  if (supabaseClient && currentUser) for (const [kind, rows] of Object.entries(b.db || {})) { if (!rows || !rows.length) continue; const tb = kind === 'req' ? 'day_requests' : 'shift_swaps';
+  if (supabaseClient && currentUser) for (const [kind, rows] of Object.entries(b.db || {})) { if (!rows || !rows.length || kind === 'drlog') continue;   // .695: ประวัติกิจกรรมไม่กู้คืน (บันทึกโดยเซิร์ฟเวอร์) const tb = kind === 'req' ? 'day_requests' : 'shift_swaps';
     for (let i = 0; i < rows.length; i += 500) { const { error } = await supabaseClient.from(tb).upsert(rows.slice(i, i + 500), { onConflict: 'id', ignoreDuplicates: true }); if (error) { rowErr = error.message || String(error); break; } rowsOk += Math.min(500, rows.length - i); } }
   state.dirty = true; try { await persistAll(); } catch (e) {} try { refreshAllViews(); } catch (e) {}
   state.retention = Object.assign({}, state.retention || {}, { lastRestore: { at: new Date().toISOString(), keys: put, rows: rowsOk } }); state.dirty = true; try { await persistAll(); } catch (e) {}
@@ -25989,7 +26022,7 @@ async function renderDataPage() {
   const opt = (v, cur, t) => `<option value="${v}"${String(v) === String(cur) ? ' selected' : ''}>${t}</option>`;
   const months = []; for (let i = nowI - 1; i >= Math.min(rng.lo || nowI - 36, nowI - 36); i--) months.push(i);
   const row = c => `<div class="ret-row" data-c="${c.id}"><div class="ret-ic">${c.ic}</div><div class="ret-tx"><b>${c.t}</b><small>${c.d}</small><span class="ret-old" id="retOld_${c.id}">กำลังนับ...</span></div>
-    <label class="ret-keep">เก็บย้อนหลัง<select id="retKeep_${c.id}">${RET_KEEP_OPTS.map(([v, t]) => opt(v, cfg.keep[c.id], t)).join('')}</select></label>
+    <label class="ret-keep">เก็บย้อนหลัง<select id="retKeep_${c.id}">${(c.opts || RET_KEEP_OPTS).map(([v, t]) => opt(v, cfg.keep[c.id], t)).join('')}</select></label>
     </div>`;
   const pct = Math.min(100, payloadB / (8 * 1048576) * 100);
   box.innerHTML = `<div class="ret ret-page">
