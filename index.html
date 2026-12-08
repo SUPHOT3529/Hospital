@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-mifqXEm1WxkN1DyJb8lsdvubR9TFOQNiy9lzxmh7Mng=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-tIBSqZczhdWy8hVlDaQhNhPSv2XUUw74Pkv9q0vqmV0=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-mifqXEm1WxkN1DyJb8lsdvubR9TFOQNiy9lzxmh7Mng=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-4qVqeNeTV4iLPXoNFr3XHzNlzd5xD3eNG6xTspNv1lU=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -1701,7 +1701,12 @@ table.schedule .cell.v-cmp{font-size:.56rem;font-weight:800;letter-spacing:-.3px
 .org-dl.pdf:hover:not(:disabled){background:#dc2626;color:#fff}.org-dl.xls:hover:not(:disabled){background:#16a34a;color:#fff}.org-dl.pay:hover:not(:disabled){background:#d97706;color:#fff}
 :root.dk .org-job{background:#111a2e;border-color:#25324a}:root.dk .org-jh{color:#f1f5f9}:root.dk .org-jr{border-top-color:#25324a}:root.dk .org-jr>span{color:#94a3b8}
 :root.dk .org-dl.pdf{background:#4c1d1d;border-color:#7f1d1d;color:#fecaca}:root.dk .org-dl.xls{background:#14432a;border-color:#166534;color:#bbf7d0}:root.dk .org-dl.pay{background:#4a3410;border-color:#78350f;color:#fde68a}
-@media (max-width:1100px){.org-jobs{grid-template-columns:1fr}}@media (max-width:900px){.org-jr>span{flex-basis:auto}}
+@media (max-width:1100px){.org-jobs{grid-template-columns:1fr}}
+/* .705: ปุ่มเอกสารไม่ล้นการ์ด — ขึ้นบรรทัดใหม่ได้ · การ์ดโอที: ชื่อกลุ่มอยู่บรรทัดบน ปุ่มแบ่งเท่ากัน (iPad · คอม · มือถือ) */
+.org-job{min-width:0;overflow:hidden}.org-jr{flex-wrap:wrap;row-gap:5px}.org-jr>span{flex:1 1 90px}
+.org-job.ot .org-jr>span{flex:1 0 100%}.org-job.ot .org-dl{flex:1 1 0;min-width:max-content;text-align:center}
+@media (min-width:1101px) and (max-width:1500px){.org-jobs{grid-template-columns:1fr}}
+@media (max-width:600px){.org-job.ot .org-dl{flex:1 1 calc(50% - 5px);min-width:0}}@media (max-width:900px){.org-jr>span{flex-basis:auto}}
 
 .org-grp > span{flex:0 0 74px;font-size:.74rem;font-weight:700;color:#475569}
 .org-dl{border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;border-radius:8px;padding:4px 8px;font-family:inherit;font-size:.74rem;font-weight:600;cursor:pointer;white-space:nowrap}
@@ -8024,7 +8029,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.08.702';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.08.705';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -15722,7 +15727,7 @@ function renderOrgPage() {
           <div class="org-jr"><span>👩‍⚕️ พยาบาล</span>${b('pdf-jad', 'PDF', 'PDF ตารางเวร (พยาบาล) — ดูตัวอย่าง · พิมพ์ · ดาวน์โหลด', 'pdf')}${b('xH-jad', 'Excel', 'แบบฟอร์มตารางเวรของหอ (Nurse)', 'xls')}</div>
           <div class="org-jr"><span>🤝 ผู้ช่วยฯ</span>${b('pdf-nong', 'PDF', 'PDF ตารางเวร (ผู้ช่วยฯ) — ดูตัวอย่าง · พิมพ์ · ดาวน์โหลด', 'pdf')}${b('xH-nong', 'Excel', 'แบบฟอร์มตารางเวรของหอ (Nurse Aide)', 'xls')}</div>
           <div class="org-jr"><span>👥 ทุกคน (เวร+OT)</span>${b('xAll', 'Excel', 'ตารางเวร + OT ทุกคน (แบบของโปรแกรม)', 'xls')}</div></div>
-        <div class="org-job"><div class="org-jh">💰 ตารางโอที · เบิก OT</div>
+        <div class="org-job ot"><div class="org-jh">💰 ตารางโอที · เบิก OT</div>
           <div class="org-jr"><span>👩‍⚕️ พยาบาล</span>${b('ot-jad', 'PDF', 'PDF ตารางโอที (พยาบาล)', 'pdf')}${b('xO-jad', 'Excel', 'Excel แบบฟอร์มเบิก OT (Nurse)', 'xls')}${b('pay-jad', '🪙 คิดค่าโอที', 'PDF คิดค่าโอที (พยาบาล)', 'pay')}${b('bd-jad', '🌙 คิดค่า บ+ด', 'PDF คิดค่า บ+ด (พยาบาล)', 'pay')}</div>
           <div class="org-jr"><span>🤝 ผู้ช่วยฯ</span>${b('ot-nong', 'PDF', 'PDF ตารางโอที (ผู้ช่วยฯ)', 'pdf')}${b('xO-nong', 'Excel', 'Excel แบบฟอร์มเบิก OT (Nurse Aide)', 'xls')}${b('pay-nong', '🪙 คิดค่าโอที', 'PDF คิดค่าโอที (ผู้ช่วยฯ)', 'pay')}${b('bd-nong', '🌙 คิดค่า บ+ด', 'PDF คิดค่า บ+ด (ผู้ช่วยฯ)', 'pay')}</div></div>
         <div class="org-job"><div class="org-jh">📝 Request Day</div>
