@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-mifqXEm1WxkN1DyJb8lsdvubR9TFOQNiy9lzxmh7Mng=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-WAdduICVcT8e7KK2DTBzgzi4N1qY5H8WSKD7+hhECkI=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-mifqXEm1WxkN1DyJb8lsdvubR9TFOQNiy9lzxmh7Mng=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-jrcHD8Od1phAUnsb8C0eJqCNks5i7lRRCrTjCxrARbc=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -3376,6 +3376,22 @@ ul.drp-who{margin:6px 0 6px 18px;padding:0}ul.drp-who li{margin:2px 0}
 .sw-item{display:block;width:100%;text-align:left;border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:8px 10px;margin-bottom:6px;font-family:inherit;cursor:pointer}
 .sw-item.act{border-color:#fca5a5;background:#fff7f7;box-shadow:inset 3px 0 0 #dc2626}
 .sw-item .sw-l1{display:flex;justify-content:space-between;gap:6px;font-size:.76rem;color:#475569;font-weight:700}
+/* .713: การ์ดรายการแลกเวร */
+.swa{display:block;width:100%;text-align:left;border:1.5px solid #e2e8f0;background:#fff;border-radius:14px;padding:8px 10px 9px;margin-bottom:8px;font-family:inherit;cursor:pointer;color:#0f172a}
+.swa.act{border-color:#fca5a5;background:#fff7f7}
+.swa.blink{animation:swaBlink 1.2s ease-in-out infinite}
+@keyframes swaBlink{0%,100%{border-color:#fca5a5;box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{border-color:#dc2626;box-shadow:0 0 0 4px rgba(220,38,38,.28)}}
+@media (prefers-reduced-motion:reduce){.swa.blink{animation:none;border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.25)}}
+.swa-h{display:flex;align-items:center;gap:6px;margin-bottom:5px}.swa-h b{font-size:.9rem;color:#3730a3}.swa-h small{font-size:.72rem;color:#94a3b8;font-weight:700}.swa-h .sw-chip{margin-left:auto;font-size:.72rem}
+.swa-r{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px dashed #e2e8f0}
+.swa-n{flex:0 0 6.4em;font-weight:800;font-size:.84rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid #f59e0b;padding-left:6px}.swa-r.b .swa-n{border-left-color:#14b8a6}
+.swa-n em{display:block;font-style:normal;font-size:.66rem;font-weight:600;color:#64748b}.swa-r.me .swa-n{color:#b45309}.swa-r.b.me .swa-n{color:#0f766e}
+.swa-cs{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.8rem}
+.swa-c{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;color:#64748b}.swa-c i{font-style:normal;font-weight:800;color:#334155;margin-right:1px}
+.swa-c .o .swa-k{opacity:.45;text-decoration:line-through}
+.swa-k{display:inline-block;min-width:1.9em;text-align:center;padding:1px 5px;border-radius:6px;font-weight:800;font-size:.78rem;line-height:1.3}
+.swa-go{margin-top:5px;font-size:.76rem;font-weight:800;color:#b91c1c}
+:root.dk .swa{background:#111a2e;border-color:#25324a;color:#e2e8f0}:root.dk .swa.act{background:#1f1420;border-color:#7f1d1d}:root.dk .swa-h b{color:#a5b4fc}:root.dk .swa-r{border-top-color:#25324a}:root.dk .swa-c i{color:#cbd5e1}:root.dk .swa-go{color:#fca5a5}
 .sw-item .sw-l2{font-size:.86rem;color:#0f172a;margin-top:2px}.sw-item .sw-l3{font-size:.74rem;color:#b91c1c;font-weight:700;margin-top:3px}
 .sw-chip{border-radius:999px;padding:1px 8px;font-size:.7rem;font-weight:800;white-space:nowrap}
 table.sw-rec{border-collapse:collapse;width:100%;font-size:.74rem;min-width:980px}
@@ -6713,6 +6729,7 @@ html.m-nav-hide .m-bottomnav{transform:translateY(calc(100% + 24px))!important;o
 .swx-leg2{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:.72rem;color:var(--xmut)}
 .swx-leg2 i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:3px}.swx-leg2 .lch{border:1.5px solid #64748b}.swx-leg2 .lsame{background:var(--xsame)}.swx-leg2 s{color:#94a3b8}
 .swx-ft{margin-top:8px;overflow-x:auto}
+.swx-sc{font-weight:700;opacity:.8;font-variant-numeric:tabular-nums}
 .swx-pop .swal2-title{font-size:1.25rem}
 
 /* build .544: แลกหลายวัน — ยกเวร/แลกเวร */
@@ -8031,7 +8048,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.09.711';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.09.717';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -10236,7 +10253,7 @@ function applyVerBoxes() {
     db.className = 'v1-bar ' + (snap ? 'live' : 'draft');
     const v1info = snap ? `ตาราง 1 ออกเมื่อ ${new Date(snap.at).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' })}${snap.by ? ' · ' + snap.by : ''} · ${v1Frozen() ? 'ตรึงแล้ว (ฉบับอ้างอิง)' : `ตาราง 1 ตามตาราง 2 ถึง 1 ${THAI_MONTHS[state.month - 1]}`}` : '';
     db.title = snap ? `ตารางเวรหลัก 2 — ฉบับใช้จริง · แก้ไข/แลกเวรระหว่างเดือน · ใช้คิด OT\n${v1info}` : 'ตารางเวรหลัก 1 (ร่าง) — ข้อมูลจาก Request Day อยู่ที่นี่ · จัดเวรเอง หรือ ⚡ จัดเวรอัตโนมัติ แล้วกด ✅ ยืนยันออกตารางเวร · ยังไม่ส่งให้คนอื่นเห็น';
-    db.innerHTML = snap ? `<span class="v1-t">📗 <b>ตารางเวรหลัก 2</b> · ใช้จริง</span><span class="swm-leg"><i class="swm-other">⇄</i>แลกกับคนอื่น <i class="swm-self">🔄</i>สลับตัวเอง <i class="swm-batch">📋</i>ชุดแลกเวร <i class="swm-head">✎</i>หัวหน้าเปลี่ยน <i class="swm-pend swm-other">⋯</i>รออนุมัติ</span>`
+    db.innerHTML = snap ? `<span class="v1-t">📗 <b>ตารางเวรหลัก 2</b> · ใช้จริง</span><span class="swm-leg"><i class="swm-other">⇄</i>แลกกับคนอื่น <i class="swm-self">🔄</i>สลับตัวเอง <i class="swm-batch">📋</i>รายการแลกเวร <i class="swm-head">✎</i>หัวหน้าเปลี่ยน <i class="swm-pend swm-other">⋯</i>รออนุมัติ</span>`
       : `<span class="v1-t">📝 <b>ตารางเวรหลัก 1 (ร่าง)</b> · จัดเสร็จแล้วกด <b>✅ ยืนยันออกตารางเวร</b></span><span class="v1-s" style="color:#b45309">ยังไม่ส่งให้คนอื่นเห็น</span>`; }   /* build .666: แถบข้อมูลตาราง 1 บรรทัด — รายละเอียดอยู่ใน tooltip */
   const pb = document.getElementById('btnPublishV1'); if (pb) pb.style.display = snap ? 'none' : '';   // v.197: ออกตารางแล้ว = ตาราง 1 แก้/ออกใหม่ไม่ได้
   if (pb) pb.textContent = snap ? '' : '✅ ยืนยันออกตารางเวร';
@@ -13554,7 +13571,7 @@ const swGapText = gaps => gaps.map(x => `${x.t} ขาด ${x.gap}`).join(' · '
 const AIDE_MIN_PER_SHIFT = 1;
 const SW_TAG_RE = /\s*⟦cv:([^|⟧]+)\|(\d{4}-\d{2}-\d{2})\|([^⟧]+)⟧/;
 const swStripTag = t => String(t || '').replace(/\s*⟦[^⟧]*⟧/g, '').trim();   // build .274: ซ่อนป้ายทุกชนิด (⟦cv:…⟧ · ⟦nosig⟧)
-const swNoteTxt = t => swStripTag(t).replace(/^\[(ชุดแลกเวร[^\]]*|สลับเวรของตัวเอง)\]\s*/, '').trim();   // build .592: หมายเหตุ = เฉพาะข้อความที่ผู้ขอพิมพ์
+const swNoteTxt = t => swStripTag(t).replace(/^\[((?:ชุดแลกเวร|รายการแลกเวร)[^\]]*|สลับเวรของตัวเอง)\]\s*/, '').trim();   // build .592: หมายเหตุ = เฉพาะข้อความที่ผู้ขอพิมพ์
 const swStreakWarn = swRuleWarn;
 const swWarnBox = (list, who) => list && list.length ? `<div class="sw-warnbox">⚠️ <b>ติดกติกาเวร (อนุโลมได้)</b> — ${who || 'แลกได้ แต่ต้องได้รับความยินยอมจากผู้รับเวรและหัวหน้าหอ'}<ul>${list.map(t => `<li>${mEsc(t)}</li>`).join('')}</ul></div>` : '';
 // วันที่ "เป็นเวร" ในแบบฟอร์ม: ผู้ขอ = วันที่ของผู้รับ · ผู้รับ = วันที่ของผู้ขอ
@@ -13594,6 +13611,7 @@ async function renderSwaps(doFetch) {
     const M = swMonth, mIso0 = swIsoOf(M.yBE, M.m, 1).slice(0, 7);
     const swInM = r => [r.req_date, r.rcv_date].some(x => String(x || '').slice(0, 7) === mIso0);   /* build .663: คำร้องของฉัน แสดงเฉพาะเดือนที่เลือก (ค่าเริ่มต้น = เดือนปัจจุบัน) — เดือนเก่าไม่แสดง */
     const mine = swRows.filter(r => (r.req_nid === me || r.rcv_nid === me) && !acts.includes(r) && swInM(r)).slice(0, 30);
+    const actMine = me ? acts.filter(r => r.req_nid === me || r.rcv_nid === me) : [];   /* .712: คำขอที่รอฉัน (ผู้รับตอบ · แจ้งผล) แสดงในหน้าแลกเวรด้วย ไม่ใช่แค่กล่องข้อความ */
     const monthRows = swRows.filter(r => r.req_date.slice(0, 7) === mIso0 && r.status === 'approved' && (head || r.req_nid === me || r.rcv_nid === me)).sort((a, b) => a.req_date < b.req_date ? -1 : a.req_date > b.req_date ? 1 : a.id - b.id);
     const pending = [];   // build .376: หัวหน้าไม่ต้องเห็นคำขอที่ยังรอผู้รับตอบ — แจ้งเมื่อผู้รับตกลงแล้ว (wait_head) เท่านั้น
     // build 10.3.7: แบบบันทึกแลกเวร แยก พยาบาล / ผู้ช่วยพยาบาล-อื่น ๆ
@@ -13619,7 +13637,7 @@ async function renderSwaps(doFetch) {
                 if (!head && !me) return '';
         const body = showAll ? swOverviewHTML(M.yBE, M.m)
           : `<div class="sw-main"><div class="sw-mycal"><div class="sw-sec">🗓 ปฏิทินเวรของฉัน</div>${swMyCalHTML(M.yBE, M.m, me)}</div>
-            <div class="sw-myreq"><div class="sw-sec">📤 คำร้องของฉัน</div>${swDraftHTML()}${mine.length ? mine.map(r => swItemHTML(r, false)).join('') : (swDraft ? '' : `<div class="m-empty">ยังไม่มีรายการเดือน ${THAI_MONTHS[M.m - 1]} ${M.yBE} — แตะเวรในปฏิทินเพื่อขอแลกเวร</div>`)}</div></div>`;
+            <div class="sw-myreq">${actMine.length ? `<div class="sw-sec">📥 รอคุณดำเนินการ (${actMine.length})</div>${actMine.map(r => swCardHTML(r, true)).join('')}` : ''}<div class="sw-sec"${actMine.length ? ' style="margin-top:10px"' : ''}>📤 คำร้องของฉัน</div>${swDraftHTML()}${mine.length ? mine.map(r => swCardHTML(r, false)).join('') : (swDraft ? '' : `<div class="m-empty">ยังไม่มีรายการเดือน ${THAI_MONTHS[M.m - 1]} ${M.yBE} — แตะเวรในปฏิทินเพื่อขอแลกเวร</div>`)}</div></div>`;
         return showAll ? `<div class="sw-uni sw-uni-flat">${body}</div>` : `<div class="card sw-uni">${body}</div>`;   // build .351 · .389: ภาพรวม = ไม่มีกรอบนอก (เริ่มหัวบล็อกเท่า Request Day)
       })()}
       ${recGroups.map(({ g, html }) => `<div class="card"><div class="sw-sec sw-rec-h"><span>📚 แบบบันทึกการแลกเวร/เปลี่ยนเวร · ${THAI_MONTHS[M.m - 1]} ${M.yBE}${head ? ` <small style="font-weight:600;color:#64748b">(${g === 'nong' ? 'ผู้ช่วยพยาบาล / อื่น ๆ' : 'พยาบาล'})</small>` : ' <small style="font-weight:600;color:#64748b">(เฉพาะของฉัน)</small>'}</span></div>   <!-- build 10.5.8: ปุ่ม PDF / Excel ย้ายไปแถบหัว -->
@@ -13793,7 +13811,7 @@ const swYM = iso => { const p = drParse(iso); return [p.y + 543, p.m, p.d]; };
 const swIsFull = r => /⟦full⟧/.test(String((r && r.note) || '') + String((r && r.reason) || ''));
 const swTagStr = (tag, list) => `⟦${tag}:${list.map(c => `${c.nid}@${c.iso}=${c.code || ''}`).join(',')}⟧`;
 // build .290: ไฮไลต์การแลกเวรบนตารางเวรหลัก 2 — สีตามชนิด · ชี้ดู (title) · แตะช่อง = แสดงในป๊อปอัปแก้เวร
-const SWM_KIND = { other: ['⇄', 'แลกเวรกับคนอื่น'], self: ['🔄', 'สลับเวรของตัวเอง'], head: ['✎', 'หัวหน้าเปลี่ยนเวร'], batch: ['📋', 'ชุดแลกเวร'] };
+const SWM_KIND = { other: ['⇄', 'แลกเวรกับคนอื่น'], self: ['🔄', 'สลับเวรของตัวเอง'], head: ['✎', 'หัวหน้าเปลี่ยนเวร'], batch: ['📋', 'รายการแลกเวร'] };
 let swMainLoadAt = 0;
 // build .294: แถบสถานะการแลกเวร/รับเวร บนปฏิทินรายคน (ภาพรวม + หน้าแลกเวร) — ทั้งฝั่งผู้ขอและผู้รับ
 const SWS_PRI = { approved: 5, wait_head: 4, wait_rcv: 3, head_rejected: 2, rejected: 1 };
@@ -16154,7 +16172,7 @@ function renderHelp() {
     ${tiles([
       ['🔁', 'แลกเวรกับเพื่อน', 'แลกได้<b>ทุกวัน ทุกเวร</b> ในกลุ่มเดียวกัน (พยาบาล ⇄ พยาบาล · ผู้ช่วยฯ ⇄ ผู้ช่วยฯ) — แลกทีละเวร (ผู้รับบวกเพิ่มในวันนั้น) หรือ <b>⇆ แลกทั้งช่อง</b> (สลับเวรทั้งหมดของทั้งคู่ในวันที่เลือก ใช้เมื่อแลกทีละเวรไม่ได้) · 🎁 ยกเวรให้ (ไม่รับคืน) / 📥 รับเวรมา (ไม่ให้คืน) — เช่น เช้าของคุณยกให้เพื่อนที่ขึ้นบ่าย → คุณ off · เพื่อน เช้า-บ่าย · <b>ไม่ใช้เงื่อนไขการจัดเวรเป็นตัวห้าม</b> (ดึกต่อเช้า · ทำงาน/หยุดติดกัน · หัวหน้าขึ้นดึก = ป้าย ! ส้มแจ้งเตือนเท่านั้น) · ผู้ขอและผู้รับตกลงกัน → <b>หัวหน้าหน่วยงานพิจารณาสุดท้าย และปรับเวรสุดท้ายของทั้งคู่ได้ทุกเวร</b> ก่อนอนุมัติ · แลกย้อนหลังไม่ได้'],
       ['🔄', 'สลับเวรของตัวเอง', 'สลับได้ทุกวันทุกเวร: กับวันหยุด (หัวหน้าหน่วยงานกำหนดเวรที่ขึ้น) หรือระหว่างวันทำงาน เช่น 12 บ ⇄ 16 ด → 12 ด · 16 บ · ย้ายเวร 1 เวรของเวรควบไปอีกวัน · ส่งให้หัวหน้าหน่วยงานอนุมัติ · ไม่มีคู่แลก: เวรปกติของคุณ → หยุด · วันหยุด (X) ของคุณวันไหนก็ได้ → ขึ้นเวร · ป้ายแดง = เวรที่อัตรากำลังขาด · ป้ายส้ม "เกิน" = อัตรากำลังครบแล้ว · หมายเหตุในเอกสาร: <b>อัตรากำลังขาด</b> (วันที่คุณหยุดจากเวร) / <b>อัตรากำลังเกิน</b> (วันที่คุณมาชดเชยแต่ครบอัตราอยู่แล้ว) · <b>หัวหน้าหน่วยงานเป็นผู้กำหนดเวร</b> ช/บ/ด/ชบ/ชด ตอนอนุมัติ'],
-      ['📋', 'ชุดแลกเวร (หลายวัน)', 'กด 📋 แลกเวรแยก-ยกเวร → แต่ละแถว: วันที่ · เวรฉัน → ให้ (ไม่ให้/ทั้งช่อง/1 เวร) · ผู้รับ · เวรผู้รับ → รับ (ไม่รับ/ทั้งช่อง/1 เวร) · ไม่มีผู้รับ = เปลี่ยนเวรฉันเป็น… (สลับตัวเอง/เป็นหยุด) · ➕ เพิ่มรายการได้ไม่จำกัด · คำนวณต่อกันตามลำดับ · ผู้รับได้ 1 คนต่อชุด · ส่งครั้งเดียว → ผู้รับกดรับคำขอ → หัวหน้าหน่วยงานกดอนุมัติ'],
+      ['📋', 'รายการแลกเวร (หลายวัน)', 'กด 📋 แลกเวรแยก-ยกเวร → แต่ละแถว: วันที่ · เวรฉัน → ให้ (ไม่ให้/ทั้งช่อง/1 เวร) · ผู้รับ · เวรผู้รับ → รับ (ไม่รับ/ทั้งช่อง/1 เวร) · ไม่มีผู้รับ = เปลี่ยนเวรฉันเป็น… (สลับตัวเอง/เป็นหยุด) · ➕ เพิ่มรายการได้ไม่จำกัด · คำนวณต่อกันตามลำดับ · ผู้รับได้ 1 คนต่อชุด · ส่งครั้งเดียว → ผู้รับกดรับคำขอ → หัวหน้าหน่วยงานกดอนุมัติ'],
       ['📅', 'วันที่แลกได้', 'ตั้งแต่<b>วันนี้</b>เป็นต้นไป — แลกย้อนหลังไม่ได้ (ถ้าต้องแก้ย้อนหลัง ให้หัวหน้าหน่วยงานแก้ไขในตารางเวร หรือทำรายการย้อนหลังได้ทุกวันของเดือนปัจจุบัน) · ล่วงหน้าได้'],
     ])}
     ${tip('🎨 แถบสีบนปฏิทิน: หน้าภาพรวม + หน้าแลกเวร แสดงทั้งฝ่ายผู้ขอและผู้รับ: รอผู้รับ (ส้มเส้นประ) · รอหัวหน้า (ฟ้าเส้นประ) · อนุมัติแล้ว (เขียว) · ไม่อนุมัติ/ปฏิเสธ (แดง) · หน้าภาพรวมมีรายการ 🔁 แตะดูรายละเอียด')}
@@ -20821,6 +20839,10 @@ function swWarns(yBE, m, nidA, nidB, d, dB, modeKey) {
 }
 function swRowWarns(r) {   // คำเตือนของคำขอที่ยังไม่ลงตาราง
   if (!r || r.kind !== 'swap' || r.applied || !['wait_rcv', 'wait_head'].includes(r.status)) return [];
+  if (swIsBatch(r)) { try {   /* .714: ชุดแลกเวร — ตรวจกฎจากผลรวมทุกช่อง (เดิมใช้สูตรแลกช่องเดียว → เตือนผิด) */
+    const by = {}; (swTagMap(r, 'set') || []).forEach(c => { const [yy, mm, dd] = swYM(c.iso), key = c.nid + '|' + yy + '|' + mm; (by[key] = by[key] || { nid: c.nid, y: yy, m: mm, chg: {} }).chg[dd] = c.code || 'X'; });
+    const nm = nid => { const n = state.nurses.find(x => x.id === nid); return (n ? mShortName(n.name) : '') + ' ' + (nid === r.req_nid ? '(ผู้ขอ) ' : '(ผู้รับ) '); };
+    return [...new Set([].concat(...Object.values(by).map(o => swRuleWarn(o.y, o.m, o.nid, o.chg, nm(o.nid)))))]; } catch (e) { return []; } }
   const [y, m, d] = swYM(r.req_date), dB = r.rcv_date ? swYM(r.rcv_date)[2] : d;
   try { return r.req_nid === r.rcv_nid ? swWarns(y, m, r.req_nid, r.req_nid, d, dB, r.rcv_to) : swWarns(y, m, r.req_nid, r.rcv_nid, d, dB, (r.req_from || '') + '>' + (r.rcv_from || '')); } catch (e) { return []; }
 }
@@ -20892,6 +20914,25 @@ function swItemHTML(r, act) {
   const who = r.kind === 'head' ? `${mEsc(mShortName(r.req_name))}: ${swWord(swAF(r))} → ${swWord(swReqTo(r))}`
     : `${mEsc(mShortName(r.req_name))}${mineReq ? ' (ฉัน)' : ''} <b>${swWord(swAF(r))}</b>${r.rcv_date && r.rcv_date !== r.req_date ? ` (${drParse(r.req_date).d})` : ''} ⇄ <b>${swWord(swBF(r))}</b>${r.rcv_date && r.rcv_date !== r.req_date ? ` (${drParse(r.rcv_date).d})` : ''} ${mEsc(mShortName(r.rcv_name))}${mineRcv ? ' (ฉัน)' : ''}`;
   return `<button type="button" class="sw-item${act ? ' act' : ''}" data-ev-click="h140" data-ev-click-0="${r.id}"><div class="sw-l1"><span>${swLongDate(r.req_date)} <small class="sw-code">${swCodeOf(r)}</small></span>${swStatusChip(r)}</div><div class="sw-l2">${who}</div>${act ? `<div class="sw-l3">👉 ${swActText(r)}</div>` : ''}</button>`;
+}
+// .713: การ์ดรายการในหน้าแลกเวร (รอคุณดำเนินการ / คำร้องของฉัน) — กระชับ: หัว (วันที่ · รหัส · สถานะ) · แถวละคน (เดิม → ใหม่) · บรรทัดสิ่งที่ต้องทำ
+function swCardHTML(r, act) {
+  const me = swMine(), k = c => `<b class="swa-k ${shiftClsOr(c || 'X')}">${mEsc(c || 'X')}</b>`, mo = iso => THAI_MONTHS_SHORT_DOT[drParse(iso).m - 1];
+  const fn = (id, nm) => id === me ? 'คุณ' : mEsc(mShortName(nm || ((state.nurses.find(x => x.id === id) || {}).name) || '').split(' ')[0]);
+  const by = {}, add = (id, nm, iso, f, t) => { if (!id || !iso || (f || 'X') === (t || 'X')) return; (by[id] = by[id] || { nm, L: [] }).L.push({ iso, f, t }); };
+  try {
+    if (swIsBatch(r)) swCellsAfter(r).cells.forEach(c => add(c.nid, c.nid === r.req_nid ? r.req_name : r.rcv_name, c.iso, c.from, c.to));
+    else { add(r.req_nid, r.req_name, r.kind === 'head' ? r.req_date : r.req_date, swAF(r), swReqTo(r)); if (swIsSelf(r) && r.rcv_date) add(r.req_nid, r.req_name, r.rcv_date, swBF(r), swRcvTo(r));
+      else if (r.rcv_nid && r.rcv_nid !== r.req_nid && swRcvOn(r)) add(r.rcv_nid, r.rcv_name, r.rcv_date || r.req_date, swBF(r), swRcvTo(r)); }
+  } catch (e) {}
+  const days = [...new Set([].concat(...Object.values(by).map(o => o.L.map(x => x.iso))).concat(Object.keys(by).length ? [] : [r.req_date]))].sort();
+  const dTxt = days.map(iso => drParse(iso).d).join(', ') + ' ' + mo(days[days.length - 1] || r.req_date);
+  const ids = [r.req_nid].concat(Object.keys(by).filter(id => id !== r.req_nid)).filter(id => by[id]);
+  const role = id => r.kind === 'head' ? 'หัวหน้าเปลี่ยน' : swIsSelf(r) ? 'สลับเวรตัวเอง' : id === r.req_nid ? 'ผู้แลก' : 'ผู้รับแลก';
+  const rows = ids.map(id => `<div class="swa-r ${id === r.req_nid ? 'a' : 'b'}${id === me ? ' me' : ''}"><span class="swa-n">${fn(id, by[id].nm)}<em>${role(id)}</em></span><span class="swa-cs">${by[id].L.sort((a, b) => a.iso.localeCompare(b.iso)).map(x => `<span class="swa-c"><i>${drParse(x.iso).d}</i><span class="o">${k(x.f)}</span>→${k(x.t)}</span>`).join('')}</span></div>`).join('');
+  const blink = r.status === 'wait_rcv' && r.rcv_nid === me && !swExpired(r);
+  const go = !act ? '' : blink ? 'แตะเพื่อ รับคำขอ / ปฏิเสธ' : r.status === 'approved' && r.rcv_nid !== me && r.req_nid !== me ? swActText(r) : r.status === 'approved' && !swOkSeen(r.id) ? '✅ อนุมัติแล้ว — แตะเพื่อรับทราบ' : (r.status === 'rejected' || r.status === 'head_rejected') ? 'เวรของคุณยังเหมือนเดิม — แตะเพื่อรับทราบ' : swActText(r);
+  return `<button type="button" class="swa${act ? ' act' : ''}${blink ? ' blink' : ''}" data-ev-click="h140" data-ev-click-0="${r.id}"><div class="swa-h"><b>${dTxt}</b><small>${swCodeOf(r)}</small>${swStatusChip(r)}</div>${rows || `<div class="swa-r"><span class="swa-cs">${mEsc(mShortName(r.req_name || ''))}</span></div>`}${go ? `<div class="swa-go">👉 ${go}</div>` : ''}</button>`;
 }
 function swActText(r) {
   const me = swMine();
@@ -20985,7 +21026,7 @@ function swoDayRows(yBE, m) {
   return { rows, by };
 }
 function swoItemHTML(r) { const k = swoKind(r), st = SW_ST[r.status] || [r.status, '#334155', '#f1f5f9'];
-  return `<button type="button" class="swo-it" data-ev-click="h140" data-ev-click-0="${r.id}"><span class="swo-ic ${k}">${SWO_ICON[k]}</span><span class="swo-tx"><b>${mEsc(swoTitle(r))}${swIsBatch(r) && !/^\[สลับเวรของตัวเอง\]/.test(r.note || '') ? ` · 📋 ชุดแลกเวร ${(swTagMap(r, 'set') || []).length} ช่อง` : ''}</b><small>${swFmtDate(r.req_date)} ${swWord(swAF(r))} → ${swWord(swReqTo(r))}${k !== 'head' ? ` · ${swFmtDate(r.rcv_date)} ${swWord(swBF(r))} → ${swWord(swRcvTo(r))}` : ''}</small></span><span class="sw-chip" style="color:${st[1]};background:${st[2]}">${st[0]}</span></button>`; }
+  return `<button type="button" class="swo-it" data-ev-click="h140" data-ev-click-0="${r.id}"><span class="swo-ic ${k}">${SWO_ICON[k]}</span><span class="swo-tx"><b>${mEsc(swoTitle(r))}${swIsBatch(r) && !/^\[สลับเวรของตัวเอง\]/.test(r.note || '') ? ` · 📋 รายการแลกเวร ${(swTagMap(r, 'set') || []).length} ช่อง` : ''}</b><small>${swFmtDate(r.req_date)} ${swWord(swAF(r))} → ${swWord(swReqTo(r))}${k !== 'head' ? ` · ${swFmtDate(r.rcv_date)} ${swWord(swBF(r))} → ${swWord(swRcvTo(r))}` : ''}</small></span><span class="sw-chip" style="color:${st[1]};background:${st[2]}">${st[0]}</span></button>`; }
 /* .673: วันแรกที่มีรายการรอดำเนินการ (หัวหน้า: รออนุมัติก่อน) */
 function swoPendDay(by) { const ds = Object.keys(by || {}).map(Number).sort((a, b) => a - b), canH = (() => { try { return drCanManage(); } catch (e) { return false; } })();
   return (canH && ds.find(d => by[d].some(r => r.status === 'wait_head'))) || ds.find(d => by[d].some(r => r.status === 'wait_head' || r.status === 'wait_rcv')) || 0; }
@@ -21059,7 +21100,7 @@ function swBatchStart(yBE, m, d, rcv) {
   swBatch = { yBE, m, rows: [{ d: d0, give: '', rcv: rcv !== undefined ? rcv : (V.rcv && V.rcv !== me ? V.rcv : ''), take: '', set: '' }], ov: {}, rcv: '' };
   swBatchReplay(); swPartnerView = null; renderSwaps(false); try { (document.getElementById('swapWrap') || document.body).scrollIntoView({ block: 'start' }); } catch (e) {}
 }
-function swBatchOff() { if (swBatch && swBatchNet().length && !confirm('ยกเลิกชุดแลกเวรที่จัดไว้?')) return; swBatch = null; renderSwaps(false); }
+function swBatchOff() { if (swBatch && swBatchNet().length && !confirm('ยกเลิกรายการแลกเวรที่จัดไว้?')) return; swBatch = null; renderSwaps(false); }
 function swBatchReplay() {   // build .547: ผู้แลกเลือกวัน+เวรของตัวเอง (ล็อก) · ผู้รับเลือกวัน+เวรของตัวเองแยกอิสระ (แลก) · ติดกฎ = เตือน (ต้องยินยอม 2 ฝ่าย + หัวหน้าหอ)
   const B = swBatch; if (!B) return; const me = swMine(), ov = {}, iso = d => swIsoOf(B.yBE, B.m, d);
   const multi = new Set(B.rows.map(r => r.rcv).filter(x => x && x !== me)).size > 1, seen = {};
@@ -21235,7 +21276,7 @@ function swxReqCard(r, me) {
     isos.forEach(i => { const c = cells.find(q => q.nid === id && q.iso === i); if (!c) { let cur = ''; try { const [yy, mm, dd] = swYM(i); cur = swCode(yy, mm, id, dd) || 'X'; } catch (e) {} g += `<span class="swx-gc">${mEsc(cur || '-')}</span>`; return; }
       const f = c.from || 'X', t = c.to || 'X'; g += f !== t ? `<span class="swx-gc ch ${k}"><s>${mEsc(f)}</s><b>${mEsc(t)}</b></span>` : `<span class="swx-gc">${mEsc(f)}</span>`; }); });
   g += '</div></div>';
-  const first = id => { const c = cells.find(q => q.nid === id); return c ? `${dl(c.iso)} · ${mEsc(c.from || 'X')}` : ''; };
+  const first = id => cells.filter(q => q.nid === id).sort((a, b) => a.iso.localeCompare(b.iso)).map(c => `${dl(c.iso)} · ${mEsc(c.from || 'X')}`);   /* .716: ทุกวันที่เปลี่ยน · เวรเดิม */
   const B = kind === 'self' || !r.rcv_nid || r.rcv_nid === r.req_nid ? null : { name: nmOf(r.rcv_nid) };
   const la = kind === 'head' ? 'ผู้ถูกเปลี่ยนเวร' : kind === 'self' ? 'สลับเวรของตัวเอง' : 'ผู้ขอแลก', lb = kind === 'head' ? 'ร่วมเปลี่ยน' : 'ผู้รับแลก';
   const pair = swxPair({ name: nmOf(r.req_nid) }, first(r.req_nid), B, B ? first(r.rcv_nid) : '', la + me2(r.req_nid), lb + me2(r.rcv_nid));
@@ -21280,7 +21321,7 @@ function swBatchHTML() {   // build .530: ชุดแลกเวร — แต
       <div class="sb-res">${res}</div></div>`; }).join('');
   const net = swBatchNet(), warns = swBatchWarns(net), bad = B.rows.some(r => r.v && r.v.err);
   return `<div class="card sw-sb swx"><div class="swx-top"><button class="btn-white swx-back" data-ev-click="h288"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>กลับ</button><span class="swx-cnt">📋 แลกเวรแยก-ยกเวร · ${THAI_MONTHS[B.m - 1]} ${B.yBE}</span></div>
-    ${B.multi ? swxPair(A, '', { name: `${swBatchRcvs().length} คน` }, swBatchRcvs().map(n => mShortName(n.name).split(' ')[0]).join(' · '), 'ผู้แลก', 'ผู้รับแลก') : swxPair(A, '', R || { name: 'ยังไม่เลือก' }, '')}
+    ${B.multi ? swxPair(A, '', { name: `${swBatchRcvs().length} คน` }, swBatchRcvs().map(n => mShortName(n.name).split(' ')[0]).join(' · '), 'ผู้แลก', 'ผู้รับแลก') : swxPair(A, swNetOld(swBatchNet(), swMine()), R || { name: 'ยังไม่เลือก' }, R ? swNetOld(swBatchNet(), R.id) : '')}
     ${rows}
     <button type="button" class="sb-add" data-ev-click="h289">➕ เพิ่มรายการ</button>
     ${net.length ? `<div class="swx-sum"><div class="swx-st">สรุปการแลก · ${net.length} ช่อง</div>${swxBatchGrid(net)}${swxLeg2()}</div>` : ''}
@@ -21337,19 +21378,19 @@ async function swBatchSend() {
   const rec = { kind: 'swap', req_name: A.name, req_pos: swPosOf(A), req_date: net[0].iso, req_from: (mineNet[0] || {}).from || '', req_to: (mineNet[0] || {}).to || '', rcv_nid: R.id, rcv_name: R.name, rcv_pos: swPosOf(R), rcv_date: net[net.length - 1].iso, rcv_from: (rNet[0] || mineNet[mineNet.length - 1] || {}).from || '', rcv_to: (rNet[0] || mineNet[mineNet.length - 1] || {}).to || '' };
   const tmp = Object.assign({}, rec, { req_nid: me, note: `⟦batch⟧ ${swTagStr('set', net.map(c => ({ nid: c.nid, iso: c.iso, code: c.to })))} ${swTagStr('was', net.map(c => ({ nid: c.nid, iso: c.iso, code: c.from })))}` });
   { const bc = swCellsOf(tmp).find(([n, d]) => swOpenOn(n, d)); if (bc) { const bn = state.nurses.find(x => x.id === bc[0]); return showError('ส่งไม่ได้', `${mEsc(mShortName((bn && bn.name) || ''))} วันที่ ${swYM(bc[1])[2]} มีคำขอแลกเวรค้างอยู่`); } }   // build .293: ตรวจทุกช่องแบบเดียวกับเซิร์ฟเวอร์
-  const r = await Swal.fire({ title: B.selfMove ? 'ยืนยันขอสลับเวรของตัวเอง' : 'ยืนยันชุดแลกเวร', width: 'min(640px, 96vw)', showCancelButton: true, confirmButtonText: 'ส่งคำขอ', cancelButtonText: 'กลับไปแก้', confirmButtonColor: '#4f46e5', customClass: { popup: 'swx-pop' },
-    html: `<div class="swx swx-md">${swxPair(A, `${net.length} ช่อง · ${THAI_MONTHS[B.m - 1]} ${B.yBE}`, self ? null : R, '', self ? 'สลับเวรของตัวเอง' : 'ผู้แลก')}${swxBatchGrid(net)}<div class="swx-ft">${swFormTable(tmp)}</div>${swWarnBox(swBatchWarns(net), self ? 'หัวหน้าหอพิจารณาอนุมัติ' : 'ผู้รับและหัวหน้าหอพิจารณา')}${self ? '<input id="swNote" class="swal2-input" placeholder="หมายเหตุ (ถ้ามี)" style="margin-top:6px">' : ''}</div>`,   /* .711: แลกกับคนอื่น ไม่มีช่องหมายเหตุ (หัวหน้าหอใส่เอง) */
+  const r = await Swal.fire({ title: B.selfMove ? 'ยืนยันขอสลับเวรของตัวเอง' : 'ยืนยันรายการแลกเวร', width: 'min(640px, 96vw)', showCancelButton: true, confirmButtonText: 'ส่งคำขอ', cancelButtonText: 'กลับไปแก้', confirmButtonColor: '#4f46e5', customClass: { popup: 'swx-pop' },
+    html: `<div class="swx swx-md">${swxPair(A, swNetOld(net, me), self ? null : R, self ? '' : swNetOld(net, R.id), self ? 'สลับเวรของตัวเอง' : 'ผู้แลก')}${swxBatchGrid(net)}<div class="swx-ft">${swFormTable(tmp)}</div>${swWarnBox(swBatchWarns(net), self ? 'หัวหน้าหอพิจารณาอนุมัติ' : 'ผู้รับและหัวหน้าหอพิจารณา')}${self ? '<input id="swNote" class="swal2-input" placeholder="หมายเหตุ (ถ้ามี)" style="margin-top:6px">' : ''}</div>`,   /* .711: แลกกับคนอื่น ไม่มีช่องหมายเหตุ (หัวหน้าหอใส่เอง) */
     preConfirm: () => ({ sign: swAutoSign(A.name), note: ((document.getElementById('swNote') || {}).value || '').trim() }) });
   if (!r.isConfirmed) return;
   try {
-    const note = `${B.selfMove ? '[สลับเวรของตัวเอง]' : `[ชุดแลกเวร ${net.length} ช่อง]`} ${r.value.note} ${tmp.note}`.replace(/\s+/g, ' ').trim();
+    const note = `${B.selfMove ? '[สลับเวรของตัวเอง]' : `[รายการแลกเวร ${net.length} ช่อง]`} ${r.value.note} ${tmp.note}`.replace(/\s+/g, ' ').trim();
     if (drCanManage() && !(await swPastGuard([rec.req_date, rec.rcv_date], 'คำขอแลกเวรนี้'))) return;   // build .501
     const g0 = await swSendGuard(() => supabaseClient.rpc('swap_create', { p: Object.assign({}, rec, { sign: r.value.sign, note }) })); if (g0.skipped) return; const { data: cid, error } = g0;
     if (error) throw error;
     swBatch = null; swPartnerView = null;
     if (self) { await swLoad(); const nr = cid && swRows.find(x => x.id === (cid.id || cid)); if (nr) { const { error: e2 } = await supabaseClient.rpc('swap_respond', { p_id: nr.id, p_accept: true, p_sign: r.value.sign }); if (e2) throw e2; } }
     await swLoad(); renderSwaps(false);
-    Swal.fire({ icon: 'success', title: B.selfMove ? 'ส่งคำขอสลับเวรแล้ว' : 'ส่งชุดแลกเวรแล้ว', html: self ? 'ส่งให้หัวหน้าหออนุมัติแล้ว' : `ส่งถึง <b>${mEsc(mShortName(R.name))}</b> แล้ว — รอตอบรับ`, confirmButtonColor: '#0891b2' });
+    Swal.fire({ icon: 'success', title: B.selfMove ? 'ส่งคำขอสลับเวรแล้ว' : 'ส่งรายการแลกเวรแล้ว', html: self ? 'ส่งให้หัวหน้าหออนุมัติแล้ว' : `ส่งถึง <b>${mEsc(mShortName(R.name))}</b> แล้ว — รอตอบรับ`, confirmButtonColor: '#0891b2' });
   } catch (e) { showError('ส่งคำขอไม่สำเร็จ', swErrText(e)); }
 }
 async function swPickPerson(yBE, m, d) {
@@ -21394,9 +21435,13 @@ async function swPickPerson(yBE, m, d) {
   renderSwaps(false); try { (document.getElementById('swapWrap') || document.body).scrollIntoView({ block: 'start' }); } catch (e) {}
 }
 // build .530: ส่วนแลกเวรทั้งหมด — การ์ดคู่ ผู้แลก (อำพัน) ⇄ ผู้รับแลก (เขียวน้ำทะเล) + ตาราง เดิม → ใหม่
+const swNetOld = (net, nid) => (net || []).filter(c => c.nid === nid).map(c => { const [, mm, dd] = swYM(c.iso); return `${dd} ${THAI_MONTHS_SHORT_DOT[mm - 1]} · ${mEsc(c.from || 'X')}`; });   /* .716 */
 function swxPair(A, sa, B, sb, la, lb) {
-  const sm = v => (Array.isArray(v) ? v : [v]).filter(Boolean).map(t => `<small>${t}</small>`).join('');
-  return `<div class="swx-pair${B ? '' : ' one'}"><div class="swx-pc a"><small>${la || 'ผู้แลก'}</small><b>${mEsc(mShortName(A.name))}</b>${sm(sa)}</div>${B ? `<span class="swx-ex">⇄</span><div class="swx-pc b"><small>${lb || 'ผู้รับแลก'}</small><b>${mEsc(mShortName(B.name))}</b>${sm(sb)}</div>` : ''}</div>`;
+  /* .715: การ์ดคู่ แสดงแค่ รหัส + ชื่อ (เช่น 1234 สุชาดา) · .716: + วันที่ · เวรเดิม */
+  const sm = v => (Array.isArray(v) ? v : [v]).filter(t => t && !/^รหัส /.test(String(t))).map(t => `<small>${t}</small>`).join('');
+  const nm = P => { const n = P && (P.id ? state.nurses.find(x => x.id === P.id) : null) || state.nurses.find(x => P && x.name === P.name), code = (P && P.staffCode) || (n && n.staffCode) || '', first = mShortName((P && P.name) || '').split(' ')[0];
+    return `${code ? `<span class="swx-sc">${mEsc(code)}</span> ` : ''}${mEsc(first)}`; };
+  return `<div class="swx-pair${B ? '' : ' one'}"><div class="swx-pc a"><small>${la || 'ผู้แลก'}</small><b>${nm(A)}</b>${sm(sa)}</div>${B ? `<span class="swx-ex">⇄</span><div class="swx-pc b"><small>${lb || 'ผู้รับแลก'}</small><b>${nm(B)}</b>${sm(sb)}</div>` : ''}</div>`;
 }
 function swxGrid(m, rows, must) {   // rows: [{ nm, k: 'a'|'b', from: day => code, to: { day: code } }]
   const days = [...new Set([...(must || []), ...rows.flatMap(r => Object.keys(r.to).map(Number))])].sort((p, q) => p - q); if (!days.length) return '';
@@ -22240,7 +22285,7 @@ async function swExportExcel(g) {   // build 10.5.4: สร้างไฟล์
   } catch (e) { showError('ส่งออกไม่ได้', mEsc(e.message || String(e))); console.error(e); }
 }
 function swNoteShort(r) {
-  if (swIsBatch(r) && !/ไม่จัดทดแทน|พยาบาลทดแทน/.test(r.reason || '')) { if (/^\[สลับเวรของตัวเอง\]/.test(r.note || '') && !swStripTag(String(r.note || '')).replace(/^\[สลับเวรของตัวเอง\]\s*/, '')) return 'สลับเวรของตัวเอง'; const raw0 = swStripTag(String(r.note || '')).replace(/^\[(ชุดแลกเวร|สลับเวรของตัวเอง)[^\]]*\]\s*/, ''); return raw0 ? (raw0.length > 24 ? raw0.slice(0, 23) + '…' : raw0) : ''; }   // build .283
+  if (swIsBatch(r) && !/ไม่จัดทดแทน|พยาบาลทดแทน/.test(r.reason || '')) { if (/^\[สลับเวรของตัวเอง\]/.test(r.note || '') && !swStripTag(String(r.note || '')).replace(/^\[สลับเวรของตัวเอง\]\s*/, '')) return 'สลับเวรของตัวเอง'; const raw0 = swStripTag(String(r.note || '')).replace(/^\[(ชุดแลกเวร|รายการแลกเวร|สลับเวรของตัวเอง)[^\]]*\]\s*/, ''); return raw0 ? (raw0.length > 24 ? raw0.slice(0, 23) + '…' : raw0) : ''; }   // build .283
   const hd = swStripTag(r.reason || '');   // build .263: หัวหน้าหอตัดสิน (ไม่ทดแทน/พยาบาลทดแทน) มาก่อน
   if (/ไม่จัดทดแทน/.test(hd)) { const why = hd.split('ไม่จัดทดแทน · ')[1] || ''; return /ป่วย/.test(why) ? 'ป่วย' : `อื่น ๆ: ${why.length > 24 ? why.slice(0, 23) + '…' : why}`; }
   if (/พยาบาลทดแทน/.test(hd)) return 'พยาบาลทดแทน';
