@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-mifqXEm1WxkN1DyJb8lsdvubR9TFOQNiy9lzxmh7Mng=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-4qVqeNeTV4iLPXoNFr3XHzNlzd5xD3eNG6xTspNv1lU=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-mifqXEm1WxkN1DyJb8lsdvubR9TFOQNiy9lzxmh7Mng=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-/GeI/x9v6vZLvf9LAsbMHxqgu11aoga+eWyGiY78FtU=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -8029,7 +8029,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.08.705';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.09.707';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -13504,7 +13504,8 @@ const swCodeOf = r => '#' + String(r.id || '').slice(-5).toUpperCase();   // ⑥
 let swExpBusy = false; const swExpTried = new Set();   // ทำครั้งเดียวต่อรายการ (กันวนซ้ำ)
 async function swExpireSweep() {
   if (swExpBusy || !supabaseClient || !currentUser) return; const me = swMine(), head = drCanManage(), hn = (currentLocalUser && (currentLocalUser.displayName || currentLocalUser.username)) || '';
-  const todo = swRows.filter(r => swExpired(r) && !swExpTried.has(r.id) && ((r.req_nid === me) || (head && r.status === 'wait_head'))); if (!todo.length) return; todo.forEach(r => swExpTried.add(r.id));
+  const pastRej = r => (r.status === 'rejected' || r.status === 'head_rejected') && r.req_nid === me && r.kind === 'swap' && swOkSeen(r.id) && ([r.req_date, r.rcv_date].filter(Boolean).sort().pop() || '9') < swTodayIso();   /* .707: คำขอที่ถูกปฏิเสธ + รับทราบแล้ว + เลยวันเวร → ปิดอัตโนมัติ */
+  const todo = swRows.filter(r => (swExpired(r) || pastRej(r)) && !swExpTried.has(r.id) && ((r.req_nid === me) || (head && r.status === 'wait_head'))); if (!todo.length) return; todo.forEach(r => swExpTried.add(r.id));
   swExpBusy = true; let n = 0;
   for (const r of todo) { try { const res = r.req_nid === me ? await supabaseClient.rpc('swap_close', { p_id: r.id }) : await supabaseClient.rpc('swap_head', { p_id: r.id, p_approve: false, p_sign: null, p_name: hn, p_reason: 'หมดอายุ — เลยวันเวรแล้ว (ปิดอัตโนมัติ)' }); if (!res.error) n++; } catch (e) {} }
   swExpBusy = false; if (n) { await swLoad(); try { if (curTabName === 'swaps') renderSwaps(false); } catch (e) {} }
@@ -20870,7 +20871,13 @@ function swCheck(yBE, m, nidA, nidB, d, dB, modeKey) {
 }
 // build .275: แบบบันทึก (แอป/Excel/PDF) — สลับเวรของตัวเอง ลง 2 บรรทัดตามแบบฟอร์มของหอ
 //   บรรทัด 1: จากเวรเดิม (วันทำงาน) → off (วันหยุดเดิม) · บรรทัด 2: off (วันทำงานเดิม) → เวรที่ขึ้น (วันหยุดเดิม)
-function swDocLines(rows) { const out = []; rows.forEach(r => { if (swIsBatch(r)) {   // build .283: ชุดแลกเวร → 1 บรรทัดต่อวัน (ฝั่งผู้ขอ/ผู้รับตามที่เปลี่ยน)
+function swDocChain(rows) {   /* .707: ผู้แลกส่งหลายคำขอ (แยกเวร) วันเดียวกัน → เอกสารแสดงเวรต่อเนื่อง ก่อน → หลัง ตามลำดับคำขอ */
+  const grp = {}; rows.forEach(r => { if (r.status === 'approved' && swPartReq(r)) (grp[r.req_nid + '|' + r.req_date] = grp[r.req_nid + '|' + r.req_date] || []).push(r); });
+  const fix = new Map(); Object.values(grp).forEach(L => { if (L.length < 2) return; L.sort((a, b) => a.id - b.id); const n = state.nurses.find(x => x.id === L[0].req_nid);
+    let cur = swAF(L[0]) || 'X'; L.forEach(r => { const nx0 = swRemoveShift(cur, r.req_from || ''), nx = r.req_to ? swAddShift(nx0 === 'X' ? '' : nx0, r.req_to, n) : nx0; if (nx === null) return; fix.set(r.id, { __aF: cur, __docTo: nx || 'X' }); cur = nx || 'X'; }); });
+  return fix.size ? rows.map(r => fix.has(r.id) ? Object.assign({}, r, fix.get(r.id)) : r) : rows;
+}
+function swDocLines(rows) { const out = []; rows = swDocChain(rows); rows.forEach(r => { if (swIsBatch(r)) {   // build .283: ชุดแลกเวร → 1 บรรทัดต่อวัน (ฝั่งผู้ขอ/ผู้รับตามที่เปลี่ยน)
       const ca = swCellsAfter(r).cells, dates = [...new Set(ca.map(c => c.iso))].sort();
       dates.forEach(iso => { const a = ca.find(c => c.iso === iso && c.nid === r.req_nid), b = r.rcv_nid !== r.req_nid ? ca.find(c => c.iso === iso && c.nid === r.rcv_nid) : null;
         out.push(Object.assign({}, r, { req_date: iso, rcv_date: iso, __aF: a ? (a.from || 'X') : '', __docTo: a ? (a.to || 'X') : '', __toDate: iso, __bF: b ? (b.from || 'X') : null, __bT: b ? (b.to || 'X') : null, __rcvOn: !!b })); });
@@ -20953,7 +20960,7 @@ async function swInboxDecide(id, ok) {   // build .627: หัวหน้าอ
       if (changed || swIsFull(r)) note = [note, changed ? 'หัวหน้าหอปรับเวร' : ''].filter(Boolean).join(' · ') + ' ' + swTagStr('set', fin) + ' ' + swTagStr('was', q.cells.map(c => ({ nid: c.nid, iso: c.iso, code: c.from })));
       { const L = duChCellsErr(fin.map(c => ({ nid: c.nid, iso: c.iso, code: c.code === 'X' ? 'X' : (c.code || '') }))); if (L.length) throw new Error('ห้ามเด็ดขาด ด → ช: ' + L.join(' · ')); }   /* build .678 */
       const { error } = await supabaseClient.rpc('swap_head', { p_id: id, p_approve: true, p_sign: swAutoSign(hn), p_name: hn, p_reason: note }); if (error) throw error;
-      r.reason = note || r.reason; await swApply(r);
+      r.reason = note || r.reason; if (!(await swApply(r))) { await swLoad(); renderSwaps(false); swInboxRefresh(); return showError('อนุมัติแล้ว แต่ยังลงตาราง 2 ไม่ได้', 'เปิดรายการนี้อีกครั้งเพื่อ ถอนการอนุมัติ หรือแก้เวรในตาราง 2'); }   /* .707 */
     } else {
       const { error } = await supabaseClient.rpc('swap_head', { p_id: id, p_approve: false, p_sign: null, p_name: hn, p_reason: 'หัวหน้าหน่วยงานไม่อนุมัติ' }); if (error) throw error;
     }
@@ -21080,7 +21087,8 @@ function swBatchReplay() {   // build .547: ผู้แลกเลือกว
       const w = []; Object.keys(by).forEach(id => w.push(...swRuleWarn(B.yBE, B.m, id, by[id], nm(id)))); w.forEach(x => claimed.add(x)); return w; });
     const net = swBatchNet(), all = {}; net.forEach(c => { (all[c.nid] = all[c.nid] || {})[swYM(c.iso)[2]] = c.to; }); const glob = {};
     Object.keys(all).forEach(id => { glob[id] = swWithOverlay(null, () => swRuleWarn(B.yBE, B.m, id, all[id], nm(id))).filter(x => !claimed.has(x)); });
-    B.rows.forEach((r, k) => { if (!r.v || r.v.err || !r.v.chg.length) return; const ids = [...new Set(r.v.chg.map(c => c.nid))]; r.v.warn = [...new Set(local[k].concat(...ids.map(id => glob[id] || [])))]; }); } catch (e) {}
+    const fin = {}; Object.keys(all).forEach(id => { fin[id] = swWithOverlay(null, () => swRuleWarn(B.yBE, B.m, id, all[id], nm(id))); });   /* .706: เตือนตามผลสุดท้ายของทั้งชุด — แถวแรกไม่เตือนถ้าแถวถัดไปแก้แล้ว */
+    B.rows.forEach((r, k) => { if (!r.v || r.v.err || !r.v.chg.length) return; const ids = [...new Set(r.v.chg.map(c => c.nid))]; r.v.warn = [...new Set([].concat(...ids.map(id => fin[id] || [])))]; }); } catch (e) {}
 }
 function swBatchNet() {
   const B = swBatch; if (!B) return []; const out = [];
@@ -21247,7 +21255,7 @@ function swBatchHTML() {   // build .530: ชุดแลกเวร — แต
     const gv = r.give ? (r.mode || 'x') + '|' + r.give : '', cal = `<button type="button" class="sbx-cal" aria-label="ปฏิทินของฉัน" data-ev-click="h281" data-ev-click-0="${i}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></button>`;
     const giveSel = `<select class="hl-in" data-ev-change="h282" data-ev-change-0="${i}"><option value="">${gO.length ? 'เลือก ยกเวร / แลก' : 'ไม่มีเวร'}</option>${gO.length ? `<optgroup label="ยกเวรให้ (ไม่รับคืน)">${gO.map(c => `<option value="g|${c}"${'g|' + c === gv ? ' selected' : ''}>ยกเวร ${c}</option>`).join('')}</optgroup><optgroup label="แลกเวรกัน">${gO.map(c => `<option value="x|${c}"${'x|' + c === gv ? ' selected' : ''}>แลก ${c}</option>`).join('')}</optgroup>` : ''}</select>`;
     const xm = r.mode === 'x' && r.give, mo = THAI_MONTHS_SHORT_DOT[B.m - 1], calB = `<button type="button" class="sbx-cal" aria-label="ปฏิทินผู้รับ" data-ev-click="h283" data-ev-click-0="${i}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></button>`;
-    const rcvPart = !r.rcv ? '' : !r.give ? `<span class="sbx-tk mute">—</span>` : r.mode === 'g' ? `<span class="sbx-tk">รับยกเวร <b>${mEsc(r.give)}</b></span>`
+    const rcvPart = !r.rcv ? '' : !r.give ? (tO.length ? `<select class="hl-in" data-ev-change="h284" data-ev-change-0="${i}"><option value="">${gO.length ? 'หรือ รับเวรจากผู้รับ' : 'เลือกเวรที่รับมา'}</option>${tO.map(c => `<option value="${c}"${c === r.take ? ' selected' : ''}>รับเวร ${c} (ไม่ให้คืน)</option>`).join('')}</select>` : `<span class="sbx-tk mute">—</span>`)   /* .706: ผู้แลกว่าง → รับเวรจากผู้รับได้ */ : r.mode === 'g' ? `<span class="sbx-tk">รับยกเวร <b>${mEsc(r.give)}</b></span>`
       : `<select class="hl-in" data-ev-change="h284" data-ev-change-0="${i}"><option value="">${tO.length ? 'เลือกเวรที่ให้คืน' : `รับ ${mEsc(r.give)} · ผู้รับว่าง (X)`}</option>${tO.map(c => `<option value="${c}"${c === r.take ? ' selected' : ''}>รับ ${mEsc(r.give)} · ให้ ${c}</option>`).join('')}</select>`;
     const nmOf = id => id === me ? mShortName(A.name) : mShortName((state.nurses.find(x => x.id === id) || {}).name || '');
     const res = v.err ? `⛔ ${mEsc(v.err)}` : (v.chg || []).length ? (v.chg || []).map(c => `<span class="sbx-r ${c.nid === me ? 'a' : 'b'}"><i></i>${mEsc(nmOf(c.nid))} ${c.d} ${mo} <s>${mEsc(c.from)}</s> → <b>${mEsc(c.to)}</b></span>`).join('') + ((v.warn || []).length ? `<span class="sbx-w">⚠️ ${mEsc(v.warn.join(' · '))} — ต้องได้รับความยินยอม</span>` : '') : '<span class="sb-mute">ยังไม่เปลี่ยน</span>';
@@ -21284,7 +21292,7 @@ async function swBatchSendMulti() {
   const wAll = [...new Set(P.flatMap(x => x.warn || []))];
   const net = swBatchNet(), mo = THAI_MONTHS_SHORT_DOT[B.m - 1];
   const list = P.map((x, i) => { const R = state.nurses.find(n => n.id === x.rcv);
-    return `<div class="swm-it"><span class="swm-no">${i + 1}</span><div class="swm-tx"><b>${mEsc(R ? R.name : '')}</b><small>${x.take ? `แลก: ให้ ${mEsc(swWord(x.give))} (${x.d} ${mo}) · รับ ${mEsc(swWord(x.take))} (${x.dB} ${mo})` : `ยกเวร ${mEsc(swWord(x.give))} · ${x.d} ${mo}`}</small></div></div>`; }).join('');
+    return `<div class="swm-it"><span class="swm-no">${i + 1}</span><div class="swm-tx"><b>${mEsc(R ? R.name : '')}</b><small>${x.take && !x.give ? `รับเวร ${mEsc(swWord(x.take))} · ${x.dB} ${mo}` : x.take ? `แลก: ให้ ${mEsc(swWord(x.give))} (${x.d} ${mo}) · รับ ${mEsc(swWord(x.take))} (${x.dB} ${mo})` : `ยกเวร ${mEsc(swWord(x.give))} · ${x.d} ${mo}`}</small></div></div>`; }).join('');
   const r = await Swal.fire({ title: 'ยืนยันแลกเวรกับหลายคน', width: 'min(640px, 96vw)', showCancelButton: true, confirmButtonText: `ส่ง ${P.length} คำขอ`, cancelButtonText: 'กลับไปแก้', confirmButtonColor: '#4f46e5', customClass: { popup: 'swx-pop' },
     html: `<div class="swx swx-md">${swxPair(A, `${P.length} คำขอ`, { name: `${swBatchRcvs().length} คน` }, swBatchRcvs().map(n => mShortName(n.name).split(' ')[0]).join(' · '), 'ผู้แลก', 'ผู้รับแลก')}${swxBatchGrid(net)}<div class="swm-l">${list}</div>${swWarnBox(wAll, 'ติดกฎ — ส่งได้ ต้องได้รับความยินยอมจากผู้รับและหัวหน้าหอ')}<input id="swNote" class="swal2-input" placeholder="หมายเหตุ (ถ้ามี)" style="margin:8px 0 0;width:100%;max-width:none;box-sizing:border-box"></div>`,
     preConfirm: () => ({ sign: swAutoSign(A.name), note: (document.getElementById('swNote').value || '').trim() }) });
@@ -21701,9 +21709,9 @@ async function swOpen(id) {
       pickHTML = `<div class="sw-pickbox"><div class="sw-lbl">🩺 กำหนดเวรที่ผู้ขอจะขึ้น วันที่ ${dO} (วันหยุดเดิมของผู้ขอ)</div>
         <div class="sw-gapinfo">${gaps.length ? 'อัตรากำลังกลุ่มผู้ขอที่ยังขาด: <b>' + mEsc(swGapText(gaps)) + '</b>' : '<b style="color:#b45309">อัตรากำลังวันนั้นครบแล้ว → การขึ้นเวรชดเชยทำให้อัตรากำลังเกิน</b>'} · ผู้ขอเสนอ: <b>${swWord(r.rcv_to)}</b> · หมายเหตุอัตรากำลัง: <b>${mEsc(swStaffNote(r) || '-')}</b></div>
         <div id="swPickBox" class="sw-pickrow">${opts.map(c => `<button type="button" data-c="${c}" class="${c === pickCode ? 'on ' : ''}${gaps.some(x => shiftParts(c).includes(x.t)) ? 'gap' : ''}" data-ev-click="h304" data-ev-click-0="${c}"><span class="cell ${shiftClsOr(c)}">${c}</span></button>`).join('')}</div></div>`; }
-    let adjHTML = '', adjInfo = null;
+    let adjHTML = '', adjInfo = null, adjErr = '';
     if (!isSelf && r.kind === 'swap') {   // build .277: หัวหน้าหอดูผลและปรับเวรสุดท้ายได้ทุกเวร (ผู้ขอ + ผู้รับ)
-      const ca = swCellsAfter(r); adjInfo = ca.cells;
+      const ca = swCellsAfter(r); adjInfo = ca.cells; adjErr = ca.err || '';
       try { base = `<div class="swx swx-md swh">${swxHeadView(r, { cells: adjInfo, err: ca.err })}${staleBox}</div>`; } catch (e) {}   // build .541: ปรับเวรสุดท้ายในตาราง
       const CODES = ['X', 'ช', 'บ', 'ด', 'ชบ', 'ชด', 'ป', 'VA'];
       if (!/swh-sel/.test(base)) adjHTML = `<div class="sw-pickbox" style="border-color:#c4b5fd;background:#faf5ff"><div class="sw-lbl">🛠 เวรสุดท้ายในตาราง 2 (หัวหน้าหอปรับได้ทุกเวร)</div>${ca.err ? `<div class="sw-gapinfo" style="color:#b91c1c">${mEsc(ca.err)}</div>` : ''}
@@ -21741,6 +21749,7 @@ async function swOpen(id) {
             note = [note, `ไม่จัดทดแทน · ${rs === 'อื่น ๆ' ? tx : rs}${tx && rs !== 'อื่น ๆ' ? ' (' + tx + ')' : ''}`].filter(Boolean).join(' · '); }
           else { Swal.showValidationMessage('เลือก: ให้พยาบาลขึ้นแทน หรือ ไม่จัดทดแทน'); return false; }
         }
+        if (adjInfo && adjErr && !/⟦set:/.test(note)) { Swal.showValidationMessage('ตารางเวรเปลี่ยนไปแล้ว ลงตาราง 2 ตามคำขอไม่ได้ (' + adjErr + ') — ปรับ "เวรสุดท้าย" ก่อนอนุมัติ หรือกด ไม่อนุมัติ'); return false; }   /* .707: กันอนุมัติแล้วลงตารางไม่ได้ */
         { const r2 = Object.assign({}, r, { reason: note || r.reason }); if (isSelf && typeof pickCode !== 'undefined' && pickCode) r2.rcv_to = pickCode;   /* build .678: กฎตายตัว ด → ช */
           const L = duChCellsErr(swFinalCells(r2)); if (L.length) { Swal.showValidationMessage('ห้ามเด็ดขาด ด → ช: ' + L.join(' · ')); return false; } }
         return { sign: swAutoSign(hn), note, cover }; } });
@@ -21753,7 +21762,8 @@ async function swOpen(id) {
       try { const { error } = await supabaseClient.rpc('swap_head', { p_id: id, p_approve: true, p_sign: res.value.sign, p_name: hn, p_reason: res.value.note }); if (error) throw error; }
       catch (e) { return showError('อนุมัติไม่สำเร็จ', swErrText(e)); }
       r.reason = res.value.note || r.reason;   // build .277: ป้ายเวรสุดท้าย/เวรเดิม
-      await swApply(r);
+      const applied = await swApply(r);   /* .707: ลงตารางไม่สำเร็จ → ไม่แจ้งว่าสลับแล้ว */
+      if (!applied) { await swLoad(); renderSwaps(false); return showError('อนุมัติแล้ว แต่ยังลงตาราง 2 ไม่ได้', 'เปิดรายการนี้อีกครั้งเพื่อ ถอนการอนุมัติ หรือแก้เวรในตาราง 2'); }
       let covMsg = '';
       if (res.value.cover && covInfo) { const ok = swApplyCover(covInfo.yy, covInfo.mm, covInfo.dW, res.value.cover.nid, res.value.cover.code); const cn = state.nurses.find(x => x.id === res.value.cover.nid);
         covMsg = ok ? `<br>🤝 ${mEsc(mShortName(cn ? cn.name : ''))} ขึ้นแทนผู้ช่วยฯ วันที่ ${covInfo.dW} เวร ${swWord(covInfo.code)} (OT อัตราพยาบาล)` : '<br>⚠️ ลงเวรพยาบาลทดแทนไม่สำเร็จ — ตรวจตาราง 2'; try { await persistAll(); } catch (e) {} }
