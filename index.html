@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-mifqXEm1WxkN1DyJb8lsdvubR9TFOQNiy9lzxmh7Mng=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-jrcHD8Od1phAUnsb8C0eJqCNks5i7lRRCrTjCxrARbc=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-mifqXEm1WxkN1DyJb8lsdvubR9TFOQNiy9lzxmh7Mng=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-yS8PFLAsEdAf8m/4qWYA93cGVqMgOhHCFYCY/mxplOQ=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -3592,7 +3592,9 @@ table.dr-grid .cell.dr-pend,.cell.dr-pend{background:#fee2e2!important;color:#b9
   .load-scroll{max-height:360px}
   .ring-svg{max-width:220px;margin-left:auto;margin-right:auto}
 }
-.m-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px 10px 8px}
+.m-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;padding:4px 12px 10px}
+.m-tools .btn-ghost.m-doc{grid-column:1/-1;justify-content:flex-start;gap:12px;padding:12px 14px;text-align:left;border-radius:14px}   /* .718: ปุ่มเอกสาร (มือถือ) — ไอคอน + หัวข้อ/คำอธิบาย บรรทัดเดียว เต็มแถว */
+.m-doc-t{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;min-width:0}.m-doc-t b{font-size:.98rem;font-weight:800}.m-doc-t small{font-size:.74rem;font-weight:600;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .m-tools .btn-ghost{justify-content:center;padding:10px 8px;font-size:.8rem}
 }
 .help-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
@@ -6703,9 +6705,11 @@ html.m-nav-hide .m-bottomnav{transform:translateY(calc(100% + 24px))!important;o
 :root.dk .swx-md .sw-md.swx-op{border-color:#334155;background:#0f172a}:root.dk .swx-md .sw-md.swx-op.on{border-color:#818cf8;background:#1e1b4b}
 .swx-ot{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--xtx);margin-bottom:6px;font-size:.9rem}
 /* build .537: หลายแบบ = แถบเลื่อนซ้าย-ขวา */
-.swx-md .sw-md-list.swx-car{flex-direction:row;align-items:flex-start;overflow-x:auto;overflow-y:hidden;max-height:none;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 6%;gap:10px;overscroll-behavior-x:contain}
+.swx-md .sw-md-list.swx-car{flex-direction:row;align-items:flex-start;overflow-x:auto;overflow-y:hidden;max-height:none;scroll-snap-type:x proximity;cursor:grab;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 6%;gap:10px;overscroll-behavior-x:contain}
 .swx-md .sw-md-list.swx-car::-webkit-scrollbar{display:none}
-.swx-md .sw-md-list.swx-car .sw-md.swx-op{flex:0 0 88%;scroll-snap-align:center;scroll-snap-stop:always}
+.swx-md .sw-md-list.swx-car .sw-md.swx-op{flex:0 0 86%;scroll-snap-align:center;transition:border-color .15s,box-shadow .15s}
+.swx-md .sw-md-list.swx-car.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.swx-md .sw-md-list.swx-car .sw-md.swx-op.on{box-shadow:0 0 0 3px rgba(79,70,229,.25)}   /* .721: กรอบที่แบบที่เลือก */
 .swx-cn{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
 .swx-cn span{display:flex;gap:6px}
 .swx-cn i{width:8px;height:8px;border-radius:999px;background:#cbd5e1;cursor:pointer;transition:width .2s,background .2s}
@@ -7383,7 +7387,7 @@ document.addEventListener('DOMContentLoaded', () => { try { authLogoPaint(); con
   <div class="sidebar-section-label m-only">เครื่องมือ</div>
   <div class="m-tools m-only">
     <button class="btn-ghost view-only-hide" data-ev-click="h19">🔒 โหมดล็อก</button>
-    <button class="btn-ghost" data-ev-click="h357">📄 เอกสาร <small>PDF · Excel ทุกชนิด</small></button>   <!-- build .666: มือถือ — รวมเอกสารไว้ปุ่มเดียว (ชุดเดียวกับเมนู 📄 เอกสาร บนคอม) -->
+    <button class="btn-ghost m-doc" data-ev-click="h357">📄 <span class="m-doc-t"><b>เอกสาร</b><small>PDF · Excel ทุกชนิด</small></span></button>   <!-- build .666: มือถือ — รวมเอกสารไว้ปุ่มเดียว (ชุดเดียวกับเมนู 📄 เอกสาร บนคอม) -->
   </div>
   <div class="sidebar-footer">
     <div class="sidebar-status"><span class="badge-dot"></span> พร้อมใช้งาน</div>
@@ -8048,7 +8052,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.09.717';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.09.721';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -21272,7 +21276,7 @@ function swxReqCard(r, me) {
   const dl = iso => { const [, mm, dd] = swYM(iso); return `${dd} ${THAI_MONTHS_SHORT_DOT[mm - 1]}`; };
   const me2 = id => id === me ? ' <span class="swx-me">คุณ</span>' : '';
   let g = `<div class="swx-gw"><div class="swx-g" style="grid-template-columns:minmax(78px,1.15fr) repeat(${isos.length},minmax(50px,1fr))"><span></span>${isos.map(i => `<span class="swx-gh">${dl(i)}</span>`).join('')}`;
-  ids.forEach(id => { const k = id === r.req_nid ? 'a' : 'b'; g += `<span class="swx-gn ${k}">${mEsc(mShortName(nmOf(id)))}${id === me ? ' (คุณ)' : ''}</span>`;
+  ids.forEach(id => { const k = id === r.req_nid ? 'a' : 'b'; g += `<span class="swx-gn ${k}">${mEsc(swxFn(nmOf(id)))}${id === me ? ' (คุณ)' : ''}</span>`;
     isos.forEach(i => { const c = cells.find(q => q.nid === id && q.iso === i); if (!c) { let cur = ''; try { const [yy, mm, dd] = swYM(i); cur = swCode(yy, mm, id, dd) || 'X'; } catch (e) {} g += `<span class="swx-gc">${mEsc(cur || '-')}</span>`; return; }
       const f = c.from || 'X', t = c.to || 'X'; g += f !== t ? `<span class="swx-gc ch ${k}"><s>${mEsc(f)}</s><b>${mEsc(t)}</b></span>` : `<span class="swx-gc">${mEsc(f)}</span>`; }); });
   g += '</div></div>';
@@ -21443,27 +21447,26 @@ function swxPair(A, sa, B, sb, la, lb) {
     return `${code ? `<span class="swx-sc">${mEsc(code)}</span> ` : ''}${mEsc(first)}`; };
   return `<div class="swx-pair${B ? '' : ' one'}"><div class="swx-pc a"><small>${la || 'ผู้แลก'}</small><b>${nm(A)}</b>${sm(sa)}</div>${B ? `<span class="swx-ex">⇄</span><div class="swx-pc b"><small>${lb || 'ผู้รับแลก'}</small><b>${nm(B)}</b>${sm(sb)}</div>` : ''}</div>`;
 }
+const swxFn = t => { t = String(t || ''); const suf = (t.match(/\s*\([^)]*\)\s*$/) || [''])[0]; return (mShortName(t.slice(0, t.length - suf.length)).split(' ')[0] || '') + suf; };   /* .719: ชื่อในตาราง = ชื่ออย่างเดียว */
 function swxGrid(m, rows, must) {   // rows: [{ nm, k: 'a'|'b', from: day => code, to: { day: code } }]
   const days = [...new Set([...(must || []), ...rows.flatMap(r => Object.keys(r.to).map(Number))])].sort((p, q) => p - q); if (!days.length) return '';
   const mo = THAI_MONTHS_SHORT_DOT[m - 1];
   let h = `<div class="swx-gw"><div class="swx-g" style="grid-template-columns:minmax(78px,1.15fr) repeat(${days.length},minmax(50px,1fr))"><span></span>${days.map(x => `<span class="swx-gh">${x} ${mo}</span>`).join('')}`;
-  rows.forEach(r => { h += `<span class="swx-gn ${r.k}">${mEsc(r.nm)}</span>`; days.forEach(x => { const f = r.from(x) || 'X', t = r.to[x]; h += t !== undefined && (t || 'X') !== f ? `<span class="swx-gc ch ${r.k}"><s>${mEsc(f)}</s><b>${mEsc(t || 'X')}</b></span>` : `<span class="swx-gc">${mEsc(f)}</span>`; }); });
+  rows.forEach(r => { h += `<span class="swx-gn ${r.k}">${mEsc(swxFn(r.nm))}</span>`; days.forEach(x => { const f = r.from(x) || 'X', t = r.to[x]; h += t !== undefined && (t || 'X') !== f ? `<span class="swx-gc ch ${r.k}"><s>${mEsc(f)}</s><b>${mEsc(t || 'X')}</b></span>` : `<span class="swx-gc">${mEsc(f)}</span>`; }); });
   return h + '</div></div>';
 }
-const swxLeg2 = () => '<div class="swx-leg2"><span><i class="lch"></i><s>เดิม</s> → ใหม่</span><span><i class="lsame"></i>ไม่เปลี่ยน</span></div>';
-const swxMdOpen = () => {   // build .537: หลายแบบ = เลื่อนซ้าย-ขวาทีละแบบ (แบบที่อยู่กลางจอ = ที่เลือก)
+const swxLeg2 = () => '';   /* .720: เอาคำอธิบาย "เดิม → ใหม่ · ไม่เปลี่ยน" ใต้ตารางออก */
+const swxMdOpen = () => {   // build .537 · .721: หลายแบบ = แถบเลื่อนซ้าย-ขวา (ปัด/ลาก) · แตะการ์ด = เลือก (กรอบขึ้นที่แบบนั้น) · ไม่มีปุ่ม ‹ › / จุด
   const L = document.querySelector('.swx-md .sw-md-list'), bs = [...document.querySelectorAll('.sw-md')];
-  const pick = i => { bs.forEach((z, j) => z.classList.toggle('on', j === i)); document.querySelectorAll('.swx-cn i').forEach((z, j) => z.classList.toggle('on', j === i)); };
-  const go = i => { i = Math.max(0, Math.min(bs.length - 1, i)); pick(i); const b = bs[i]; L.scrollTo({ left: b.offsetLeft - (L.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); };
+  const pick = i => bs.forEach((z, j) => z.classList.toggle('on', j === i));
   if (!L || bs.length < 2) { bs.forEach(b => b.addEventListener('click', () => bs.forEach(z => z.classList.toggle('on', z === b)))); return; }
   L.classList.add('swx-car');
-  const h = document.querySelector('.swx-md .swx-hint'); if (h) h.textContent = 'ปัดซ้าย-ขวาเพื่อเลือก';
-  L.insertAdjacentHTML('afterend', `<div class="swx-cn"><button type="button" class="swx-cb" data-d="-1" aria-label="ก่อนหน้า">‹</button><span>${bs.map(() => '<i></i>').join('')}</span><button type="button" class="swx-cb" data-d="1" aria-label="ถัดไป">›</button></div>`);
-  const cur = () => Math.max(0, bs.findIndex(b => b.classList.contains('on')));
-  document.querySelectorAll('.swx-cb').forEach(b => b.addEventListener('click', () => go(cur() + +b.dataset.d)));
-  document.querySelectorAll('.swx-cn i').forEach((z, j) => z.addEventListener('click', () => go(j)));
-  bs.forEach((b, j) => b.addEventListener('click', () => go(j)));
-  let t = 0; L.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { const c = L.scrollLeft + L.clientWidth / 2; let bi = 0, bd = 1e9; bs.forEach((b, j) => { const dd = Math.abs(b.offsetLeft + b.offsetWidth / 2 - c); if (dd < bd) { bd = dd; bi = j; } }); pick(bi); }, 90); }, { passive: true });
+  const h = document.querySelector('.swx-md .swx-hint'); if (h) h.textContent = `แตะเพื่อเลือก · เลื่อนดูแบบอื่น (${bs.length} แบบ)`;
+  let drag = null, moved = false;   // ลากด้วยเมาส์ (คอม) · นิ้ว = เลื่อนตามปกติของเบราว์เซอร์
+  L.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; drag = { x: e.clientX, l: L.scrollLeft }; moved = false; L.classList.add('drag'); });
+  window.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 5) moved = true; if (moved) L.scrollLeft = drag.l - dx; });
+  window.addEventListener('pointerup', () => { if (!drag) return; drag = null; L.classList.remove('drag'); setTimeout(() => { moved = false; }, 0); });
+  bs.forEach((b, j) => b.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); return; } pick(j); }, true));
   pick(0);
 };
 function swPartnerHTML() {   // build .529: ปฏิทินแลกเวร — ช่องแบ่ง ซ้าย = ผู้แลก (อำพัน) · ขวา = ผู้รับแลก (เขียวน้ำทะเล) · แถบวันที่สีคราม · วันที่เลือก ฝั่งผู้รับกระพริบ 5 ครั้ง
