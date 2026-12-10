@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-rngIGJ9V747BQrLyi9dQmiy+ncx/yqNc+oDFbU3/sw0=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-lw7oc6DoMlgQCaQ851ncQVgxYI6N9OdHFyV+efto5Fk=' https://cdn.jsdelivr.net 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-rngIGJ9V747BQrLyi9dQmiy+ncx/yqNc+oDFbU3/sw0=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-nM7I7CBnvM22mq6SRtiBEJxGAVYu49OADnwHnWvfJhY=' https://cdn.jsdelivr.net 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -8597,7 +8597,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.10.732';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.10.733';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -11723,12 +11723,15 @@ async function kpiEdit(r) {
   const send = o => isNew ? supabaseClient.from('pi_records').insert(Object.assign({ org_owner_id: currentOrgOwnerId }, o)).select().single()
     : supabaseClient.from('pi_records').update(o).eq('id', r.id).select().single();
   let { data, error } = await send(o);
-  let e1 = '';   /* .730: ไม่เงียบเมื่อบันทึกโรค / ภาวะไม่ได้ */
-  if (error && /wound_eval|diseases|hapi/.test(error.message || '')) { e1 = error.message || ''; const o2 = Object.assign({}, o); delete o2.wound_eval; delete o2.wound_eval_date; delete o2.diseases; delete o2.hapi; ({ data, error } = await send(o2)); }   /* .726: ฐานข้อมูลยังไม่อัปเดต → บันทึกส่วนอื่นได้ */
+  let e1 = '';   /* .733: ตัดเฉพาะคอลัมน์ที่ฐานข้อมูลยังไม่มี แล้วลองใหม่ (เดิมตัดทุกช่องพร้อมกัน ทำให้โรค / ภาวะหาย) */
+  const OPT = { wound_eval: ['wound_eval', 'wound_eval_date'], wound_eval_date: ['wound_eval', 'wound_eval_date'], diseases: ['diseases'], hapi: ['hapi'] }, drop = [];
+  for (let k = 0; k < 4 && error; k++) { const m = String(error.message || '').match(/'(wound_eval_date|wound_eval|diseases|hapi)'|\b(wound_eval_date|wound_eval|diseases|hapi)\b/); if (!m) break;
+    const c = m[1] || m[2]; e1 = error.message || ''; OPT[c].forEach(x => { if (!drop.includes(x)) drop.push(x); }); const o2 = Object.assign({}, o); drop.forEach(x => delete o2[x]); ({ data, error } = await send(o2)); }
   if (error) return showError('บันทึกไม่สำเร็จ', mEsc(error.message));
   kpiRows = isNew ? [data, ...(kpiRows || [])] : kpiRows.map(x => x.id === r.id ? data : x);
   const lost = o.diseases && JSON.stringify((data && data.diseases) || []) !== JSON.stringify(o.diseases);
   if (lost) { showError('บันทึกโรค / ภาวะไม่สำเร็จ', `ข้อมูลผู้ป่วยบันทึกแล้ว แต่โรค / ภาวะไม่ถูกบันทึก<br><small>${mEsc(e1 || 'ฐานข้อมูลไม่ส่งค่ากลับ')}</small><br><small>แจ้งแอดมินแอพ</small>`); renderKpi(); return; }
+  if (drop.includes('hapi')) { showError('บันทึกแล้ว แต่ข้อมูล HAPI ไม่ถูกเก็บ', `ฐานข้อมูลยังไม่มีช่อง HAPI (เกณฑ์คัดออก · PPS · อุปกรณ์)<br><small>แจ้งแอดมินแอพให้รัน kpi_hapi_732.sql</small>`); renderKpi(); return; }
   showSuccess('บันทึกแล้ว', `AN ${mEsc(o.an)}`); renderKpi();
 }
 
