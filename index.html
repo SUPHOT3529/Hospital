@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-yjFyYbltu19qupDWjgr4W0Vv1rU8m6L5FBVByK3QOwU=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-MjDo4+W/VKBqO7B7YS/BzfNG08oiG4V8H4NhSF3D9hY=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -8803,7 +8803,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.11.790';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.12.791';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -11911,7 +11911,7 @@ function kpiRtStart() {
   } catch (e) { console.warn('[KPI] realtime', e); }
 }
 const kpiOnTab = () => { const a = document.querySelector('.tab-panel.active'); return !!a && a.id === 'tab-kpi'; };
-const kpiBusyUI = () => kpiView === 'daily' || (window.Swal && Swal.isVisible && Swal.isVisible()) || (document.activeElement && document.activeElement.closest && document.activeElement.closest('#kpiWrap input, #kpiWrap select, #kpiWrap textarea'));
+const kpiBusyUI = () => kpiView === 'daily' || !!document.querySelector('.dd-pop') || (window.Swal && Swal.isVisible && Swal.isVisible()) || (document.activeElement && document.activeElement.closest && document.activeElement.closest('#kpiWrap input, #kpiWrap select, #kpiWrap textarea'));
 function kpiRtApply() {
   const q = kpiRtQ; kpiRtQ = [];
   if (kpiRows && q.length) q.forEach(p => {
@@ -12010,13 +12010,13 @@ function kpiDashAutoSchedule() {
   kpiDashAutoT = setTimeout(() => {
     if (kpiView !== 'dash' || kpiGv === 'all' || !kpiDashAuto || (typeof curTabName !== 'undefined' && curTabName !== 'kpi')) return;
     const stage = document.querySelector('#kpiWrap .kd-stage');
-    if (!stage || (window.Swal && Swal.isVisible && Swal.isVisible()) || stage.matches(':hover')) {
+    if (!stage || kpiBusyUI() || stage.matches(':hover') || !!document.querySelector('#kpiWrap .kb-flt:hover')) {
       kpiDashAutoSchedule(); return;
     }
     stage.classList.remove('kd-in-l');
     stage.classList.add('kd-out-r');
     kpiDashAnimT = setTimeout(() => {
-      if (kpiView !== 'dash' || kpiGv === 'all' || !kpiDashAuto) return;
+      if (kpiView !== 'dash' || kpiGv === 'all' || !kpiDashAuto || kpiBusyUI()) { stage.classList.remove('kd-out-r'); kpiDashAutoSchedule(); return; }
       const list = ['pi', '_stroke', '_stemi', ...KC().dz.map(z => z.id)];
       const idx = list.indexOf(kpiGv);
       kpiGv = list[(idx + 1) % list.length];
@@ -12046,7 +12046,7 @@ function kpiWlAutoScroll() {
   const step = now => {
     if (!document.body.contains(el)) return;
     const max = el.scrollHeight - el.clientHeight;
-    if (!paused && max > 4) {
+    if (!paused && !document.querySelector('.dd-pop') && max > 4) {
       if (now >= holdUntil) {
         if (!last) last = now;
         const dt = Math.min(0.1, (now - last) / 1000);
@@ -12337,7 +12337,7 @@ function kpiDzBackBar() {
     </div>`;
   return `<div class="kdz-bar">
     <span class="kdz-ttl">📌 กำลังดูรายละเอียด: ${mEsc(kpiGrpNm(kpiGv))}</span>
-    <div class="kdz-act">${docs}${sw}<button type="button" class="kpi-b" style="padding:5px 12px;min-height:32px;font-size:.8rem" data-k="gv" data-v="all">‹ กลับไปทุกโรค / ภาวะ</button></div>
+    <div class="kdz-act">${docs}${sw}</div>
   </div>`;
 }
 function kpiSumHTML() {   /* .746: หน้าหลักสรุปตัวชี้วัดแสดงเฉพาะการ์ด + กราฟ 3 โรค + Smart Correlation · เลือกดรอปดาวน์เพื่อดูตารางเอกสารรายโรค + ปุ่มกลับ */
@@ -12963,6 +12963,7 @@ function kpiOnClick(e) {
 }
 let kpiQT = 0;
 function kpiOnInput(e) {
+  if (e.target && e.target.tagName === 'SELECT' && e.type !== 'change') return;
   const _dt = e.target && e.target.dataset && e.target.dataset.k;
   if (_dt === 'doc-mr-q') { kpiDocMrQ = +e.target.value || 1; renderKpi(); return; }
   if (_dt === 'doc-mr-fy') { kpiDocMrFy = +e.target.value || kpiFyOf(kpiYm || kpiNowYm()); renderKpi(); return; }
@@ -32431,7 +32432,7 @@ function fitDrcCal() {
     p.innerHTML = html;
     ['mousedown', 'pointerdown', 'touchstart', 'click'].forEach(t => p.addEventListener(t, e => e.stopPropagation(), { passive: true }));
     p.addEventListener('click', e => { const it = e.target.closest('.dd-it'); if (it && !it.classList.contains('dis')) pick(s, s.options[+it.dataset.i].value); });
-    p.style.visibility = 'hidden'; document.body.appendChild(p); pop = p;
+    p.style.visibility = 'hidden'; const _dlg = s.closest && s.closest('dialog[open]'); (_dlg || document.body).appendChild(p); pop = p;
     const r = s.getBoundingClientRect(), vw = innerWidth, vh = (window.visualViewport && visualViewport.height) || innerHeight;
     const w = Math.min(Math.max(r.width, 190, p.scrollWidth), Math.min(340, vw - 16));
     p.style.width = w + 'px'; p.style.left = Math.max(8, Math.min(r.left, vw - w - 8)) + 'px';
@@ -32442,11 +32443,11 @@ function fitDrcCal() {
     p.style.visibility = '';
     act = items().indexOf(sel);
   }
-  const toggle = s => (cur === s ? close() : open(s));
+  const toggle = s => { if (cur && !cur.isConnected) close(); return (cur === s ? close() : open(s)); };
   document.addEventListener('touchstart', e => { const t = e.touches[0]; tPt = t ? [t.clientX, t.clientY] : null; }, { capture: true, passive: true });
   document.addEventListener('touchend', e => {
     const s = e.target.closest && e.target.closest('select'), t = e.changedTouches[0];
-    if (!ok(s) || !tPt || !t || Math.hypot(t.clientX - tPt[0], t.clientY - tPt[1]) > 10) return;
+    if (!ok(s) || !tPt || !t || Math.hypot(t.clientX - tPt[0], t.clientY - tPt[1]) > 18) return;
     e.preventDefault(); tAt = Date.now(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); toggle(s);
   }, { capture: true, passive: false });
   document.addEventListener('mousedown', e => {
@@ -32466,7 +32467,7 @@ function fitDrcCal() {
     const s = e.target;
     if (ok(s) && (e.key === 'Enter' || e.key === ' ' || (e.altKey && e.key === 'ArrowDown') || e.key === 'F4')) { e.preventDefault(); open(s); }
   }, true);
-  addEventListener('scroll', e => { if (pop && !(e.target.nodeType === 1 && pop.contains(e.target))) close(); }, true);
+  addEventListener('scroll', e => { if (!pop) return; const t = e.target; if (t && t.nodeType === 1 && pop.contains(t)) return; if (t === document || t === window || t === document.documentElement || t === document.body || (t && t.contains && cur && t.contains(cur))) close(); }, true);
   addEventListener('resize', () => { if (pop && !(window.visualViewport && document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName))) close(); });
   addEventListener('blur', close);
 })();
