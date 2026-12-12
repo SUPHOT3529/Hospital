@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-ParqdRBfp7oJ+mEP9EauE1iyjoMwWrpJigXjuLvqtC8=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-i2dKRs8ISlWOKKCXim4Co0mMXTjFwJCfXR+XHmV8cT4=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -8805,7 +8805,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.12.797';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.12.802';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -10698,6 +10698,9 @@ const kpiCanSee = () => typeof hasEditAccess === 'function' && hasEditAccess(); 
 /* .738: Phase 1 — KPI ระดับหอผู้ป่วย · สิทธิ์เจ้าของเคส · ช่วงเวลา (รายวัน/รายเดือน/ไตรมาส/ปีงบ/กำหนดเอง) */
 const KPI_DC_REASONS = ['แพทย์อนุญาตให้กลับ (Discharge)', 'ส่งรักษาต่อ (Refer out)', 'เสียชีวิต (Dead)', 'ปฏิเสธการรักษา / ขอกลับบ้าน', 'หนีกลับ / ไม่สมัครใจ'];
 const kpiCanEditCase = r => !r || kpiCanSee() || (!!kpiMe() && r.nurse_id === kpiMe());
+const kpiDocOwners = gid => { const st = kpiDocStore(); return Array.isArray(st.docOwners && st.docOwners[gid]) ? st.docOwners[gid] : []; };
+const kpiCanAccessDzDoc = gid => kpiCanSee() || (!!kpiMe() && kpiDocOwners(gid).includes(kpiMe()));
+const kpiDocOwnerNames = gid => kpiDocOwners(gid).map(id => kpiNm(id)).filter(n => n && n !== '–');
 let kpiPeriod = { mode: 'month', day: '', from: '', to: '' };
 function kpiPeriodRange() {
   const ym = kpiYm || kpiNowYm(), t = kpiToday(), m = kpiPeriod.mode || 'month';
@@ -10740,6 +10743,33 @@ async function kpiStrokeEditUrl() {
   store.strokeUrl = res.value.trim();
   await kpiDocPersist(store);
   showSuccess('บันทึกลิงก์ Stroke HA Sheet แล้ว');
+  renderKpi();
+}
+const KPI_PI_FORM_DEF = 'https://docs.google.com/forms/d/e/1FAIpQLSe4kTK_Em_u0dhqSD44Q12NdwjxDMHgP2wG7b6t5B-LhZ0Jzg/viewform';
+const KPI_PI_SHEET_DEF = 'https://docs.google.com/spreadsheets/d/160R3i-JfoRFHfOvy_sBy7cvvU-hBi-jo2ThYNZCWGZo/edit?pli=1&gid=0#gid=0';
+const kpiPiFormUrl = () => { const st = kpiDocStore(); return (st && st.piFormUrl) || KPI_PI_FORM_DEF; };
+const kpiPiSheetUrl = () => { const st = kpiDocStore(); return (st && st.piSheetUrl) || KPI_PI_SHEET_DEF; };
+async function kpiPiEditUrls() {
+  if (!kpiCanSee()) return showError('เฉพาะหัวหน้าหอเท่านั้น', 'สิทธิ์แก้ไขลิงก์สงวนไว้เฉพาะหัวหน้าหอครับ');
+  const store = kpiDocStore();
+  const res = await Swal.fire({
+    title: '🔗 ตั้งค่าลิงก์เอกสารแผลกดทับ (HAPI)',
+    width: 'min(560px, 94vw)',
+    html: `<div style="text-align:left;display:grid;gap:10px;font-size:.85rem">
+      <label>📝 ลิงก์ Google Form ประเมินแผลกดทับ (เข้าถึงได้ทุกคน)<input id="piUrlF" type="url" class="swal2-input" style="width:100%;margin:4px 0 0" value="${mEsc(store.piFormUrl || KPI_PI_FORM_DEF)}"></label>
+      <label>📊 ลิงก์ Google Sheets เอกสารแผลกดทับ (เฉพาะหัวหน้าหอ + ผู้รับผิดชอบ)<input id="piUrlS" type="url" class="swal2-input" style="width:100%;margin:4px 0 0" value="${mEsc(store.piSheetUrl || KPI_PI_SHEET_DEF)}"></label>
+    </div>`,
+    showCancelButton: true, confirmButtonText: '💾 บันทึก', cancelButtonText: 'ยกเลิก',
+    preConfirm: () => ({
+      f: ((document.getElementById('piUrlF') || {}).value || '').trim(),
+      s: ((document.getElementById('piUrlS') || {}).value || '').trim()
+    })
+  });
+  if (!res.isConfirmed || !res.value) return;
+  if (res.value.f) store.piFormUrl = res.value.f;
+  if (res.value.s) store.piSheetUrl = res.value.s;
+  await kpiDocPersist(store);
+  showSuccess('บันทึกลิงก์เอกสาร HAPI แล้ว');
   renderKpi();
 }
 const KPI_BUILTIN_DZ = [
@@ -10842,7 +10872,7 @@ function kpiCopyCentral() {
 }
 
 function kpiExportDzById(gid) {
-  if (!kpiCanSee()) return;
+  if (!kpiCanSee() && !(gid === 'pi' && kpiCanAccessDzDoc('pi'))) return;
   if (gid === 'pi') return kpiExportXlsx();
   if (gid === '_stroke') return kpiExportStrokeXlsx();
   if (gid === '_stemi') return kpiExportStemiXlsx();
@@ -11317,19 +11347,25 @@ function kpiOpenDzDoc(gid) {
       ${isHead ? `<div class="kdoc-qrow"><label>กำหนดรอบส่งส่วนกลาง: <select id="kdocQ" class="kpi-in">${qOpts}</select></label></div>` : ''}
       <div class="kdoc-tw">${list.length ? kpiDzRenderTable(regData.cols, regData.rows, regData.leftIdx, regData.statusCol, 'kpi-t') : '<div class="kd-none">ยังไม่มีข้อมูลผู้ป่วยในโรคนี้สำหรับช่วงเวลาที่เลือก</div>'}</div>
       <div class="kdoc-acts">
-        ${gid === '_stemi' ? '<button type="button" class="kpi-b" id="kdocDocx">📘 ส่งออก Word (.docx)</button>' : ''}
+        ${gid === 'pi' ? `<a class="kpi-b" href="${mEsc(kpiPiFormUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">📝 ฟอร์มประเมิน HAPI (ทุกคน) ↗</a>` : ''}
+        ${gid === 'pi' && kpiCanAccessDzDoc('pi') ? `<a class="kpi-b" href="${mEsc(kpiPiSheetUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">📊 เปิด Google Sheets HAPI ↗</a>` : ''}
+        ${gid === 'pi' && isHead ? '<button type="button" class="kpi-b" id="kdocPiUrl" title="แก้ไขลิงก์ Google Form / Sheets แผลกดทับ">⚙️ ตั้งลิงก์ Form/Sheet</button>' : ''}
+        ${gid === '_stemi' && kpiCanAccessDzDoc('_stemi') ? '<button type="button" class="kpi-b" id="kdocDocx">📘 เปิด / แก้ไข Word (.docx)</button>' : ''}
+        ${isHead ? '<button type="button" class="kpi-b" id="kdocOwners" title="มอบหมายพยาบาลผู้รับผิดชอบงานเอกสารนี้">👥 มอบหมายผู้รับผิดชอบ</button>' : ''}
         ${gid === '_stroke' ? `<a class="kpi-b" href="${mEsc(kpiStrokeSheetUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">📊 เปิด Google Sheets Stroke HA ↗</a>` : ''}
         ${gid === '_stroke' && isHead ? '<button type="button" class="kpi-b" id="kdocStUrl" title="แก้ไขลิงก์ Google Sheets Stroke HA">⚙️ ตั้งลิงก์ Sheet</button>' : ''}
-        ${isHead ? '<button type="button" class="kpi-b" id="kdocXls">🟩 ส่งออก Excel</button>' : ''}
+        ${(isHead || (gid === 'pi' && kpiCanAccessDzDoc('pi'))) ? '<button type="button" class="kpi-b" id="kdocXls">🟩 ส่งออก Excel</button>' : ''}
         <button type="button" class="kpi-b" id="kdocPdf">👁️ ดูตัวอย่าง PDF / พิมพ์</button>
         ${isHead ? '<button type="button" class="kpi-b pri" id="kdocSend">📤 บันทึกส่งไปส่วนกลาง ↗</button>' : '<button type="button" class="kpi-b pri" id="kdocSendHead">📤 ส่งไฟล์ให้หัวหน้าหอ</button>'}
       </div>
     </div>`,
     showConfirmButton: false, showCancelButton: true, cancelButtonText: 'ปิด', customClass: { popup: 'kpi-pop' },
     didOpen: () => {
-      const dx = document.getElementById('kdocDocx'), su = document.getElementById('kdocStUrl'), x = document.getElementById('kdocXls'), p = document.getElementById('kdocPdf'), s = document.getElementById('kdocSend'), sh = document.getElementById('kdocSendHead');
-      if (dx) dx.onclick = () => { Swal.close(); setTimeout(() => kpiExportStemiDocx(), 80); };
+      const dx = document.getElementById('kdocDocx'), ow = document.getElementById('kdocOwners'), su = document.getElementById('kdocStUrl'), pu = document.getElementById('kdocPiUrl'), x = document.getElementById('kdocXls'), p = document.getElementById('kdocPdf'), s = document.getElementById('kdocSend'), sh = document.getElementById('kdocSendHead');
+      if (dx) dx.onclick = () => { Swal.close(); setTimeout(() => kpiOpenStemiDocxModal(), 80); };
+      if (ow) ow.onclick = () => { Swal.close(); setTimeout(() => kpiAssignDocOwnersModal(gid, () => kpiOpenDzDoc(gid)), 80); };
       if (su) su.onclick = () => { Swal.close(); setTimeout(() => kpiStrokeEditUrl(), 80); };
+      if (pu) pu.onclick = () => { Swal.close(); setTimeout(() => kpiPiEditUrls(), 80); };
       if (x) x.onclick = () => { Swal.close(); setTimeout(() => kpiExportDzById(gid), 80); };
       if (p) p.onclick = () => { Swal.close(); setTimeout(() => kpiDzPreviewPdf(gid), 80); };
       if (sh) sh.onclick = () => { Swal.close(); setTimeout(() => kpiDzSendToHead(gid), 80); };
@@ -12353,9 +12389,11 @@ function kpiDzBackBar() {
     : '';
   const docs = `<div class="kdz-docs" role="group" aria-label="เอกสารรวบรวมข้อมูลโรคนี้">
       <button type="button" class="kdz-doc doc" data-k="dz-doc" data-v="${mEsc(kpiGv)}" title="${kpiCanSee() ? 'เปิดดูเอกสารรวบรวมข้อมูลจากพยาบาล' : 'ดูเอกสารและส่งให้หัวหน้าหอ'}">📄 เอกสาร</button>
-      ${kpiGv === '_stemi' ? `<button type="button" class="kdz-doc docx" data-k="dz-docx" data-v="_stemi" title="ส่งออกไฟล์ Word (.docx) แบบรายงาน Fast track STEMI">📘 .docx</button>` : ''}
+      ${kpiGv === 'pi' ? `<a class="kdz-doc form" href="${mEsc(kpiPiFormUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none" title="เปิด Google Form ประเมินผู้ป่วยแผลกดทับ (HAPI) สำหรับพยาบาลทุกคน">📝 ฟอร์ม HAPI ↗</a>` : ''}
+      ${kpiGv === 'pi' && kpiCanAccessDzDoc('pi') ? `<a class="kdz-doc sheet" href="${mEsc(kpiPiSheetUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none" title="เปิด Google Sheets เอกสารแผลกดทับ (เฉพาะหัวหน้าหอและผู้รับผิดชอบที่ได้รับมอบหมาย)">📊 Sheet HAPI ↗</a>` : ''}
+      ${kpiGv === '_stemi' && kpiCanAccessDzDoc('_stemi') ? `<button type="button" class="kdz-doc docx" data-k="dz-docx" data-v="_stemi" title="เปิด / แก้ไข / ส่งออกไฟล์ Word (.docx) แบบรายงาน Fast track STEMI">📘 .docx</button>` : ''}
       ${kpiGv === '_stroke' ? `<a class="kdz-doc sheet" href="${mEsc(kpiStrokeSheetUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none" title="เปิดเอกสาร Google Sheets ส่งข้อมูลงาน Stroke HA">📊 ส่งยอด Sheet ↗</a>` : ''}
-      ${kpiCanSee() ? `<button type="button" class="kdz-doc xls" data-k="dz-xls" data-v="${mEsc(kpiGv)}" title="ส่งออกไฟล์ Excel (.xlsx) ประจำโรคนี้">🟩 .xlsx</button>` : ''}
+      ${(kpiCanSee() || (kpiGv === 'pi' && kpiCanAccessDzDoc('pi'))) ? `<button type="button" class="kdz-doc xls" data-k="dz-xls" data-v="${mEsc(kpiGv)}" title="ส่งออกไฟล์ Excel (.xlsx) ประจำโรคนี้">🟩 .xlsx</button>` : ''}
       <button type="button" class="kdz-doc pdf" data-k="dz-pdf" data-v="${mEsc(kpiGv)}" title="ดูตัวอย่าง PDF / พิมพ์">📕 .pdf</button>
     </div>`;
   return `<div class="kdz-bar">
@@ -12912,8 +12950,8 @@ function kpiOnClick(e) {
   else if (k === 'dz-mode') { kpiView = el.dataset.v; renderKpi(); try { window.scrollTo(0, 0); } catch (x) {} }
   else if (k === 'dz-auto') { kpiDashAuto = !kpiDashAuto; renderKpi(); }
   else if (k === 'dz-doc') { kpiOpenDzDoc(el.dataset.v || kpiGv); }
-  else if (k === 'dz-docx') { kpiExportStemiDocx(); }
-  else if (k === 'dz-xls') { if (!kpiCanSee()) return showError('เฉพาะหัวหน้าหอเท่านั้น', 'พยาบาลสามารถดูตัวอย่าง PDF พิมพ์ และส่งไฟล์ให้หัวหน้าหอได้ครับ'); kpiExportDzById(el.dataset.v || kpiGv); }
+  else if (k === 'dz-docx') { kpiOpenStemiDocxModal(); }
+  else if (k === 'dz-xls') { const _g = el.dataset.v || kpiGv; if (!kpiCanSee() && !(_g === 'pi' && kpiCanAccessDzDoc('pi'))) return showError('เฉพาะหัวหน้าหอหรือผู้รับผิดชอบเท่านั้น', 'พยาบาลสามารถดูตัวอย่าง PDF พิมพ์ และส่งไฟล์ให้หัวหน้าหอได้ครับ'); kpiExportDzById(_g); }
   else if (k === 'dz-pdf') { kpiDzPreviewPdf(el.dataset.v || kpiGv); }
   else if (k === 'send-central') { if (!kpiCanSee()) return; kpiSendCentralModal(); }
   else if (k === 'doc-tab') { kpiDocTab = el.dataset.v; renderKpi(); }
@@ -12925,6 +12963,7 @@ function kpiOnClick(e) {
   else if (k === 'doc-mr-na') { kpiDocMrRowNA(+el.dataset.i); }
   else if (k === 'doc-mr-fok') { kpiDocMrFindingOk(+el.dataset.i); }
   else if (k === 'doc-mr-fok-all') { kpiDocMrFindingOkAll(); }
+  else if (k === 'doc-mr-owners') { kpiAssignDocOwnersModal('mr'); }
   else if (k === 'doc-ic-save') { kpiDocIcSave(); }
   else if (k === 'doc-ic-copy') { kpiDocIcCopyRow(); }
   else if (k === 'doc-ic-xls') { kpiDocIcExportXlsx(); }
@@ -12934,6 +12973,14 @@ function kpiOnClick(e) {
   else if (k === 'doc-ic-lock') { kpiDocIcToggleLock(); }
   else if (k === 'doc-ic-now') { kpiDocIcJumpNow(); }
   else if (k === 'doc-ic-pull') { kpiDocIcPullFromDb(); }
+  else if (k === 'doc-ic-owners') { kpiAssignDocOwnersModal('ic'); }
+  else if (k === 'doc-no-owners') { kpiAssignDocOwnersModal('no'); }
+  else if (k === 'doc-no-url') { kpiDocNoEditUrl(); }
+  else if (k === 'doc-no-save') { kpiDocNoSave(); }
+  else if (k === 'doc-no-copy') { kpiDocNoCopy(); }
+  else if (k === 'doc-no-pdf') { kpiDocNoPreviewPdf(); }
+  else if (k === 'doc-no-xls') { kpiDocNoExportXlsx(); }
+  else if (k === 'doc-no-m') { kpiDocNoM = +el.dataset.m; renderKpi(); }
   else if (k === 'doc-add-link') { kpiDocAddLink(); }
   else if (k === 'doc-del-link') { kpiDocDelLink(el.dataset.id); }
   else if (k === 'doc-mark-link') { kpiDocMarkLink(el.dataset.id); }
@@ -12980,6 +13027,8 @@ function kpiOnInput(e) {
   if (_dt === 'doc-ic-fy') { kpiDocIcFy = +e.target.value || (kpiFyOf(kpiYm || kpiNowYm()) + 1); renderKpi(); return; }
   if (_dt === 'doc-ic-msel') { kpiDocIcM = +e.target.value || 10; renderKpi(); return; }
   if (_dt === 'doc-ic-dept') { kpiDocIcSetDept(e.target.value); return; }
+  if (_dt === 'doc-no-fy') { kpiDocNoFy = +e.target.value || kpiFyOf(kpiYm || kpiNowYm()); renderKpi(); return; }
+  if (_dt === 'doc-no-msel') { kpiDocNoM = +e.target.value || 10; renderKpi(); return; }
   if (e.target && e.target.id && (/^(mrF_|mr_|mrHcode$|mrBy$|mrDate$)/.test(e.target.id))) {
     if (e.target.id === 'mrBy' && e.target.value === '__custom__') { kpiDocMrCustomAuditor(); return; }
     if (/^mr_\d+_\d+$/.test(e.target.id)) {
@@ -13588,7 +13637,11 @@ function kpiDailyHTML() {
         <label>แผล<select id="dyW">${KPI_WOUND.map(w => op(w, g('wound', wDef))).join('')}</select></label>
         <label>Stage<select id="dySt">${op('', g('stage', ''), '–')}${KPI_STAGES.map(x => op(x, g('stage', ''))).join('')}</select></label>
         <label>ผลการประเมินแผล<select id="dyEv">${op('', g('wound_eval', ''), '–')}${KPI_EVALS.map(x => op(x, g('wound_eval', ''))).join('')}</select></label>
-        <label>การป้องกัน<select id="dyPv">${['', 'ครบ', 'ไม่ครบ', 'ไม่ใช่กลุ่มเสี่ยง'].map(x => op(x, g('prevent', ''), x || '–')).join('')}</select></label>`);
+        <label>การป้องกัน<select id="dyPv">${['', 'ครบ', 'ไม่ครบ', 'ไม่ใช่กลุ่มเสี่ยง'].map(x => op(x, g('prevent', ''), x || '–')).join('')}</select></label>
+        <div class="w2" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:9px;background:var(--k-soft,#f8fafc);border:1px dashed var(--k-bd,#cbd5e1);font-size:.8rem">
+          <span>📋 บันทึกข้อมูลลงฐานหอผู้ป่วยด้วยปุ่ม <b>บันทึกการประเมิน</b> ด้านล่าง และกรอกส่งแบบฟอร์ม HAPI กลางได้ทันที</span>
+          <span style="display:flex;flex-wrap:wrap;gap:6px"><a class="kpi-b pri" href="${mEsc(kpiPiFormUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">📝 เปิด Google Form HAPI ↗</a>${kpiCanAccessDzDoc('pi') ? `<a class="kpi-b" href="${mEsc(kpiPiSheetUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">📊 เปิด Sheet HAPI ↗</a>` : ''}</span>
+        </div>`);
         const stSec = kpiDyTab === '_stroke' && kpiHasDz(r, '_stroke') ? kpiStrokeFormHTML(r) : '';
         const smSec = kpiDyTab === '_stemi' && kpiHasDz(r, '_stemi') ? kpiStemiFormHTML(r) : '';
         const dzSec = dzs.filter(z => z.id === kpiDyTab).map(z => sec(`${mEsc(kpiDzCode(z))}${kpiDzCode(z) !== z.name ? ` <small>${mEsc(z.name)}</small>` : ''}`, kpiGrpCol(z.id), z.items.map(it => kpiDzField(z, it, (dzv[z.id] || {})[it.id])).join(''))).join('');
@@ -14057,7 +14110,7 @@ function kpiXlsxRegSheet(gid, sheetName, list, periodLbl) {
   };
 }
 async function kpiExportXlsx() {
-  if (!kpiCanSee()) return;
+  if (!kpiCanAccessDzDoc('pi')) return;
   if (typeof JSZip === 'undefined') return showError('สร้าง Excel ไม่ได้', 'ไลบรารียังโหลดไม่เสร็จ — ลองใหม่อีกครั้ง');
   const ym = kpiYm || kpiNowYm(), { R, list } = kpiDzDocList('pi'), c = kpiCalc(ym), T = kpiTable(c), O = state.orgInfo || {}, mon = kpiMonthLbl(ym);
   const H = { b: 1, bd: 1, fill: '#0B4F8A', col: '#FFFFFF', sz: 14 }, B = { bd: 1 }, BL = { bd: 1, h: 'left' }, TT = { b: 1, sz: 18, h: 'center', col: '#0B4F8A' }, SUB = { sz: 14, h: 'center', col: '#475569' };
@@ -14240,13 +14293,36 @@ function kpiStemiOfficialData(fy) {
     const cocTxt = cocCnt === cs.length ? 'ผู้ป่วยได้รับการส่ง COC ทุกราย' : `ส่งต่อ COC ${cocCnt}/${cs.length} ราย`;
     return { mName: x.mName, hasData: true, text: (parts.length ? parts.join(' · ') + ' — ' : '') + cocTxt };
   });
-  return { months, Y, rows, noteLines, monthNotes };
+  const saved = (kpiDocStore().stemiDoc || {})[String(fy)] || null;
+  const ov = (saved && saved.cells && typeof saved.cells === 'object') ? saved.cells : {};
+  const mergedRows = rows.map(rw => {
+    const o = ov[rw.no] || {};
+    return {
+      no: rw.no,
+      title: rw.title,
+      vals: rw.vals.map((v, i) => (o[String(i)] !== undefined && o[String(i)] !== '') ? o[String(i)] : v),
+      tot: (o.tot !== undefined && o.tot !== '') ? o.tot : rw.tot
+    };
+  });
+  const finalNoteLines = (saved && typeof saved.notes === 'string' && saved.notes.trim()) ? saved.notes.split('\n') : noteLines;
+  const finalLinkLine = (saved && typeof saved.linkLine === 'string' && saved.linkLine.trim()) ? saved.linkLine.trim() : '- http://ncvdt.org/Default.aspx#  เว็บไซต์คีย์ข้อมูล ACS Registry';
+  const mOv = (saved && saved.mNotes && typeof saved.mNotes === 'object') ? saved.mNotes : {};
+  const mergedMonthNotes = monthNotes.map((mn, i) => {
+    const custom = mOv[String(i)];
+    if (typeof custom === 'string' && custom.trim()) return { mName: mn.mName, hasData: true, text: custom.trim() };
+    return mn;
+  });
+  const O = state.orgInfo || {};
+  const defaultTitle = `แบบรายงานข้อมูลการให้บริการระบบ Fast track STEMI  ${O.ward || 'หอผู้ป่วย'}  ${O.hospital || 'โรงพยาบาล'}`;
+  const headerTitle = (saved && typeof saved.headerTitle === 'string' && saved.headerTitle.trim()) ? saved.headerTitle.trim() : defaultTitle;
+  return { months, Y, rows: mergedRows, rawRows: rows, noteLines: finalNoteLines, linkLine: finalLinkLine, monthNotes: mergedMonthNotes, headerTitle, saved };
 }
-async function kpiExportStemiDocx() {
+async function kpiExportStemiDocx(fyOpt) {
+  if (!kpiCanAccessDzDoc('_stemi')) return showError('ไม่มีสิทธิ์เข้าถึงเอกสารนี้', 'เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบที่ได้รับมอบหมายจากหัวหน้าเท่านั้น');
   if (typeof JSZip === 'undefined') return showError('สร้าง Word ไม่ได้', 'ไลบรารียังโหลดไม่เสร็จ — ลองใหม่อีกครั้ง');
-  const ym = kpiYm || kpiNowYm(), fy = kpiFyOf(ym), O = state.orgInfo || {};
-  const ward = O.ward || 'หอผู้ป่วย', hosp = O.hospital || 'โรงพยาบาล';
-  const { months, rows, noteLines, monthNotes } = kpiStemiOfficialData(fy);
+  const ym = kpiYm || kpiNowYm(), fy = Number(fyOpt) || kpiFyOf(ym), O = state.orgInfo || {};
+  const ward = O.ward || 'หอผู้ป่วย';
+  const { months, rows, noteLines, linkLine, monthNotes, headerTitle } = kpiStemiOfficialData(fy);
   const xe = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const rPr = (sz, b) => `<w:rPr><w:rFonts w:ascii="TH Sarabun New" w:hAnsi="TH Sarabun New" w:cs="TH Sarabun New"/>${b ? '<w:b/><w:bCs/>' : ''}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr>`;
   const pXml = (txt, opts) => {
@@ -14275,10 +14351,10 @@ async function kpiExportStemiDocx() {
   const dataRows = rows.map(rw => `<w:tr><w:trPr><w:cantSplit/></w:trPr>${tcXml(rw.no, { w: W0 })}${tcXml(rw.title, { w: W1, jc: 'left' })}${rw.vals.map(v => tcXml(v, { w: WM })).join('')}${tcXml(rw.tot, { w: WT, b: 1 })}</w:tr>`).join('');
   const noteRow = `<w:tr><w:trPr><w:cantSplit/></w:trPr>${tcXml(noteLines.join('\n'), { w: 15398, span: 15, jc: 'left', sz: 24 })}</w:tr>`;
   const tblXml = `<w:tbl><w:tblPr><w:tblW w:w="15398" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="334155"/><w:left w:val="single" w:sz="4" w:space="0" w:color="334155"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="334155"/><w:right w:val="single" w:sz="4" w:space="0" w:color="334155"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="334155"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="334155"/></w:tblBorders><w:tblCellMar><w:top w:w="50" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="50" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${gridCols}</w:tblGrid>${hdrRows}${dataRows}${noteRow}</w:tbl>`;
-  const linksXml = pXml('- http://ncvdt.org/Default.aspx#  เว็บไซต์คีย์ข้อมูล ACS Registry', { sz: 26, b: 1, sp: '100' });
+  const linksXml = pXml(linkLine, { sz: 26, b: 1, sp: '100' });
   const mHdrXml = pXml(`สรุปรายละเอียดผู้ป่วยและหมายเหตุส่งต่อรายเดือน (ปีงบประมาณ ${fy})`, { sz: 28, b: 1, sp: '120' });
   const mListXml = monthNotes.map(x => `<w:p><w:pPr><w:spacing w:before="40" w:after="40"/></w:pPr><w:r>${rPr(26, 1)}<w:t xml:space="preserve">เดือน ${xe(x.mName)} </w:t></w:r><w:r>${rPr(26, 0)}<w:t xml:space="preserve">${xe(x.text)}</w:t></w:r></w:p>`).join('');
-  const hdrTitle = `แบบรายงานข้อมูลการให้บริการระบบ Fast track STEMI  ${ward}  ${hosp}`;
+  const hdrTitle = headerTitle;
   const headerXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">${pXml(hdrTitle, { sz: 30, b: 1, jc: 'center' })}</w:hdr>`;
   const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${tblXml}${linksXml}${mHdrXml}${mListXml}<w:sectPr><w:headerReference w:type="default" r:id="rId2"/><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="TH Sarabun New" w:hAnsi="TH Sarabun New" w:cs="TH Sarabun New"/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>`;
@@ -14298,6 +14374,165 @@ async function kpiExportStemiDocx() {
     if (typeof gdDeliver === 'function') await gdDeliver(blob, fn, 'KPI', `<small>ไฟล์ Word (.docx) แบบรายงาน Fast track STEMI 17 ข้อ + หมายเหตุรายเดือน · ปีงบประมาณ ${fy}</small>`);
     else { saveAs(blob, fn); showSuccess('ส่งออกไฟล์ Word (.docx) เรียบร้อย', fn); }
   } catch (e) { showError('ส่งออก Word ไม่สำเร็จ', mEsc(String(e.message || e))); }
+}
+
+/* ---------- .798: มอบหมายผู้รับผิดชอบงานเอกสาร + เปิด/แก้ไขไฟล์ Word (.docx) STEMI/ACS ในแอป ---------- */
+async function kpiAssignDocOwnersModal(gid, onDone) {
+  if (!kpiCanSee()) return showError('เฉพาะหัวหน้าหอเท่านั้น', 'สิทธิ์การมอบหมายผู้รับผิดชอบงานเอกสารสงวนไว้เฉพาะหัวหน้าหอครับ');
+  const cur = new Set(kpiDocOwners(gid));
+  const nurses = (state.nurses || []).filter(n => n && n.id);
+  if (!nurses.length) return showWarn('ยังไม่มีรายชื่อพยาบาล', 'กรุณาเพิ่มรายชื่อพยาบาลในหอผู้ป่วยก่อนครับ');
+  const rows = nurses.map(n => {
+    const chk = cur.has(n.id) ? ' checked' : '';
+    const code = n.staffCode ? `<small style="opacity:.7">${mEsc(n.staffCode)}</small> ` : '';
+    const pos = n.position ? ` <small style="opacity:.65">(${mEsc(n.position)})</small>` : '';
+    return `<label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--k-bd,#cbd5e1);border-radius:8px;cursor:pointer"><input type="checkbox" class="kdo-chk" value="${mEsc(n.id)}"${chk}><span>${code}<b>${mEsc(n.name || '-')}</b>${pos}</span></label>`;
+  }).join('');
+  const res = await Swal.fire({
+    title: `👥 มอบหมายผู้รับผิดชอบเอกสาร · ${mEsc(gid === 'mr' ? 'รายงานการตรวจสอบเวชระเบียนผู้ป่วยใน' : gid === 'ic' ? 'ลงยอดติดเชื้อ IC/HAI' : gid === 'no' ? 'คุณภาพทางการพยาบาล (Nursing Outcome)' : kpiGrpNm(gid))}`,
+    width: 'min(520px, 94vw)',
+    html: `<div style="text-align:left;font-size:.86rem"><div style="margin-bottom:8px;opacity:.85">เลือกพยาบาลที่ได้รับมอบหมายให้ <b>เปิด · แก้ไข · ส่งออก</b> เอกสารงานนี้ร่วมกับหัวหน้าหอ:</div><div style="display:grid;gap:6px;max-height:320px;overflow:auto;padding-right:4px">${rows}</div></div>`,
+    showCancelButton: true,
+    confirmButtonText: '💾 บันทึกผู้รับผิดชอบ',
+    cancelButtonText: 'ยกเลิก',
+    preConfirm: () => [...document.querySelectorAll('.kdo-chk:checked')].map(el => el.value)
+  });
+  if (!res.isConfirmed) return;
+  const store = kpiDocStore();
+  store.docOwners = Object.assign({}, store.docOwners || {}, { [gid]: res.value || [] });
+  await kpiDocPersist(store);
+  const names = kpiDocOwnerNames(gid);
+  showSuccess('บันทึกผู้รับผิดชอบแล้ว', names.length ? `ผู้รับผิดชอบ: ${names.join(', ')}` : 'ยังไม่ได้มอบหมายพยาบาลเพิ่มเติม (เข้าถึงได้เฉพาะหัวหน้าหอ)');
+  renderKpi();
+  if (typeof onDone === 'function') setTimeout(onDone, 120);
+}
+async function kpiOpenStemiDocxModal(fyOpt) {
+  if (!kpiCanAccessDzDoc('_stemi')) {
+    return showError('ไม่มีสิทธิ์เข้าถึงเอกสาร Word (.docx)', 'เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบงาน STEMI/ACS ที่ได้รับมอบหมายจากหัวหน้าเท่านั้น');
+  }
+  const ym = kpiYm || kpiNowYm(), curFy = Number(fyOpt) || kpiFyOf(ym);
+  const isHead = kpiCanSee();
+  const data = kpiStemiOfficialData(curFy);
+  const owners = kpiDocOwnerNames('_stemi');
+  const fyOpts = [curFy - 1, curFy, curFy + 1].map(y => `<option value="${y}"${y === curFy ? ' selected' : ''}>ปีงบประมาณ ${y}</option>`).join('');
+  const tblRows = data.rows.map(rw => {
+    const isMulti = rw.no === '9' || rw.no === '10';
+    const cells = rw.vals.map((v, i) => {
+      const inp = isMulti
+        ? `<textarea data-sdx-r="${rw.no}" data-sdx-c="${i}" rows="3" style="width:52px;min-width:48px;font-size:.74rem;text-align:center;padding:2px;border:1px solid var(--k-bd,#cbd5e1);border-radius:5px;background:transparent;color:inherit;resize:vertical;font-family:inherit">${mEsc(v)}</textarea>`
+        : `<input type="text" data-sdx-r="${rw.no}" data-sdx-c="${i}" value="${mEsc(v)}" style="width:46px;font-size:.78rem;text-align:center;padding:3px 2px;border:1px solid var(--k-bd,#cbd5e1);border-radius:5px;background:transparent;color:inherit">`;
+      return `<td style="padding:3px 2px">${inp}</td>`;
+    }).join('');
+    const totInp = isMulti
+      ? `<textarea data-sdx-r="${rw.no}" data-sdx-c="tot" rows="3" style="width:58px;font-size:.74rem;font-weight:700;text-align:center;padding:2px;border:1px solid var(--k-bd,#cbd5e1);border-radius:5px;background:transparent;color:inherit;resize:vertical;font-family:inherit">${mEsc(rw.tot)}</textarea>`
+      : `<input type="text" data-sdx-r="${rw.no}" data-sdx-c="tot" value="${mEsc(rw.tot)}" style="width:52px;font-size:.78rem;font-weight:700;text-align:center;padding:3px 2px;border:1px solid var(--k-bd,#cbd5e1);border-radius:5px;background:transparent;color:inherit">`;
+    return `<tr><td style="text-align:center;font-weight:700">${mEsc(rw.no)}</td><td class="l" style="min-width:210px;white-space:pre-line;font-size:.78rem">${mEsc(rw.title)}</td>${cells}<td style="padding:3px 2px">${totInp}</td></tr>`;
+  }).join('');
+  const mNoteRows = data.monthNotes.map((mn, i) => `<div style="display:grid;grid-template-columns:110px 1fr;gap:6px;align-items:center"><b style="font-size:.8rem">เดือน ${mEsc(mn.mName)}</b><input type="text" data-sdx-m="${i}" value="${mEsc(mn.text)}" style="width:100%;padding:5px 8px;border:1px solid var(--k-bd,#cbd5e1);border-radius:7px;font-size:.8rem;background:transparent;color:inherit;box-sizing:border-box"></div>`).join('');
+  const lastEdit = data.saved && data.saved.at ? ` · แก้ไขล่าสุดโดย <b>${mEsc(data.saved.by || '-')}</b> (${new Date(data.saved.at).toLocaleString('th-TH')})` : '';
+  const readModalPayload = () => {
+    const cells = {};
+    document.querySelectorAll('[data-sdx-r]').forEach(el => {
+      const r = el.dataset.sdxR, c = el.dataset.sdxC, val = el.value.trim();
+      const raw = data.rawRows.find(x => x.no === r);
+      const orig = raw ? (c === 'tot' ? raw.tot : raw.vals[+c]) : '';
+      if (val !== String(orig)) { cells[r] = cells[r] || {}; cells[r][c] = val; }
+    });
+    const mNotes = {};
+    document.querySelectorAll('[data-sdx-m]').forEach(el => {
+      const idx = el.dataset.sdxM, val = el.value.trim();
+      if (val) mNotes[idx] = val;
+    });
+    return {
+      headerTitle: ((document.getElementById('sdxTitle') || {}).value || '').trim(),
+      notes: ((document.getElementById('sdxNotes') || {}).value || '').trim(),
+      linkLine: ((document.getElementById('sdxLink') || {}).value || '').trim(),
+      cells, mNotes,
+      by: (currentLocalUser && currentLocalUser.name) || (isHead ? 'หัวหน้าหอ' : 'พยาบาลผู้รับผิดชอบ'),
+      at: new Date().toISOString()
+    };
+  };
+  const savePayload = async () => {
+    const store = kpiDocStore();
+    store.stemiDoc = Object.assign({}, store.stemiDoc || {}, { [String(curFy)]: readModalPayload() });
+    await kpiDocPersist(store);
+  };
+  Swal.fire({
+    title: '📘 เปิด / แก้ไขไฟล์ Word (.docx) · Fast track STEMI',
+    width: 'min(1220px, 97vw)',
+    html: `<div class="kdoc-wrap" style="text-align:left;max-height:76vh;overflow:auto;padding-right:4px">
+      <div class="kdoc-meta" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.82rem">
+          <span>${isHead ? '👑 <b>สิทธิ์หัวหน้าหอ</b>' : '👩‍⚕️ <b>ผู้รับผิดชอบที่ได้รับมอบหมาย</b>'} (เปิด · แก้ไข · ส่งออกได้)</span>
+          <span>👥 <b>ผู้รับผิดชอบ:</b> ${owners.length ? mEsc(owners.join(', ')) : '<i>เฉพาะหัวหน้าหอ</i>'}${lastEdit}</span>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <select id="sdxFy" class="kpi-in" style="height:34px;font-size:.82rem">${fyOpts}</select>
+          ${isHead ? '<button type="button" class="kpi-b" id="sdxAssign">👥 มอบหมายผู้รับผิดชอบ</button>' : ''}
+        </div>
+      </div>
+      <div style="margin-bottom:8px">
+        <label style="font-size:.8rem;font-weight:700;display:block;margin-bottom:3px">หัวกระดาษรายงาน (Header)</label>
+        <input id="sdxTitle" type="text" value="${mEsc(data.headerTitle)}" style="width:100%;padding:6px 10px;border:1px solid var(--k-bd,#cbd5e1);border-radius:8px;font-size:.85rem;font-weight:600;background:transparent;color:inherit;box-sizing:border-box">
+      </div>
+      <div class="kdoc-tw" style="max-height:320px;overflow:auto;margin-bottom:10px">
+        <table class="kpi-t" style="font-size:.78rem">
+          <thead>
+            <tr><th rowspan="2" style="width:36px">ข้อ</th><th rowspan="2">จำนวนผู้รับบริการ / ตัวชี้วัด (แก้ไขตัวเลขในช่องได้)</th><th colspan="3">ไตรมาส 1</th><th colspan="3">ไตรมาส 2</th><th colspan="3">ไตรมาส 3</th><th colspan="3">ไตรมาส 4</th><th rowspan="2">รวม</th></tr>
+            <tr>${data.months.map(x => `<th>${mEsc(x.lbl)}</th>`).join('')}</tr>
+          </thead>
+          <tbody>${tblRows}</tbody>
+        </table>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px">
+        <label style="font-size:.8rem;font-weight:700">หมายเหตุ Golden period &amp; Standing Order<textarea id="sdxNotes" rows="5" style="width:100%;margin-top:3px;padding:6px 10px;border:1px solid var(--k-bd,#cbd5e1);border-radius:8px;font-size:.8rem;background:transparent;color:inherit;box-sizing:border-box;font-family:inherit">${mEsc(data.noteLines.join('\n'))}</textarea></label>
+        <label style="font-size:.8rem;font-weight:700">ลิงก์ / ช่องทางคีย์ข้อมูล<input id="sdxLink" type="text" value="${mEsc(data.linkLine)}" style="width:100%;margin-top:3px;padding:6px 10px;border:1px solid var(--k-bd,#cbd5e1);border-radius:8px;font-size:.8rem;background:transparent;color:inherit;box-sizing:border-box"></label>
+      </div>
+      <div style="margin-bottom:10px">
+        <div style="font-size:.82rem;font-weight:700;margin-bottom:6px">📝 สรุปรายละเอียดผู้ป่วยและหมายเหตุส่งต่อรายเดือน (ปีงบประมาณ ${curFy})</div>
+        <div style="display:grid;gap:5px">${mNoteRows}</div>
+      </div>
+      <div class="kdoc-acts" style="position:sticky;bottom:0;padding-top:8px;background:var(--k-bg,#fff);border-top:1px solid var(--k-bd,#e2e8f0)">
+        <button type="button" class="kpi-b" id="sdxReset" title="ล้างค่าที่แก้เองและดึงข้อมูลใหม่จากแบบประเมิน">🔄 ดึงค่าอัตโนมัติใหม่</button>
+        <button type="button" class="kpi-b" id="sdxSave">💾 บันทึกการแก้ไข</button>
+        <button type="button" class="kpi-b pri" id="sdxExport">📘 บันทึก &amp; ส่งออก Word (.docx)</button>
+        ${!isHead ? '<button type="button" class="kpi-b" id="sdxSendHead">📤 ส่งให้หัวหน้าหอ</button>' : ''}
+      </div>
+    </div>`,
+    showConfirmButton: false, showCancelButton: true, cancelButtonText: 'ปิด', customClass: { popup: 'kpi-pop' },
+    didOpen: () => {
+      const fySel = document.getElementById('sdxFy');
+      if (fySel) fySel.onchange = () => { const ny = +fySel.value; Swal.close(); setTimeout(() => kpiOpenStemiDocxModal(ny), 80); };
+      const bAs = document.getElementById('sdxAssign');
+      if (bAs) bAs.onclick = () => { Swal.close(); setTimeout(() => kpiAssignDocOwnersModal('_stemi', () => kpiOpenStemiDocxModal(curFy)), 80); };
+      const bRs = document.getElementById('sdxReset');
+      if (bRs) bRs.onclick = async () => {
+        const store = kpiDocStore();
+        if (store.stemiDoc) delete store.stemiDoc[String(curFy)];
+        await kpiDocPersist(store);
+        Swal.close();
+        showSuccess('รีเซ็ตเป็นค่าอัตโนมัติแล้ว');
+        setTimeout(() => kpiOpenStemiDocxModal(curFy), 120);
+      };
+      const bSv = document.getElementById('sdxSave');
+      if (bSv) bSv.onclick = async () => {
+        await savePayload();
+        showSuccess('บันทึกการแก้ไขเอกสารแล้ว', `แบบรายงาน Fast track STEMI ปีงบประมาณ ${curFy}`);
+      };
+      const bEx = document.getElementById('sdxExport');
+      if (bEx) bEx.onclick = async () => {
+        await savePayload();
+        Swal.close();
+        setTimeout(() => kpiExportStemiDocx(curFy), 80);
+      };
+      const bSh = document.getElementById('sdxSendHead');
+      if (bSh) bSh.onclick = async () => {
+        await savePayload();
+        Swal.close();
+        setTimeout(() => kpiDzSendToHead('_stemi'), 80);
+      };
+    }
+  });
 }
 
 /* ---------- .740/.784: ส่งออก Excel Service Plan STEMI / NSTEMI / UA (ตรงตามรูปแบบ PDF 100% · 2 แท็บ) ---------- */
@@ -14371,6 +14606,8 @@ async function kpiExportPdf() {
 
 /* ==================== .770: 📂 เอกสารตัวชี้วัด (Medical Record Audit + IC/HAI Google Sheets + คลังเอกสารแผนก) ==================== */
 const KPI_IC_SHEET_DEF = 'https://docs.google.com/spreadsheets/d/1H_TIklIIJ6xwwaczRIi-OV1jy6I4TMJH/edit?gid=1581014257#gid=1581014257';
+const KPI_NO_URL_DEF = 'https://comparison-thaijapan.my.canva.site/statistic/nursing-outcome';
+let kpiDocNoFy = 0, kpiDocNoM = 0;
 const KPI_MR_CONTENTS = [
   { no: 1, name: '1. Discharge summary : Dx., OP', maxC: 9 },
   { no: 2, name: '2. Discharge summary : Other', maxC: 9 },
@@ -14459,6 +14696,13 @@ function kpiDocStore() {
     icDeptLock: !!base.icDeptLock,
     defaultHcode: typeof base.defaultHcode === 'string' ? base.defaultHcode.trim() : '',
     icUrl: typeof base.icUrl === 'string' && base.icUrl.trim() ? base.icUrl.trim() : KPI_IC_SHEET_DEF,
+    strokeUrl: typeof base.strokeUrl === 'string' && base.strokeUrl.trim() ? base.strokeUrl.trim() : KPI_STROKE_SHEET_DEF,
+    piFormUrl: typeof base.piFormUrl === 'string' && base.piFormUrl.trim() ? base.piFormUrl.trim() : KPI_PI_FORM_DEF,
+    piSheetUrl: typeof base.piSheetUrl === 'string' && base.piSheetUrl.trim() ? base.piSheetUrl.trim() : KPI_PI_SHEET_DEF,
+    no: base.no && typeof base.no === 'object' ? base.no : {},
+    noUrl: typeof base.noUrl === 'string' && base.noUrl.trim() ? base.noUrl.trim() : KPI_NO_URL_DEF,
+    docOwners: base.docOwners && typeof base.docOwners === 'object' ? base.docOwners : {},
+    stemiDoc: base.stemiDoc && typeof base.stemiDoc === 'object' ? base.stemiDoc : {},
     dzSub: base.dzSub && typeof base.dzSub === 'object' ? base.dzSub : {},
     links: Array.isArray(base.links) ? base.links : [],
     _at: base._at || ''
@@ -14540,12 +14784,14 @@ function kpiDocsHTML() {
   if (!kpiDocMrFy) kpiDocMrFy = curFy;
   if (!kpiDocIcFy) kpiDocIcFy = curFy;
   if (!kpiDocIcM) kpiDocIcM = ym.m;
+  if (!kpiDocNoFy) kpiDocNoFy = curFy;
+  if (!kpiDocNoM) kpiDocNoM = ym.m;
   const tabBtn = (id, ic, lb) => `<button type="button" class="kpi-dzc${kpiDocTab === id ? ' on' : ''}" style="--kc:var(--k-pri)" data-k="doc-tab" data-v="${id}">${ic} ${lb}</button>`;
-  const body = kpiDocTab === 'mr' ? kpiDocMrHTML() : kpiDocTab === 'ic' ? kpiDocIcHTML() : kpiDocLinksHTML();
+  const body = kpiDocTab === 'mr' ? kpiDocMrHTML() : kpiDocTab === 'ic' ? kpiDocIcHTML() : kpiDocTab === 'no' ? kpiDocNoHTML() : kpiDocLinksHTML();
   return `<div class="kdoc-page">
     <div class="kdoc-top">
-      <div><h3>📂 เอกสารตัวชี้วัดหน่วยงาน</h3><small>พื้นที่รวบรวมข้อมูลเอกสารที่ไม่เกี่ยวกับรายโรคของแผนก — กรอกผ่านหน้าโปรแกรมแล้วส่งออก Excel หรือคัดลอกวางลง Google Sheets ได้ทันที</small></div>
-      <div class="kpi-dzbar" style="margin:0">${tabBtn('mr', '📋', 'ตรวจสอบเวชระเบียน (Excel)')}${tabBtn('ic', '🦠', 'ลงยอดติดเชื้อ IC/HAI (Sheets)')}${tabBtn('links', '🔗', 'คลังเอกสาร/ลิงก์อื่นๆ')}</div>
+      <div><h3>📂 เอกสารตัวชี้วัดหน่วยงาน</h3><small>พื้นที่รวบรวมข้อมูลเอกสารตัวชี้วัดของแผนก — กรอกผ่านหน้าโปรแกรมแล้วส่งออก Excel / PDF หรือเปิดเว็บส่งยอดได้ทันที</small></div>
+      <div class="kpi-dzbar" style="margin:0">${tabBtn('mr', '📋', 'ตรวจสอบเวชระเบียน (Excel)')}${tabBtn('ic', '🦠', 'ลงยอดติดเชื้อ IC/HAI (Sheets)')}${tabBtn('no', '🏆', 'คุณภาพทางการพยาบาล')}${tabBtn('links', '🔗', 'คลังเอกสาร/ลิงก์อื่นๆ')}</div>
     </div>
     ${body}
   </div>`;
@@ -14563,6 +14809,7 @@ function kpiDocAuditorOpts(cur) {
     + `<option value="__custom__">✎ พิมพ์ชื่อผู้ตรวจอื่น...</option>`;
 }
 async function kpiDocMrCustomAuditor() {
+  if (!kpiCanAccessDzDoc('mr')) return showError('ไม่มีสิทธิ์แก้ไข', 'เฉพาะหัวหน้าหอและผู้รับผิดชอบงานตรวจสอบเวชระเบียนเท่านั้น');
   const res = await Swal.fire({
     title: '👩‍⚕️ ระบุชื่อผู้ตรวจ (Audit by)',
     input: 'text', inputPlaceholder: 'กรอกชื่อ-นามสกุลผู้ตรวจ',
@@ -14581,6 +14828,17 @@ function kpiDocMrHTML() {
   const store = kpiDocStore(), rec = kpiMrGetRec(kpiDocMrFy, kpiDocMrQ);
   const ward = (state.orgInfo && state.orgInfo.ward) || 'หอผู้ป่วย';
   const hosp = (state.orgInfo && state.orgInfo.hospital) || 'โรงพยาบาล';
+  const canMr = kpiCanAccessDzDoc('mr'), isHead = kpiCanSee(), owners = kpiDocOwnerNames('mr');
+  if (!canMr) {
+    return `<section class="kd-pn kdoc-sec">
+      <header><div><h4>📋 รายงานการตรวจสอบเวชระเบียนผู้ป่วยใน (${mEsc(ward)})</h4><small>เอกสารจำกัดสิทธิ์การเข้าถึง</small></div></header>
+      <div class="kdoc-guard warn" style="padding:18px 16px;flex-direction:column;align-items:flex-start;gap:6px">
+        <div style="font-weight:700;font-size:.94rem">🔒 เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบที่ได้รับมอบหมายจากหัวหน้าเท่านั้น</div>
+        <div style="font-size:.84rem;opacity:.9">หากคุณเป็นผู้รับผิดชอบงานตรวจสอบเวชระเบียนผู้ป่วยใน กรุณาแจ้งหัวหน้าหอกดปุ่ม <b>"👥 มอบหมายผู้รับผิดชอบ"</b> เพื่อเปิดสิทธิ์เข้าถึง เปิดดู และแก้ไขเอกสารนี้ครับ</div>
+        <div style="font-size:.82rem;opacity:.85">👥 <b>ผู้รับผิดชอบปัจจุบัน:</b> ${owners.length ? mEsc(owners.join(', ')) : 'เฉพาะหัวหน้าหอ'}</div>
+      </div>
+    </section>`;
+  }
   const pcts = KPI_MR_CONTENTS.map((m, i) => kpiMrCalcRow(rec.rows[i], m.maxC));
   const validP = pcts.filter(p => p != null);
   const avgAll = validP.length ? Math.round(validP.reduce((a, b) => a + b, 0) / validP.length * 100) / 100 : null;
@@ -14593,13 +14851,16 @@ function kpiDocMrHTML() {
       <div class="kdoc-head-acts">
         <select class="kpi-in" data-k="doc-mr-q" style="width:auto">${qOpts}</select>
         <select class="kpi-in" data-k="doc-mr-fy" style="width:auto">${fyOpts}</select>
+        ${isHead ? '<button type="button" class="kpi-b" data-k="doc-mr-owners" title="มอบหมายพยาบาลผู้รับผิดชอบงานตรวจสอบเวชระเบียน">👥 มอบหมายผู้รับผิดชอบ</button>' : ''}
         <button type="button" class="kpi-b pri" data-k="doc-mr-save">💾 บันทึกข้อมูล</button>
         <button type="button" class="kpi-b" data-k="doc-mr-pdf">👁️ ดูตัวอย่าง PDF / พิมพ์</button>
         <button type="button" class="kpi-b" data-k="doc-mr-send-head">📤 ส่งให้หัวหน้า</button>
-        ${kpiCanSee() ? '<button type="button" class="kpi-b" data-k="doc-mr-xls">🟩 ส่งออก Excel (.xlsx)</button><button type="button" class="kpi-b" data-k="doc-mr-copy">📋 คัดลอกสรุป</button>' : ''}
+        <button type="button" class="kpi-b" data-k="doc-mr-xls">🟩 ส่งออก Excel (.xlsx)</button>
+        <button type="button" class="kpi-b" data-k="doc-mr-copy">📋 คัดลอกสรุป</button>
       </div>
     </header>
-    ${rec.submittedToHead && rec.submittedToHead.at ? `<div class="kdoc-guard ok"><span>📨 <b>ส่งรายงานให้หัวหน้าหอแล้ว</b> · โดย <b>${mEsc(rec.submittedToHead.by || '-')}</b> เมื่อ ${new Date(rec.submittedToHead.at).toLocaleString('th-TH')}${rec.submittedToHead.note ? ` · หมายเหตุ: ${mEsc(rec.submittedToHead.note)}` : ''}</span>${kpiCanSee() ? '<span class="kpi-chip">พร้อมส่งออก Excel</span>' : '<span class="kpi-chip">รอหัวหน้าตรวจสอบ</span>'}</div>` : (!kpiCanSee() ? '<div class="kdoc-guard warn">ℹ️ พยาบาลสามารถบันทึก ดูตัวอย่าง PDF / พิมพ์ และกด <b>"📤 ส่งให้หัวหน้า"</b> ได้ (การส่งออกไฟล์ Excel สงวนสิทธิ์เฉพาะหัวหน้าหอ)</div>' : '')}
+    <div class="kdoc-guard ok" style="margin-bottom:6px"><span>${isHead ? '👑 <b>สิทธิ์หัวหน้าหอ</b>' : '👩‍⚕️ <b>ผู้รับผิดชอบที่ได้รับมอบหมาย</b>'} (เข้าถึง · เปิด · แก้ไข · ส่งออกได้) · 👥 <b>ผู้รับผิดชอบ:</b> ${owners.length ? mEsc(owners.join(', ')) : 'เฉพาะหัวหน้าหอ'}</span></div>
+    ${rec.submittedToHead && rec.submittedToHead.at ? `<div class="kdoc-guard ok"><span>📨 <b>ส่งรายงานให้หัวหน้าหอแล้ว</b> · โดย <b>${mEsc(rec.submittedToHead.by || '-')}</b> เมื่อ ${new Date(rec.submittedToHead.at).toLocaleString('th-TH')}${rec.submittedToHead.note ? ` · หมายเหตุ: ${mEsc(rec.submittedToHead.note)}` : ''}</span><span class="kpi-chip">${isHead ? 'พร้อมตรวจสอบ' : 'ส่งให้หัวหน้าแล้ว'}</span></div>` : ''}
     <div class="kdoc-kpis">
       <div class="kcor-pill"><span>ภาพรวมคะแนนเฉลี่ยไตรมาส ${kpiDocMrQ}/${kpiDocMrFy}</span><b style="color:${avgAll == null ? 'var(--k-mu)' : avgAll >= 80 ? '#16a34a' : '#dc2626'}">${avgAll == null ? '–' : avgAll.toFixed(2) + '%'}</b><small>คำนวณจาก ${validP.length}/12 หมวดที่ไม่ใช่ NA</small></div>
       <div class="kcor-pill"><span>12. Nurse's Note เฉลี่ย</span><b style="color:${nursePct == null ? 'var(--k-mu)' : nursePct >= 80 ? '#16a34a' : '#dc2626'}">${nursePct == null ? '–' : nursePct.toFixed(2) + '%'}</b><small>เฉลี่ยจากเกณฑ์ข้อ 1–9</small></div>
@@ -14636,7 +14897,8 @@ function kpiDocMrHTML() {
           <button type="button" class="kpi-b pri" data-k="doc-mr-save">💾 บันทึกข้อมูล</button>
           <button type="button" class="kpi-b" data-k="doc-mr-pdf">👁️ ดูตัวอย่าง PDF / พิมพ์</button>
           <button type="button" class="kpi-b" data-k="doc-mr-send-head">📤 ส่งให้หัวหน้า</button>
-          ${kpiCanSee() ? '<button type="button" class="kpi-b" data-k="doc-mr-xls">🟩 ส่งออก Excel (.xlsx)</button><button type="button" class="kpi-b" data-k="doc-mr-copy">📋 คัดลอกสรุป</button>' : ''}
+          <button type="button" class="kpi-b" data-k="doc-mr-xls">🟩 ส่งออก Excel (.xlsx)</button>
+          <button type="button" class="kpi-b" data-k="doc-mr-copy">📋 คัดลอกสรุป</button>
         </div>
       </div>
     </div>
@@ -14660,6 +14922,7 @@ function kpiDocMrReadForm() {
 }
 let kpiDocMrSaveT = 0;
 function kpiDocMrAutoSave(immediate) {
+  if (!kpiCanAccessDzDoc('mr')) return Promise.resolve();
   clearTimeout(kpiDocMrSaveT);
   const st = document.getElementById('mrAutoSt');
   if (st) { st.style.color = '#b45309'; st.textContent = '⏳ กำลังบันทึกอัตโนมัติ...'; }
@@ -14676,6 +14939,7 @@ function kpiDocMrAutoSave(immediate) {
   return Promise.resolve();
 }
 function kpiDocMrFindingOk(i) {
+  if (!kpiCanAccessDzDoc('mr')) return;
   const el = document.getElementById(`mrF_${i}`);
   if (!el) return;
   el.value = el.value.trim() === 'ไม่พบปัญหา' ? '' : 'ไม่พบปัญหา';
@@ -14685,6 +14949,7 @@ function kpiDocMrFindingOk(i) {
   kpiDocMrAutoSave(true);
 }
 function kpiDocMrFindingOkAll() {
+  if (!kpiCanAccessDzDoc('mr')) return;
   for (let i = 0; i < 9; i++) {
     const el = document.getElementById(`mrF_${i}`);
     if (el && !el.value.trim()) {
@@ -14696,6 +14961,7 @@ function kpiDocMrFindingOkAll() {
   kpiDocMrAutoSave(true);
 }
 function kpiDocMrRowNA(i) {
+  if (!kpiCanAccessDzDoc('mr')) return;
   const m = KPI_MR_CONTENTS[i]; if (!m) return;
   const first = document.getElementById(`mr_${i}_0`);
   const toNA = !(first && first.value.trim().toUpperCase() === 'NA');
@@ -14708,6 +14974,7 @@ function kpiDocMrRowNA(i) {
   kpiDocMrAutoSave(true).then(() => renderKpi());
 }
 async function kpiDocMrSave() {
+  if (!kpiCanAccessDzDoc('mr')) return showError('ไม่มีสิทธิ์แก้ไข', 'เฉพาะหัวหน้าหอและผู้รับผิดชอบงานตรวจสอบเวชระเบียนเท่านั้น');
   const rec = kpiDocMrReadForm();
   const store = kpiDocStore();
   if (rec.hcode) store.defaultHcode = rec.hcode; store.mr[`${kpiDocMrFy}-Q${kpiDocMrQ}`] = rec;
@@ -14716,7 +14983,7 @@ async function kpiDocMrSave() {
   renderKpi();
 }
 function kpiDocMrCopy() {
-  if (!kpiCanSee()) return showError('เฉพาะหัวหน้าหอเท่านั้น', 'กรุณากด "👁️ ดูตัวอย่าง PDF / พิมพ์" หรือ "📤 ส่งให้หัวหน้า" ครับ');
+  if (!kpiCanAccessDzDoc('mr')) return showError('ไม่มีสิทธิ์เข้าถึง', 'เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบงานตรวจสอบเวชระเบียนที่ได้รับมอบหมายเท่านั้น');
   const rec = kpiDocMrReadForm();
   const ward = (state.orgInfo && state.orgInfo.ward) || 'หอผู้ป่วย';
   const pcts = KPI_MR_CONTENTS.map((m, i) => kpiMrCalcRow(rec.rows[i], m.maxC));
@@ -14765,6 +15032,7 @@ function kpiDocMrBuildPrintHTML(rec) {
   </div>`;
 }
 async function kpiDocMrPreviewPdf() {
+  if (!kpiCanAccessDzDoc('mr')) return showError('ไม่มีสิทธิ์เข้าถึง', 'เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบงานตรวจสอบเวชระเบียนที่ได้รับมอบหมายเท่านั้น');
   const rec = kpiDocMrReadForm(), store = kpiDocStore();
   if (rec.hcode) store.defaultHcode = rec.hcode;
   store.mr[`${kpiDocMrFy}-Q${kpiDocMrQ}`] = rec;
@@ -14786,6 +15054,7 @@ async function kpiDocMrPreviewPdf() {
   });
 }
 async function kpiDocMrSendToHead() {
+  if (!kpiCanAccessDzDoc('mr')) return showError('ไม่มีสิทธิ์เข้าถึง', 'เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบงานตรวจสอบเวชระเบียนที่ได้รับมอบหมายเท่านั้น');
   const rec = kpiDocMrReadForm();
   const res = await Swal.fire({
     title: '📤 ส่งรายงานตรวจเวชระเบียนให้หัวหน้าหอ',
@@ -14808,7 +15077,7 @@ async function kpiDocMrSendToHead() {
   renderKpi();
 }
 async function kpiDocMrExportXlsx() {
-  if (!kpiCanSee()) return showError('เฉพาะหัวหน้าหอเท่านั้น', 'พยาบาลสามารถดูตัวอย่าง PDF พิมพ์ และกดส่งรายงานให้หัวหน้าหอตรวจสอบได้ครับ');
+  if (!kpiCanAccessDzDoc('mr')) return showError('ไม่มีสิทธิ์เข้าถึง', 'เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบงานตรวจสอบเวชระเบียนที่ได้รับมอบหมายเท่านั้น');
   if (typeof JSZip === 'undefined') return showError('สร้าง Excel ไม่ได้', 'ไลบรารียังโหลดไม่เสร็จ — ลองใหม่อีกครั้ง');
   const rec = kpiDocMrReadForm();
   const store = kpiDocStore(); if (rec.hcode) store.defaultHcode = rec.hcode; store.mr[`${kpiDocMrFy}-Q${kpiDocMrQ}`] = rec; await kpiDocPersist(store);
@@ -14850,6 +15119,7 @@ function kpiDocIcPtOpts() {
   return out.join('');
 }
 function kpiDocIcPullFromDb() {
+  if (!kpiCanAccessDzDoc('ic')) return showError('ไม่มีสิทธิ์เข้าถึง', 'เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบงาน IC / HAI ที่ได้รับมอบหมายเท่านั้น');
   const calY = kpiDocIcFy - (kpiDocIcM >= 10 ? 1 : 0);
   const R = kpiRange({ yBE: calY, m: kpiDocIcM });
   const rows = Array.isArray(kpiRows) ? kpiRows : [];
@@ -14877,6 +15147,17 @@ function kpiDocIcPullFromDb() {
 }
 function kpiDocIcHTML() {
   const store = kpiDocStore(), dept = store.icDept || '';
+  const canIc = kpiCanAccessDzDoc('ic'), isHead = kpiCanSee(), owners = kpiDocOwnerNames('ic');
+  if (!canIc) {
+    return `<section class="kd-pn kdoc-sec">
+      <header><div><h4>🦠 ลงยอดการติดเชื้อในโรงพยาบาล (IC / HAI)${dept ? ` · ${mEsc(dept)}` : ''}</h4><small>เอกสารจำกัดสิทธิ์การเข้าถึง</small></div></header>
+      <div class="kdoc-guard warn" style="padding:18px 16px;flex-direction:column;align-items:flex-start;gap:6px">
+        <div style="font-weight:700;font-size:.94rem">🔒 เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบที่ได้รับมอบหมายจากหัวหน้าเท่านั้น</div>
+        <div style="font-size:.84rem;opacity:.9">หากคุณเป็นผู้รับผิดชอบงานลงยอดการติดเชื้อในโรงพยาบาล (IC / HAI) กรุณาแจ้งหัวหน้าหอกดปุ่ม <b>"👥 มอบหมายผู้รับผิดชอบ"</b> เพื่อเปิดสิทธิ์เข้าถึง เปิดดู และแก้ไขเอกสารนี้ครับ</div>
+        <div style="font-size:.82rem;opacity:.85">👥 <b>ผู้รับผิดชอบปัจจุบัน:</b> ${owners.length ? mEsc(owners.join(', ')) : 'เฉพาะหัวหน้าหอ'}</div>
+      </div>
+    </section>`;
+  }
   const deptList = kpiDocDeptList(store), rowNo = kpiDocDeptRow(dept);
   const fyKey = String(kpiDocIcFy), fyData = kpiDocIcFyData(store, dept, fyKey);
   const mRec = fyData[String(kpiDocIcM)] || {};
@@ -14921,10 +15202,12 @@ function kpiDocIcHTML() {
         ${dept ? `<button type="button" class="kpi-b${store.icDeptLock ? ' pri' : ''}" data-k="doc-ic-lock" title="${store.icDeptLock ? 'ปลดล็อกเพื่อเปลี่ยนแผนก' : 'ล็อกแผนกนี้ไว้ป้องกันกดเปลี่ยนผิด'}">${store.icDeptLock ? '🔒 ล็อกแผนกอยู่' : '🔓 ล็อกแผนก'}</button>` : ''}
         <select class="kpi-in" data-k="doc-ic-fy" style="width:auto">${fyOpts}</select>
         <select class="kpi-in${ms.isNow ? '' : ' kdoc-msel-warn'}" data-k="doc-ic-msel" style="width:auto">${mOpts}</select>
+        ${isHead ? '<button type="button" class="kpi-b" data-k="doc-ic-owners" title="มอบหมายพยาบาลผู้รับผิดชอบงานลงยอด IC / HAI">👥 มอบหมายผู้รับผิดชอบ</button>' : ''}
         <button type="button" class="kpi-b" data-k="doc-ic-url" title="แก้ไขลิงก์ Google Sheets">⚙️ แก้ไขลิงก์</button>
         <a class="kpi-b pri" href="${mEsc(store.icUrl)}" target="_blank" rel="noopener noreferrer">🌐 เปิด Google Sheets ↗</a>
       </div>
     </header>
+    <div class="kdoc-guard ok" style="margin-bottom:6px"><span>${isHead ? '👑 <b>สิทธิ์หัวหน้าหอ</b>' : '👩‍⚕️ <b>ผู้รับผิดชอบที่ได้รับมอบหมาย</b>'} (เข้าถึง · เปิด · แก้ไข · ส่งออกได้) · 👥 <b>ผู้รับผิดชอบ:</b> ${owners.length ? mEsc(owners.join(', ')) : 'เฉพาะหัวหน้าหอ'}</span></div>
     ${guardBar}
     <div class="kdoc-icgrid">
       <div class="kdoc-icform">
@@ -14955,6 +15238,7 @@ function kpiDocIcHTML() {
   </section>`;
 }
 async function kpiDocIcSetDept(val) {
+  if (!kpiCanAccessDzDoc('ic')) return showError('ไม่มีสิทธิ์แก้ไข', 'เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบงาน IC / HAI ที่ได้รับมอบหมายเท่านั้น');
   const store = kpiDocStore();
   if (val === '__add__') {
     const res = await Swal.fire({
@@ -14978,6 +15262,7 @@ async function kpiDocIcSetDept(val) {
   renderKpi();
 }
 async function kpiDocIcToggleLock() {
+  if (!kpiCanAccessDzDoc('ic')) return showError('ไม่มีสิทธิ์แก้ไข', 'เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบงาน IC / HAI ที่ได้รับมอบหมายเท่านั้น');
   const store = kpiDocStore();
   if (!store.icDept) { showError('ยังไม่ได้เลือกแผนก', 'กรุณาเลือกแผนกก่อนล็อกครับ'); return; }
   store.icDeptLock = !store.icDeptLock;
@@ -15001,6 +15286,7 @@ function kpiDocIcReadForm() {
   };
 }
 async function kpiDocIcSave() {
+  if (!kpiCanAccessDzDoc('ic')) return showError('ไม่มีสิทธิ์แก้ไข', 'เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบงาน IC / HAI ที่ได้รับมอบหมายเท่านั้น');
   const store = kpiDocStore(), dept = store.icDept;
   if (!dept) { showError('กรุณาเลือกแผนกก่อน', 'เลือกแผนกของคุณด้านบนก่อนบันทึก เพื่อป้องกันข้อมูลไปลงผิดช่อง'); return; }
   const r = kpiDocIcReadForm(), fk = String(kpiDocIcFy), ms = kpiDocIcMonthState(kpiDocIcFy, kpiDocIcM);
@@ -15034,6 +15320,7 @@ async function kpiDocIcSave() {
   renderKpi();
 }
 async function kpiDocIcCopyRow() {
+  if (!kpiCanAccessDzDoc('ic')) return showError('ไม่มีสิทธิ์เข้าถึง', 'เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบงาน IC / HAI ที่ได้รับมอบหมายเท่านั้น');
   const store = kpiDocStore(), dept = store.icDept;
   if (!dept) { showError('กรุณาเลือกแผนกก่อน', 'เลือกแผนกของคุณด้านบนก่อนคัดลอก เพื่อป้องกันการวางข้อมูลผิดแถวใน Google Sheets'); return; }
   const r = kpiDocIcReadForm(), rowNo = kpiDocDeptRow(dept), ms = kpiDocIcMonthState(kpiDocIcFy, kpiDocIcM);
@@ -15056,6 +15343,7 @@ async function kpiDocIcCopyRow() {
   }
 }
 async function kpiDocIcEditUrl() {
+  if (!kpiCanAccessDzDoc('ic')) return showError('ไม่มีสิทธิ์แก้ไข', 'เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบงาน IC / HAI ที่ได้รับมอบหมายเท่านั้น');
   const store = kpiDocStore();
   const res = await Swal.fire({
     title: '🔗 ลิงก์ Google Sheets ลงยอด IC / HAI',
@@ -15089,6 +15377,7 @@ function kpiDocIcSpec(store, dept, fk) {
   return { title, sub, headers, rows, totalRow };
 }
 async function kpiDocIcPreviewPdf() {
+  if (!kpiCanAccessDzDoc('ic')) return showError('ไม่มีสิทธิ์เข้าถึง', 'เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบงาน IC / HAI ที่ได้รับมอบหมายเท่านั้น');
   const store = kpiDocStore(), dept = store.icDept;
   if (!dept) { showError('กรุณาเลือกแผนกก่อน', 'เลือกแผนกของคุณด้านบนก่อนดูตัวอย่าง PDF'); return; }
   if (typeof html2canvas === 'undefined' || typeof pdsDialog !== 'function') {
@@ -15111,6 +15400,7 @@ async function kpiDocIcPreviewPdf() {
   });
 }
 async function kpiDocIcExportXlsx() {
+  if (!kpiCanAccessDzDoc('ic')) return showError('ไม่มีสิทธิ์เข้าถึง', 'เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบงาน IC / HAI ที่ได้รับมอบหมายเท่านั้น');
   if (typeof JSZip === 'undefined') return showError('สร้าง Excel ไม่ได้', 'ไลบรารียังโหลดไม่เสร็จ — ลองใหม่อีกครั้ง');
   const store = kpiDocStore(), dept = store.icDept;
   if (!dept) { showError('กรุณาเลือกแผนกก่อน', 'เลือกแผนกของคุณด้านบนก่อนส่งออก Excel'); return; }
@@ -15135,6 +15425,204 @@ async function kpiDocIcExportXlsx() {
     else { saveAs(blob, fn); showSuccess('ส่งออก Excel เรียบร้อย', fn); }
   } catch (e) { showError('ส่งออกไม่สำเร็จ', mEsc(e.message || String(e))); }
 }
+/* ---------- .802: 🏆 ตัวชี้วัดคุณภาพทางการพยาบาล (Nursing Outcome: MED ERROR, FALLING, RE-Admit, ความพึงพอใจ) ---------- */
+function kpiDocNoFyData(store, fk) {
+  return (store.no && store.no[String(fk)] && typeof store.no[String(fk)] === 'object') ? store.no[String(fk)] : {};
+}
+function kpiDocNoHTML() {
+  const store = kpiDocStore(), ward = (state.orgInfo && state.orgInfo.ward) || 'หอผู้ป่วย';
+  const canNo = kpiCanAccessDzDoc('no'), isHead = kpiCanSee(), owners = kpiDocOwnerNames('no');
+  if (!canNo) {
+    return `<section class="kd-pn kdoc-sec">
+      <header><div><h4>🏆 ตัวชี้วัดคุณภาพทางการพยาบาล (Nursing Outcome) · ${mEsc(ward)}</h4><small>MED ERROR · FALLING · RE-Admit · ความพึงพอใจผู้ใช้บริการ</small></div></header>
+      <div class="kdoc-guard warn" style="padding:18px 16px;flex-direction:column;align-items:flex-start;gap:6px">
+        <div style="font-weight:700;font-size:.94rem">🔒 เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบที่ได้รับมอบหมายจากหัวหน้าเท่านั้น</div>
+        <div style="font-size:.84rem;opacity:.9">หากคุณเป็นผู้รับผิดชอบงานเอกสารตัวชี้วัดคุณภาพทางการพยาบาล กรุณาแจ้งหัวหน้าหอกดปุ่ม <b>"👥 มอบหมายผู้รับผิดชอบ"</b> เพื่อเปิดสิทธิ์เข้าถึง เปิดดู และแก้ไขเอกสารนี้ครับ</div>
+        <div style="font-size:.82rem;opacity:.85">👥 <b>ผู้รับผิดชอบปัจจุบัน:</b> ${owners.length ? mEsc(owners.join(', ')) : 'เฉพาะหัวหน้าหอ'}</div>
+      </div>
+    </section>`;
+  }
+  const fk = String(kpiDocNoFy), fyData = kpiDocNoFyData(store, fk);
+  const mRec = fyData[String(kpiDocNoM)] || {};
+  const fyOpts = [kpiDocNoFy - 1, kpiDocNoFy, kpiDocNoFy + 1].map(y => `<option value="${y}"${y === kpiDocNoFy ? ' selected' : ''}>ปีงบฯ ${y}</option>`).join('');
+  const mOpts = KPI_FY_MONTHS.map(m => `<option value="${m}"${m === kpiDocNoM ? ' selected' : ''}>${THAI_MONTHS[m - 1]}</option>`).join('');
+  let sumMed = 0, sumFall = 0, sumReadm = 0, satSum = 0, satCnt = 0;
+  const mRows = KPI_FY_MONTHS.map(m => {
+    const r = fyData[String(m)] || {};
+    const med = r.med === '' || r.med == null ? '' : +r.med;
+    const fall = r.fall === '' || r.fall == null ? '' : +r.fall;
+    const readm = r.readm === '' || r.readm == null ? '' : +r.readm;
+    const sat = r.sat === '' || r.sat == null ? '' : +r.sat;
+    if (med !== '' && Number.isFinite(med)) sumMed += med;
+    if (fall !== '' && Number.isFinite(fall)) sumFall += fall;
+    if (readm !== '' && Number.isFinite(readm)) sumReadm += readm;
+    if (sat !== '' && Number.isFinite(sat)) { satSum += sat; satCnt++; }
+    return `<tr class="${m === kpiDocNoM ? 'on' : ''}" data-k="doc-no-m" data-m="${m}" style="cursor:pointer">
+      <td class="l"><b>${THAI_MONTHS_SHORT_DOT[m - 1]}</b></td>
+      <td class="${med > 0 ? 'bad' : ''}">${med === '' ? '–' : med}</td>
+      <td class="${fall > 0 ? 'bad' : ''}">${fall === '' ? '–' : fall}</td>
+      <td class="${readm > 0 ? 'bad' : ''}">${readm === '' ? '–' : readm}${r.readmPct ? ` <small>(${mEsc(r.readmPct)}%)</small>` : ''}</td>
+      <td class="${sat !== '' ? (sat >= 85 ? 'ok' : 'bad') : ''}"><b>${sat === '' ? '–' : sat + '%'}</b></td>
+      <td class="l">${mEsc(r.note || '–')}</td>
+    </tr>`;
+  }).join('');
+  const avgSat = satCnt ? (satSum / satCnt).toFixed(2) : null;
+  const noUrl = store.noUrl || KPI_NO_URL_DEF;
+  return `<section class="kd-pn kdoc-sec">
+    <header>
+      <div><h4>🏆 ตัวชี้วัดคุณภาพทางการพยาบาล (Nursing Outcome) · ${mEsc(ward)}</h4><small>MED ERROR · FALLING · RE-Admit · ความพึงพอใจผู้ใช้บริการ (ปีงบประมาณ ${kpiDocNoFy})</small></div>
+      <div class="kdoc-head-acts">
+        <select class="kpi-in" data-k="doc-no-fy" style="width:auto">${fyOpts}</select>
+        <select class="kpi-in" data-k="doc-no-msel" style="width:auto">${mOpts}</select>
+        ${isHead ? '<button type="button" class="kpi-b" data-k="doc-no-owners" title="มอบหมายพยาบาลผู้รับผิดชอบงานคุณภาพทางการพยาบาล">👥 มอบหมายผู้รับผิดชอบ</button>' : ''}
+        <button type="button" class="kpi-b" data-k="doc-no-url" title="แก้ไขลิงก์เว็บส่งยอด">⚙️ แก้ไขลิงก์</button>
+        <a class="kpi-b pri" href="${mEsc(noUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">🌐 เปิดเว็บส่งยอด ↗</a>
+      </div>
+    </header>
+    <div class="kdoc-guard ok" style="margin-bottom:6px"><span>${isHead ? '👑 <b>สิทธิ์หัวหน้าหอ</b>' : '👩‍⚕️ <b>ผู้รับผิดชอบที่ได้รับมอบหมาย</b>'} (เข้าถึง · เปิด · แก้ไข · ส่งออกได้) · 👥 <b>ผู้รับผิดชอบ:</b> ${owners.length ? mEsc(owners.join(', ')) : 'เฉพาะหัวหน้าหอ'}</span></div>
+    <div class="kdoc-kpis">
+      <div class="kcor-pill"><span>💊 MED ERROR รวมปีงบฯ</span><b style="color:${sumMed > 0 ? '#dc2626' : '#16a34a'}">${sumMed}</b><small>ครั้ง (ต.ค.–ก.ย.)</small></div>
+      <div class="kcor-pill"><span>⚠️ FALLING รวมปีงบฯ</span><b style="color:${sumFall > 0 ? '#dc2626' : '#16a34a'}">${sumFall}</b><small>ราย (ต.ค.–ก.ย.)</small></div>
+      <div class="kcor-pill"><span>🔄 RE-Admit รวมปีงบฯ</span><b style="color:${sumReadm > 0 ? '#dc2626' : '#16a34a'}">${sumReadm}</b><small>ราย (ต.ค.–ก.ย.)</small></div>
+      <div class="kcor-pill"><span>😊 ความพึงพอใจเฉลี่ย</span><b style="color:${avgSat == null ? 'var(--k-mu)' : +avgSat >= 85 ? '#16a34a' : '#dc2626'}">${avgSat == null ? '–' : avgSat + '%'}</b><small>เฉลี่ยจาก ${satCnt} เดือนที่มีข้อมูล</small></div>
+    </div>
+    <div class="kdoc-icgrid">
+      <div class="kdoc-icform">
+        <h5>📝 บันทึกตัวชี้วัดคุณภาพทางการพยาบาล · เดือน <span style="color:#0e7490">${THAI_MONTHS[kpiDocNoM - 1]}</span> (ปีงบฯ ${kpiDocNoFy})</h5>
+        <div class="kpi-f">
+          <label>💊 MED ERROR (จำนวนครั้ง)<input id="noMed" type="number" min="0" value="${mEsc(mRec.med ?? '')}" placeholder="0"></label>
+          <label>ระดับความรุนแรง MED ERROR (A–I)<input id="noMedLv" maxlength="60" value="${mEsc(mRec.medLv || '')}" placeholder="เช่น A=1, B=0"></label>
+          <label>⚠️ FALLING พลัดตกหกล้ม (ราย)<input id="noFall" type="number" min="0" value="${mEsc(mRec.fall ?? '')}" placeholder="0"></label>
+          <label>ระดับความรุนแรง FALLING<input id="noFallLv" maxlength="60" value="${mEsc(mRec.fallLv || '')}" placeholder="เช่น ไม่มีบาดเจ็บ / ระดับ 1"></label>
+          <label>🔄 RE-Admit 28 วัน (ราย)<input id="noReadm" type="number" min="0" value="${mEsc(mRec.readm ?? '')}" placeholder="0"></label>
+          <label>อัตรา RE-Admit (%)<input id="noReadmPct" type="number" step="0.01" min="0" max="100" value="${mEsc(mRec.readmPct ?? '')}" placeholder="เช่น 1.25"></label>
+          <label>😊 ความพึงพอใจผู้ใช้บริการ (%)<input id="noSat" type="number" step="0.01" min="0" max="100" value="${mEsc(mRec.sat ?? '')}" placeholder="เช่น 92.5"></label>
+          <label>จำนวนผู้ตอบแบบสอบถาม (ราย)<input id="noSatN" type="number" min="0" value="${mEsc(mRec.satN ?? '')}" placeholder="เช่น 30"></label>
+          <label class="w2">หมายเหตุ / แนวทางปรับปรุง<input id="noNote" maxlength="200" value="${mEsc(mRec.note || '')}" placeholder="ระบุรายละเอียดเหตุการณ์หรือแนวทางป้องกันเพิ่มเติม"></label>
+        </div>
+        <div class="kdoc-acts" style="margin-top:8px">
+          <button type="button" class="kpi-b pri" data-k="doc-no-save">💾 บันทึกเดือน ${THAI_MONTHS_SHORT_DOT[kpiDocNoM - 1]}</button>
+          <button type="button" class="kpi-b" data-k="doc-no-copy">📋 คัดลอกสรุป</button>
+          <button type="button" class="kpi-b" data-k="doc-no-pdf">👁️ ดูตัวอย่าง PDF / พิมพ์</button>
+          <button type="button" class="kpi-b" data-k="doc-no-xls">🟩 ส่งออก Excel 12 เดือน</button>
+        </div>
+      </div>
+      <div class="kdoc-ictbl">
+        <h5>📊 สรุปตัวชี้วัดคุณภาพทางการพยาบาล ปีงบประมาณ ${kpiDocNoFy} (คลิกแถวเพื่อเลือกเดือน)</h5>
+        <div class="kpi-tw"><table class="kpi-t kcor-t"><thead><tr><th class="l">เดือน</th><th>MED ERROR</th><th>FALLING</th><th>RE-Admit</th><th>ความพึงพอใจ</th><th class="l">หมายเหตุ</th></tr></thead><tbody>${mRows}</tbody><tfoot><tr><td class="l"><b>รวม/เฉลี่ย</b></td><td><b>${sumMed}</b></td><td><b>${sumFall}</b></td><td><b>${sumReadm}</b></td><td><b>${avgSat == null ? '–' : avgSat + '%'}</b></td><td></td></tr></tfoot></table></div>
+      </div>
+    </div>
+  </section>`;
+}
+function kpiDocNoReadForm() {
+  const g = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+  return {
+    med: g('noMed'), medLv: g('noMedLv'),
+    fall: g('noFall'), fallLv: g('noFallLv'),
+    readm: g('noReadm'), readmPct: g('noReadmPct'),
+    sat: g('noSat'), satN: g('noSatN'),
+    note: g('noNote'),
+    by: (currentLocalUser && currentLocalUser.name) || '',
+    savedAt: new Date().toISOString()
+  };
+}
+async function kpiDocNoSave() {
+  if (!kpiCanAccessDzDoc('no')) return showError('ไม่มีสิทธิ์แก้ไข', 'เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบงานคุณภาพทางการพยาบาลที่ได้รับมอบหมายเท่านั้น');
+  const rec = kpiDocNoReadForm(), store = kpiDocStore(), fk = String(kpiDocNoFy);
+  store.no = store.no || {};
+  store.no[fk] = store.no[fk] || {};
+  store.no[fk][String(kpiDocNoM)] = rec;
+  await kpiDocPersist(store);
+  showSuccess('บันทึกตัวชี้วัดคุณภาพทางการพยาบาลแล้ว', `เดือน ${THAI_MONTHS[kpiDocNoM - 1]} ปีงบฯ ${kpiDocNoFy}`);
+  renderKpi();
+}
+async function kpiDocNoEditUrl() {
+  if (!kpiCanAccessDzDoc('no')) return showError('ไม่มีสิทธิ์แก้ไข', 'เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบที่ได้รับมอบหมายเท่านั้น');
+  const store = kpiDocStore();
+  const res = await Swal.fire({
+    title: '🔗 ลิงก์เว็บลงข้อมูลคุณภาพทางการพยาบาล (Nursing Outcome)',
+    input: 'url', inputValue: store.noUrl || KPI_NO_URL_DEF,
+    inputPlaceholder: 'https://comparison-thaijapan.my.canva.site/statistic/nursing-outcome',
+    showCancelButton: true, confirmButtonText: 'บันทึก', cancelButtonText: 'ยกเลิก'
+  });
+  if (!res.isConfirmed || !res.value) return;
+  store.noUrl = res.value.trim();
+  await kpiDocPersist(store);
+  showSuccess('บันทึกลิงก์แล้ว');
+  renderKpi();
+}
+function kpiDocNoCopy() {
+  if (!kpiCanAccessDzDoc('no')) return showError('ไม่มีสิทธิ์เข้าถึง', 'เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบที่ได้รับมอบหมายเท่านั้น');
+  const r = kpiDocNoReadForm(), ward = (state.orgInfo && state.orgInfo.ward) || 'หอผู้ป่วย';
+  const txt = [
+    `ตัวชี้วัดคุณภาพทางการพยาบาล (Nursing Outcome) · ${ward} · เดือน ${THAI_MONTHS[kpiDocNoM - 1]} ปีงบฯ ${kpiDocNoFy}`,
+    `- MED ERROR: ${r.med || '0'} ครั้ง${r.medLv ? ` (${r.medLv})` : ''}`,
+    `- FALLING: ${r.fall || '0'} ราย${r.fallLv ? ` (${r.fallLv})` : ''}`,
+    `- RE-Admit (28 วัน): ${r.readm || '0'} ราย${r.readmPct ? ` (${r.readmPct}%)` : ''}`,
+    `- ความพึงพอใจผู้ใช้บริการ: ${r.sat ? r.sat + '%' : '–'}${r.satN ? ` (n=${r.satN})` : ''}`,
+    r.note ? `- หมายเหตุ: ${r.note}` : ''
+  ].filter(Boolean).join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showSuccess('คัดลอกสรุปแล้ว', 'นำไปวางลงเว็บส่งยอดได้ทันที'));
+  }
+}
+function kpiDocNoSpec(store, fk) {
+  const fyData = kpiDocNoFyData(store, fk);
+  const ward = (state.orgInfo && state.orgInfo.ward) || 'หอผู้ป่วย';
+  const hosp = (state.orgInfo && state.orgInfo.hospital) || 'โรงพยาบาล';
+  const title = `รายงานตัวชี้วัดคุณภาพทางการพยาบาล (Nursing Outcome) · ${ward} · ปีงบประมาณ ${fk}`;
+  const sub = `${hosp} · MED ERROR · FALLING · RE-Admit · ความพึงพอใจผู้ใช้บริการ (ต.ค.–ก.ย.)`;
+  const headers = ['เดือน', 'MED ERROR (ครั้ง)', 'ระดับ MED', 'FALLING (ราย)', 'ระดับ FALL', 'RE-Admit (ราย)', 'RE-Admit (%)', 'ความพึงพอใจ (%)', 'ผู้ตอบ (ราย)', 'หมายเหตุ'];
+  let sMed = 0, sFall = 0, sRe = 0, sSat = 0, nSat = 0;
+  const rows = KPI_FY_MONTHS.map(m => {
+    const r = fyData[String(m)] || {};
+    if (r.med !== '' && r.med != null) sMed += +r.med || 0;
+    if (r.fall !== '' && r.fall != null) sFall += +r.fall || 0;
+    if (r.readm !== '' && r.readm != null) sRe += +r.readm || 0;
+    if (r.sat !== '' && r.sat != null) { sSat += +r.sat || 0; nSat++; }
+    return [THAI_MONTHS[m - 1], r.med ?? '', r.medLv || '', r.fall ?? '', r.fallLv || '', r.readm ?? '', r.readmPct ?? '', r.sat ?? '', r.satN ?? '', r.note || ''];
+  });
+  const avgSat = nSat ? (sSat / nSat).toFixed(2) + '%' : '–';
+  return { ward, hosp, title, sub, headers, rows, totals: ['รวม / เฉลี่ยทั้งปี', sMed, '', sFall, '', sRe, '', avgSat, '', ''] };
+}
+async function kpiDocNoPreviewPdf() {
+  if (!kpiCanAccessDzDoc('no')) return showError('ไม่มีสิทธิ์เข้าถึง', 'เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบที่ได้รับมอบหมายเท่านั้น');
+  if (typeof html2canvas === 'undefined' || typeof pdsDialog !== 'function') return showError('สร้าง PDF ไม่ได้', 'ไลบรารีสร้างตัวอย่าง PDF ยังโหลดไม่เสร็จ');
+  const sp = kpiDocNoSpec(kpiDocStore(), String(kpiDocNoFy));
+  const trs = sp.rows.map(r => `<tr><td class="l"><b>${mEsc(r[0])}</b></td>${r.slice(1, 9).map(v => `<td>${mEsc(v === '' ? '–' : String(v))}</td>`).join('')}<td class="l">${mEsc(r[9] || '–')}</td></tr>`).join('');
+  const bodyHtml = `<div class="kdoc-pdfprev"><div class="kp-hd"><h3>${mEsc(sp.title)}</h3><div>${mEsc(sp.sub)}</div></div><table class="kp-tbl"><thead><tr>${sp.headers.map(h => `<th>${mEsc(h)}</th>`).join('')}</tr></thead><tbody>${trs}</tbody><tfoot><tr class="kp-tot"><td class="l"><b>${mEsc(sp.totals[0])}</b></td>${sp.totals.slice(1).map(v => `<td><b>${mEsc(String(v))}</b></td>`).join('')}</tr></tfoot></table></div>`;
+  return pdsDialog({
+    title: `📄 คุณภาพทางการพยาบาล (Nursing Outcome) ปีงบฯ ${kpiDocNoFy} · PDF`,
+    key: 'kpino_pdf',
+    def: { fs: 11, fh: 14, ff: 10, scale: 100, size: 'A4', orient: 'landscape', mt: 6, mb: 6, ml: 6, mr: 6, fit: 'page' },
+    build: async cf => [await kpiHtmlToPdfCanvas(bodyHtml, cf, { width: 1180, gid: 'mr' })],
+    name: () => `NursingOutcome_${kpiDocNoFy}_${sp.ward.replace(/[\s/\\:*?"<>|]+/g, '_')}.pdf`
+  });
+}
+async function kpiDocNoExportXlsx() {
+  if (!kpiCanAccessDzDoc('no')) return showError('ไม่มีสิทธิ์เข้าถึง', 'เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบที่ได้รับมอบหมายเท่านั้น');
+  if (typeof JSZip === 'undefined') return showError('สร้าง Excel ไม่ได้', 'ไลบรารียังโหลดไม่เสร็จ');
+  const sp = kpiDocNoSpec(kpiDocStore(), String(kpiDocNoFy));
+  const cell = (v, st) => ({ v, s: st }), H = { b: 1, fill: '#0E7490', col: '#FFFFFF', bd: 1, sz: 13 }, TT = { b: 1, sz: 17, h: 'center', col: '#0E7490' }, SUB = { sz: 13, h: 'center', col: '#475569' };
+  const sheet = { name: `NursingOutcome_${kpiDocNoFy}`, cols: [16, 15, 16, 14, 16, 15, 14, 16, 13, 28], merges: ['A1:J1', 'A2:J2'], orient: 'landscape', freeze: 4,
+    rows: [
+      { h: 28, c: [cell(sp.title, TT)] },
+      { h: 20, c: [cell(sp.sub, SUB)] },
+      { h: 8, c: [] },
+      { h: 30, c: sp.headers.map(t => cell(t, H)) },
+      ...sp.rows.map((r, i) => {
+        const bg = i % 2 === 1 ? '#F8FAFC' : '', b = Object.assign({ bd: 1 }, bg ? { fill: bg } : {}), bl = Object.assign({ bd: 1, h: 'left' }, bg ? { fill: bg } : {});
+        return { h: 22, c: [cell(r[0], bl), ...r.slice(1, 9).map(v => cell(v, b)), cell(r[9], bl)] };
+      }),
+      { h: 24, c: sp.totals.map((v, i) => cell(v, { b: 1, bd: 1, fill: '#E0F2FE', h: i === 0 ? 'left' : 'center' })) }
+    ] };
+  try {
+    const blob = await kpiXlsxBook([sheet]), fn = `NursingOutcome_${kpiDocNoFy}_${sp.ward.replace(/[\s/\\:*?"<>|]+/g, '_')}.xlsx`;
+    if (typeof gdDeliver === 'function') await gdDeliver(blob, fn, 'KPI', `<small>ตัวชี้วัดคุณภาพทางการพยาบาล 12 เดือน · ปีงบฯ ${kpiDocNoFy}</small>`);
+    else { saveAs(blob, fn); showSuccess('ส่งออก Excel เรียบร้อย', fn); }
+  } catch (e) { showError('ส่งออกไม่สำเร็จ', mEsc(String(e.message || e))); }
+}
+
 function kpiDocLinksHTML() {
   const store = kpiDocStore(), list = store.links || [];
   return `<section class="kd-pn kdoc-sec">
