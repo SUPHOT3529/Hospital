@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-RQw8M/GHF8PyF5eOtc0rrOjSwCMZ8+6hetjgkKO20Nw=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-WlOg9e9zy2t8DI3IuTM2giCoxcNPZRhIoj6QWSlDSTU=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -1364,6 +1364,21 @@ table.schedule.kpi-xt .kx-s{box-sizing:border-box}
 .kdz-tick{position:relative;width:100%;max-width:100%;overflow:hidden;border-radius:10px;padding:4px 0;background:var(--k-soft,#f1f5f9);border:1px solid var(--k-bd,#e2e8f0);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}.kdz-ttrack{display:flex;align-items:center;width:max-content;will-change:transform;animation:kdzMarquee var(--kdz-dur,20s) linear infinite}.kdz-tick:hover .kdz-ttrack,.kdz-tick:focus-within .kdz-ttrack{animation-play-state:paused}.kdz-tset{display:flex;align-items:center;gap:8px;padding-right:8px;flex-shrink:0}.kdz-tcard{display:inline-flex;align-items:center;gap:8px;padding:5px 10px 5px 7px;border-radius:9px;background:var(--k-bg,#fff);border:1px solid var(--k-bd,#e2e8f0);color:var(--k-tx,#0f172a);font:inherit;text-align:left;cursor:pointer;flex-shrink:0;transition:border-color .15s,transform .15s,box-shadow .15s}.kdz-tcard:hover{border-color:var(--k-pri,#0e7490);transform:translateY(-1px);box-shadow:0 3px 10px rgba(14,116,144,.14)}.kdz-trg{position:relative;width:38px;height:38px;flex:0 0 38px;display:inline-flex;align-items:center;justify-content:center}.kdz-trg svg{width:38px;height:38px;display:block}.kdz-trg circle{fill:none;stroke-width:4.5;stroke-linecap:round}.kdz-trg circle.bg{stroke:rgba(148,163,184,.24)}.kdz-trg b{position:absolute;font-size:.62rem;font-weight:800;line-height:1;letter-spacing:-.02em}.kdz-tinfo{display:flex;flex-direction:column;gap:1px;min-width:0;white-space:nowrap}.kdz-tinfo strong{font-size:.78rem;font-weight:800;line-height:1.2;color:var(--k-tx,#0f172a)}.kdz-tinfo small{font-size:.69rem;color:var(--k-mu,#64748b);line-height:1.2}.kdz-tinfo small b{color:var(--k-tx,#0f172a);font-weight:700}:root.dk .kdz-tick{background:rgba(15,23,42,.55);border-color:rgba(148,163,184,.18)}:root.dk .kdz-tcard{background:rgba(15,23,42,.88);border-color:rgba(148,163,184,.22)}:root.dk .kdz-trg circle.bg{stroke:rgba(148,163,184,.2)}@keyframes kdzMarquee{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
 .kdz-ttl{font-size:.86rem;font-weight:800;color:var(--k-tx,#0f172a)}
 .kdz-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.kdz-bar.kdz-bar2{flex-direction:column;align-items:stretch;gap:8px}
+.kdz-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+.kdz-blks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.kdz-blk{display:flex;flex-direction:column;gap:5px;padding:7px 10px;border-radius:10px;border:1px solid var(--k-bd,#cbd5e1);background:var(--k-bg,#fff)}
+.kdz-blk.cen{background:linear-gradient(135deg,#f0f9ff 0%,#ecfeff 100%);border-color:#7dd3fc}
+.kdz-blk.ward{background:linear-gradient(135deg,#f8fafc 0%,#fffbeb 100%);border-color:#cbd5e1}
+.kdz-blkh{font-size:.71rem;font-weight:800;letter-spacing:.01em;display:inline-flex;align-items:center;gap:4px}
+.kdz-blk.cen .kdz-blkh{color:#0369a1}
+.kdz-blk.ward .kdz-blkh{color:#475569}
+.kdz-blkb{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.kdz-blk .kdz-doc{background:rgba(255,255,255,.85);border:1px solid rgba(148,163,184,.35)}
+.kdz-blk .kdz-doc:hover{background:#fff;border-color:var(--k-pri,#0e7490)}
+:root.dk .kdz-blk.cen{background:rgba(14,116,144,.16);border-color:rgba(56,189,248,.38)}:root.dk .kdz-blk.cen .kdz-blkh{color:#7dd3fc}
+:root.dk .kdz-blk.ward{background:rgba(30,41,59,.72);border-color:rgba(148,163,184,.28)}:root.dk .kdz-blk.ward .kdz-blkh{color:#cbd5e1}
+:root.dk .kdz-blk .kdz-doc{background:rgba(15,23,42,.75);border-color:rgba(148,163,184,.28);color:#e2e8f0}
 .kdz-sw{display:inline-flex;align-items:center;gap:2px;background:var(--k-bg,#fff);border:1px solid var(--k-bd,#e2e8f0);border-radius:10px;padding:2px}
 .kdz-sw button{border:0;background:transparent;color:var(--k-mu,#64748b);font:inherit;font-size:.78rem;font-weight:700;padding:5px 10px;border-radius:8px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
 .kdz-sw button:hover{color:var(--k-tx,#0f172a)}
@@ -8805,7 +8820,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.12.805';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.12.807';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -12387,18 +12402,30 @@ function kpiDzBackBar() {
   const sw = (kpiView === 'dash' || kpiView === 'sum')
     ? `<div class="kdz-sw" role="tablist" aria-label="สลับมุมมองกราฟและตาราง"><button type="button" class="${kpiView === 'dash' ? 'on' : ''}" data-k="dz-mode" data-v="dash">📈 กราฟภาพรวม</button><button type="button" class="${kpiView === 'sum' ? 'on' : ''}" data-k="dz-mode" data-v="sum">📋 ตารางตัวชี้วัด</button></div>`
     : '';
-  const docs = `<div class="kdz-docs" role="group" aria-label="เอกสารรวบรวมข้อมูลโรคนี้">
-      <button type="button" class="kdz-doc doc" data-k="dz-doc" data-v="${mEsc(kpiGv)}" title="${kpiCanSee() ? 'เปิดดูเอกสารรวบรวมข้อมูลจากพยาบาล' : 'ดูเอกสารและส่งให้หัวหน้าหอ'}">📄 เอกสาร</button>
-      ${kpiGv === 'pi' ? `<a class="kdz-doc form" href="${mEsc(kpiPiFormUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none" title="เปิด Google Form ประเมินผู้ป่วยแผลกดทับ (HAPI) สำหรับพยาบาลทุกคน">📝 ฟอร์ม HAPI ↗</a>` : ''}
-      ${kpiGv === 'pi' && kpiCanAccessDzDoc('pi') ? `<a class="kdz-doc sheet" href="${mEsc(kpiPiSheetUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none" title="เปิด Google Sheets เอกสารแผลกดทับ (เฉพาะหัวหน้าหอและผู้รับผิดชอบที่ได้รับมอบหมาย)">📊 Sheet HAPI ↗</a>` : ''}
-      ${kpiGv === '_stemi' && kpiCanAccessDzDoc('_stemi') ? `<button type="button" class="kdz-doc docx" data-k="dz-docx" data-v="_stemi" title="เปิด / แก้ไข / ส่งออกไฟล์ Word (.docx) แบบรายงาน Fast track STEMI">📘 .docx</button>` : ''}
-      ${kpiGv === '_stroke' ? `<a class="kdz-doc sheet" href="${mEsc(kpiStrokeSheetUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none" title="เปิดเอกสาร Google Sheets ส่งข้อมูลงาน Stroke HA">📊 ส่งยอด Sheet ↗</a>` : ''}
-      ${(kpiCanSee() || (kpiGv === 'pi' && kpiCanAccessDzDoc('pi'))) ? `<button type="button" class="kdz-doc xls" data-k="dz-xls" data-v="${mEsc(kpiGv)}" title="ส่งออกไฟล์ Excel (.xlsx) ประจำโรคนี้">🟩 .xlsx</button>` : ''}
-      <button type="button" class="kdz-doc pdf" data-k="dz-pdf" data-v="${mEsc(kpiGv)}" title="ดูตัวอย่าง PDF / พิมพ์">📕 .pdf</button>
+  const cenBtns = [
+    kpiGv === 'pi' ? `<a class="kdz-doc form" href="${mEsc(kpiPiFormUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none" title="เปิด Google Form ประเมินผู้ป่วยแผลกดทับ (HAPI) สำหรับพยาบาลทุกคน">📝 ฟอร์ม HAPI ↗</a>` : '',
+    kpiGv === 'pi' && kpiCanAccessDzDoc('pi') ? `<a class="kdz-doc sheet" href="${mEsc(kpiPiSheetUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none" title="เปิด Google Sheets เอกสารแผลกดทับ (เฉพาะหัวหน้าหอและผู้รับผิดชอบที่ได้รับมอบหมาย)">📊 Sheet HAPI ↗</a>` : '',
+    kpiGv === '_stemi' && kpiCanAccessDzDoc('_stemi') ? `<button type="button" class="kdz-doc docx" data-k="dz-docx" data-v="_stemi" title="เปิด / แก้ไข / ส่งออกไฟล์ Word (.docx) แบบรายงาน Fast track STEMI">📘 Word (.docx)</button>` : '',
+    kpiGv === '_stroke' ? `<a class="kdz-doc sheet" href="${mEsc(kpiStrokeSheetUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none" title="เปิดเอกสาร Google Sheets ส่งข้อมูลงาน Stroke HA">📊 Sheet Stroke HA ↗</a>` : ''
+  ].filter(Boolean).join('');
+  const cenBlock = cenBtns ? `<div class="kdz-blk cen" role="group" aria-label="เอกสารส่งส่วนกลาง">
+      <span class="kdz-blkh">🏛️ เอกสารส่งส่วนกลาง</span>
+      <div class="kdz-blkb">${cenBtns}</div>
+    </div>` : '';
+  const wardBlock = `<div class="kdz-blk ward" role="group" aria-label="เอกสารจัดเก็บของแผนก">
+      <span class="kdz-blkh">📂 เอกสารจัดเก็บของแผนก</span>
+      <div class="kdz-blkb">
+        <button type="button" class="kdz-doc doc" data-k="dz-doc" data-v="${mEsc(kpiGv)}" title="${kpiCanSee() ? 'เปิดดูเอกสารรวบรวมข้อมูลภายในแผนก' : 'ดูเอกสารและส่งให้หัวหน้าหอ'}">📄 เอกสาร</button>
+        ${(kpiCanSee() || (kpiGv === 'pi' && kpiCanAccessDzDoc('pi'))) ? `<button type="button" class="kdz-doc xls" data-k="dz-xls" data-v="${mEsc(kpiGv)}" title="ส่งออกไฟล์ Excel (.xlsx) จัดเก็บของแผนก">🟩 .xlsx</button>` : ''}
+        <button type="button" class="kdz-doc pdf" data-k="dz-pdf" data-v="${mEsc(kpiGv)}" title="ดูตัวอย่าง PDF / พิมพ์จัดเก็บของแผนก">📕 .pdf</button>
+      </div>
     </div>`;
-  return `<div class="kdz-bar">
-    <span class="kdz-ttl">📌 กำลังดูรายละเอียด: ${mEsc(kpiGrpNm(kpiGv))}</span>
-    <div class="kdz-act">${docs}${sw}</div>
+  return `<div class="kdz-bar kdz-bar2">
+    <div class="kdz-top">
+      <span class="kdz-ttl">📌 กำลังดูรายละเอียด: ${mEsc(kpiGrpNm(kpiGv))}</span>
+      ${sw}
+    </div>
+    <div class="kdz-blks">${cenBlock}${wardBlock}</div>
   </div>`;
 }
 function kpiSumHTML() {   /* .746: หน้าหลักสรุปตัวชี้วัดแสดงเฉพาะการ์ด + กราฟ 3 โรค + Smart Correlation · เลือกดรอปดาวน์เพื่อดูตารางเอกสารรายโรค + ปุ่มกลับ */
@@ -14317,16 +14344,16 @@ function kpiStemiOfficialData(fy) {
   const headerTitle = (saved && typeof saved.headerTitle === 'string' && saved.headerTitle.trim()) ? saved.headerTitle.trim() : defaultTitle;
   return { months, Y, rows: mergedRows, rawRows: rows, noteLines: finalNoteLines, linkLine: finalLinkLine, monthNotes: mergedMonthNotes, headerTitle, saved };
 }
-const KPI_STEMI_DOCX_DEF = { fs: 14, fh: 16, ff: 15, scale: 100, size: 'A4', orient: 'landscape', clr: 'bw', mt: 12.7, mb: 12.7, ml: 12.7, mr: 12.7 };
+const KPI_STEMI_DOCX_DEF = { fs: 12, fh: 12, ff: 11, scale: 100, size: 'A4', orient: 'landscape', clr: 'color', fit: 'page', mt: 5, mb: 5, ml: 5, mr: 5 };
 function kpiStemiDocxCfgLoad() {
   try {
-    const raw = JSON.parse(localStorage.getItem('smnc_stemidocx_cfg') || 'null');
+    const raw = JSON.parse(localStorage.getItem('smnc_stemidocx_cfg_v2') || 'null');
     if (raw && typeof raw === 'object') return Object.assign({}, KPI_STEMI_DOCX_DEF, raw);
   } catch (e) {}
   return Object.assign({}, KPI_STEMI_DOCX_DEF);
 }
 function kpiStemiDocxCfgSave(cfg) {
-  try { localStorage.setItem('smnc_stemidocx_cfg', JSON.stringify(cfg)); } catch (e) {}
+  try { localStorage.setItem('smnc_stemidocx_cfg_v2', JSON.stringify(cfg)); } catch (e) {}
 }
 
 async function kpiExportStemiDocx(fyOpt, cfgOpt) {
@@ -14380,12 +14407,15 @@ async function kpiExportStemiDocx(fyOpt, cfgOpt) {
   ].join('');
   const dataRows = rows.map(rw => `<w:tr><w:trPr><w:cantSplit/></w:trPr>${tcXml(rw.no, { w: W0 })}${tcXml(rw.title, { w: W1, jc: 'left' })}${rw.vals.map(v => tcXml(v, { w: WM })).join('')}${tcXml(rw.tot, { w: WT, b: 1 })}</w:tr>`).join('');
   const tblXml = `<w:tbl><w:tblPr><w:tblW w:w="${tblTotalW}" w:type="dxa"/><w:tblJc w:val="center"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="single" w:sz="6" w:space="0" w:color="${bdCol}"/><w:left w:val="single" w:sz="6" w:space="0" w:color="${bdCol}"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="${bdCol}"/><w:right w:val="single" w:sz="6" w:space="0" w:color="${bdCol}"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="${bdCol}"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="${bdCol}"/></w:tblBorders><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${gridCols}</w:tblGrid>${hdrRows}${dataRows}</w:tbl>`;
-  const notesXml = noteLines.map((ln, idx) => pXml(ln, { sz: ffH, b: idx <= 1 ? 1 : 0, u: idx === 1 ? 1 : 0, sp: idx === 0 ? '100' : '30' })).join('');
-  const linksXml = pXml(linkLine, { sz: ffH, b: 1, sp: '100' });
+  const notesXml = noteLines.map((ln, idx) => pXml(ln, { sz: ffH, b: idx <= 1 ? 1 : 0, u: idx === 1 ? 1 : 0, sp: idx === 0 ? '60' : '25' })).join('');
+  const linksXml = String(linkLine || '').split('\n').map((ln, idx) => pXml(ln, { sz: ffH, b: 1, sp: idx === 0 ? '60' : '30' })).join('');
+  const halfW = Math.floor(tblTotalW / 2), halfW2 = tblTotalW - halfW;
+  const noBdr = '<w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:bottom w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:insideH w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:insideV w:val="none" w:sz="0" w:space="0" w:color="auto"/>';
+  const noteTwoColXml = `<w:p><w:pPr><w:spacing w:before="80" w:after="0"/></w:pPr></w:p><w:tbl><w:tblPr><w:tblW w:w="${tblTotalW}" w:type="dxa"/><w:tblJc w:val="center"/><w:tblLayout w:type="fixed"/><w:tblBorders>${noBdr}</w:tblBorders><w:tblCellMar><w:top w:w="20" w:type="dxa"/><w:left w:w="60" w:type="dxa"/><w:bottom w:w="20" w:type="dxa"/><w:right w:w="120" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${halfW}"/><w:gridCol w:w="${halfW2}"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="${halfW}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${notesXml || pXml('', { sz: ffH })}</w:tc><w:tc><w:tcPr><w:tcW w:w="${halfW2}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${linksXml || pXml('', { sz: ffH })}</w:tc></w:tr></w:tbl>`;
   const pageBreakXml = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
   const mListXml = monthNotes.map(x => `<w:p><w:pPr><w:spacing w:before="80" w:after="80" w:line="260" w:lineRule="auto"/></w:pPr><w:r>${rPr(ffH + 2, 1, 1)}<w:t xml:space="preserve">เดือน ${xe(x.mName)}</w:t></w:r><w:r>${rPr(ffH + 2, 0, 0)}<w:t xml:space="preserve">  ${xe(x.text)}</w:t></w:r></w:p>`).join('');
   const headerXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">${pXml(headerTitle, { sz: fhH, b: 1, jc: 'center', col: isColor ? '0F3D6E' : '595959' })}</w:hdr>`;
-  const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${tblXml}${notesXml}${linksXml}${pageBreakXml}${mListXml}<w:sectPr><w:headerReference w:type="default" r:id="rId2"/><w:pgSz w:w="${pgW}" w:h="${pgH}"${isPort ? '' : ' w:orient="landscape"'}/><w:pgMar w:top="${mtTw}" w:right="${mrTw}" w:bottom="${mbTw}" w:left="${mlTw}" w:header="360" w:footer="360" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${tblXml}${noteTwoColXml}${pageBreakXml}${mListXml}<w:sectPr><w:headerReference w:type="default" r:id="rId2"/><w:pgSz w:w="${pgW}" w:h="${pgH}"${isPort ? '' : ' w:orient="landscape"'}/><w:pgMar w:top="${mtTw}" w:right="${mrTw}" w:bottom="${mbTw}" w:left="${mlTw}" w:header="360" w:footer="360" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:sz w:val="${fhH}"/><w:szCs w:val="${fhH}"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
   const settingsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:zoom w:percent="100"/><w:defaultTabStop w:val="720"/></w:settings>`;
   const ctXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/></Types>`;
@@ -14461,20 +14491,21 @@ async function kpiOpenStemiDocxModal(fyOpt) {
   const fyOpts = [curFy - 1, curFy, curFy + 1].map(y => `<option value="${y}"${y === curFy ? ' selected' : ''}>ปีงบฯ ${y}</option>`).join('');
   const op = (v, cur, lbl) => `<option value="${v}"${v === cur ? ' selected' : ''}>${lbl}</option>`;
   const num = (id, v, lbl, mn, mx, st) => `<label class="swp-f">${lbl}<input type="number" id="${id}" value="${v}" min="${mn}" max="${mx}" step="${st || 1}"></label>`;
-  const MP = [['norm', 'ปกติ', [12.7, 12.7, 12.7, 12.7]], ['narrow', 'แคบ', [8, 8, 8, 8]], ['wide', 'กว้าง', [20, 20, 20, 20]], ['none', 'ไม่มีขอบ', [4, 4, 4, 4]]];
+  const MP = [['norm', 'ปกติ', [12, 12, 12, 12]], ['narrow', 'แคบ', [5, 5, 5, 5]], ['wide', 'กว้าง', [20, 20, 20, 20]], ['none', 'ไม่มีขอบ', [0, 0, 0, 0]]];
   const lastEdit = data.saved && data.saved.at ? `${mEsc(data.saved.by || '-')} (${new Date(data.saved.at).toLocaleString('th-TH')})` : 'ยังไม่ได้แก้ไขเอง (ดึงอัตโนมัติ)';
   const readCfg = () => ({
-    fs: Math.max(10, Math.min(20, +(document.getElementById('sdxFs') || {}).value || 14)),
-    fh: Math.max(12, Math.min(24, +(document.getElementById('sdxFh') || {}).value || 16)),
-    ff: Math.max(10, Math.min(20, +(document.getElementById('sdxFf') || {}).value || 15)),
-    scale: Math.max(60, Math.min(100, +(document.getElementById('sdxSc') || {}).value || 100)),
+    fs: Math.max(8, Math.min(24, +(document.getElementById('sdxFs') || {}).value || 12)),
+    fh: Math.max(8, Math.min(28, +(document.getElementById('sdxFh') || {}).value || 12)),
+    ff: Math.max(8, Math.min(28, +(document.getElementById('sdxFf') || {}).value || 11)),
+    scale: Math.max(40, Math.min(100, +(document.getElementById('sdxSc') || {}).value || 100)),
     size: (document.getElementById('sdxSz') || {}).value || 'A4',
     orient: (document.getElementById('sdxOr') || {}).value || 'landscape',
-    clr: (document.getElementById('sdxClr') || {}).value || 'bw',
-    mt: Math.max(0, Math.min(40, Number((document.getElementById('sdxMt') || {}).value ?? 12.7))),
-    mb: Math.max(0, Math.min(40, Number((document.getElementById('sdxMb') || {}).value ?? 12.7))),
-    ml: Math.max(0, Math.min(40, Number((document.getElementById('sdxMl') || {}).value ?? 12.7))),
-    mr: Math.max(0, Math.min(40, Number((document.getElementById('sdxMr') || {}).value ?? 12.7)))
+    clr: (document.getElementById('sdxClr') || {}).value || 'color',
+    fit: (document.getElementById('sdxFit') || {}).value || 'page',
+    mt: Math.max(0, Math.min(40, Number((document.getElementById('sdxMt') || {}).value ?? 5))),
+    mb: Math.max(0, Math.min(40, Number((document.getElementById('sdxMb') || {}).value ?? 5))),
+    ml: Math.max(0, Math.min(40, Number((document.getElementById('sdxMl') || {}).value ?? 5))),
+    mr: Math.max(0, Math.min(40, Number((document.getElementById('sdxMr') || {}).value ?? 5)))
   });
   const syncDraftFromDom = () => {
     const tEl = document.getElementById('sdxTitle');
@@ -14537,7 +14568,8 @@ async function kpiOpenStemiDocxModal(fyOpt) {
     const pwPx = mm2px(pwMm), phPx = mm2px(phMm);
     const mtPx = mm2px(c.mt), mbPx = mm2px(c.mb), mlPx = mm2px(c.ml), mrPx = mm2px(c.mr);
     const availW = Math.max(320, box.clientWidth - 28);
-    const baseK = Math.min(1, availW / pwPx);
+    const availH = Math.max(260, box.clientHeight - 28);
+    const baseK = c.fit === 'page' ? Math.min(1, availW / pwPx, availH / phPx) : Math.min(1, availW / pwPx);
     const k = Math.max(0.35, Math.min(2.2, baseK * zoom));
     const isColor = c.clr === 'color', isEdit = mode === 'edit';
     const bdCol = isColor ? '#1e3a5f' : '#000', hdrBg = isColor ? '#eaf2fb' : '#fff', hdrCol = isColor ? '#0f3d6e' : '#000', topCol = isColor ? '#0f3d6e' : '#595959';
@@ -14562,8 +14594,8 @@ async function kpiOpenStemiDocxModal(fyOpt) {
       return `<tr><td style="text-align:center">${mEsc(rw.no)}</td><td style="text-align:left;white-space:pre-line;padding:3px 6px">${mEsc(rw.title)}</td>${cells}${totCell}</tr>`;
     }).join('');
     const noteBlock = isEdit
-      ? `<div class="sdx-sec" style="font-size:${ffPx}px"><textarea id="sdxNotes" rows="5" class="sdx-note-ta" style="font-size:${ffPx}px">${mEsc(draft.notes)}</textarea><input id="sdxLink" type="text" class="sdx-link-in" value="${mEsc(draft.linkLine)}" style="font-size:${ffPx}px"></div>`
-      : `<div class="sdx-sec" style="font-size:${ffPx}px">${String(draft.notes || '').split('\n').map((ln, idx) => `<div style="${idx <= 1 ? 'font-weight:700;' : ''}${idx === 1 ? 'text-decoration:underline;' : ''}">${mEsc(ln)}</div>`).join('')}<div style="font-weight:700;margin-top:6px">${mEsc(draft.linkLine)}</div></div>`;
+      ? `<div class="sdx-sec sdx-sec2" style="width:${c.scale}%;font-size:${ffPx}px"><textarea id="sdxNotes" rows="9" class="sdx-note-ta" style="font-size:${ffPx}px" placeholder="หมายเหตุ Golden period &amp; Standing Order...">${mEsc(draft.notes)}</textarea><textarea id="sdxLink" rows="9" class="sdx-note-ta sdx-link-ta" style="font-size:${ffPx}px" placeholder="ลิงก์ / ช่องทางคีย์ข้อมูล / E-mail ส่งยอด...">${mEsc(draft.linkLine)}</textarea></div>`
+      : `<div class="sdx-sec sdx-sec2" style="width:${c.scale}%;font-size:${ffPx}px"><div>${String(draft.notes || '').split('\n').map((ln, idx) => `<div style="${idx <= 1 ? 'font-weight:700;' : ''}${idx === 1 ? 'text-decoration:underline;' : ''}">${mEsc(ln)}</div>`).join('')}</div><div style="font-weight:700">${String(draft.linkLine || '').split('\n').map(ln => `<div>${mEsc(ln)}</div>`).join('')}</div></div>`;
     const mRowsHtml = draft.monthNotes.map((mn, i) => isEdit
       ? `<div class="sdx-mr" style="font-size:${ffPx + 1}px"><span class="sdx-ml">เดือน ${mEsc(mn.mName)}</span><input type="text" data-sdx-m="${i}" value="${mEsc(mn.text)}" class="sdx-mi" style="font-size:${ffPx + 1}px"></div>`
       : `<div class="sdx-mr" style="font-size:${ffPx + 1}px"><span class="sdx-ml">เดือน ${mEsc(mn.mName)}</span><span>${mEsc(mn.text)}</span></div>`
@@ -14614,10 +14646,11 @@ async function kpiOpenStemiDocxModal(fyOpt) {
       .sdx-in:hover,.sdx-in:focus,.sdx-ta:hover,.sdx-ta:focus{background:#e0f2fe}
       .sdx-ta{width:100%;border:0;background:transparent;text-align:center;font-family:inherit;color:#000;padding:2px 1px;line-height:1.18;resize:none;overflow:hidden;box-sizing:border-box;display:block;outline:none}
       .sdx-b{font-weight:700}
-      .sdx-sec{margin-top:10px;text-align:left}
-      .sdx-note-ta{width:100%;border:1px dashed #cbd5e1;border-radius:4px;padding:4px 8px;font-family:inherit;color:#000;background:#fff;box-sizing:border-box;line-height:1.3;outline:none}
-      .sdx-note-ta:focus,.sdx-link-in:focus,.sdx-mi:focus{border-color:#0891b2;background:#f0f9ff}
-      .sdx-link-in{width:100%;margin-top:4px;border:1px dashed #cbd5e1;border-radius:4px;padding:3px 8px;font-family:inherit;font-weight:700;color:#000;background:#fff;box-sizing:border-box;outline:none}
+      .sdx-sec{margin:10px auto 0;text-align:left}
+      .sdx-sec2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+      .sdx-note-ta{width:100%;height:100%;border:1px dashed #cbd5e1;border-radius:4px;padding:5px 8px;font-family:inherit;color:#000;background:#fff;box-sizing:border-box;line-height:1.3;outline:none;resize:vertical}
+      .sdx-link-ta{font-weight:700}
+      .sdx-note-ta:focus,.sdx-mi:focus{border-color:#0891b2;background:#f0f9ff}
       .sdx-mwrap{margin-top:14px;display:flex;flex-direction:column;gap:8px;text-align:left}
       .sdx-mr{display:flex;gap:8px;align-items:baseline}
       .sdx-ml{font-weight:700;text-decoration:underline;white-space:nowrap;flex:0 0 auto}
@@ -14630,11 +14663,12 @@ async function kpiOpenStemiDocxModal(fyOpt) {
       :root.dk .sdx-fy-sel{background:#17233b;color:#e2e8f0;border-color:#334155}
     </style>
     <div class="swp"><div class="swp-l">
-      <div class="swp-f pds-full pds-fz">ขนาดตัวอักษร (pt)<span class="pds-fz3">${num('sdxFs', c0.fs, 'ตาราง', 10, 20)}${num('sdxFh', c0.fh, 'หัวเรื่อง', 12, 24)}${num('sdxFf', c0.ff, 'หมายเหตุ', 10, 20)}</span></div>
-      ${num('sdxSc', c0.scale, 'ขนาดตาราง (%)', 60, 100)}
+      <div class="swp-f pds-full pds-fz">ขนาดตัวอักษร (pt)<span class="pds-fz3">${num('sdxFs', c0.fs, 'ตาราง', 8, 24)}${num('sdxFh', c0.fh, 'หัวเรื่อง', 8, 28)}${num('sdxFf', c0.ff, 'ท้ายเอกสาร', 8, 28)}</span></div>
+      ${num('sdxSc', c0.scale, 'ขนาดตาราง (%)', 40, 100)}
       <label class="swp-f">ขนาดกระดาษ<select id="sdxSz">${op('A4', c0.size, 'A4')}${op('Letter', c0.size, 'Letter')}</select></label>
       <label class="swp-f pds-full">การวางกระดาษ<select id="sdxOr">${op('landscape', c0.orient, 'แนวนอน')}${op('portrait', c0.orient, 'แนวตั้ง')}</select></label>
-      <div class="swp-f pds-full">สี<span class="swo2-seg pds-mp" id="sdxClrSeg"><button type="button" data-c="color" class="${c0.clr === 'color' ? 'on' : ''}">🎨 สี</button><button type="button" data-c="bw" class="${c0.clr === 'color' ? '' : 'on'}">⚫ ขาว-ดำ</button></span><input type="hidden" id="sdxClr" value="${c0.clr === 'color' ? 'color' : 'bw'}"></div>
+      <div class="swp-f pds-full">สี<span class="swo2-seg pds-mp" id="sdxClrSeg"><button type="button" data-c="color" class="${c0.clr === 'bw' ? '' : 'on'}">🎨 สี</button><button type="button" data-c="bw" class="${c0.clr === 'bw' ? 'on' : ''}">⚫ ขาว-ดำ</button></span><input type="hidden" id="sdxClr" value="${c0.clr === 'bw' ? 'bw' : 'color'}"></div>
+      <label class="swp-f pds-full">การย่อ / ขยาย<select id="sdxFit">${op('page', c0.fit || 'page', 'พอดีหน้า (ย่อให้อยู่ใน 1 หน้า)')}${op('width', c0.fit || 'page', 'พอดีความกว้าง (ยาวเกิน → ต่อหน้าถัดไป)')}</select></label>
       <div class="swp-f pds-full">ขอบกระดาษ<span class="swo2-seg pds-mp" id="sdxMp">${MP.map(([k, t]) => `<button type="button" data-p="${k}">${t}</button>`).join('')}</span></div>
       ${num('sdxMt', c0.mt, 'ขอบบน (มม.)', 0, 40, 0.5)}${num('sdxMb', c0.mb, 'ขอบล่าง (มม.)', 0, 40, 0.5)}${num('sdxMl', c0.ml, 'ขอบซ้าย (มม.)', 0, 40, 0.5)}${num('sdxMr', c0.mr, 'ขอบขวา (มม.)', 0, 40, 0.5)}
       <label class="pds-ck"><input type="checkbox" id="sdxGd"${guide ? ' checked' : ''}> แสดงเส้นขอบในตัวอย่าง</label>
@@ -14664,7 +14698,7 @@ async function kpiOpenStemiDocxModal(fyOpt) {
         if (zb && ac) zb.appendChild(ac);
       }
       const redraw = () => { mpMark(); paintPaper(); };
-      ['sdxFs', 'sdxFh', 'sdxFf', 'sdxSc', 'sdxSz', 'sdxOr', 'sdxMt', 'sdxMb', 'sdxMl', 'sdxMr'].forEach(id => {
+      ['sdxFs', 'sdxFh', 'sdxFf', 'sdxSc', 'sdxSz', 'sdxOr', 'sdxFit', 'sdxMt', 'sdxMb', 'sdxMl', 'sdxMr'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         el.addEventListener('change', redraw);
@@ -14707,7 +14741,7 @@ async function kpiOpenStemiDocxModal(fyOpt) {
       const bCfgRs = document.getElementById('sdxCfgReset');
       if (bCfgRs) bCfgRs.onclick = () => {
         const d = KPI_STEMI_DOCX_DEF;
-        [['sdxFs', d.fs], ['sdxFh', d.fh], ['sdxFf', d.ff], ['sdxSc', d.scale], ['sdxSz', d.size], ['sdxOr', d.orient], ['sdxMt', d.mt], ['sdxMb', d.mb], ['sdxMl', d.ml], ['sdxMr', d.mr]].forEach(([id, v]) => { const el = document.getElementById(id); if (el) el.value = v; });
+        [['sdxFs', d.fs], ['sdxFh', d.fh], ['sdxFf', d.ff], ['sdxSc', d.scale], ['sdxSz', d.size], ['sdxOr', d.orient], ['sdxFit', d.fit], ['sdxMt', d.mt], ['sdxMb', d.mb], ['sdxMl', d.ml], ['sdxMr', d.mr]].forEach(([id, v]) => { const el = document.getElementById(id); if (el) el.value = v; });
         document.getElementById('sdxClr').value = d.clr;
         if (clrSeg) clrSeg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.c === d.clr));
         zoom = 1;
