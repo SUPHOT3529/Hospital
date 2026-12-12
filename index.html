@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-+sdGvNDrTN0M2Y8El+O+CLXSEkBYyrzp6DRdqlLg4cs=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-mGqmoQYJ0va+9K2e++0c+YM7B+WT56S7rxOJ9cprHtE=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -8805,7 +8805,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.12.803';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.12.804';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -14324,10 +14324,10 @@ async function kpiExportStemiDocx(fyOpt) {
   const ward = O.ward || 'หอผู้ป่วย';
   const { months, rows, noteLines, linkLine, monthNotes, headerTitle } = kpiStemiOfficialData(fy);
   const xe = v => String(v == null ? '' : v).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const rPr = (sz, b) => `<w:rPr><w:rFonts w:ascii="TH Sarabun New" w:hAnsi="TH Sarabun New" w:cs="TH Sarabun New"/>${b ? '<w:b/><w:bCs/>' : ''}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr>`;
+  const rPr = (sz, b, u, col) => `<w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/>${b ? '<w:b/><w:bCs/>' : ''}${u ? '<w:u w:val="single"/>' : ''}${col ? `<w:color w:val="${col}"/>` : ''}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr>`;
   const pXml = (txt, opts) => {
-    const o = opts || {}, sz = o.sz || 26, jc = o.jc || 'left', sp = o.sp || '0';
-    return String(txt).split('\n').map(line => `<w:p><w:pPr><w:spacing w:before="${sp}" w:after="${sp}" w:line="240" w:lineRule="auto"/>${jc !== 'left' ? `<w:jc w:val="${jc}"/>` : ''}</w:pPr><w:r>${rPr(sz, o.b)}<w:t xml:space="preserve">${xe(line)}</w:t></w:r></w:p>`).join('');
+    const o = opts || {}, sz = o.sz || 30, jc = o.jc || 'left', sp = o.sp || '0';
+    return String(txt).split('\n').map(line => `<w:p><w:pPr><w:spacing w:before="${sp}" w:after="${sp}" w:line="240" w:lineRule="auto"/>${jc !== 'left' ? `<w:jc w:val="${jc}"/>` : ''}</w:pPr><w:r>${rPr(sz, o.b, o.u, o.col)}<w:t xml:space="preserve">${xe(line)}</w:t></w:r></w:p>`).join('');
   };
   const tcXml = (txt, opts) => {
     const o = opts || {};
@@ -14338,26 +14338,24 @@ async function kpiExportStemiDocx(fyOpt) {
       o.shd ? `<w:shd w:val="clear" w:color="auto" w:fill="${o.shd}"/>` : '',
       '<w:vAlign w:val="center"/>'
     ].join('');
-    return `<w:tc><w:tcPr>${pr}</w:tcPr>${pXml(txt, { sz: o.sz || 24, b: o.b, jc: o.jc || 'center' })}</w:tc>`;
+    return `<w:tc><w:tcPr>${pr}</w:tcPr>${pXml(txt, { sz: o.sz || 28, b: o.b, jc: o.jc || 'center' })}</w:tc>`;
   };
   const W0 = 640, W1 = 5498, WM = 700, WT = 860;
   const gridCols = [W0, W1, ...Array(12).fill(WM), WT].map(w => `<w:gridCol w:w="${w}"/>`).join('');
-  const hBg = 'F1F5F9';
   const hdrRows = [
-    `<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>${tcXml('ลำดับ', { w: W0, vm: 'restart', b: 1, shd: hBg })}${tcXml('จำนวนผู้รับบริการ', { w: W1, vm: 'restart', b: 1, shd: hBg })}${tcXml(`ปีงบประมาณ ${fy}`, { w: WM * 12, span: 12, b: 1, shd: hBg })}${tcXml('รวม', { w: WT, vm: 'restart', b: 1, shd: hBg })}</w:tr>`,
-    `<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>${tcXml('', { w: W0, vm: 'cont', shd: hBg })}${tcXml('', { w: W1, vm: 'cont', shd: hBg })}${[1, 2, 3, 4].map(q => tcXml(`ไตรมาสที่ ${q}`, { w: WM * 3, span: 3, b: 1, shd: hBg })).join('')}${tcXml('', { w: WT, vm: 'cont', shd: hBg })}</w:tr>`,
-    `<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>${tcXml('', { w: W0, vm: 'cont', shd: hBg })}${tcXml('', { w: W1, vm: 'cont', shd: hBg })}${months.map(x => tcXml(x.lbl, { w: WM, b: 1, shd: hBg })).join('')}${tcXml('', { w: WT, vm: 'cont', shd: hBg })}</w:tr>`
+    `<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>${tcXml('ลำดับ', { w: W0, vm: 'restart', b: 1 })}${tcXml('จำนวนผู้รับบริการ', { w: W1, vm: 'restart', b: 1 })}${tcXml(`ปีงบประมาณ ${fy}`, { w: WM * 12, span: 12, b: 1 })}${tcXml('รวม', { w: WT, vm: 'restart', b: 1 })}</w:tr>`,
+    `<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>${tcXml('', { w: W0, vm: 'cont' })}${tcXml('', { w: W1, vm: 'cont' })}${[1, 2, 3, 4].map(q => tcXml(`ไตรมาสที่ ${q}`, { w: WM * 3, span: 3, b: 1 })).join('')}${tcXml('', { w: WT, vm: 'cont' })}</w:tr>`,
+    `<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>${tcXml('', { w: W0, vm: 'cont' })}${tcXml('', { w: W1, vm: 'cont' })}${months.map(x => tcXml(x.lbl, { w: WM, b: 1 })).join('')}${tcXml('', { w: WT, vm: 'cont' })}</w:tr>`
   ].join('');
   const dataRows = rows.map(rw => `<w:tr><w:trPr><w:cantSplit/></w:trPr>${tcXml(rw.no, { w: W0 })}${tcXml(rw.title, { w: W1, jc: 'left' })}${rw.vals.map(v => tcXml(v, { w: WM })).join('')}${tcXml(rw.tot, { w: WT, b: 1 })}</w:tr>`).join('');
-  const noteRow = `<w:tr><w:trPr><w:cantSplit/></w:trPr>${tcXml(noteLines.join('\n'), { w: 15398, span: 15, jc: 'left', sz: 24 })}</w:tr>`;
-  const tblXml = `<w:tbl><w:tblPr><w:tblW w:w="15398" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="334155"/><w:left w:val="single" w:sz="4" w:space="0" w:color="334155"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="334155"/><w:right w:val="single" w:sz="4" w:space="0" w:color="334155"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="334155"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="334155"/></w:tblBorders><w:tblCellMar><w:top w:w="50" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="50" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${gridCols}</w:tblGrid>${hdrRows}${dataRows}${noteRow}</w:tbl>`;
-  const linksXml = pXml(linkLine, { sz: 26, b: 1, sp: '100' });
-  const mHdrXml = pXml(`สรุปรายละเอียดผู้ป่วยและหมายเหตุส่งต่อรายเดือน (ปีงบประมาณ ${fy})`, { sz: 28, b: 1, sp: '120' });
-  const mListXml = monthNotes.map(x => `<w:p><w:pPr><w:spacing w:before="40" w:after="40"/></w:pPr><w:r>${rPr(26, 1)}<w:t xml:space="preserve">เดือน ${xe(x.mName)} </w:t></w:r><w:r>${rPr(26, 0)}<w:t xml:space="preserve">${xe(x.text)}</w:t></w:r></w:p>`).join('');
-  const hdrTitle = headerTitle;
-  const headerXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">${pXml(hdrTitle, { sz: 30, b: 1, jc: 'center' })}</w:hdr>`;
-  const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${tblXml}${linksXml}${mHdrXml}${mListXml}<w:sectPr><w:headerReference w:type="default" r:id="rId2"/><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr></w:body></w:document>`;
-  const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="TH Sarabun New" w:hAnsi="TH Sarabun New" w:cs="TH Sarabun New"/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
+  const tblXml = `<w:tbl><w:tblPr><w:tblW w:w="15398" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="single" w:sz="6" w:space="0" w:color="000000"/><w:left w:val="single" w:sz="6" w:space="0" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/><w:right w:val="single" w:sz="6" w:space="0" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="000000"/></w:tblBorders><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${gridCols}</w:tblGrid>${hdrRows}${dataRows}</w:tbl>`;
+  const notesXml = noteLines.map((ln, idx) => pXml(ln, { sz: 30, b: idx <= 1 ? 1 : 0, u: idx === 1 ? 1 : 0, sp: idx === 0 ? '100' : '30' })).join('');
+  const linksXml = pXml(linkLine, { sz: 30, b: 1, sp: '100' });
+  const pageBreakXml = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+  const mListXml = monthNotes.map(x => `<w:p><w:pPr><w:spacing w:before="80" w:after="80" w:line="260" w:lineRule="auto"/></w:pPr><w:r>${rPr(32, 1, 1)}<w:t xml:space="preserve">เดือน ${xe(x.mName)}</w:t></w:r><w:r>${rPr(32, 0, 0)}<w:t xml:space="preserve">  ${xe(x.text)}</w:t></w:r></w:p>`).join('');
+  const headerXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">${pXml(headerTitle, { sz: 32, b: 1, jc: 'center', col: '595959' })}</w:hdr>`;
+  const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${tblXml}${notesXml}${linksXml}${pageBreakXml}${mListXml}<w:sectPr><w:headerReference w:type="default" r:id="rId2"/><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="360" w:footer="360" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
   const settingsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:zoom w:percent="100"/><w:defaultTabStop w:val="720"/></w:settings>`;
   const ctXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/></Types>`;
   const relsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
@@ -14421,12 +14419,12 @@ async function kpiOpenStemiDocxModal(fyOpt) {
     const isMulti = rw.no === '9' || rw.no === '10';
     const cells = rw.vals.map((v, i) => {
       const inp = isMulti
-        ? `<textarea data-sdx-r="${rw.no}" data-sdx-c="${i}" rows="3" style="width:52px;min-width:48px;font-size:.74rem;text-align:center;padding:2px;border:1px solid var(--k-bd,#cbd5e1);border-radius:5px;background:transparent;color:inherit;resize:vertical;font-family:inherit">${mEsc(v)}</textarea>`
+        ? `<textarea data-sdx-r="${rw.no}" data-sdx-c="${i}" rows="4" style="width:50px;min-width:46px;font-size:.74rem;line-height:1.25;text-align:center;padding:2px;border:1px solid var(--k-bd,#cbd5e1);border-radius:5px;background:transparent;color:inherit;resize:none;overflow:hidden;font-family:inherit">${mEsc(v)}</textarea>`
         : `<input type="text" data-sdx-r="${rw.no}" data-sdx-c="${i}" value="${mEsc(v)}" style="width:46px;font-size:.78rem;text-align:center;padding:3px 2px;border:1px solid var(--k-bd,#cbd5e1);border-radius:5px;background:transparent;color:inherit">`;
       return `<td style="padding:3px 2px">${inp}</td>`;
     }).join('');
     const totInp = isMulti
-      ? `<textarea data-sdx-r="${rw.no}" data-sdx-c="tot" rows="3" style="width:58px;font-size:.74rem;font-weight:700;text-align:center;padding:2px;border:1px solid var(--k-bd,#cbd5e1);border-radius:5px;background:transparent;color:inherit;resize:vertical;font-family:inherit">${mEsc(rw.tot)}</textarea>`
+      ? `<textarea data-sdx-r="${rw.no}" data-sdx-c="tot" rows="4" style="width:56px;font-size:.74rem;line-height:1.25;font-weight:700;text-align:center;padding:2px;border:1px solid var(--k-bd,#cbd5e1);border-radius:5px;background:transparent;color:inherit;resize:none;overflow:hidden;font-family:inherit">${mEsc(rw.tot)}</textarea>`
       : `<input type="text" data-sdx-r="${rw.no}" data-sdx-c="tot" value="${mEsc(rw.tot)}" style="width:52px;font-size:.78rem;font-weight:700;text-align:center;padding:3px 2px;border:1px solid var(--k-bd,#cbd5e1);border-radius:5px;background:transparent;color:inherit">`;
     return `<tr><td style="text-align:center;font-weight:700">${mEsc(rw.no)}</td><td class="l" style="min-width:210px;white-space:pre-line;font-size:.78rem">${mEsc(rw.title)}</td>${cells}<td style="padding:3px 2px">${totInp}</td></tr>`;
   }).join('');
@@ -14462,15 +14460,17 @@ async function kpiOpenStemiDocxModal(fyOpt) {
   Swal.fire({
     title: '📘 เปิด / แก้ไขไฟล์ Word (.docx) · Fast track STEMI',
     width: 'min(1220px, 97vw)',
-    html: `<div style="text-align:left;display:flex;flex-direction:column;max-height:78vh;gap:8px;font-size:.82rem">
-      <div class="kdoc-meta" style="flex:0 0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.82rem">
-          <span>${isHead ? '👑 <b>สิทธิ์หัวหน้าหอ</b>' : '👩‍⚕️ <b>ผู้รับผิดชอบที่ได้รับมอบหมาย</b>'} (เปิด · แก้ไข · ส่งออกได้)</span>
+    html: `<div style="text-align:left;display:flex;flex-direction:column;max-height:66vh;gap:8px;font-size:.82rem">
+      <div class="kdoc-meta" style="flex:0 0 auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.8rem">
+          <span>${isHead ? '👑 <b>สิทธิ์หัวหน้าหอ</b>' : '👩‍⚕️ <b>ผู้รับผิดชอบที่ได้รับมอบหมาย</b>'}</span>
           <span>👥 <b>ผู้รับผิดชอบ:</b> ${owners.length ? mEsc(owners.join(', ')) : '<i>เฉพาะหัวหน้าหอ</i>'}${lastEdit}</span>
         </div>
-        <div style="display:flex;gap:6px;align-items:center">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
           <select id="sdxFy" class="kpi-in" style="height:34px;font-size:.82rem">${fyOpts}</select>
           ${isHead ? '<button type="button" class="kpi-b" id="sdxAssign">👥 มอบหมายผู้รับผิดชอบ</button>' : ''}
+          <button type="button" class="kpi-b" id="sdxSaveTop">💾 บันทึก</button>
+          <button type="button" class="kpi-b pri" id="sdxExportTop">📘 ดาวน์โหลด Word (.docx)</button>
         </div>
       </div>
       <div style="flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:6px;display:block">
@@ -14519,6 +14519,9 @@ async function kpiOpenStemiDocxModal(fyOpt) {
         showSuccess('รีเซ็ตเป็นค่าอัตโนมัติแล้ว');
         setTimeout(() => kpiOpenStemiDocxModal(curFy), 120);
       };
+      const bSvTop = document.getElementById('sdxSaveTop'), bExTop = document.getElementById('sdxExportTop');
+      if (bSvTop) bSvTop.onclick = async () => { await savePayload(); showSuccess('บันทึกการแก้ไขเอกสารแล้ว', `แบบรายงาน Fast track STEMI ปีงบประมาณ ${curFy}`); };
+      if (bExTop) bExTop.onclick = async () => { await savePayload(); Swal.close(); setTimeout(() => kpiExportStemiDocx(curFy), 80); };
       const bSv = document.getElementById('sdxSave');
       if (bSv) bSv.onclick = async () => {
         await savePayload();
