@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-0YTNbWOYo/EJ19zpWh0T58wP3jwwD6fZfFuIa8fZPSs=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-dgWvDny2rvCEY19h+bcDFppFmHa9onHJEPCub1BCnxg=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -1268,6 +1268,10 @@ table.schedule.kpi-xt th.pu{background:linear-gradient(135deg,#7c3aed,#6d28d9)!i
 .kdoc-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:12px 14px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
 .kdoc-sec{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
 .kdoc-head-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.kpi-dyw{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.kpi-delb{width:28px;height:28px;border:1px solid rgba(220,38,38,.28);border-radius:8px;background:#fef2f2;color:#dc2626;font-size:.82rem;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;transition:background .15s,border-color .15s,transform .12s}
+.kpi-delb:hover{background:#dc2626;color:#fff;border-color:#dc2626;transform:scale(1.04)}
+:root.dk .kpi-delb{background:rgba(220,38,38,.16);border-color:rgba(248,113,113,.35);color:#fca5a5}:root.dk .kpi-delb:hover{background:#dc2626;color:#fff}
 .kdoc-fbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;background:linear-gradient(135deg,#f0f9ff 0%,#f8fafc 100%);border:1px solid #bae6fd}
 .kdoc-fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px}
 .kdoc-fcard{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;background:linear-gradient(135deg,#f8fafc 0%,#f0f9ff 100%);border:1px solid #cbd5e1;transition:border-color .15s,box-shadow .15s}
@@ -8834,7 +8838,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.12.809';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.12.810';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -12208,11 +12212,12 @@ function kpiDzView(rows, z) {   /* .729: ตารางโรค/ภาวะ �
     <tr>${z.items.map(it => `<th class="kx-sh pu">${mEsc(it.label)}${it.unit || kpiTgTx(it) ? `<small>${mEsc(kpiTgTx(it) ? 'เป้า ' + kpiTgTx(it) : it.unit)}</small>` : ''}</th>`).join('')}<th class="kx-sh gr">ผ่านเป้า</th><th class="kx-sh gr">ประเมินครบ</th><th class="kx-sh gr">คะแนน</th></tr>
     </thead><tbody>${rows.map(row).join('')}</tbody></table></div><div class="kpi-cards">${rows.map(card).join('')}</div>`;
 }
-function kpiDailyCell(r) {   /* .728: ปุ่มประเมินรายวัน · ✓ วันนี้ / ล่าสุด / จำนวนครั้ง */
-  if (!kpiDailyOk) return '<span class="kx-z" title="ฐานข้อมูลยังไม่อัปเดต">–</span>';
+function kpiDailyCell(r) {   /* .728/.810: ปุ่มประเมินรายวัน + ปุ่มลบผู้ป่วย (กรณีลงข้อมูลผิด) */
+  const delBtn = kpiCanEditCase(r) ? `<button type="button" class="kpi-delb" data-k="del-pt" data-id="${mEsc(r.id)}" title="ลบผู้ป่วยรายนี้ออกจากทะเบียนและฐานข้อมูล" aria-label="ลบผู้ป่วย">🗑</button>` : '';
+  if (!kpiDailyOk) return `<span class="kpi-dyw"><span class="kx-z" title="ฐานข้อมูลยังไม่อัปเดต">–</span>${delBtn}</span>`;
   const a = kpiDays1(r), t = kpiToday(), last = a[a.length - 1], dc = !!r.discharge_date && r.discharge_date < t;
   const lbl = a.some(x => x.d === t) ? '<b class="dy-ok">✓ วันนี้</b>' : dc ? `<b>${a.length} ครั้ง</b>` : '<b class="dy-due">ประเมิน</b>';
-  return `<button type="button" class="kpi-dy${a.some(x => x.d === t) ? ' ok' : dc ? ' dc' : ''}" data-k="daily" data-id="${mEsc(r.id)}" title="บันทึกการประเมินรายวัน · ทั้งหมด ${a.length} ครั้ง${last ? ' · ล่าสุด ' + kpiTs(last.d) : ''}">${lbl}${last ? `<small>ล่าสุด ${kpiTs(last.d)}</small>` : ''}</button>`;
+  return `<span class="kpi-dyw"><button type="button" class="kpi-dy${a.some(x => x.d === t) ? ' ok' : dc ? ' dc' : ''}" data-k="daily" data-id="${mEsc(r.id)}" title="บันทึกการประเมินรายวัน · ทั้งหมด ${a.length} ครั้ง${last ? ' · ล่าสุด ' + kpiTs(last.d) : ''}">${lbl}${last ? `<small>ล่าสุด ${kpiTs(last.d)}</small>` : ''}</button>${delBtn}</span>`;
 }
 /* .731: ตารางทุกโรค / ภาวะ — รหัสย่อ (Dx) · ระดับอาการที่พยาบาลประเมิน · ค่าล่าสุดเทียบเกณฑ์ · สถานะ (แผลกดทับ = PI เป็น 1 ในภาวะ) */
 const KPI_CS = [['improving', 'Improving', 'ดีขึ้น', '#16a34a'], ['stable', 'Stable', 'คงที่', '#0891b2'], ['guarded', 'Guarded', 'เฝ้าระวัง', '#d97706'], ['deteriorating', 'Deteriorating', 'แย่ลง', '#ea580c'], ['critical', 'Critical', 'วิกฤต', '#dc2626']];
@@ -12390,7 +12395,7 @@ function kpiRegHTML() {
   return `<div class="kpi-tool">${kpiGvSel()}<input class="kpi-in" type="search" data-k="q" placeholder="ค้นหา HN · AN · ชื่อ" value="${mEsc(kpiQ)}">
       <select class="kpi-in kpi-flt" data-k="flt" title="เลือกกลุ่มผู้ป่วย หรือ ตัวชี้วัดเพื่อดูผู้ป่วยที่นับในข้อนั้น">${F0.map(f => `<option value="${f[0]}"${kpiFlt === f[0] ? ' selected' : ''}>${f[1]}</option>`).join('')}<optgroup label="ตัวชี้วัด">${F.map(f => `<option value="${f[0]}"${kpiFlt === f[0] ? ' selected' : ''}>${mEsc(f[1])}</option>`).join('')}</optgroup></select>
       <label class="kpi-sw"><input type="checkbox" data-k="rall-sw"${kpiRegAll ? ' checked' : ''}><i></i><span>ทุกเดือน</span></label>
-      ${kpiCanSee() ? (() => { const sc = (kpiRows || []).filter(r => kpiHp(r).sim).length; return `<button type="button" class="kpi-b" data-k="sim" title="จำลองผู้ป่วย 40 ราย / ลบข้อมูลจำลอง">🧪<span> จำลอง${sc ? ` (${sc})` : ''}</span></button>`; })() : ''}<button type="button" class="kpi-b pri kpi-fab" data-k="add">➕<span> เพิ่มผู้ป่วย</span></button></div>
+      <button type="button" class="kpi-b pri kpi-fab" data-k="add">➕<span> เพิ่มผู้ป่วย</span></button></div>
     ${kpiRegSelBar(rows)}
     ${kpiRegDz === 'all' ? (rows.length ? kpiAllTable(rows) + `<div class="kpi-cards">${rows.map(kpiAllCard).join('')}</div>` : `<div class="kpi-empty">${kpiQ || kpiFlt !== 'all' ? 'ไม่มีผู้ป่วยในรายการนี้' : 'ยังไม่มีรายการ · กด ➕ เพิ่มผู้ป่วย'}</div>`) : kpiRegDz === '_stroke' ? kpiStrokeRegTable(rows.filter(r => kpiHasDz(r, '_stroke'))) : kpiRegDz === '_stemi' ? kpiStemiRegTable(rows.filter(r => kpiHasDz(r, '_stemi'))) : kpiRegDz !== 'pi' && kpiDzOf(kpiRegDz) ? kpiDzView(rows.filter(r => (r.diseases || []).includes(kpiRegDz)), kpiDzOf(kpiRegDz)) : rows.length ? `${kpiRegTable(rows, st)}
       <div class="kpi-cards">${rows.map(card).join('')}</div>` : `<div class="kpi-empty">${kpiFlt !== 'all' ? 'ไม่มีผู้ป่วยในรายการนี้ ' + (kpiRegAll ? '(ทุกเดือน)' : 'เดือน' + kpiMonthLbl(kpiRegM())) : `ยังไม่มีรายการ${kpiQ ? 'ที่ตรงกับคำค้น' : ''} · กด ➕ เพิ่มผู้ป่วย`}</div>`}`;
@@ -13047,7 +13052,7 @@ function kpiOnClick(e) {
   else if (k === 'cfg') { if (!kpiCanSee()) return; if (kpiView !== 'cfg') kpiPrevView = kpiView; kpiCfgDraft = null; kpiView = 'cfg'; renderKpi(); }
   else if (k.startsWith('cf-')) { if (!kpiCanSee()) return; kpiCfgAct(k, el); }
   else if (k === 'add') kpiEdit(null);
-  else if (k === 'sim') { if (kpiCanSee()) kpiSimDlg(); }
+  else if (k === 'del-pt') { kpiDeletePatient(el.dataset.id); }
   else if (k === 'exp') { const id = el.dataset.id; kpiSelPtId = kpiSelPtId === id ? null : id; renderKpi().then(() => { if (kpiSelPtId) { const c = document.getElementById('kpiRegSelCard'); if (c && c.scrollIntoView) try { c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (x) {} } }); }
   else if (k === 'reg-close') { kpiSelPtId = null; renderKpi(); }
   else if (k === 'mview') { kpiSheetOpen = true; renderKpi(); }
@@ -13991,6 +13996,33 @@ async function kpiDzFromLib(names) {
   raw.dz = dz; const prev = state.orgInfo; state.orgInfo = Object.assign({}, state.orgInfo || {}, { kpiCfg: raw }); state.dirty = true;
   try { await persistAll(); if (kpiCfgDraft) kpiCfgDraft = null; return ids; } catch (x) { state.orgInfo = prev; showError('เพิ่มโรค / ภาวะไม่สำเร็จ', mEsc(x.message || String(x))); return null; }
 }
+async function kpiDeletePatient(id) {
+  const r = (kpiRows || []).find(x => x.id === id);
+  if (!r) return;
+  if (!kpiCanEditCase(r)) return showError('ไม่มีสิทธิ์ลบผู้ป่วยรายนี้', 'เฉพาะหัวหน้าหอหรือพยาบาลเจ้าของเคสที่ลงทะเบียนเท่านั้น');
+  const c = await confirmAct(
+    'ลบผู้ป่วยออกจากทะเบียนและฐานข้อมูล?',
+    `<b>${mEsc(r.pt_name || 'ไม่ระบุชื่อ')}</b><br>HN ${mEsc(r.hn || '–')} · AN <b>${mEsc(r.an || '–')}</b><br><small style="color:#dc2626">จะลบข้อมูลผู้ป่วยและประวัติประเมินรายวันทั้งหมดออกจากหน้าโปรแกรมและฐานข้อมูลอย่างถาวร</small>`,
+    '🗑 ลบออกจากระบบ'
+  );
+  if (!c.isConfirmed) return;
+  try {
+    const { error: e1 } = await supabaseClient.from('pi_daily').delete().eq('record_id', r.id);
+    if (e1) return showError('ลบประวัติประเมินรายวันไม่สำเร็จ', mEsc(e1.message));
+    const { data: delRows, error: e2 } = await supabaseClient.from('pi_records').delete().eq('id', r.id).select('id');
+    if (e2) return showError('ลบผู้ป่วยจากฐานข้อมูลไม่สำเร็จ', mEsc(e2.message));
+    if (!delRows || !delRows.length) {
+      return showError('ฐานข้อมูลไม่อนุญาตให้ลบบัญชีนี้', 'กรุณาให้แอดมินรันไฟล์ supabase_security_hardening.sql ล่าสุด เพื่อเปิดสิทธิ์ให้พยาบาลเจ้าของเคสลบผู้ป่วยที่ลงผิดได้');
+    }
+    if (kpiDaily && kpiDaily.delete) kpiDaily.delete(r.id);
+    kpiRows = (kpiRows || []).filter(x => x.id !== r.id);
+    if (kpiSelPtId === r.id) kpiSelPtId = null;
+    showSuccess('ลบผู้ป่วยเรียบร้อยแล้ว', `ลบ ${mEsc(r.pt_name || '')} (AN ${mEsc(r.an || '–')}) ออกจากหน้าโปรแกรมและฐานข้อมูลแล้ว`);
+    renderKpi();
+  } catch (e) {
+    showError('ลบไม่สำเร็จ', mEsc(e && e.message || String(e)));
+  }
+}
 async function kpiEdit(r) {
   const isNew = !r, me = currentLocalUser && currentLocalUser.nurseId, can = kpiCanSee(), canEd = isNew || kpiCanEditCase(r);
   r = Object.assign({ admit_date: kpiToday(), old_src: 'ไม่มี', new_status: 'ติดตามอยู่', prevent: 'ครบ', watched: true, nurse_id: me || '' }, r || {});
@@ -14033,7 +14065,7 @@ async function kpiEdit(r) {
     <label class="w2">หมายเหตุ<input id="kfNote" maxlength="200" value="${mEsc(r.note || '')}"></label><datalist id="kfLoc">${KPI_LOC.map(x => `<option value="${x}">`).join('')}</datalist>
     <div class="kpi-err w2" id="kfErr"></div></div>`;
   const roNote = !canEd ? `<div style="background:var(--k-wtb,#fef3c7);color:var(--k-wt,#92400e);border:1px solid var(--k-wt,#fcd34d);border-radius:10px;padding:7px 10px;margin-bottom:8px;font-size:.8rem">👁️ <b>ดูอย่างเดียว</b> — เจ้าของเคส: <b>${mEsc(kpiNm(r.nurse_id))}</b> (เฉพาะผู้ลงทะเบียนหรือหัวหน้าหอเท่านั้นที่แก้ไข/จำหน่ายได้)</div>` : '';
-  const res = await Swal.fire({ title: isNew ? '➕ ลงทะเบียนผู้ป่วยใหม่' : canEd ? '✏️ ข้อมูลเคส / จำหน่ายผู้ป่วย' : '👁️ ข้อมูลผู้ป่วย (ดูอย่างเดียว)', html: roNote + html, width: 640, showConfirmButton: canEd, showCancelButton: true, showDenyButton: !isNew && can, denyButtonText: '🗑 ลบ', confirmButtonText: isNew ? '💾 บันทึกและเริ่มประเมินอาการ ›' : '💾 บันทึก', cancelButtonText: canEd ? 'ยกเลิก' : 'ปิด', confirmButtonColor: '#0e7490', denyButtonColor: '#dc2626', focusConfirm: false, customClass: { popup: 'kpi-pop' },
+  const res = await Swal.fire({ title: isNew ? '➕ ลงทะเบียนผู้ป่วยใหม่' : canEd ? '✏️ ข้อมูลเคส / จำหน่ายผู้ป่วย' : '👁️ ข้อมูลผู้ป่วย (ดูอย่างเดียว)', html: roNote + html, width: 640, showConfirmButton: canEd, showCancelButton: true, showDenyButton: !isNew && canEd, denyButtonText: '🗑 ลบผู้ป่วย', confirmButtonText: isNew ? '💾 บันทึกและเริ่มประเมินอาการ ›' : '💾 บันทึก', cancelButtonText: canEd ? 'ยกเลิก' : 'ปิด', confirmButtonColor: '#0e7490', denyButtonColor: '#dc2626', focusConfirm: false, customClass: { popup: 'kpi-pop' },
     didOpen: () => {
       const $ = id => document.getElementById(id);
       const sync = () => { const old = $('kfOld').value === 'มี', bi = $('kfBr').value, risk = bi !== '' && +bi <= KC().brk, nw = $('kfNew').value === 'เกิด';
@@ -14070,14 +14102,7 @@ async function kpiEdit(r) {
       if (o.new_status === 'ไม่เกิด' && !o.discharge_date) return err('ยังไม่จำหน่าย → เลือก "ติดตามอยู่" (ยังสรุปว่าไม่เกิดไม่ได้)');
       const dup = (kpiRows || []).find(x => x.an === o.an && x.id !== r.id); if (dup) return err(`AN ${o.an} มีในทะเบียนแล้ว (Admit ${kpiTd(dup.admit_date)})`);
       return o; } });
-  if (res.isDenied) {
-    const c = await confirmAct('ลบรายการนี้?', `AN <b>${mEsc(r.an)}</b> · ${mEsc(r.pt_name || '')}`, 'ลบ'); if (!c.isConfirmed) return;
-    await supabaseClient.from('pi_daily').delete().eq('record_id', r.id);
-    const { error } = await supabaseClient.from('pi_records').delete().eq('id', r.id);
-    if (error) return showError('ลบไม่สำเร็จ', mEsc(error.message));
-    if (kpiDaily && kpiDaily.delete) kpiDaily.delete(r.id);
-    kpiRows = kpiRows.filter(x => x.id !== r.id); if (kpiSelPtId === r.id) kpiSelPtId = null; showSuccess('ลบแล้ว'); return renderKpi();
-  }
+  if (res.isDenied) return kpiDeletePatient(r.id);
   if (!res.isConfirmed || !res.value) return;
   const o = res.value, lib = o.__lib || []; delete o.__lib;
   if (lib.length) { const ids = await kpiDzFromLib(lib); if (!ids) return; o.diseases = [...o.diseases, ...ids]; }   /* .729: เพิ่มจากคลังเข้า ⚙️ ตั้งค่าอัตโนมัติ */
