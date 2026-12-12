@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-eROUwQ73u/Zfe/Anah+T2S+hve3l1ySoOwIoGZ7ASCc=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-4yZlWZDmUo0j7KljZAdVWv7LjIU/fZUtUNI2aPEtyd0=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ=' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -883,7 +883,7 @@ function __v(s){if(s==null)return s;if(/^[\[{"]/.test(s)){try{return JSON.parse(
 .kd-ch2 .g line{stroke:var(--kd-line)}.kd-ch2 text{font-size:11px;fill:var(--k-mu);font-family:inherit}.kd-ch2 .yl{text-anchor:end}.kd-ch2 .yr{text-anchor:start;fill:#ff006e}.kd-ch2 .xl{text-anchor:middle;font-weight:600}
 .kd-ch2 .bv{text-anchor:middle;font-weight:800;fill:var(--k-tx);font-size:11px}
 .kd-ch2 .ar{fill:#ff006e;opacity:.1}.kd-ch2 .ln{fill:none;stroke:#ff006e;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.kd-ch2 .dot{fill:var(--kd-card);stroke:#ff006e;stroke-width:2.5}.kd-ch2 .dot.b{fill:#ff006e}
-.kd-wl{display:flex;flex-direction:column;gap:6px}
+.kd-wl{display:flex;flex-direction:column;gap:6px;max-height:240px;overflow-y:auto;scrollbar-width:thin;padding-right:4px;-webkit-overflow-scrolling:touch}
 .kd-wr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:var(--k-soft);color:inherit;font:inherit;border-radius:10px;padding:8px 10px;cursor:pointer;transition:filter .15s}
 .kd-wr:hover{filter:brightness(.97)}:root.dk .kd-wr:hover{filter:brightness(1.25)}
 .kd-bi{width:40px;height:40px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;line-height:1;background:#3a86ff;color:#fff;flex:none}.kd-bi small{font-size:.58rem;font-weight:700;opacity:.85;margin-bottom:2px}.kd-bi.b{background:#ff006e}
@@ -903,7 +903,7 @@ function __v(s){if(s==null)return s;if(/^[\[{"]/.test(s)){try{return JSON.parse(
 .kd.fit .kd-tiles{margin-top:8px}.kd.fit .kd-tile{padding:7px 10px}.kd.fit .kd-ti{width:30px;height:30px}
 .kd.fit .kd-dw{flex:1;min-height:0}.kd.fit .kd-don{width:auto;height:100%;max-height:160px;aspect-ratio:1}
 .kd-chw{width:100%}.kd.fit .kd-chw{flex:1;min-height:0;overflow:hidden}
-.kd.fit .kd-wl{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}.kd.fit .kd-wr{padding:6px 10px}
+.kd.fit .kd-wl{max-height:none;flex:1;min-height:0;overflow:auto;scrollbar-width:thin}.kd.fit .kd-wr{padding:6px 10px}
 @media (max-width:1100px){.kd.fit .kd-cards{grid-template-columns:repeat(4,minmax(0,1fr))}.kd.fit .kd-dl{font-size:.6rem;padding:2px 6px}.kd.fit .kd-sub{display:none}}
 @media (max-width:900px){.kd.fit .kd-row.a,.kd.fit .kd-row.b{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kd.fit .kd-tiles{gap:6px}.kd.fit .kd-ti{display:none}.kd.fit .kd-tile{padding:6px 8px}.kd.fit .kd-tile>div>span{display:block}.kd.fit .kd-dw{flex-direction:column;align-items:stretch;gap:8px}.kd.fit .kd-don{height:auto;width:min(130px,100%);margin:0 auto}.kd.fit .kd-dl{display:none}}
 .kd.fit.tight{gap:8px}.kd.fit.tight .kd-spark{display:none}.kd.fit.tight .kd-cf{padding-top:4px}.kd.fit.tight .kd-v b{font-size:1.65rem}.kd.fit.tight .kd-pn{padding:10px 12px}.kd.fit.tight .kd-pn header{margin-bottom:4px}.kd.fit.tight .kd-ring small{display:none}.kd.fit.tight .kd-tile{padding:5px 8px}.kd.fit.tight .kd-wr{padding:5px 8px}.kd.fit.tight .kd-bi{width:34px;height:34px}.kd.fit.tight .kd-ti{display:none}.kd.fit.tight .kd-tile>div>span{display:block}
@@ -1254,6 +1254,7 @@ table.schedule.kpi-xt th.pu{background:linear-gradient(135deg,#7c3aed,#6d28d9)!i
 .ka-bm{display:flex;justify-content:space-between;font-size:.69rem;color:var(--k-mu)}
 .ka-bm em{font-style:normal;font-weight:700}
 .kpi-back{border:1px solid #ffffff55;background:#ffffff22;color:#fff;border-radius:10px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}
+.kd-stage{will-change:transform,opacity}.kd-stage.kd-out-r{transform:translateX(36px);opacity:0;transition:transform .32s ease,opacity .28s ease}.kd-stage.kd-in-l{animation:kdInLeft .38s cubic-bezier(.22,1,.36,1) both}@keyframes kdInLeft{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}.kdz-auto{padding:5px 10px;min-height:32px;font-size:.76rem}.kdz-auto.on{border-color:#0891b2;color:#0e7490;background:color-mix(in srgb,#0891b2 10%,var(--k-bg,#fff))}
 .dyp-savebar{display:flex;justify-content:flex-end;margin-top:4px}.dyp-savebtn{min-width:210px;justify-content:center;padding:10px 18px;font-size:.9rem;font-weight:800;border-radius:12px;box-shadow:0 4px 12px rgba(14,116,144,.22)}@media (max-width:760px){.dyp-savebtn{width:100%}}
 #kpiWrap>.kpi-head{background:linear-gradient(135deg,#0891b2,#0284c7,#2563eb);color:#fff;padding:8px 12px;border-radius:12px;margin-bottom:10px;position:sticky;top:6px;z-index:30;box-shadow:0 4px 12px rgba(2,132,199,.22)}
 #kpiWrap>.kpi-head .sh-ttl{display:inline-flex;align-items:center;color:#fff;font-weight:800;font-size:.95rem;margin-right:4px}
@@ -8727,7 +8728,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.11.765';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.11.767';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -11358,7 +11359,7 @@ async function renderKpi(reload) {
   let body = ''; try { body = kpiErr ? `<div class="kpi-empty bad">${mEsc(kpiErr)}</div>` : kpiView === 'sum' ? kpiSumHTML() : kpiView === 'dash' ? kpiDashHTML() : kpiView === 'team' ? kpiTeamHTML() : kpiView === 'cfg' ? kpiCfgHTML() : kpiView === 'daily' ? kpiDailyHTML() : kpiView === 'my' ? kpiMyHTML() : kpiRegHTML(); } catch (e) { console.error('[KPI] render', kpiView, e); body = `<div class="kpi-empty bad">แสดงผลไม่สำเร็จ: ${mEsc(e && e.message || e)}</div>`; }
   box.innerHTML = kpiShell(body);
   try { shMount(); } catch (e) {}
-  kpiFitDash(); kpiTblFit();
+  kpiFitDash(); kpiTblFit(); kpiWlAutoScroll(); kpiDashAutoSchedule();
 }
 function kpiStSw() {   /* .725: เลือกดู พยาบาล · ผู้ช่วยฯ/อื่น ๆ · ทั้งหมด (แบบตารางโอที) */
   const L = kpiStaffRows(kpiYm), nJ = L.filter(x => kpiGrp(x.n) === 'jad').length, nN = L.length - nJ;
@@ -11397,6 +11398,71 @@ function kpiFitDash() {
   if (h < 470) { el.classList.remove('fit'); el.style.height = ''; kdChartFit(); return; }
   el.classList.add('fit'); el.classList.toggle('tight', h < 640); el.style.height = h + 'px';
   kdChartFit();
+}
+let kpiDashAuto = true, kpiDashAutoT = 0, kpiDashSlideIn = false, kpiDashAnimT = 0;
+function kpiDashAutoSchedule() {
+  clearTimeout(kpiDashAutoT); clearTimeout(kpiDashAnimT); kpiDashAutoT = 0; kpiDashAnimT = 0;
+  if (typeof document === 'undefined' || kpiView !== 'dash' || kpiGv === 'all' || !kpiDashAuto) return;
+  if (typeof curTabName !== 'undefined' && curTabName !== 'kpi') return;
+  kpiDashAutoT = setTimeout(() => {
+    if (kpiView !== 'dash' || kpiGv === 'all' || !kpiDashAuto || (typeof curTabName !== 'undefined' && curTabName !== 'kpi')) return;
+    const stage = document.querySelector('#kpiWrap .kd-stage');
+    if (!stage || (window.Swal && Swal.isVisible && Swal.isVisible()) || stage.matches(':hover')) {
+      kpiDashAutoSchedule(); return;
+    }
+    stage.classList.remove('kd-in-l');
+    stage.classList.add('kd-out-r');
+    kpiDashAnimT = setTimeout(() => {
+      if (kpiView !== 'dash' || kpiGv === 'all' || !kpiDashAuto) return;
+      const list = ['pi', '_stroke', '_stemi', ...KC().dz.map(z => z.id)];
+      const idx = list.indexOf(kpiGv);
+      kpiGv = list[(idx + 1) % list.length];
+      try { kpiUiSet('gv', kpiGv); } catch (e) {}
+      kpiDashSlideIn = true;
+      renderKpi();
+    }, 280);
+  }, 10000);
+}
+let kpiWlRaf = 0, kpiWlTmr = 0;
+function kpiWlAutoScroll() {
+  if (typeof cancelAnimationFrame === 'function' && kpiWlRaf) cancelAnimationFrame(kpiWlRaf);
+  clearTimeout(kpiWlTmr); kpiWlRaf = 0; kpiWlTmr = 0;
+  if (typeof requestAnimationFrame !== 'function' || typeof document === 'undefined') return;
+  const el = document.querySelector('#kpiWrap .kd-wl');
+  if (!el) return;
+  let paused = false, holdUntil = performance.now() + 1200, pos = el.scrollTop || 0, last = 0, resT = 0;
+  const pause = () => { paused = true; clearTimeout(resT); };
+  const resume = (d = 2500) => { clearTimeout(resT); resT = setTimeout(() => { pos = el.scrollTop; paused = false; holdUntil = performance.now() + 300; last = 0; }, d); };
+  el.addEventListener('mouseenter', pause);
+  el.addEventListener('mouseleave', () => resume(1200));
+  el.addEventListener('touchstart', pause, { passive: true });
+  el.addEventListener('touchend', () => resume(2500), { passive: true });
+  el.addEventListener('wheel', () => { pause(); resume(3000); }, { passive: true });
+  el.addEventListener('focusin', pause);
+  el.addEventListener('focusout', () => resume(2000));
+  const step = now => {
+    if (!document.body.contains(el)) return;
+    const max = el.scrollHeight - el.clientHeight;
+    if (!paused && max > 4) {
+      if (now >= holdUntil) {
+        if (!last) last = now;
+        const dt = Math.min(0.1, (now - last) / 1000);
+        pos += 22 * dt;
+        if (pos >= max) {
+          el.scrollTop = max; pos = max; last = 0; holdUntil = now + 1500;
+          kpiWlTmr = setTimeout(() => {
+            if (!document.body.contains(el) || paused) return;
+            el.scrollTop = 0; pos = 0; holdUntil = performance.now() + 1200;
+          }, 1500);
+        } else {
+          el.scrollTop = pos;
+        }
+        last = now;
+      } else { last = now; }
+    } else { last = 0; }
+    kpiWlRaf = requestAnimationFrame(step);
+  };
+  kpiWlRaf = requestAnimationFrame(step);
 }
 function kdChartFit() { const w = document.querySelector('#kpiWrap .kd-chw'); if (!w || !kdHist) return; const fit = w.closest('.kd.fit'); w.innerHTML = ''; const cw = Math.max(260, Math.floor(w.clientWidth)), ch = fit ? Math.max(110, Math.floor(w.clientHeight) - 4) : (window.innerWidth < 761 ? 190 : 220); w.innerHTML = kdChart(kdHist, cw, ch); }
 /* .723: ทะเบียน · รายบุคคล = ตารางเต็มขอบแบบตารางโอที (คอม/ไอแพด ≥901px) — ยืดถึงขอบล่างจอ เลื่อนในตาราง */
@@ -11661,9 +11727,10 @@ function kpiDzBackBar() {
   const sw = (kpiView === 'dash' || kpiView === 'sum')
     ? `<div class="kdz-sw" role="tablist" aria-label="สลับมุมมองกราฟและตาราง"><button type="button" class="${kpiView === 'dash' ? 'on' : ''}" data-k="dz-mode" data-v="dash">📈 กราฟภาพรวม</button><button type="button" class="${kpiView === 'sum' ? 'on' : ''}" data-k="dz-mode" data-v="sum">📋 ตารางตัวชี้วัด</button></div>`
     : '';
+  const autoBtn = kpiView === 'dash' ? `<button type="button" class="kpi-b kdz-auto${kpiDashAuto ? ' on' : ''}" data-k="dz-auto" title="สลับกราฟโรคถัดไปอัตโนมัติทุก 10 วินาที">${kpiDashAuto ? '⏸ สลับอัตโนมัติ 10วิ' : '▶ เล่นต่อ'}</button>` : '';
   return `<div class="kdz-bar">
     <span class="kdz-ttl">📌 กำลังดูรายละเอียด: ${mEsc(kpiGrpNm(kpiGv))}</span>
-    <div class="kdz-act">${sw}<button type="button" class="kpi-b" style="padding:5px 12px;min-height:32px;font-size:.8rem" data-k="gv" data-v="all">‹ กลับไปทุกโรค / ภาวะ</button></div>
+    <div class="kdz-act">${autoBtn}${sw}<button type="button" class="kpi-b" style="padding:5px 12px;min-height:32px;font-size:.8rem" data-k="gv" data-v="all">‹ กลับไปทุกโรค / ภาวะ</button></div>
   </div>`;
 }
 function kpiSumHTML() {   /* .746: หน้าหลักสรุปตัวชี้วัดแสดงเฉพาะการ์ด + กราฟ 3 โรค + Smart Correlation · เลือกดรอปดาวน์เพื่อดูตารางเอกสารรายโรค + ปุ่มกลับ */
@@ -11817,12 +11884,12 @@ function kpiDashStemiHTML() {
 }
 function kpiDashHTML() {   /* .749: แดชบอร์ดกราฟมาตรฐานเดียวกันทุกโรค (PI · Stroke · STEMI · โรคที่เพิ่มใหม่ในอนาคต) */
   const bar = kpiTopBentoHTML() + kpiDzBackBar();
-  if (kpiGv === 'all') return bar + kpiDashAllHTML();
-  if (kpiGv === 'pi') return bar + kpiDashPiHTML();
-  if (kpiGv === '_stroke') return bar + kpiDashStrokeHTML();
-  if (kpiGv === '_stemi') return bar + kpiDashStemiHTML();
-  const z = kpiDzOf(kpiGv);
-  return bar + (z ? kpiDashDzHTML(z) : kpiDashAllHTML());
+  if (kpiGv === 'all') { kpiDashSlideIn = false; return bar + kpiDashAllHTML(); }
+  const inner = kpiGv === 'pi' ? kpiDashPiHTML() : kpiGv === '_stroke' ? kpiDashStrokeHTML() : kpiGv === '_stemi' ? kpiDashStemiHTML() : (() => { const z = kpiDzOf(kpiGv); return z ? kpiDashDzHTML(z) : ''; })();
+  if (!inner) { kpiDashSlideIn = false; return bar + kpiDashAllHTML(); }
+  const cls = kpiDashSlideIn ? 'kd-stage kd-in-l' : 'kd-stage';
+  kpiDashSlideIn = false;
+  return `${bar}<div class="${cls}">${inner}</div>`;
 }
 function kpiDashPiHTML() {
   const ym = kpiYm, N = kpiRng || 6, H = kdYmN(ym, N).map(y => ({ ym: y, c: kpiCalc(y) }));
@@ -12175,6 +12242,7 @@ function kpiOnClick(e) {
   const el = e.target.closest('[data-k]'); if (!el) return; const k = el.dataset.k;
   if (k === 'view') { kpiView = el.dataset.v; kpiGv = 'all'; kpiSelPtId = null; renderKpi(); try { window.scrollTo(0, 0); } catch (x) {} }
   else if (k === 'dz-mode') { kpiView = el.dataset.v; renderKpi(); try { window.scrollTo(0, 0); } catch (x) {} }
+  else if (k === 'dz-auto') { kpiDashAuto = !kpiDashAuto; renderKpi(); }
   else if (k === 'stg') { kpiStG = el.dataset.v; renderKpi(); }
   else if (k === 'rm') { const b = kpiRegM(), t = b.yBE * 12 + (b.m - 1) + (+el.dataset.v), lo0 = (kpiYm.yBE - 1) * 12; kpiRegYm = { yBE: Math.floor(t / 12), m: t % 12 + 1 }; renderKpi(kpiRegYm.yBE * 12 + kpiRegYm.m - 1 < lo0); }   /* .726: ถอยเกินช่วงที่โหลด → โหลดเพิ่ม */
   else if (k === 'rdz') { kpiRegDz = el.dataset.v; renderKpi(); }
