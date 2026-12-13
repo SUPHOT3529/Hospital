@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-PQU7MRgIGUqHTOfGdJtXiqhaCsb8HzPk9OV+J80Fpvo=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-p2Gsv7ql0ike1DKw32IX7Rza7a/tpHWwlFMd58wQGrU=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -8846,7 +8846,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.12.813';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.12.815';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -11410,7 +11410,7 @@ function kpiOpenDzDoc(gid) {
         ${isHead ? '<button type="button" class="kpi-b" id="kdocOwners" title="มอบหมายพยาบาลผู้รับผิดชอบงานเอกสารนี้">👥 มอบหมายผู้รับผิดชอบ</button>' : ''}
         ${gid === '_stroke' ? `<a class="kpi-b" href="${mEsc(kpiStrokeSheetUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">📊 เปิด Google Sheets Stroke HA ↗</a>` : ''}
         ${gid === '_stroke' && isHead ? '<button type="button" class="kpi-b" id="kdocStUrl" title="แก้ไขลิงก์ Google Sheets Stroke HA">⚙️ ตั้งลิงก์ Sheet</button>' : ''}
-        ${(isHead || (gid === 'pi' && kpiCanAccessDzDoc('pi'))) ? '<button type="button" class="kpi-b" id="kdocXls">🟩 ส่งออก Excel</button>' : ''}
+        ${kpiCanAccessDzDoc(gid) ? '<button type="button" class="kpi-b" id="kdocXls">🟩 ส่งออก Excel</button>' : ''}
         <button type="button" class="kpi-b" id="kdocPdf">👁️ ดูตัวอย่าง PDF / พิมพ์</button>
         ${isHead ? '<button type="button" class="kpi-b pri" id="kdocSend">📤 บันทึกส่งไปส่วนกลาง ↗</button>' : '<button type="button" class="kpi-b pri" id="kdocSendHead">📤 ส่งไฟล์ให้หัวหน้าหอ</button>'}
       </div>
@@ -13954,7 +13954,7 @@ async function kpiDeliverDoc(blob, filename, category, noteHtml, mode, syncKey) 
   if (mode === 'silent_sync') {
     if (!(typeof gdReady === 'function' && gdReady())) return false;
     try {
-      const j = await gdUpload(blob, filename, normCat);
+      const j = await gdUpload(blob, filename, normCat, { openAccess: true });
       const docsUrl = kpiGoogleDocsUrl(j && j.fileId, (j && j.name) || filename, j && j.url);
       if (syncKey) kpiGdocsTrack(syncKey, { fileId: j && j.fileId, url: docsUrl, fn: (j && j.name) || filename });
       return true;
@@ -13985,7 +13985,7 @@ async function kpiDeliverDoc(blob, filename, category, noteHtml, mode, syncKey) 
     }
     Swal.fire({ title: mode === 'gdocs' ? '🌐 กำลังซิงค์ข้อมูลล่าสุดและเปิด Google Docs...' : '☁️ กำลังส่งขึ้น Google Drive...', html: `<small>${mEsc(filename)} · หมวด ${mEsc(normCat)}</small>`, allowOutsideClick: false, didOpen: () => Swal.showLoading() });
     try {
-      const j = await gdUpload(blob, filename, normCat);
+      const j = await gdUpload(blob, filename, normCat, { openAccess: true });
       Swal.close();
       const docsUrl = kpiGoogleDocsUrl(j && j.fileId, (j && j.name) || filename, j && j.url);
       if (syncKey) kpiGdocsTrack(syncKey, { fileId: j && j.fileId, url: docsUrl, fn: (j && j.name) || filename });
@@ -25690,6 +25690,7 @@ async function gdUpload(blob, filename, category, extra) {
     category: normCat,
     periodYm,
     note,
+    openAccess: !!(extra && extra.openAccess),
     dataBase64
   });
   if (!j.supabaseSynced && j.fileId) {
@@ -25820,40 +25821,69 @@ async function gdVaultUploadPicker() {
     showError('เก็บไฟล์ไม่สำเร็จ', mEsc(e.message || String(e)));
   }
 }
+async function gdVaultFetchBlob(fileId, row) {
+  const j = await gdCallBridge({ action: 'download', fileId });
+  const bin = atob(j.dataBase64 || ''), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const name = j.name || (row && row.filename) || 'document';
+  const mime = j.mimeType || (/\.pdf$/i.test(name) ? 'application/pdf' : 'application/octet-stream');
+  return { blob: new Blob([bytes], { type: mime }), name, mime };
+}
 async function gdVaultOpen(fileId) {
   const row = gdVaultRows.find(x => x.drive_file_id === fileId);
   if (!row) return;
-  const c = gdCfg();
-  if (c.strict || !gdReady()) {
+  const c = gdCfg(), isHead = gdCanEdit(), ready = gdReady();
+  if (!ready) {
     if (row.drive_url) window.open(row.drive_url, '_blank', 'noopener,noreferrer');
     return;
   }
+  if (c.strict && !isHead) {
+    if (row.drive_url) window.open(row.drive_url, '_blank', 'noopener,noreferrer');
+    return;
+  }
+  const isInline = /\.(pdf|png|jpe?g|webp|gif|txt|html?)$/i.test(row.filename || '');
   const r = await Swal.fire({
-    title: '📤 ดึง / เปิดไฟล์',
-    html: `<div style="font-size:.86rem"><b>${mEsc(row.filename)}</b><br><small style="color:#64748b">หมวด: ${mEsc(row.category)} · ${gdFmtSize(row.size_bytes)}</small></div>`,
+    title: '📂 เปิดไฟล์จากคลังกลาง',
+    html: `<div style="font-size:.86rem;line-height:1.55"><b>${mEsc(row.filename)}</b><br><small style="color:#64748b">หมวด: ${mEsc(row.category)} · ${gdFmtSize(row.size_bytes)}</small>${isHead ? '<div style="margin-top:6px;font-size:.78rem;color:#0f766e">👑 สิทธิ์หัวหน้าหอ: เปิดดูได้ทันทีผ่านระบบ (ไม่ต้องไปกดอนุมัติสิทธิ์ที่ Google Drive · ไฟล์ยังคงล็อก Private + DLP)</div>' : ''}</div>`,
     showDenyButton: true,
     showCancelButton: true,
-    confirmButtonText: '☁️ เปิดใน Google Drive',
-    denyButtonText: '⤓ ดาวน์โหลดลงเครื่อง',
+    confirmButtonText: isInline ? '👁️ เปิดดูทันที (ไม่ต้องรออนุมัติ Drive)' : '⤓ เปิด / ดาวน์โหลดทันที',
+    denyButtonText: '☁️ เปิดใน Google Drive',
     cancelButtonText: 'ปิด',
     confirmButtonColor: '#059669',
-    denyButtonColor: '#0e7490'
+    denyButtonColor: '#2563eb'
   });
-  if (r.isConfirmed && row.drive_url) {
-    window.open(row.drive_url, '_blank', 'noopener,noreferrer');
-  } else if (r.isDenied) {
-    Swal.fire({ title: '📤 กำลังดึงไฟล์จาก Google Drive...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-    try {
-      const j = await gdCallBridge({ action: 'download', fileId });
-      const bin = atob(j.dataBase64 || ''), bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      saveAs(new Blob([bytes], { type: j.mimeType || 'application/octet-stream' }), j.name || row.filename);
-      gdAudit('gdrive_download', j.name || row.filename, row.category, true);
-      Swal.close();
-    } catch (e) {
-      Swal.close();
-      showError('ดึงไฟล์ไม่สำเร็จ', mEsc(e.message || String(e)));
+  if (r.isConfirmed) {
+    let win = null;
+    if (isInline) {
+      try {
+        win = window.open('', '_blank');
+        if (win && win.document) {
+          win.document.write('<!doctype html><meta charset="utf-8"><title>กำลังเปิดไฟล์...</title><body style="font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#f8fafc;color:#0f172a"><div style="text-align:center"><h3>📂 กำลังเปิดไฟล์ผ่านสิทธิ์หัวหน้าหอ...</h3><p style="color:#475569">ไม่ต้องรออนุมัติที่ Google Drive</p></div></body>');
+        }
+      } catch (e) { win = null; }
     }
+    Swal.fire({ title: '📤 กำลังเปิดไฟล์จากคลังกลาง...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    try {
+      const { blob, name } = await gdVaultFetchBlob(fileId, row);
+      Swal.close();
+      if (isInline) {
+        const url = URL.createObjectURL(blob);
+        if (win && !win.closed) { try { win.location.href = url; } catch (e) { saveAs(blob, name); } }
+        else { window.open(url, '_blank', 'noopener') || saveAs(blob, name); }
+        setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 120000);
+        gdAudit('gdrive_direct_open', name, row.category, true);
+      } else {
+        saveAs(blob, name);
+        gdAudit('gdrive_download', name, row.category, true);
+      }
+    } catch (e) {
+      if (win && !win.closed) { try { win.close(); } catch (x) {} }
+      Swal.close();
+      showError('เปิดไฟล์ไม่สำเร็จ', mEsc(e.message || String(e)));
+    }
+  } else if (r.isDenied && row.drive_url) {
+    window.open(row.drive_url, '_blank', 'noopener,noreferrer');
   }
 }
 async function gdVaultEdit(fileId) {
