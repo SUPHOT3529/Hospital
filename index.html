@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-dj7bBb18ZUhnCGzNnFt8ctGiGq2SN0BPgjOtW8rmqlU=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-LHlMTaEwY0Cyy592XXbOW6qZG3R0hV8sVdlkeXhymqo=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -1438,6 +1438,7 @@ table.schedule.kpi-xt.reg tbody tr.ax-open td.kx-s1{box-shadow:inset 4px 0 0 var
 table.schedule.kpi-xt .kx-s{box-sizing:border-box}
 .kdz-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:7px 12px;border-radius:12px;background:var(--k-soft,#f1f5f9);border:1px solid var(--k-bd,#e2e8f0)}.kb-flt .kdz-bar{margin:0;padding:6px 10px;border-radius:10px;gap:6px 8px}
 .kdz-tick{position:relative;width:100%;max-width:100%;overflow:hidden;border-radius:12px;padding:10px 0;flex:1 1 auto;display:flex;align-items:center;background:var(--k-soft,#f1f5f9);border:1px solid var(--k-bd,#e2e8f0);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}.kdz-ttrack{display:flex;align-items:center;width:max-content;will-change:transform;animation:kdzMarquee var(--kdz-dur,20s) linear infinite}.kdz-tick:hover .kdz-ttrack,.kdz-tick:focus-within .kdz-ttrack{animation-play-state:paused}.kdz-tset{display:flex;align-items:center;gap:10px;padding-right:10px;flex-shrink:0}.kdz-tcard{display:inline-flex;align-items:center;gap:11px;padding:10px 16px 10px 12px;border-radius:12px;background:var(--k-bg,#fff);border:1px solid var(--k-bd,#e2e8f0);color:var(--k-tx,#0f172a);font:inherit;text-align:left;cursor:pointer;flex-shrink:0;transition:border-color .15s,transform .15s,box-shadow .15s}.kdz-tcard:hover{border-color:var(--k-pri,#0e7490);transform:translateY(-1px);box-shadow:0 3px 10px rgba(14,116,144,.14)}.kdz-trg{position:relative;width:50px;height:50px;flex:0 0 50px;display:inline-flex;align-items:center;justify-content:center}.kdz-trg svg{width:50px;height:50px;display:block}.kdz-trg circle{fill:none;stroke-width:4.8;stroke-linecap:round}.kdz-trg circle.bg{stroke:rgba(148,163,184,.24)}.kdz-trg b{position:absolute;font-size:.76rem;font-weight:800;line-height:1;letter-spacing:-.02em}.kdz-tinfo{display:flex;flex-direction:column;gap:3px;min-width:0;white-space:nowrap}.kdz-tinfo strong{font-size:.88rem;font-weight:800;line-height:1.2;color:var(--k-tx,#0f172a)}.kdz-tinfo small{font-size:.75rem;color:var(--k-mu,#64748b);line-height:1.2}.kdz-tinfo small b{color:var(--k-tx,#0f172a);font-weight:700}:root.dk .kdz-tick{background:rgba(15,23,42,.55);border-color:rgba(148,163,184,.18)}:root.dk .kdz-tcard{background:rgba(15,23,42,.88);border-color:rgba(148,163,184,.22)}:root.dk .kdz-trg circle.bg{stroke:rgba(148,163,184,.2)}@keyframes kdzMarquee{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
+.kdz-tick.kdz-rich{padding:12px 0;border-radius:16px}.kdz-tick.kdz-rich .kdz-tset{gap:12px;padding-right:12px;align-items:stretch}.kdz-kgcard{width:280px;flex:0 0 280px;text-align:left}
 .kb-frows{display:flex;flex-direction:column;gap:7px;flex:1 1 auto;justify-content:center}
 .kb-frow{display:flex;flex-direction:column;gap:3px;min-width:0}
 .kb-frow-lbl{font-size:.7rem;font-weight:800;color:#0e7490;letter-spacing:.01em;padding-left:2px;line-height:1.2}
@@ -8923,7 +8924,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.12.829';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.12.831';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -11027,10 +11028,10 @@ async function kpiKbOpenDoc(docId) {
   const res = await Swal.fire({
     title: `${item.ic || '📄'} ${item.name}`,
     html: `<div style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:#ecfeff;color:#0e7490;font-size:.8rem;font-weight:700;margin-bottom:10px">${badgeIcon} ${mEsc(docYm.fullLbl)}</div>
-      <div style="display:flex;flex-direction:column;gap:8px">
-        <button type="button" class="kpi-b pri" id="kbActPrev" style="justify-content:center;padding:9px 12px">👁️ เปิดดูตัวอย่างเอกสาร (${mEsc(docYm.shortLbl)})</button>
-        ${hasDrive ? `<button type="button" class="kpi-b kdoc-gbtn" id="kbActDrv" style="justify-content:center;padding:9px 12px">${driveLbl}</button>` : ''}
-        <button type="button" class="kpi-b" id="kbActDl" style="justify-content:center;padding:9px 12px">⬇️ ดาวน์โหลดไฟล์ลงเครื่อง</button>
+      <div style="display:flex;flex-direction:column;gap:9px">
+        <button type="button" id="kbActPrev" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px 14px;border-radius:10px;border:none;background:linear-gradient(135deg,#0b5d85 0%,#0e7490 100%);color:#fff;font-size:.9rem;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(14,116,144,.25)">👁️ เปิดดูตัวอย่างเอกสาร (${mEsc(docYm.shortLbl)})</button>
+        ${hasDrive ? `<button type="button" id="kbActDrv" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px 14px;border-radius:10px;border:none;background:#2563eb;color:#fff;font-size:.9rem;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(37,99,235,.25)">${driveLbl}</button>` : ''}
+        <button type="button" id="kbActDl" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:.9rem;font-weight:700;cursor:pointer">⬇️ ดาวน์โหลดไฟล์ลงเครื่อง</button>
       </div>`,
     showConfirmButton: false, showCancelButton: true, cancelButtonText: 'ปิด',
     didOpen: () => {
@@ -11041,9 +11042,9 @@ async function kpiKbOpenDoc(docId) {
         else if (docId === 'stemi_doc') kpiOpenDzDoc('_stemi');
         else if (docId === 'stemi_docx') kpiOpenStemiDocxModal();
         else if (docId.startsWith('dz:')) kpiOpenDzDoc(docId.slice(3));
-        else if (docId === 'mr_doc') kpiDocMrOfficialAction('prev');
+        else if (docId === 'mr_doc') kpiDocMrPreviewPdf();
         else if (docId === 'ic_doc') kpiDocIcOfficialAction('prev');
-        else if (docId.startsWith('no_')) kpiDocNoOfficialAction(docId.slice(3), 'prev');
+        else if (docId.startsWith('no_')) kpiDocNoFileAction(docId.slice(3), 'prev');
       });
       bind('kbActDrv', () => {
         if (docId === 'pi_doc') kpiExportDzById('pi', 'gdocs');
@@ -11051,9 +11052,9 @@ async function kpiKbOpenDoc(docId) {
         else if (docId === 'stemi_doc') kpiExportDzById('_stemi', 'gdocs');
         else if (docId === 'stemi_docx') kpiOpenStemiDocxModal();
         else if (docId.startsWith('dz:')) kpiExportDzById(docId.slice(3), 'gdocs');
-        else if (docId === 'mr_doc') kpiDocMrOfficialAction('gdocs');
+        else if (docId === 'mr_doc') kpiDocMrExportXlsx('gdocs');
         else if (docId === 'ic_doc') openUrl(store.icUrl || KPI_IC_SHEET_DEF);
-        else if (docId.startsWith('no_')) kpiDocNoOfficialAction(docId.slice(3), 'gdocs');
+        else if (docId.startsWith('no_')) kpiDocNoFileAction(docId.slice(3), 'gdocs');
       });
       bind('kbActDl', () => {
         if (docId === 'pi_doc') kpiExportDzById('pi', 'local');
@@ -11061,9 +11062,9 @@ async function kpiKbOpenDoc(docId) {
         else if (docId === 'stemi_doc') kpiExportDzById('_stemi', 'local');
         else if (docId === 'stemi_docx') kpiOpenStemiDocxModal();
         else if (docId.startsWith('dz:')) kpiExportDzById(docId.slice(3), 'local');
-        else if (docId === 'mr_doc') kpiDocMrOfficialAction('xls');
+        else if (docId === 'mr_doc') kpiDocMrExportXlsx('local');
         else if (docId === 'ic_doc') kpiDocIcOfficialAction('xls');
-        else if (docId.startsWith('no_')) kpiDocNoOfficialAction(docId.slice(3), 'xls');
+        else if (docId.startsWith('no_')) kpiDocNoFileAction(docId.slice(3), 'xls');
       });
     }
   });
@@ -12661,24 +12662,35 @@ function kpiAllTickerHTML() {
   const ym = kpiYm || kpiNowYm();
   const G = ['pi', '_stroke', '_stemi', ...KC().dz.map(z => z.id)];
   if (!G.length) return '';
-  const S = G.map(g => kpiGrpStat(g, ym));
+  const N = kpiRng || 6, Y = kdYmN(ym, N);
+  const HS = Y.map(y => ({ ym: y, S: G.map(g => kpiGrpStat(g, y)) }));
+  const S = HS[HS.length - 1].S;
+  const kgMini = (gid, col) => {
+    const vals = HS.map(h => { const x = h.S.find(q => q.g === gid); return x && x.pp != null ? Math.max(0, Math.min(100, x.pp)) : null; });
+    const W = 88, H = 26, n = vals.length || 1, bw = Math.max(4, (W - 6) / n - 2);
+    const bars = vals.map((v, i) => {
+      const x = 3 + i * ((W - 6) / n) + (((W - 6) / n) - bw) / 2;
+      const bh = v == null ? 3 : Math.max(3, v / 100 * (H - 6));
+      return `<rect x="${x.toFixed(1)}" y="${(H - 2 - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="1.5" fill="${col}" opacity="${v == null ? '.18' : '.32'}"/>`;
+    }).join('');
+    const pts = vals.map((v, i) => v == null ? null : [3 + (i + 0.5) * ((W - 6) / n), H - 3 - v / 100 * (H - 7)]).filter(Boolean);
+    const line = pts.length >= 2 ? `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>` : '';
+    const dot = pts.length ? `<circle cx="${pts[pts.length - 1][0].toFixed(1)}" cy="${pts[pts.length - 1][1].toFixed(1)}" r="2.4" fill="${col}"/>` : '';
+    return `<span class="kg-gmod" aria-label="ดูกราฟ ${mEsc(kpiGrpNm(gid))}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${bars}${line}${dot}</svg><i>›</i></span>`;
+  };
   const card = s => {
-    const p = s.pp, v = p == null ? 0 : Math.max(0, Math.min(100, p));
-    const R = 20, C = 2 * Math.PI * R;
-    const col = p == null ? '#94a3b8' : p >= 80 ? '#16a34a' : p >= 50 ? '#f59e0b' : '#dc2626';
-    const sub = s.g === 'pi'
-      ? `เกิดแผลใหม่ <b>${kpiNA(s.c.newIn)}</b> ราย`
-      : (s.fail ? `ไม่ผ่าน <b>${s.fail}</b>` : (s.judged ? '✓ ผ่านครบ' : 'ติดตาม'));
-    return `<button type="button" class="kdz-tcard" data-k="gv" data-v="${mEsc(s.g)}" title="คลิกเพื่อดูรายละเอียด ${mEsc(kpiGrpNm(s.g))}">
-      <span class="kdz-trg"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="${R}" class="bg"/><circle cx="24" cy="24" r="${R}" stroke="${col}" stroke-dasharray="${(v / 100 * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 24 24)"/></svg><b style="color:${col}">${p == null ? 'N/A' : Math.round(p) + '%'}</b></span>
-      <span class="kdz-tinfo"><strong>${mEsc(kpiGrpNm(s.g))}</strong><small>ผ่านเป้า <b>${s.pass}</b>/${s.judged} · ${sub}</small></span>
-    </button>`;
+    const kc = !s.n ? '#94a3b8' : s.fail ? '#dc2626' : s.judged && s.pass === s.judged ? '#16a34a' : '#d97706';
+    const ft = !s.n ? '<span class="kg-na">ไม่มีผู้ป่วยในกลุ่มนี้</span>' : s.fail ? `<span class="kg-bad">⚠ ไม่ผ่าน ${s.fail} ข้อ</span>` : s.judged ? '<span class="kg-ok">✓ ผ่านทั้งหมด</span>' : '<span class="kg-wt">อยู่ระหว่างติดตาม</span>';
+    return `<button type="button" class="kg-c kdz-kgcard" style="--kc:${kc}" data-k="gv" data-v="${mEsc(s.g)}" title="คลิกเพื่อดูรายละเอียด ${mEsc(kpiGrpNm(s.g))}">
+      <header><b>${mEsc(kpiGrpNm(s.g))}</b><span>${s.n} ราย</span></header>
+      <div class="kg-m">${kgRing(s.pp)}<div class="kg-ms"><small>ผ่านเป้า</small><b>${s.pass}<span>/${s.judged}</span></b>${s.g === 'pi' ? `<small>เกิดแผลใหม่ <b>${kpiNA(s.c.newIn)}</b> ราย</small>` : `<small>ไม่ผ่าน <b>${s.fail}</b></small>`}</div></div>
+      <footer>${ft}${kgMini(s.g, kc)}</footer></button>`;
   };
   const oneSet = S.map(card).join('');
   const rep = S.length < 4 ? 2 : 1;
   const half = oneSet.repeat(rep);
-  const dur = Math.max(16, S.length * rep * 6);
-  return `<div class="kdz-tick" aria-label="สรุปกราฟมินิทุกโรค"><div class="kdz-ttrack" style="--kdz-dur:${dur}s"><div class="kdz-tset">${half}</div><div class="kdz-tset" aria-hidden="true">${half}</div></div></div>`;
+  const dur = Math.max(20, S.length * rep * 7);
+  return `<div class="kdz-tick kdz-rich" aria-label="สรุปกราฟมินิทุกโรค"><div class="kdz-ttrack" style="--kdz-dur:${dur}s"><div class="kdz-tset">${half}</div><div class="kdz-tset" aria-hidden="true">${half}</div></div></div>`;
 }
 function kpiDzBackBar() {
   if (kpiGv === 'all' || kpiGv === '_ind_docs') return kpiAllTickerHTML();
