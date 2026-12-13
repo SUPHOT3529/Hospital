@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-7SBxZCaGrXCN97jKnTW56TPis9ge2p1OmUNHqjoYBh0=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-PQU7MRgIGUqHTOfGdJtXiqhaCsb8HzPk9OV+J80Fpvo=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -8846,7 +8846,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.12.812';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.12.813';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -10926,12 +10926,13 @@ function kpiCopyCentral() {
   }
 }
 
-function kpiExportDzById(gid) {
-  if (!kpiCanSee() && !(gid === 'pi' && kpiCanAccessDzDoc('pi'))) return;
-  if (gid === 'pi') return kpiExportXlsx();
-  if (gid === '_stroke') return kpiExportStrokeXlsx();
-  if (gid === '_stemi') return kpiExportStemiXlsx();
-  return kpiExportCustomDzXlsx(gid);
+function kpiExportDzById(gid, mode) {
+  if (!kpiCanAccessDzDoc(gid)) return;
+  const m = mode || 'local';
+  if (gid === 'pi') return kpiExportXlsx(m);
+  if (gid === '_stroke') return kpiExportStrokeXlsx(m);
+  if (gid === '_stemi') return kpiExportStemiXlsx(m);
+  return kpiExportCustomDzXlsx(gid, m);
 }
 function kpiDzDocInfo(gid) {
   if (gid === 'pi') return { title: 'แบบบันทึกเฝ้าระวังแผลกดทับ (HAPI)', file: 'ทะเบียน HAPI (.xlsx / .pdf)' };
@@ -12449,6 +12450,7 @@ function kpiDzBackBar() {
         <button type="button" class="kdz-doc doc" data-k="dz-doc" data-v="${mEsc(kpiGv)}" title="${kpiCanSee() ? 'เปิดดูเอกสารรวบรวมข้อมูลภายในแผนก' : 'ดูเอกสารและส่งให้หัวหน้าหอ'}">📄 เอกสาร</button>
         ${kpiCanAccessDzDoc(kpiGv) ? `<button type="button" class="kdz-doc xls" data-k="dz-xls" data-v="${mEsc(kpiGv)}" title="ดาวน์โหลดไฟล์ Excel (.xlsx) ลงเครื่องส่วนตัว">🟩 .xlsx</button>` : ''}
         <button type="button" class="kdz-doc pdf" data-k="dz-pdf" data-v="${mEsc(kpiGv)}" title="ดูตัวอย่าง PDF / พิมพ์จัดเก็บของแผนก">📕 .pdf</button>
+        ${kpiCanAccessDzDoc(kpiGv) ? `<button type="button" class="kdz-doc docx" data-k="dz-gdocs" data-v="${mEsc(kpiGv)}" title="ซิงค์ข้อมูลล่าสุดขึ้น Google Drive ตัวเองและเปิดบน docs.google.com">🌐 Google Docs</button>` : ''}
       </div>
     </div>`;
   return `<div class="kdz-bar kdz-bar2">
@@ -13011,11 +13013,12 @@ function kpiOnClick(e) {
   else if (k === 'dz-docx') { kpiOpenStemiDocxModal(); }
   else if (k === 'dz-xls') { const _g = el.dataset.v || kpiGv; if (!kpiCanAccessDzDoc(_g)) return showError('เฉพาะหัวหน้าหอหรือผู้รับผิดชอบเท่านั้น', 'พยาบาลสามารถดูตัวอย่าง PDF พิมพ์ และส่งไฟล์ให้หัวหน้าหอได้ครับ'); kpiExportDzById(_g); }
   else if (k === 'dz-pdf') { kpiDzPreviewPdf(el.dataset.v || kpiGv); }
+  else if (k === 'dz-gdocs') { const _g = el.dataset.v || kpiGv; if (!kpiCanAccessDzDoc(_g)) return showError('ไม่มีสิทธิ์เข้าถึงเอกสารนี้', 'เฉพาะหัวหน้าหอหรือผู้รับผิดชอบเอกสารเท่านั้น'); if (_g === '_stemi') kpiExportStemiDocx(null, null, 'gdocs'); else kpiExportDzById(_g, 'gdocs'); }
   else if (k === 'send-central') { if (!kpiCanSee()) return; kpiSendCentralModal(); }
   else if (k === 'doc-tab') { kpiDocTab = el.dataset.v; renderKpi(); }
   else if (k === 'doc-mr-save') { kpiDocMrSave(); }
   else if (k === 'doc-mr-xls') { kpiDocMrExportXlsx('local'); }
-  else if (k === 'doc-mr-drive') { kpiDocMrExportXlsx('drive'); }
+  else if (k === 'doc-mr-drive' || k === 'doc-mr-gdocs') { kpiDocMrExportXlsx('gdocs'); }
   else if (k === 'doc-mr-copy') { kpiDocMrCopy(); }
   else if (k === 'doc-mr-pdf') { kpiDocMrPreviewPdf(); }
   else if (k === 'doc-mr-send-head') { kpiDocMrSendToHead(); }
@@ -13925,25 +13928,83 @@ async function kpiXlsChoose() {
     }
   });
 }
-/* ---------- .811: ส่งออกเอกสาร KPI ลงเครื่องส่วนตัว (ไม่อัปขึ้น Drive อัตโนมัติ) + ปุ่มส่งขึ้น Google Drive แยกต่างหาก ---------- */
-async function kpiDeliverDoc(blob, filename, category, noteHtml, mode) {
+/* ---------- .811/.813: ส่งออกเอกสาร KPI ลงเครื่องส่วนตัว + ซิงค์เปิดบน https://docs.google.com/ (Google Drive ตัวเอง) อัตโนมัติ ---------- */
+function kpiGoogleDocsUrl(fileId, filename, fallbackUrl) {
+  if (!fileId) return fallbackUrl || 'https://docs.google.com/';
+  const fn = String(filename || '').toLowerCase();
+  if (/\.xlsx?$/.test(fn)) return `https://docs.google.com/spreadsheets/d/${fileId}/edit`;
+  if (/\.docx?$/.test(fn)) return `https://docs.google.com/document/d/${fileId}/edit`;
+  return `https://docs.google.com/file/d/${fileId}/view`;
+}
+function kpiGdocsGet(syncKey) {
+  if (!syncKey) return null;
+  try { const s = kpiDocStore(); return (s.gdocs && s.gdocs[syncKey]) || null; } catch (e) { return null; }
+}
+function kpiGdocsTrack(syncKey, info) {
+  if (!syncKey) return;
+  try {
+    const s = kpiDocStore();
+    s.gdocs = s.gdocs || {};
+    s.gdocs[syncKey] = Object.assign({ at: new Date().toISOString() }, info || {});
+    localStorage.setItem(kpiDocStoreKey(), JSON.stringify(s));
+  } catch (e) {}
+}
+async function kpiDeliverDoc(blob, filename, category, noteHtml, mode, syncKey) {
   const normCat = typeof gdNormCat === 'function' ? gdNormCat(category, filename) : (category || 'KPI');
-  if (mode === 'drive') {
+  if (mode === 'silent_sync') {
+    if (!(typeof gdReady === 'function' && gdReady())) return false;
+    try {
+      const j = await gdUpload(blob, filename, normCat);
+      const docsUrl = kpiGoogleDocsUrl(j && j.fileId, (j && j.name) || filename, j && j.url);
+      if (syncKey) kpiGdocsTrack(syncKey, { fileId: j && j.fileId, url: docsUrl, fn: (j && j.name) || filename });
+      return true;
+    } catch (e) { console.warn('[KPI auto-sync GDocs]', e); return false; }
+  }
+  if (mode === 'gdocs' || mode === 'drive') {
     const ready = typeof gdReady === 'function' && gdReady();
     if (!ready) {
-      showWarn('ยังไม่ได้เชื่อมต่อ Google Drive', 'กรุณาผูกบัญชี Google Drive ในเมนู <b>ข้อมูลหน่วยงาน</b> ก่อนส่งไฟล์ขึ้น Drive ครับ');
+      const wr = await Swal.fire({
+        icon: 'warning',
+        title: 'ยังไม่ได้เชื่อมต่อ Google Drive',
+        html: '<div style="font-size:.86rem;line-height:1.55">กรุณาผูกบัญชี Google Drive ของคุณในเมนู <b>ข้อมูลหน่วยงาน</b> เพื่อซิงค์และเปิดเอกสารบน <b>docs.google.com</b> อัตโนมัติ<br><small style="color:#64748b">หรือกดดาวน์โหลดลงเครื่องส่วนตัวไว้ใช้งานก่อนได้ครับ</small></div>',
+        showConfirmButton: true, confirmButtonText: 'ปิด', confirmButtonColor: '#64748b',
+        showDenyButton: true, denyButtonText: '⬇️ ดาวน์โหลดลงเครื่องแทน', denyButtonColor: '#16a34a'
+      });
+      if (wr.isDenied) saveAs(blob, filename);
       return false;
     }
     const c = typeof gdCfg === 'function' ? gdCfg() : {};
-    Swal.fire({ title: '☁️ กำลังส่งขึ้น Google Drive...', html: `<small>${mEsc(filename)} · หมวด ${mEsc(normCat)}</small>`, allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    let win = null;
+    if (mode === 'gdocs') {
+      try {
+        win = window.open('', '_blank');
+        if (win && win.document) {
+          win.document.write('<!doctype html><meta charset="utf-8"><title>กำลังเปิด Google Docs...</title><body style="font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#f8fafc;color:#0f172a"><div style="text-align:center"><h3>🌐 กำลังซิงค์ข้อมูลล่าสุดขึ้น Google Drive...</h3><p style="color:#475569">ระบบจะเปิดหน้า <b>docs.google.com</b> ให้อัตโนมัติในสักครู่</p></div></body>');
+        }
+      } catch (e) { win = null; }
+    }
+    Swal.fire({ title: mode === 'gdocs' ? '🌐 กำลังซิงค์ข้อมูลล่าสุดและเปิด Google Docs...' : '☁️ กำลังส่งขึ้น Google Drive...', html: `<small>${mEsc(filename)} · หมวด ${mEsc(normCat)}</small>`, allowOutsideClick: false, didOpen: () => Swal.showLoading() });
     try {
       const j = await gdUpload(blob, filename, normCat);
       Swal.close();
-      showSuccess('☁️ ส่งขึ้น Google Drive เรียบร้อย', `<small>ไฟล์ <b>${mEsc(j.name || filename)}</b><br>โฟลเดอร์ <b>${mEsc(j.folder || normCat)}</b>${c.email ? ' · บัญชี ' + mEsc(c.email) : ''}</small>`);
+      const docsUrl = kpiGoogleDocsUrl(j && j.fileId, (j && j.name) || filename, j && j.url);
+      if (syncKey) kpiGdocsTrack(syncKey, { fileId: j && j.fileId, url: docsUrl, fn: (j && j.name) || filename });
+      if (mode === 'gdocs') {
+        if (win && !win.closed) { try { win.location.href = docsUrl; } catch (e) {} }
+        else { window.open(docsUrl, '_blank', 'noopener'); }
+      }
+      await Swal.fire({
+        icon: 'success',
+        title: mode === 'gdocs' ? '🌐 ซิงค์และเปิดบน Google Docs แล้ว' : '☁️ ส่งขึ้น Google Drive เรียบร้อย',
+        html: `<div style="font-size:.86rem;line-height:1.55"><div><b>${mEsc((j && j.name) || filename)}</b></div><div style="color:#475569;margin-top:4px">โฟลเดอร์ <b>${mEsc((j && j.folder) || normCat)}</b>${c.email ? ' · บัญชี ' + mEsc(c.email) : ''}</div><div style="margin-top:10px"><a href="${mEsc(docsUrl)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;background:#2563eb;color:#fff;font-weight:700;text-decoration:none">🌐 เปิดดู / พิมพ์ / ส่งต่อบน docs.google.com ↗</a></div></div>`,
+        confirmButtonText: 'ปิด',
+        confirmButtonColor: '#0891b2'
+      });
       return true;
     } catch (e) {
+      if (win && !win.closed) { try { win.close(); } catch (x) {} }
       Swal.close();
-      showError('ส่งขึ้น Google Drive ไม่สำเร็จ', mEsc(e && e.message || String(e)));
+      showError('ซิงค์ขึ้น Google Drive ไม่สำเร็จ', mEsc(e && e.message || String(e)));
       return false;
     }
   }
@@ -13952,16 +14013,16 @@ async function kpiDeliverDoc(blob, filename, category, noteHtml, mode) {
   const res = await Swal.fire({
     icon: 'success',
     title: '⬇️ ดาวน์โหลดลงเครื่องเรียบร้อย',
-    html: `<div style="font-size:.86rem;line-height:1.55"><div><b>${mEsc(filename)}</b></div>${noteHtml ? `<div style="margin-top:4px;color:#475569">${noteHtml}</div>` : ''}<div style="margin-top:8px;font-size:.78rem;color:#64748b">ไฟล์บันทึกลงเครื่องส่วนตัวแล้ว (ยังไม่ได้ส่งขึ้น Google Drive)<br>หากต้องการจัดเก็บขึ้นคลังกลาง กดปุ่ม <b>☁️ ส่งขึ้น Google Drive</b> ด้านล่าง</div></div>`,
+    html: `<div style="font-size:.86rem;line-height:1.55"><div><b>${mEsc(filename)}</b></div>${noteHtml ? `<div style="margin-top:4px;color:#475569">${noteHtml}</div>` : ''}<div style="margin-top:8px;font-size:.78rem;color:#64748b">ไฟล์บันทึกลงเครื่องส่วนตัวแล้ว (ยังไม่ได้ส่งขึ้น Google Drive)<br>กดปุ่มด้านล่างเพื่อซิงค์และเปิดดู/พิมพ์/ส่งต่อบน <b>docs.google.com</b> ของ Google Drive ตัวเอง</div></div>`,
     showConfirmButton: true,
     confirmButtonText: 'ปิด',
     confirmButtonColor: '#0891b2',
     showDenyButton: true,
-    denyButtonText: '☁️ ส่งขึ้น Google Drive',
+    denyButtonText: '🌐 ซิงค์ & เปิดบน Google Docs',
     denyButtonColor: '#2563eb'
   });
   if (res.isDenied) {
-    return await kpiDeliverDoc(blob, filename, normCat, noteHtml, 'drive');
+    return await kpiDeliverDoc(blob, filename, normCat, noteHtml, 'gdocs', syncKey);
   }
   return true;
 }
@@ -14231,7 +14292,7 @@ function kpiXlsxRegSheet(gid, sheetName, list, periodLbl) {
     ]
   };
 }
-async function kpiExportXlsx() {
+async function kpiExportXlsx(mode) {
   if (!kpiCanAccessDzDoc('pi')) return;
   if (typeof JSZip === 'undefined') return showError('สร้าง Excel ไม่ได้', 'ไลบรารียังโหลดไม่เสร็จ — ลองใหม่อีกครั้ง');
   const ym = kpiYm || kpiNowYm(), { R, list } = kpiDzDocList('pi'), c = kpiCalc(ym), T = kpiTable(c), O = state.orgInfo || {}, mon = kpiMonthLbl(ym);
@@ -14301,12 +14362,12 @@ async function kpiExportXlsx() {
       { h: 28, c: ['ไตรมาส', 'วันสำรวจ', 'แผลระดับ 2 ขึ้นไป', 'ผู้ป่วยที่สำรวจ', 'HAPI (%)'].map(v => cell(v, H)) },
       ...KC().svy.map((d, i) => { const h = d && d <= kpiToday() ? kpiHapiAt(d) : null; return { h: 24, c: [i + 1, d ? kpiTd(d) : '', h ? h.n : '', h ? h.den : '', h && h.pct != null ? h.pct : (d ? 'รอสำรวจ' : '')].map(v => cell(v, Object.assign({ bd: 1 }, i % 2 ? { fill: '#F8FAFC' } : {}))) }; })
     ] };
-  try { const blob = await kpiXlsxBook([s1, s2, s3, s4]), _fn = `KPI_แผลกดทับ_${THAI_MONTHS[ym.m - 1]}_${ym.yBE}.xlsx`; if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, _fn, 'KPI', '<small>4 แท็บ · TH Sarabun New · ตรงตามรูปแบบ PDF</small>', 'local'); else { saveAs(blob, _fn); showSuccess('ส่งออก Excel เรียบร้อย', '<small>4 แท็บ · TH Sarabun New · ตรงตามรูปแบบ PDF</small>'); } }
+  try { const blob = await kpiXlsxBook([s1, s2, s3, s4]), _fn = `KPI_แผลกดทับ_${THAI_MONTHS[ym.m - 1]}_${ym.yBE}.xlsx`; if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, _fn, 'KPI', '<small>4 แท็บ · TH Sarabun New · ตรงตามรูปแบบ PDF</small>', mode || 'local', 'dz_pi'); else { saveAs(blob, _fn); showSuccess('ส่งออก Excel เรียบร้อย', '<small>4 แท็บ · TH Sarabun New · ตรงตามรูปแบบ PDF</small>'); } }
   catch (e) { showError('ส่งออกไม่สำเร็จ', mEsc(String(e.message || e))); }
 }
 
 /* ---------- .740/.784: ส่งออก Excel Stroke HA (ตรงตามรูปแบบ PDF 100% · 2 แท็บ) ---------- */
-async function kpiExportStrokeXlsx() {
+async function kpiExportStrokeXlsx(mode) {
   if (!kpiCanAccessDzDoc('_stroke')) return;
   if (typeof JSZip === 'undefined') return showError('สร้าง Excel ไม่ได้', 'ไลบรารียังโหลดไม่เสร็จ — ลองใหม่อีกครั้ง');
   const ym = kpiYm || kpiNowYm(), fy = kpiFyOf(ym), O = state.orgInfo || {}, head = [O.hospital, O.ward].filter(Boolean).join(' · ');
@@ -14338,7 +14399,7 @@ async function kpiExportStrokeXlsx() {
   const s2 = kpiXlsxRegSheet('_stroke', 'บันทึกข้อมูลรายเคส_Logbook', list, R.label);
   try {
     const blob = await kpiXlsxBook([s1, s2]), fn = `KPI_Stroke_HA_ปีงบ${fy}.xlsx`;
-    if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, fn, 'KPI', '<small>2 แท็บ · Dashboard 34 ข้อ + Logbook 55 ช่อง · ตรงตาม PDF</small>', 'local');
+    if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, fn, 'KPI', '<small>2 แท็บ · Dashboard 34 ข้อ + Logbook 55 ช่อง · ตรงตาม PDF</small>', mode || 'local', 'dz__stroke');
     else { saveAs(blob, fn); showSuccess('ส่งออก Excel Stroke HA เรียบร้อย'); }
   } catch (e) { showError('ส่งออกไม่สำเร็จ', mEsc(String(e.message || e))); }
 }
@@ -14527,7 +14588,7 @@ async function kpiExportStemiDocx(fyOpt, cfgOpt, mode) {
     z.file('word/document.xml', docXml);
     const blob = await z.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', compression: 'DEFLATE' });
     const fn = `ServicePlan_STEMI_${ward.replace(/[\s/\\:*?"<>|]+/g, '_')}_ปีงบ${fy}.docx`;
-    if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, fn, 'KPI', `<small>ไฟล์ Word (.docx) ${cfg.size} ${isPort ? 'แนวตั้ง' : 'แนวนอน'} · TH SarabunPSK · ปีงบประมาณ ${fy}</small>`, mode || 'local');
+    if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, fn, 'KPI', `<small>ไฟล์ Word (.docx) ${cfg.size} ${isPort ? 'แนวตั้ง' : 'แนวนอน'} · TH SarabunPSK · ปีงบประมาณ ${fy}</small>`, mode || 'local', 'stemi_docx_' + fy);
     else { saveAs(blob, fn); showSuccess('ส่งออกไฟล์ Word (.docx) เรียบร้อย', fn); }
   } catch (e) { showError('ส่งออก Word ไม่สำเร็จ', mEsc(String(e.message || e))); }
 }
@@ -14796,8 +14857,8 @@ async function kpiOpenStemiDocxModal(fyOpt) {
         drvBtn.id = 'sdxDriveBtn';
         drvBtn.className = 'swal2-styled';
         drvBtn.style.cssText = 'background:#2563eb;color:#fff;margin:0';
-        drvBtn.textContent = '☁️ ส่งขึ้น Google Drive';
-        drvBtn.title = 'บันทึกและส่งไฟล์ Word (.docx) ขึ้น Google Drive';
+        drvBtn.textContent = '🌐 เปิดบน Google Docs';
+        drvBtn.title = 'ซิงค์ข้อมูลล่าสุดขึ้น Google Drive ตัวเองและเปิดไฟล์ Word (.docx) บน docs.google.com';
         drvBtn.onclick = async () => {
           driveCfg = await savePayload();
           wantDrive = true;
@@ -14872,7 +14933,10 @@ async function kpiOpenStemiDocxModal(fyOpt) {
       redraw();
     },
     preConfirm: async () => {
-      await savePayload();
+      const savedCfg = await savePayload();
+      if (kpiGdocsGet('stemi_docx_' + curFy) && typeof gdReady === 'function' && gdReady()) {
+        kpiExportStemiDocx(curFy, savedCfg, 'silent_sync').catch(() => {});
+      }
       const tag = document.getElementById('sdxSavedTag');
       if (tag) {
         tag.textContent = '✓ บันทึกแล้ว ' + new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
@@ -14883,14 +14947,14 @@ async function kpiOpenStemiDocxModal(fyOpt) {
     preDeny: async () => await savePayload()
   });
   if (wantDrive) {
-    setTimeout(() => kpiExportStemiDocx(curFy, driveCfg, 'drive'), 80);
+    setTimeout(() => kpiExportStemiDocx(curFy, driveCfg, 'gdocs'), 80);
   } else if (r.isDenied) {
     setTimeout(() => kpiExportStemiDocx(curFy, r.value, 'local'), 80);
   }
 }
 
 /* ---------- .740/.784: ส่งออก Excel Service Plan STEMI / NSTEMI / UA (ตรงตามรูปแบบ PDF 100% · 2 แท็บ) ---------- */
-async function kpiExportStemiXlsx() {
+async function kpiExportStemiXlsx(mode) {
   if (!kpiCanAccessDzDoc('_stemi')) return;
   if (typeof JSZip === 'undefined') return showError('สร้าง Excel ไม่ได้', 'ไลบรารียังโหลดไม่เสร็จ — ลองใหม่อีกครั้ง');
   const ym = kpiYm || kpiNowYm(), fy = kpiFyOf(ym), O = state.orgInfo || {}, head = [O.hospital, O.ward].filter(Boolean).join(' · ');
@@ -14911,20 +14975,20 @@ async function kpiExportStemiXlsx() {
   const s2 = kpiXlsxRegSheet('_stemi', 'ทะเบียนรายเคส_ACS', list, R.label);
   try {
     const blob = await kpiXlsxBook([s1, s2]), fn = `KPI_ServicePlan_STEMI_ปีงบ${fy}.xlsx`;
-    if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, fn, 'KPI', '<small>2 แท็บ · ตาราง 17 ข้อ + ทะเบียนรายเคส ACS · ตรงตาม PDF</small>', 'local');
+    if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, fn, 'KPI', '<small>2 แท็บ · ตาราง 17 ข้อ + ทะเบียนรายเคส ACS · ตรงตาม PDF</small>', mode || 'local', 'dz__stemi');
     else { saveAs(blob, fn); showSuccess('ส่งออก Excel Service Plan STEMI เรียบร้อย'); }
   } catch (e) { showError('ส่งออกไม่สำเร็จ', mEsc(String(e.message || e))); }
 }
 
 /* ---------- .784: ส่งออก Excel โรคที่สร้างเอง (ตรงตามรูปแบบ PDF 100%) ---------- */
-async function kpiExportCustomDzXlsx(gid) {
+async function kpiExportCustomDzXlsx(gid, mode) {
   if (!kpiCanAccessDzDoc(gid)) return;
   if (typeof JSZip === 'undefined') return showError('สร้าง Excel ไม่ได้', 'ไลบรารียังโหลดไม่เสร็จ — ลองใหม่อีกครั้ง');
   const { R, list } = kpiDzDocList(gid), nm = kpiGrpNm(gid).replace(/[\s/\\:*?"<>|]+/g, '_');
   const s1 = kpiXlsxRegSheet(gid, 'ทะเบียนผู้ป่วย', list, R.label);
   try {
     const blob = await kpiXlsxBook([s1]), fn = `KPI_${nm}.xlsx`;
-    if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, fn, 'KPI', `<small>${mEsc(kpiGrpNm(gid))} · ตรงตามรูปแบบ PDF</small>`, 'local');
+    if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, fn, 'KPI', `<small>${mEsc(kpiGrpNm(gid))} · ตรงตามรูปแบบ PDF</small>`, mode || 'local', 'dz_' + gid);
     else { saveAs(blob, fn); showSuccess('ส่งออก Excel เรียบร้อย', fn); }
   } catch (e) { showError('ส่งออกไม่สำเร็จ', mEsc(String(e.message || e))); }
 }
@@ -15211,6 +15275,7 @@ function kpiDocMrHTML() {
         <button type="button" class="kpi-b" data-k="doc-mr-send-head">📤 ส่งให้หัวหน้า</button>
         <button type="button" class="kpi-b" data-k="doc-mr-xls">🟩 ส่งออก Excel (.xlsx)</button>
         <button type="button" class="kpi-b" data-k="doc-mr-copy">📋 คัดลอกสรุป</button>
+        <button type="button" class="kpi-b" style="background:#2563eb;color:#fff;border-color:#2563eb" data-k="doc-mr-gdocs" title="ซิงค์ข้อมูลล่าสุดขึ้น Google Drive ตัวเองและเปิดบน docs.google.com">🌐 เปิดบน Google Docs ↗</button>
       </div>
     </header>
     <div class="kdoc-guard ok" style="margin-bottom:6px"><span>${isHead ? '👑 <b>สิทธิ์หัวหน้าหอ</b>' : '👩‍⚕️ <b>ผู้รับผิดชอบที่ได้รับมอบหมาย</b>'} (เข้าถึง · เปิด · แก้ไข · ส่งออกได้) · 👥 <b>ผู้รับผิดชอบ:</b> ${owners.length ? mEsc(owners.join(', ')) : 'เฉพาะหัวหน้าหอ'}</span></div>
@@ -15337,6 +15402,9 @@ async function kpiDocMrSave() {
   const store = kpiDocStore();
   if (rec.hcode) store.defaultHcode = rec.hcode; store.mr[`${kpiDocMrFy}-Q${kpiDocMrQ}`] = rec;
   await kpiDocPersist(store);
+  if (kpiGdocsGet(`mr_${kpiDocMrFy}_Q${kpiDocMrQ}`) && typeof gdReady === 'function' && gdReady()) {
+    kpiDocMrExportXlsx('silent_sync').catch(() => {});
+  }
   showSuccess('บันทึกแบบตรวจสอบเวชระเบียนแล้ว', `ไตรมาสที่ ${kpiDocMrQ} ปีงบฯ ${kpiDocMrFy}`);
   renderKpi();
 }
@@ -15459,7 +15527,7 @@ async function kpiDocMrExportXlsx(mode) {
   const s1 = { name: `เวชระเบียน_Q${kpiDocMrQ}_${kpiDocMrFy}`, cols: [32, 7, 9, 9, 9, 9, 9, 9, 9, 9, 9, 13, 24], merges, orient: 'landscape', freeze: 4, rows: s1Rows };
   try {
     const blob = await kpiXlsxBook([s1]), fn = `ตรวจสอบเวชระเบียน_Q${kpiDocMrQ}_${kpiDocMrFy}_${sp.ward.replace(/[\s/\\:*?"<>|]+/g, '_')}.xlsx`;
-    if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, fn, 'เวชระเบียน_IC', '<small>แบบตรวจสอบเวชระเบียน 12 หมวด · ตรงตามรูปแบบ PDF</small>', mode || 'local');
+    if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, fn, 'เวชระเบียน_IC', '<small>แบบตรวจสอบเวชระเบียน 12 หมวด · ตรงตามรูปแบบ PDF</small>', mode || 'local', `mr_${kpiDocMrFy}_Q${kpiDocMrQ}`);
     else { saveAs(blob, fn); showSuccess('ส่งออก Excel เรียบร้อย', fn); }
   } catch (e) { showError('ส่งออกไม่สำเร็จ', mEsc(e.message || String(e))); }
 }
@@ -15678,6 +15746,9 @@ async function kpiDocIcSave() {
   store.icByDept[dept][fk] = store.icByDept[dept][fk] || {};
   store.icByDept[dept][fk][String(kpiDocIcM)] = r;
   await kpiDocPersist(store);
+  if (kpiGdocsGet('ic_' + fk) && typeof gdReady === 'function' && gdReady()) {
+    kpiDocIcOfficialAction('silent_sync').catch(() => {});
+  }
   showSuccess('บันทึกยอด IC / HAI แล้ว', `แผนก ${dept} · ${THAI_MONTHS[kpiDocIcM - 1]} ${ms.calY} (ปีงบฯ ${kpiDocIcFy})`);
   renderKpi();
 }
@@ -15906,6 +15977,9 @@ async function kpiDocNoSave() {
   store.no[fk] = store.no[fk] || {};
   store.no[fk][String(kpiDocNoM)] = rec;
   await kpiDocPersist(store);
+  if (typeof gdReady === 'function' && gdReady()) {
+    ['med', 'fall', 'readm', 'sat'].forEach(k => { if (kpiGdocsGet(`no_${fk}_${k}`)) kpiDocNoFileAction(k, 'silent_sync').catch(() => {}); });
+  }
   showSuccess('บันทึกตัวชี้วัดคุณภาพทางการพยาบาลแล้ว', `เดือน ${THAI_MONTHS[kpiDocNoM - 1]} ปีงบฯ ${kpiDocNoFy}`);
   renderKpi();
 }
@@ -16006,7 +16080,7 @@ const KPI_DOC_ICONS = {
 };
 function kpiDocFilePillHTML(cfg) {
   const mk = (m, ic, ttl, k, extra) => `<button type="button" class="kdoc-fbtn" data-k="${k}"${extra || ''} data-m="${m}" title="${mEsc(ttl)}" aria-label="${mEsc(ttl)}">${ic}</button>`;
-  const drv = cfg.kDrive ? mk('drive', KPI_DOC_ICONS.drive, `ส่งขึ้น Google Drive: ${cfg.name}`, cfg.kDrive, cfg.extra) : '';
+  const drv = cfg.kDrive ? mk('gdocs', KPI_DOC_ICONS.drive, `ซิงค์ข้อมูลล่าสุดและเปิดบน docs.google.com: ${cfg.name}`, cfg.kDrive, cfg.extra) : '';
   return `<span class="kdoc-fpill" role="group" aria-label="${mEsc(cfg.name)}">${mk('prev', KPI_DOC_ICONS.eye, `ดูตัวอย่าง ${cfg.name}`, cfg.kPrev, cfg.extra)}${mk('xls', KPI_DOC_ICONS.xls, `ดาวน์โหลด Excel ลงเครื่อง: ${cfg.name}`, cfg.kXls, cfg.extra)}${mk('pdf', KPI_DOC_ICONS.pdf, `PDF / พิมพ์: ${cfg.name}`, cfg.kPdf, cfg.extra)}${drv}</span>`;
 }
 const KPI_IC_ALL_DEPTS = ['ผู้ป่วยหนัก', 'อายุรกรรมชาย', 'อายุรกรรมหญิง', 'ศัลยกรรมชาย', 'ศัลยกรรมหญิง', 'กุมารเวชกรรม', 'สูติ-นรีเวช', 'พิเศษ', 'ห้องคลอด', 'ไตเทียม', 'ห้องผ่าตัด', 'OPD', 'ER'];
@@ -16027,7 +16101,7 @@ async function kpiDocIcOfficialAction(mode) {
   const hosp = (state.orgInfo && state.orgInfo.hospital) || 'โรงพยาบาล';
   const fk = String(kpiDocIcFy), fyData = kpiDocIcFyData(store, store.icDept || dept, fk);
   const depts = KPI_IC_ALL_DEPTS.includes(dept) ? KPI_IC_ALL_DEPTS : [dept, ...KPI_IC_ALL_DEPTS];
-  if (mode === 'xls' || mode === 'drive') {
+  if (mode === 'xls' || mode === 'drive' || mode === 'gdocs' || mode === 'silent_sync') {
     if (typeof JSZip === 'undefined') return showError('สร้าง Excel ไม่ได้', 'ไลบรารียังโหลดไม่เสร็จ');
     const cell = (v, st) => ({ v, s: st });
     const TT = { b: 1, sz: 15, h: 'center', col: '#0F172A' };
@@ -16068,7 +16142,7 @@ async function kpiDocIcOfficialAction(mode) {
     });
     try {
       const blob = await kpiXlsxBook(sheets), fn = `ลงยอด ${fk}.xlsx`;
-      if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, fn, 'KPI', `<small>ไฟล์ลงยอดติดเชื้อ IC/HAI 12 ชีต (ต.ค.–ก.ย.) · ปีงบฯ ${fk}</small>`, mode === 'drive' ? 'drive' : 'local');
+      if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, fn, 'KPI', `<small>ไฟล์ลงยอดติดเชื้อ IC/HAI 12 ชีต (ต.ค.–ก.ย.) · ปีงบฯ ${fk}</small>`, mode === 'xls' ? 'local' : mode, 'ic_' + fk);
       else { saveAs(blob, fn); showSuccess('ส่งออก Excel เรียบร้อย', fn); }
     } catch (e) { showError('ส่งออกไม่สำเร็จ', mEsc(String(e.message || e))); }
     return;
@@ -16107,7 +16181,7 @@ async function kpiDocNoFileAction(kind, mode) {
   const mDays = m => { const r = icData[String(m)] || {}; return r.days !== '' && r.days != null ? +r.days : ''; };
   const mPrevDc = m => { const pm = m === 1 ? 12 : m - 1; const r = icData[String(pm)] || {}; return r.dc !== '' && r.dc != null ? +r.dc : ''; };
 
-  if (mode === 'xls' || mode === 'drive') {
+  if (mode === 'xls' || mode === 'drive' || mode === 'gdocs' || mode === 'silent_sync') {
     if (typeof JSZip === 'undefined') return showError('สร้าง Excel ไม่ได้', 'ไลบรารียังโหลดไม่เสร็จ');
     const cell = (v, st) => ({ v, s: st });
     const TT = { b: 1, sz: 14, h: 'center', col: '#0F172A' }, SUB = { sz: 12, h: 'center', col: '#475569' };
@@ -16197,7 +16271,7 @@ async function kpiDocNoFileAction(kind, mode) {
     }
     try {
       const blob = await kpiXlsxBook(sheets);
-      if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, meta.fn, 'KPI', `<small>${meta.title} · ปีงบฯ ${fk}</small>`, mode === 'drive' ? 'drive' : 'local');
+      if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, meta.fn, 'KPI', `<small>${meta.title} · ปีงบฯ ${fk}</small>`, mode === 'xls' ? 'local' : mode, `no_${fk}_${kind}`);
       else { saveAs(blob, meta.fn); showSuccess('ส่งออก Excel เรียบร้อย', meta.fn); }
     } catch (e) { showError('ส่งออกไม่สำเร็จ', mEsc(String(e.message || e))); }
     return;
@@ -33163,7 +33237,7 @@ async function pdsDialog(o) {
       <button type="button" class="pds-reset" id="pdsReset">↺ ค่าเริ่มต้น</button>
     </div><div class="pds-r"><div class="pds-zb">${SW.length ? `<span class="pds-sws" id="pdsSws">${swHTML()}</span>` : ''}<span class="pds-nav" id="pdsNav" style="display:none"><button type="button" id="pdsPv" title="หน้าก่อนหน้า">◀</button><select id="pdsPgSel" title="เลือกหน้า"></select><button type="button" id="pdsNx" title="หน้าถัดไป">▶</button><button type="button" id="pdsPgMd" title="สลับดูทีละหน้า / ดูทุกหน้า">📑 ดูทุกหน้า</button></span><button type="button" id="pdsZo" title="ซูมออก">−</button><b id="pdsZl">100%</b><button type="button" id="pdsZi" title="ซูมเข้า">+</button><button type="button" id="pdsZf" title="พอดีกรอบ">พอดี</button></div>
       <div class="pds-box" id="pdsPrev"></div></div></div>`,
-    didOpen: () => { const ac = document.querySelector('.pds-top > .swal2-actions'); if (isKpiPdf && ac) { const db = document.createElement('button'); db.type = 'button'; db.id = 'pdsDriveBtn'; db.className = 'swal2-styled'; db.style.cssText = 'background:#2563eb;color:#fff;margin:0'; db.textContent = '☁️ ส่งขึ้น Google Drive'; db.title = 'ส่งไฟล์ PDF นี้ขึ้น Google Drive แยกต่างหาก'; db.onclick = () => { driveCfg = read(); wantDrive = true; Swal.close(); }; const cb = ac.querySelector('.swal2-cancel'); if (cb) ac.insertBefore(db, cb); else ac.appendChild(db); } if (!MOB) { const zb = document.querySelector('.pds-top .pds-zb'); if (zb && ac) zb.appendChild(ac); }   // build .622/.811: ปุ่มพิมพ์/ดาวน์โหลด/ส่งขึ้น Drive/ยกเลิก
+    didOpen: () => { const ac = document.querySelector('.pds-top > .swal2-actions'); if (isKpiPdf && ac) { const db = document.createElement('button'); db.type = 'button'; db.id = 'pdsDriveBtn'; db.className = 'swal2-styled'; db.style.cssText = 'background:#2563eb;color:#fff;margin:0'; db.textContent = '🌐 เปิดบน Google Docs'; db.title = 'ซิงค์ไฟล์ PDF ล่าสุดขึ้น Google Drive ตัวเองและเปิดบน docs.google.com'; db.onclick = () => { driveCfg = read(); wantDrive = true; Swal.close(); }; const cb = ac.querySelector('.swal2-cancel'); if (cb) ac.insertBefore(db, cb); else ac.appendChild(db); } if (!MOB) { const zb = document.querySelector('.pds-top .pds-zb'); if (zb && ac) zb.appendChild(ac); }   // build .622/.811: ปุ่มพิมพ์/ดาวน์โหลด/ส่งขึ้น Drive/ยกเลิก
       ['pdsFs', 'pdsFh', 'pdsFf', 'pdsSc', 'pdsSz', 'pdsOr', 'pdsFit', 'pdsMt', 'pdsMb', 'pdsMl', 'pdsMr'].forEach(id => { if (!$(id)) return; $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
       const clrSet = v => { $('pdsClr').value = v; document.querySelectorAll('#pdsClrSeg button').forEach(b => b.classList.toggle('on', b.dataset.c === v)); };   /* .687: สี / ขาว-ดำ เป็นปุ่มเลือก */
       $('pdsClrSeg').addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (!b || $('pdsClr').value === b.dataset.c) return; clrSet(b.dataset.c); draw(); });
@@ -33190,12 +33264,12 @@ async function pdsDialog(o) {
   if (!r.isConfirmed && !r.isDenied && !wantDrive) return;
   const c = wantDrive ? driveCfg : r.value;
   if (r.isDenied && typeof o.onDeny === 'function') { return o.onDeny(c); } try { const k = Object.assign({}, c); delete k.sw; delete k.wm; localStorage.setItem('smnc_pdfcfg_' + o.key, JSON.stringify(k)); } catch (e) {}
-  Swal.fire({ title: wantDrive ? '☁️ กำลังสร้าง PDF เพื่อส่งขึ้น Google Drive...' : (r.isDenied ? 'กำลังสร้าง PDF...' : 'กำลังเตรียมพิมพ์...'), allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+  Swal.fire({ title: wantDrive ? '🌐 กำลังสร้าง PDF และเปิดบน Google Docs...' : (r.isDenied ? 'กำลังสร้าง PDF...' : 'กำลังเตรียมพิมพ์...'), allowOutsideClick: false, didOpen: () => Swal.showLoading() });
   try { const pages = await render(c), nm = o.name(c); Swal.close();
     const _note = `<small>${c.size} ${c.orient === 'portrait' ? 'แนวตั้ง' : 'แนวนอน'} · TH Sarabun New${c.wm ? ' · ลายน้ำ “ร่าง”' : ''}</small>`;
     if (wantDrive || (r.isDenied && isKpiPdf)) {
       const _pb = pdsPDF(c, pages).output('blob'), _cat = /^kpi(mr|ic)/i.test(String(o.key || '')) ? 'เวชระเบียน_IC' : 'KPI';
-      if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(_pb, nm, _cat, _note, wantDrive ? 'drive' : 'local');
+      if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(_pb, nm, _cat, _note, wantDrive ? 'gdocs' : 'local', 'pdf_' + o.key);
       else saveAs(_pb, nm);
     } else if (r.isDenied) {
       const _pb = pdsPDF(c, pages).output('blob'), _cat = o.key === 'kpi723' ? 'KPI' : 'เอกสารหอผู้ป่วย';
