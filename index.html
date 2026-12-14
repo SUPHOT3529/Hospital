@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-MVQtQOX2PTdldG6cfgjD28y182/9Veh6TrP/UnPh0UA=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-wOH7Ljj2Stlydez09LD6iW5sMriPDhZ4AcS8sBjCNwE=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -9059,7 +9059,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.12.849';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.14.850';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -9509,13 +9509,20 @@ function persistAll() {
   persistChain = persistChain.then(run, run);
   return persistChain;
 }
+function stripGdTokenForCache(obj) {
+  if (!obj || typeof obj !== 'object') return obj;
+  if (!(obj.orgInfo && obj.orgInfo.gdrive && obj.orgInfo.gdrive.token)) return obj;
+  const copy = JSON.parse(JSON.stringify(obj));
+  if (copy.orgInfo && copy.orgInfo.gdrive) delete copy.orgInfo.gdrive.token;
+  return copy;
+}
 async function persistAllNow() {
   try { v1LiveSync(); } catch (e) {}   // build .342
   state.savedAt = new Date().toISOString();
   const payload = JSON.parse(JSON.stringify(buildPayload())); // สำเนา ณ เวลาที่บันทึก (ใช้เป็นฐานในการรวมข้อมูล)
   let localOk = false;
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(stripGdTokenForCache(payload)));
     if (currentOrgOwnerId) { const had = localStorage.getItem(PENDING_KEY); localStorage.setItem(PENDING_KEY, currentOrgOwnerId); if (!had) saveCloudBase(); }   // มีการแก้ที่ยังไม่ขึ้นคลาวด์ (ล้างเมื่อซิงก์สำเร็จ)
     state.dirty = false;
     localOk = true;
@@ -9529,7 +9536,7 @@ async function persistAllNow() {
 // v.196: เก็บ "ฐานข้อมูลคลาวด์ล่าสุด" ไว้ในเครื่อง — ใช้รวมการแก้ที่ค้าง (ออฟไลน์/เน็ตหลุด) กับข้อมูลใหม่ของคนอื่นตอนล็อกอินรอบหน้า (ไม่เขียนทับกัน)
 function saveCloudBase() {   /* build .666: เก็บฐานคลาวด์ในเครื่องเฉพาะตอนมีงานค้างยังไม่ขึ้นคลาวด์ (ไม่เก็บซ้ำกับข้อมูลหลักตอนซิงก์ครบ) */
   try { if (!localStorage.getItem(PENDING_KEY)) { localStorage.removeItem(BASE_KEY); return; } } catch (e) {}
-  try { if (cloudBase && currentOrgOwnerId) localStorage.setItem(BASE_KEY, JSON.stringify({ org: currentOrgOwnerId, ts: lastKnownCloudUpdatedAt, data: cloudBase })); }
+  try { if (cloudBase && currentOrgOwnerId) localStorage.setItem(BASE_KEY, JSON.stringify({ org: currentOrgOwnerId, ts: lastKnownCloudUpdatedAt, data: stripGdTokenForCache(cloudBase) })); }
   catch (e) { try { localStorage.removeItem(BASE_KEY); } catch (x) {} }
 }
 function readCloudBase(org) {
@@ -9950,6 +9957,12 @@ function applyLoadedPayload(data) {
     orgInfo: Object.assign({ward:'', hospital:''}, data.orgInfo || {}),
     authUsers: (data.authUsers && data.authUsers.length) ? data.authUsers : state.authUsers
   });
+  try {
+    // build .850: Defense-in-depth — พยาบาลทั่วไปไม่เก็บ gdrive.token ในหน่วยความจำเมื่อไม่ได้ใช้โหมด strict (รอ DB-SEC ตัดผ่าน nsd_get/RPC ฝั่งเซิร์ฟเวอร์เต็มรูปแบบ)
+    if (typeof isRestrictedUser === 'function' && isRestrictedUser() && state.orgInfo && state.orgInfo.gdrive && !state.orgInfo.gdrive.strict && state.orgInfo.gdrive.token) {
+      state.orgInfo = Object.assign({}, state.orgInfo, { gdrive: Object.assign({}, state.orgInfo.gdrive, { token: '' }) });
+    }
+  } catch (e) {}
   try { otpApply(); } catch (e) {}
   if (migrated && hasEditAccess()) state.dirty = true;
   if (!NURSE_COVER_ON && Object.keys(state.otCover || {}).length && hasEditAccess()) { state.otCover = {}; state.dirty = true; }
@@ -10050,18 +10063,37 @@ async function appLoadNewVersion(btn) {   // build .498: บันทึกง�
   location.replace(location.pathname + '?v=' + Date.now() + location.hash);
 }
 try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(null, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}
-async function checkForNewAppVersion() {
+let _lastVerCheckAt = 0, _lastHtmlVerFallbackAt = 0;
+async function checkForNewAppVersion(force) {
   if (!/^https?:/.test(location.protocol)) return;
+  const now = Date.now();
+  if (!force && now - _lastVerCheckAt < 60 * 1000) return;
+  _lastVerCheckAt = now;
   try {
-    const res = await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' });
+    const basePath = location.pathname.endsWith('/') ? location.pathname : location.pathname.replace(/[^/]*$/, '');
+    const vRes = await fetch(basePath + 'version.json?v=' + now, { cache: 'no-store' });
+    if (vRes.ok) {
+      const ct = (vRes.headers.get('content-type') || '').toLowerCase();
+      if (!ct || ct.includes('json') || ct.includes('text/plain')) {
+        const vj = await vRes.json().catch(() => null);
+        if (vj && typeof vj.version === 'string' && vj.version) {
+          if (cmpVersion(vj.version, APP_VERSION) > 0) showUpdateBanner('กด โหลดเวอร์ชันใหม่ เพื่อใช้งานเวอร์ชันล่าสุด');
+          return;
+        }
+      }
+    }
+    // fallback ปลอดภัยกรณี production ยังไม่มี version.json — จำกัดไม่เกิน 1 ครั้งต่อ 30 นาที เพื่อไม่โหลดไฟล์ 4.4 MB ซ้ำทุกสลับแท็บ
+    if (now - _lastHtmlVerFallbackAt < 30 * 60 * 1000) return;
+    _lastHtmlVerFallbackAt = now;
+    const res = await fetch(location.pathname + '?v=' + now, { cache: 'no-store' });
     if (!res.ok) return;
-    const txt = await res.text(), m = txt.match(/const APP_VERSION = '([^']+)'/), dv = (txt.match(/const APP_DISPLAY_VERSION = '([^']+)'/) || [])[1];   // build .324: แสดงเลขรุ่นใหม่จากไฟล์บนเว็บ (เดิมแสดงรุ่นที่เปิดอยู่)
+    const txt = await res.text(), m = txt.match(/const APP_VERSION = '([^']+)'/);
     if (m && cmpVersion(m[1], APP_VERSION) > 0) showUpdateBanner('กด โหลดเวอร์ชันใหม่ เพื่อใช้งานเวอร์ชันล่าสุด');
   } catch (e) {}
 }
-setTimeout(checkForNewAppVersion, 5000);
-setInterval(checkForNewAppVersion, 5 * 60 * 1000);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkForNewAppVersion(); });
+setTimeout(() => checkForNewAppVersion(true), 5000);
+setInterval(() => checkForNewAppVersion(false), 5 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkForNewAppVersion(false); });
 console.log('[App] version', APP_DISPLAY_VERSION, '(build ' + APP_VERSION + ')');
 try { document.title = 'ระบบจัดตารางเวรพยาบาล'; const vt = document.getElementById('appVerTag'); if (vt) { vt.textContent = APP_DISPLAY_VERSION; vt.title = 'build ' + APP_VERSION; } } catch (e) {}   // v.128: ชื่อแท็บตามเวอร์ชันจริง (เดิมค้างเป็น v2.8)
 
@@ -10544,17 +10576,30 @@ async function disableNurseCred(nid) {
 }
 
 // ==================== INIT UI SELECTORS ====================
-// นาฬิกาเวลาปัจจุบันบนแถบด้านบน (อัปเดตทุกวินาที)
+// นาฬิกาเวลาปัจจุบันบนแถบด้านบน (อัปเดต TextNode.data โดยตรง ไม่สร้าง childList mutation ปลุก Global MutationObserver)
 const TB_DAY_NAMES = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
-function tickTopbarClock() {
-  const t = new Date();
+let _tbLastTime = '', _tbLastDate = '';
+function _tbSetTextNode(el, val) {
+  if (!el) return;
+  if (el.firstChild && el.firstChild.nodeType === 3 && el.childNodes.length === 1) {
+    if (el.firstChild.data !== val) el.firstChild.data = val;
+  } else {
+    el.textContent = val;
+  }
+}
+function tickTopbarClock(force) {
+  if (!force && document.hidden) return;
   const el = document.getElementById('tbClockTime'), dl = document.getElementById('tbClockDate');
   if (!el) return;
-  el.textContent = t.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-  dl.textContent = `วัน${TB_DAY_NAMES[t.getDay()]}ที่ ${t.getDate()} ${THAI_MONTHS[t.getMonth()]} ${t.getFullYear() + 543}`;
+  const t = new Date();
+  const ts = t.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  const ds = `วัน${TB_DAY_NAMES[t.getDay()]}ที่ ${t.getDate()} ${THAI_MONTHS[t.getMonth()]} ${t.getFullYear() + 543}`;
+  if (force || ts !== _tbLastTime) { _tbLastTime = ts; _tbSetTextNode(el, ts); }
+  if (dl && (force || ds !== _tbLastDate)) { _tbLastDate = ds; _tbSetTextNode(dl, ds); }
 }
-setInterval(tickTopbarClock, 1000);
-document.addEventListener('DOMContentLoaded', tickTopbarClock);
+setInterval(() => tickTopbarClock(false), 1000);
+document.addEventListener('DOMContentLoaded', () => tickTopbarClock(true));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tickTopbarClock(true); });
 function updateSidebarHospitalName() {
   const mMain = document.getElementById('mTitleMain'), mSub = document.getElementById('mTitleSub');
   if (mMain) mMain.textContent = state.orgInfo.ward || 'ตารางเวรพยาบาล';
@@ -14644,7 +14689,7 @@ async function kpiDeliverDoc(blob, filename, category, noteHtml, mode, syncKey) 
   if (mode === 'silent_sync') {
     if (!(typeof gdReady === 'function' && gdReady())) return false;
     try {
-      const j = await gdUpload(blob, filename, normCat, { openAccess: true });
+      const j = await gdUpload(blob, filename, normCat, { openAccess: false });
       const docsUrl = kpiGoogleDocsUrl(j && j.fileId, (j && j.name) || filename, j && j.url);
       if (syncKey) kpiGdocsTrack(syncKey, { fileId: j && j.fileId, url: docsUrl, fn: (j && j.name) || filename });
       return true;
@@ -14675,7 +14720,7 @@ async function kpiDeliverDoc(blob, filename, category, noteHtml, mode, syncKey) 
     }
     Swal.fire({ title: mode === 'gdocs' ? '🌐 กำลังซิงค์ข้อมูลล่าสุดและเปิด Google Docs...' : '☁️ กำลังส่งขึ้น Google Drive...', html: `<small>${mEsc(filename)} · หมวด ${mEsc(normCat)}</small>`, allowOutsideClick: false, didOpen: () => Swal.showLoading() });
     try {
-      const j = await gdUpload(blob, filename, normCat, { openAccess: true });
+      const j = await gdUpload(blob, filename, normCat, { openAccess: false });
       Swal.close();
       const docsUrl = kpiGoogleDocsUrl(j && j.fileId, (j && j.name) || filename, j && j.url);
       if (syncKey) kpiGdocsTrack(syncKey, { fileId: j && j.fileId, url: docsUrl, fn: (j && j.name) || filename });
@@ -14686,7 +14731,7 @@ async function kpiDeliverDoc(blob, filename, category, noteHtml, mode, syncKey) 
       await Swal.fire({
         icon: 'success',
         title: mode === 'gdocs' ? '🌐 ซิงค์และเปิดบน Google Docs แล้ว' : '☁️ ส่งขึ้น Google Drive เรียบร้อย',
-        html: `<div style="font-size:.86rem;line-height:1.55"><div><b>${mEsc((j && j.name) || filename)}</b></div><div style="color:#475569;margin-top:4px">โฟลเดอร์ <b>${mEsc((j && j.folder) || normCat)}</b>${c.email ? ' · บัญชี ' + mEsc(c.email) : ''}</div><div style="margin-top:10px"><a href="${mEsc(docsUrl)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;background:#2563eb;color:#fff;font-weight:700;text-decoration:none">🌐 เปิดดู / พิมพ์ / ส่งต่อบน docs.google.com ↗</a></div></div>`,
+        html: `<div style="font-size:.86rem;line-height:1.55"><div><b>${mEsc((j && j.name) || filename)}</b></div><div style="color:#475569;margin-top:4px">โฟลเดอร์ <b>${mEsc((j && j.folder) || normCat)}</b>${c.email ? ' · บัญชี ' + mEsc(c.email) : ''}</div><div style="color:#0f766e;font-size:.78rem;margin-top:4px">🔒 สิทธิ์เฉพาะผู้มีสิทธิ์ในบัญชี Google Drive (Private · PDPA)</div><div style="margin-top:10px"><a href="${mEsc(docsUrl)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;background:#2563eb;color:#fff;font-weight:700;text-decoration:none">🌐 เปิดดู / พิมพ์ / ส่งต่อบน docs.google.com ↗</a></div></div>`,
         confirmButtonText: 'ปิด',
         confirmButtonColor: '#0891b2'
       });
@@ -18804,9 +18849,13 @@ function w3dClose() {
   try { cancelAnimationFrame(w.raf); clearInterval(w.wxT); clearTimeout(w.padT); } catch (e) {} try { w.sayDispose && w.sayDispose(); } catch (e) {}
   try { w.ro && w.ro.disconnect(); w.mo && w.mo.disconnect(); } catch (e) {}
   try { document.removeEventListener('visibilitychange', w.onVis); } catch (e) {}
+  try { if (Array.isArray(w._cleanups)) { w._cleanups.forEach(fn => { try { fn(); } catch (x) {} }); w._cleanups.length = 0; } } catch (e) {}
+  try { w.controls && w.controls.dispose && w.controls.dispose(); } catch (e) {}
+  try { w.skyT && w.skyT.dispose && w.skyT.dispose(); } catch (e) {}
+  try { if (Array.isArray(w.extraDisposables)) w.extraDisposables.forEach(d => { try { d && d.dispose && d.dispose(); } catch (x) {} }); } catch (e) {}
   try {
-    w.scene && w.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); });
-    w.renderer.dispose(); w.renderer.forceContextLoss();
+    w.scene && w.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { ['map', 'emissiveMap', 'normalMap', 'roughnessMap', 'alphaMap'].forEach(k => { if (m[k] && m[k].dispose) m[k].dispose(); }); m.dispose(); }); });
+    w.renderer && w.renderer.dispose(); w.renderer && w.renderer.forceContextLoss();
   } catch (e) {}
   if (w.host) w.host.innerHTML = '';
 }
@@ -18958,9 +19007,11 @@ function w3dBuild(w) {
   renderer.outputEncoding = THREE.sRGBEncoding; renderer.shadowMap.enabled = true; renderer.shadowMap.type = LITE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(34, 1, 1, 600), controls = new THREE.OrbitControls(camera, canvas);
   controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxPolarAngle = PI * 0.46; controls.minDistance = 8; controls.maxDistance = 190; controls.screenSpacePanning = false;
+  w._cleanups = [];
+  const on = (target, type, fn, opts) => { target.addEventListener(type, fn, opts); w._cleanups.push(() => target.removeEventListener(type, fn, opts)); };
   Object.assign(w, { renderer, scene, camera, controls });
   // บรรยากาศตามเวลา: รุ่งเช้า → สาย → เที่ยง → บ่ายร้อน → เย็น → พระอาทิตย์ตก → พลบค่ำ → กลางคืน
-  const skyC = document.createElement('canvas'); skyC.width = 512; skyC.height = 256; const skyX = skyC.getContext('2d'), skyT = new THREE.CanvasTexture(skyC); skyT.encoding = THREE.sRGBEncoding; scene.background = skyT;
+  const skyC = document.createElement('canvas'); skyC.width = 512; skyC.height = 256; const skyX = skyC.getContext('2d'), skyT = new THREE.CanvasTexture(skyC); skyT.encoding = THREE.sRGBEncoding; scene.background = skyT; w.skyT = skyT;
   const hemi = new THREE.HemisphereLight(0xfff6e5, 0xc7d8f0, 0.85), fill = new THREE.DirectionalLight(0xcfe3ff, 0.28); fill.position.set(40, 30, -40); scene.add(hemi); scene.add(fill); scene.fog = new THREE.Fog(0xe3f1ff, 220, 420);
   const ATM = [   // ชม., ฟ้าบน, ฟ้าล่าง, หมอก, แสงฟ้า, แสงพื้น, ความสว่าง, สีแดด, แรงแดด, หมอกใกล้, ไฟในอาคาร(0–1), ชื่อช่วง
     [0, '#070b1f', '#1b2250', '#141a3a', '#8090d0', '#202642', 0.5, '#9fb4ff', 0.22, 170, 1, 'กลางคืน'],
@@ -19005,6 +19056,7 @@ function w3dBuild(w) {
     const amb = new THREE.AmbientLight('#ffeed6', 0); scene.add(amb);
     w.lampSet = n => { const k = Math.max(0, Math.min(1, (n - 0.15) / 0.6)); lights.forEach(L => { L.intensity = k * 0.7; }); amb.intensity = k * 0.06; }; }
   const studGeo = new THREE.CylinderGeometry(0.29, 0.29, 0.17, 12);
+  w.extraDisposables = [studGeo];
   const studField = (list, color) => { return; /* .650: เอาปุ่มตัวต่อ (stud) ออกทั้งหมด เหลือผิวเรียบ */ const im = new THREE.InstancedMesh(studGeo, mat(color), list.length), m4 = new THREE.Matrix4(); list.forEach((p, i) => { m4.makeTranslation(p[0], p[1], p[2]); im.setMatrixAt(i, m4); }); im.receiveShadow = true; im.frustumCulled = false; scene.add(im); };
   const canvasTex = (cw, ch, draw) => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; draw(c.getContext('2d'), cw, ch); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t; };
   const tileTex = canvasTex(128, 128, (x, cw, ch) => { x.fillStyle = '#efede8'; x.fillRect(0, 0, cw, ch); x.strokeStyle = 'rgba(60,80,110,.26)'; x.lineWidth = 3; x.strokeRect(0, 0, cw, ch); });
@@ -19913,8 +19965,8 @@ function w3dBuild(w) {
     if (ab) ab.setAttribute('aria-pressed', String(!!w.auto)); };   /* ป้ายคงเป็น AUTO · กดติด = สีเขียว */
   w.autoStep = rdt => { const u = w.auto; u.t += rdt; u.a += rdt * 0.16; const z = 0.55 + 0.45 * (0.5 + 0.5 * Math.cos(u.t * 0.33)), f = Math.min(1, rdt * 1.6);   /* รอบละ ~40 วิ · ซูมเข้า-ออกทุก ~19 วิ */
     controls.target.lerp(u.T, f); tmp.set(u.T.x + Math.sin(u.a) * u.R * z, u.T.y + u.Y * z, u.T.z + Math.cos(u.a) * u.R * z); camera.position.lerp(tmp, f); };
-  host.addEventListener('pointerdown', e => { if (W3D === w && w.auto && !(e.target.closest && e.target.closest('.w3d-auto'))) w.autoSet(false); }, true);   /* แตะที่ใดก็ได้ = หยุด */
-  host.addEventListener('wheel', () => { if (W3D === w && w.auto) w.autoSet(false); }, { passive: true, capture: true });
+  on(host, 'pointerdown', e => { if (W3D === w && w.auto && !(e.target.closest && e.target.closest('.w3d-auto'))) w.autoSet(false); }, true);   /* แตะที่ใดก็ได้ = หยุด */
+  on(host, 'wheel', () => { if (W3D === w && w.auto) w.autoSet(false); }, { passive: true, capture: true });
   controls.addEventListener('start', () => { w.camAnim = null; if (w.auto) w.autoSet(false); });
   const resize = () => { const cw = canvas.clientWidth, ch = canvas.clientHeight; if (!cw || !ch) return; renderer.setSize(cw, ch, false); camera.aspect = cw / ch;
     const oy = document.documentElement.classList.contains('w3d-mob') && isMobileLayout() ? Math.round(((parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--w3dNav')) || 0) + 52) / 2) : 0;   // .638: มือถือ จุดกึ่งกลางภาพอยู่กลางพื้นที่ที่มองเห็น (เหนือแถวปุ่ม/แถบเมนู) → คนที่ติดตามไม่ถูกบัง
@@ -19923,7 +19975,7 @@ function w3dBuild(w) {
   { const v = sideView('all', w.side); camera.position.set(...v.p); controls.target.set(...v.t); controls.update(); }
   const narrow = () => matchMedia('(max-width:760px)').matches;   // มือถือ: กางได้ทีละแท็บ (กันแผงล้นจอ)
   if (narrow()) { let one = false; host.querySelectorAll('.w3d-fold').forEach(d => { if (d.open) { if (one) d.open = false; one = true; } }); }
-  host.addEventListener('toggle', e => { if (W3D !== w) return; const d = e.target; if (!d || !d.dataset || !d.dataset.k) return;   /* .640: ตัวดักของ 3D ที่ปิดไปแล้วไม่ทำงาน */
+  on(host, 'toggle', e => { if (W3D !== w) return; const d = e.target; if (!d || !d.dataset || !d.dataset.k) return;   /* .640: ตัวดักของ 3D ที่ปิดไปแล้วไม่ทำงาน */
     if (d.open && narrow()) host.querySelectorAll('.w3d-fold[open]').forEach(o => { if (o !== d) o.open = false; });
     const F = w3dFoldGet(); F[d.dataset.k] = d.open; try { localStorage.setItem('nsd.w3dFold', JSON.stringify(F)); } catch (x) {} }, true);
   // แตะ/ชี้
@@ -19937,11 +19989,26 @@ function w3dBuild(w) {
   const showTip = (u, x, y) => { if (!u) { tip.hidden = true; canvas.style.cursor = ''; return; } tip.innerHTML = tipHTML(u); tip.hidden = false; canvas.style.cursor = 'pointer';
     const r = host.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight; tip.style.left = Math.min(r.width - tw - 8, x - r.left + 14) + 'px'; tip.style.top = Math.max(8, Math.min(r.height - th - 8, y - r.top + 14)) + 'px'; };
   let down = null;
-  canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
-  canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !e.buttons) showTip(pick(e.clientX, e.clientY), e.clientX, e.clientY); });
-  canvas.addEventListener('pointerleave', () => { tip.hidden = true; });
-  canvas.addEventListener('pointerup', e => { if (!down) return; const mv = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null; if (mv > 6) return;
+  on(canvas, 'pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+  on(canvas, 'pointermove', e => { if (e.pointerType === 'mouse' && !e.buttons) showTip(pick(e.clientX, e.clientY), e.clientX, e.clientY); });
+  on(canvas, 'pointerleave', () => { tip.hidden = true; });
+  on(canvas, 'pointerup', e => { if (!down) return; const mv = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null; if (mv > 6) return;
     const u = pick(e.clientX, e.clientY); showTip(u, e.clientX, e.clientY); if (u && u.type === 'staff') { w.follow = u.st; w.fz = true; w.camAnim = null; w3dRosterPaint(); } });
+  on(canvas, 'webglcontextlost', e => {
+    e.preventDefault();
+    w._ctxLost = true;
+    try { cancelAnimationFrame(w.raf); } catch (x) {}
+    const msg = host.querySelector('.w3d-msg');
+    if (msg) { msg.textContent = '⚠️ การแสดงผล 3 มิติหยุดชั่วคราว (WebGL context lost) — กำลังกู้คืน...'; msg.hidden = false; }
+  });
+  on(canvas, 'webglcontextrestored', () => {
+    if (W3D !== w) return;
+    w._ctxLost = false;
+    const msg = host.querySelector('.w3d-msg');
+    if (msg) msg.hidden = true;
+    last = performance.now();
+    w.raf = requestAnimationFrame(frame);
+  });
   // วนเฟรม
   const m4 = new THREE.Matrix4(), tmp = new THREE.Vector3(), ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
   let last = performance.now(), hudT = 0;
@@ -19949,7 +20016,7 @@ function w3dBuild(w) {
   const $h = s => host.querySelector(s), elT = $h('.s-time'), elOk = $h('.s-ok'), elDue = $h('.s-due'), elTot = $h('.s-tot');
   w.onVis = () => { last = performance.now(); }; document.addEventListener('visibilitychange', w.onVis);
   const frame = now => {
-    if (W3D !== w) return; w.raf = requestAnimationFrame(frame);
+    if (W3D !== w || w._ctxLost) return; w.raf = requestAnimationFrame(frame);
     if (document.hidden) return;
     const rdt = Math.min((now - last) / 1000, 0.05); last = now; const dt = w.paused ? 0 : rdt * w.speed; ecgTex.offset.x += dt * 0.35; if (W3D.tvDraw && now - (w.tvAt || 0) > (LITE ? 200 : 90)) { w.tvAt = now; W3D.tvDraw(now / 1000); }
     if (w.clk && w.sel) { const q = w.sel.q, dt2 = new Date(new Date(state.year - 543, state.month - 1, w.sel.d + (q === 'ด' ? 1 : 0), q === 'ช' ? 8 : q === 'บ' ? 16 : 0).getTime() + Math.max(0, w.simMin || 0) * 60e3), sec = dt2.getSeconds() + dt2.getMilliseconds() / 1000, mi = dt2.getMinutes() + sec / 60, hr = (dt2.getHours() % 12) + mi / 60;
@@ -19984,7 +20051,7 @@ function w3dBuild(w) {
   };
   w.raf = requestAnimationFrame(frame);
   // ปุ่มบนจอ
-  host.addEventListener('click', e => { if (W3D !== w) return;   // .640: เปิด 3D ใหม่ (ออกเมนูแล้วกลับมา) ตัวดักเก่าไม่แย่งคลิก → แตะชื่อแล้วติดตามได้
+  on(host, 'click', e => { if (W3D !== w) return;   // .640/.850: ถอด listener ตอน w3dClose กัน memory leak
     const b = e.target.closest('button'); if (!b || !host.contains(b)) return;
     if (b.dataset.view) return w.flyTo(b.dataset.view);
     if (b.dataset.side) { w.setSide(+b.dataset.side); return w.padOpen(true); }   /* .648: นับ 10 วิ ใหม่ทุกครั้งที่กด */
@@ -22157,25 +22224,32 @@ function liveRecalcOT() {
   }, 250);
 }
 
-// ---------- จำนวนเงินเป็นตัวอักษร (เหมือน BAHTTEXT ของ Excel) ----------
+// ---------- จำนวนเงินเป็นตัวอักษร (เหมือน BAHTTEXT ของ Excel · รองรับ 101 / 1,000,001 / สตางค์ / ค่าติดลบ) ----------
 function thaiBahtText(amount) {
-  const num = ['ศูนย์', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า'], pos = ['', 'สิบ', 'ร้อย', 'พัน', 'หมื่น', 'แสน'];
-  const read = s => {           // s = สตริงตัวเลข ≤ 6 หลัก
+  const n = Number(amount);
+  if (!Number.isFinite(n)) return 'ศูนย์บาทถ้วน';
+  const neg = n < 0;
+  const totalSatang = Math.round(Math.abs(n) * 100);
+  if (totalSatang === 0) return 'ศูนย์บาทถ้วน';
+  const num = ['', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า'], pos = ['', 'สิบ', 'ร้อย', 'พัน', 'หมื่น', 'แสน'];
+  const readGroup = (s, hasHigher) => {
     let out = ''; const L = s.length;
     for (let i = 0; i < L; i++) {
       const d = +s[i], p = L - i - 1; if (!d) continue;
       if (p === 1 && d === 1) out += 'สิบ';
       else if (p === 1 && d === 2) out += 'ยี่สิบ';
-      else if (p === 0 && d === 1 && L > 1 && +s[L - 2] !== 0) out += 'เอ็ด';
+      else if (p === 0 && d === 1 && (out !== '' || hasHigher)) out += 'เอ็ด';
       else out += num[d] + pos[p];
     }
     return out;
   };
-  const readBig = s => { s = s.replace(/^0+/, ''); if (!s) return ''; if (s.length <= 6) return read(s); return readBig(s.slice(0, -6)) + 'ล้าน' + read(s.slice(-6)); };
-  const v = Math.round((+amount || 0) * 100);
-  const baht = String(Math.floor(v / 100)), sat = v % 100;
-  if (v === 0) return 'ศูนย์บาทถ้วน';
-  return (+baht ? readBig(baht) + 'บาท' : '') + (sat ? readBig(String(sat)) + 'สตางค์' : 'ถ้วน');
+  const readInt = (s, hasHigher) => {
+    s = String(s).replace(/^0+/, ''); if (!s) return '';
+    if (s.length <= 6) return readGroup(s, !!hasHigher);
+    return readInt(s.slice(0, -6), !!hasHigher) + 'ล้าน' + readGroup(s.slice(-6), true);
+  };
+  const baht = Math.floor(totalSatang / 100), sat = totalSatang % 100;
+  return (neg ? 'ลบ' : '') + (baht ? readInt(String(baht), false) + 'บาท' : '') + (sat ? readInt(String(sat), false) + 'สตางค์' : 'ถ้วน');
 }
 
 // ---------- ส่งออก "หลักฐานการจ่ายเงินค่าตอบแทนการปฏิบัติงานนอกเวลาราชการ" (แบบฟอร์มเดียวกับไฟล์ OT ของหอ) ----------
@@ -24254,7 +24328,7 @@ async function buildHospitalFormXlsx(kind) {
   const wd = hospFormWorkingDays(state.year, state.month);
   const monthName = THAI_MONTHS[state.month - 1];
   const ward = state.orgInfo.ward || '';
-  setCell('A1', `ตางรางเวรประจำเดือน ........${monthName}.......... (...${wd}... วันทำการ)`);
+  setCell('A1', `ตารางเวรประจำเดือน ........${monthName}.......... (...${wd}... วันทำการ)`);
   if (ward) setCell('A3', `หน่วยงาน  .....${ward}.... ประจำเดือน ....${monthName}....  ${state.year}...`);
   else setCell('A3', `หน่วยงาน  ....................................... ประจำเดือน ....${monthName}....  ${state.year}...`);
   for (let d = 1; d <= 31; d++) setCell(colLetter(4 + d) + '6', d <= days ? d : '');
@@ -24266,21 +24340,14 @@ async function buildHospitalFormXlsx(kind) {
     setCell('B' + r1, n.staffCode || '');
     setCell('C' + r1, n.name);
     setCell('D' + r1, docPosOf(n) || '');
-    let ch = 0, ba = 0, du = 0;
     for (let d = 1; d <= days; d++) {
       const [top, bot, tRed, bRed] = hospFormCodes(n.id, d);
       setCell(colLetter(4 + d) + r1, top); if (tRed && top) redCell(colLetter(4 + d) + r1);
       setCell(colLetter(4 + d) + r2, bot); if (bRed && bot) redCell(colLetter(4 + d) + r2);
-      // นับทั้งเวรปกติ (แถวบน) และเวร OT (แถวล่าง) — ช่อง OT ของแบบฟอร์ม = รวม ช+บ+ด − วันทำการ
-      const s = getLeave(n.id, d) ? '' : (getShift(n.id, d) || '');
-      if (isVA(getShift(n.id, d) || getLeave(n.id, d) || '')) ch++;   // v.151: VA = เวรเช้า (ไม่คิด OT)
-      [s, getOTShift(n.id, d) || ''].forEach(x => {
-        if (includesMorning(x)) ch++;
-        if (includesAfternoon(x)) ba++;
-        if (includesNight(x)) du++;
-      });
     }
-    setCell('AJ' + r1, ch || ''); setCell('AK' + r1, ba || ''); setCell('AL' + r1, du || '');
+    // build .850: ใช้ shiftTally แหล่งเดียวกับหน้าเว็บและ PDF (ช = ช + ควบ ช + VA + ประชุม T · ไม่นับ ป)
+    const tl = shiftTally(n.id);
+    setCell('AJ' + r1, tl.ch || ''); setCell('AK' + r1, tl.ba || ''); setCell('AL' + r1, tl.du || '');
     const ot = computeOTForNurse(n.id).otUnits;   // v.158: ช + บ + ด − วันทำการ (แหล่งเดียวกับทุกหน้า)
     setCell('AM' + r1, ot || '');
   });
@@ -25605,16 +25672,18 @@ function themeSet(t) { try { if (t === 'light' || t === 'dark') { localStorage.s
   let tm = 0, sx = 0, sy = 0, eat = false, tip = null;
   const lbl = b => (b.getAttribute('aria-label') || b.getAttribute('title') || '').trim();
   const hide = () => { if (tip) { tip.remove(); tip = null; } };
+  const clr = () => { if (tm) { clearTimeout(tm); tm = 0; } };
   document.addEventListener('touchstart', e => {
-    const b = e.target.closest && e.target.closest('button,[role="button"],a'); clearTimeout(tm); eat = false; hide();
+    const b = e.target.closest && e.target.closest('button,[role="button"],a'); clr(); eat = false; hide();
     if (!b || !lbl(b) || (b.textContent || '').replace(/\s+/g, '').length > 3) return;
     const t = e.touches[0]; sx = t.clientX; sy = t.clientY;
-    tm = setTimeout(() => { eat = true; const r = b.getBoundingClientRect(); tip = document.createElement('div'); tip.className = 'lp-tip'; tip.textContent = lbl(b); document.body.appendChild(tip);
+    tm = setTimeout(() => { tm = 0; eat = true; const r = b.getBoundingClientRect(); tip = document.createElement('div'); tip.className = 'lp-tip'; tip.textContent = lbl(b); document.body.appendChild(tip);
       const w = tip.offsetWidth, x = Math.max(6, Math.min(innerWidth - w - 6, r.left + r.width / 2 - w / 2)), y = r.bottom + 8 + tip.offsetHeight > innerHeight ? r.top - tip.offsetHeight - 8 : r.bottom + 8;
       tip.style.left = x + 'px'; tip.style.top = y + 'px'; setTimeout(hide, 1800); }, 450);
   }, { passive: true });
-  document.addEventListener('touchmove', e => { const t = e.touches[0]; if (Math.abs(t.clientX - sx) + Math.abs(t.clientY - sy) > 10) clearTimeout(tm); }, { passive: true });
-  document.addEventListener('touchend', () => clearTimeout(tm), { passive: true });
+  document.addEventListener('touchmove', e => { const t = e.touches[0]; if (Math.abs(t.clientX - sx) + Math.abs(t.clientY - sy) > 10) clr(); }, { passive: true });
+  document.addEventListener('touchend', clr, { passive: true });
+  document.addEventListener('touchcancel', clr, { passive: true });
   document.addEventListener('click', e => { if (eat) { eat = false; e.preventDefault(); e.stopPropagation(); } }, true);
   document.addEventListener('contextmenu', e => { if (eat || tm) { const b = e.target.closest && e.target.closest('button,[role="button"]'); if (b) e.preventDefault(); } });
 })();
@@ -25641,7 +25710,15 @@ function usernameToLegacyEmails(username) {
 }
 async function accDelete(nid) { if (!accCanStaff()) return; const had = state.nurses.length; await deleteNurse(nid); if (state.nurses.length < had) { accSel = null; accLastPw = null; } renderAccountsPage(); }
 function selfPwErr(pw) { if (pw.length < 8) return 'รหัสผ่านอย่างน้อย 8 ตัวอักษร'; if (!/[a-z]/.test(pw) || !/[A-Z]/.test(pw) || !/[0-9]/.test(pw) || !/[^A-Za-z0-9]/.test(pw)) return 'รหัสผ่านต้องมีพิมพ์ใหญ่ (A-Z) พิมพ์เล็ก (a-z) ตัวเลข (0-9) และอักขระพิเศษ (เช่น ! @ # $ %)'; return ''; }   // build .516: กฎตอนผู้ใช้เปลี่ยนรหัสเอง (ตรง Supabase)
-function accGenPw() { const a = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; const r = (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint32Array(8)) : Array.from({ length: 8 }, () => Math.floor(Math.random() * 1e9)); for (let i = 0; i < 8; i++) s += a[r[i] % a.length]; return s; }
+function accGenPw() {
+  const lo = 'abcdefghjkmnpqrstuvwxyz', up = 'ABCDEFGHJKLMNPQRSTUVWXYZ', dg = '23456789', sp = '!@#$%&*?', all = lo + up + dg + sp;
+  const rnd = n => (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint32Array(n)) : Array.from({ length: n }, () => Math.floor(Math.random() * 0xffffffff));
+  const r = rnd(18);
+  const chars = [lo[r[0] % lo.length], up[r[1] % up.length], dg[r[2] % dg.length], sp[r[3] % sp.length]];
+  for (let i = 4; i < 10; i++) chars.push(all[r[i] % all.length]);
+  for (let i = chars.length - 1; i > 0; i--) { const j = r[10 + (i % 8)] % (i + 1); const tmp = chars[i]; chars[i] = chars[j]; chars[j] = tmp; }
+  return chars.join('');
+}
 function accFill(id) { const el = document.getElementById(id); if (el) { el.value = accGenPw(); el.type = 'text'; } }
 function accPeek(id) { const el = document.getElementById(id); if (el) el.type = el.type === 'password' ? 'text' : 'password'; }
 function accInitials(name) { const s = String(name || '').replace(/^(นางสาว|น\.ส\.|นาง|นาย|ว่าที่\s*ร\.?ต\.?\s*(หญิง)?)\s*/, '').trim(); return s ? s[0] : '?'; }
@@ -26552,7 +26629,7 @@ function gdParseFolder(v) {
 function gdEmailOk(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e || '').trim()); }
 function gdUrlOk(u) { return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(String(u || '').trim()); }
 function gdReady() { const c = gdCfg(); return gdEmailOk(c.email) && gdUrlOk(c.url) && c.token.length >= 8; }
-function gdCanEdit() { return !!(currentLocalUser && ['admin', 'head', 'superadmin'].includes(currentLocalUser.role)) && hasEditAccess(); }
+function gdCanEdit() { return !!(currentLocalUser && FULL_ACCESS_ROLES.includes(currentLocalUser.role)) && hasEditAccess(); }
 function gdNormCat(category, filename) {
   const c = String(category || '').trim(), f = String(filename || '');
   if (GD_CATS.some(x => x[0] === c && x[0] !== 'all')) return c;
@@ -26642,6 +26719,25 @@ async function gdUpload(blob, filename, category, extra) {
   const normCat = gdNormCat(category, filename);
   const periodYm = (extra && extra.periodYm) || gdCurYm();
   const note = (extra && extra.note) || '';
+  let openAccess = false;
+  if (extra && extra.openAccess === true) {
+    if (extra.confirmedOpenAccess === true) {
+      openAccess = true;
+    } else if (typeof Swal !== 'undefined' && Swal.fire) {
+      const pdpaConfirm = await Swal.fire({
+        icon: 'warning',
+        title: '⚠️ คำเตือน PDPA — เปิดสิทธิ์ไฟล์แบบสาธารณะ',
+        html: `<div style="text-align:left;font-size:.86rem;line-height:1.55">ไฟล์ <b>${mEsc(filename)}</b> (หมวด ${mEsc(normCat)}) อาจมีข้อมูลส่วนบุคคลหรือข้อมูลสุขภาพผู้ป่วย (ชื่อ / HN / AN / Dx)<br><br>การตั้งค่า <b>เปิดสาธารณะ (Anyone with the link)</b> ทำให้ใครที่มีลิงก์สามารถเปิดไฟล์ได้ทันที ซึ่งมีความเสี่ยงละเมิด พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA)<br><br>แนะนำให้ใช้สิทธิ์ <b>เฉพาะผู้มีสิทธิ์ (Private)</b> แทน</div>`,
+        showCancelButton: true,
+        confirmButtonText: '🔒 เก็บแบบ Private (แนะนำ)',
+        cancelButtonText: 'ยืนยันเปิดสาธารณะ',
+        confirmButtonColor: '#0f766e',
+        cancelButtonColor: '#dc2626',
+        focusConfirm: true
+      });
+      openAccess = pdpaConfirm.dismiss === Swal.DismissReason.cancel;
+    }
+  }
   const dataBase64 = await gdBlobToB64(blob);
   const j = await gdCallBridge({
     action: 'upload',
@@ -26650,7 +26746,7 @@ async function gdUpload(blob, filename, category, extra) {
     category: normCat,
     periodYm,
     note,
-    openAccess: !!(extra && extra.openAccess),
+    openAccess,
     dataBase64
   });
   if (!j.supabaseSynced && j.fileId) {
@@ -26671,7 +26767,7 @@ async function gdUpload(blob, filename, category, extra) {
       deleted_at: null
     }]);
   }
-  gdAudit('gdrive_upload', j.name || filename, normCat, true, 'folder:' + (j.folder || normCat));
+  gdAudit('gdrive_upload', j.name || filename, normCat, true, 'folder:' + (j.folder || normCat) + (openAccess ? ' · public' : ' · private'));
   if (document.getElementById('gdVaultCard')) gdVaultLoad(true);
   return j;
 }
@@ -27015,7 +27111,8 @@ function gdSaveCfg() {
   const email = ((document.getElementById('orgGdEmail') || {}).value || '').trim();
   const folderRaw = ((document.getElementById('orgGdFolder') || {}).value || '').trim();
   const url = ((document.getElementById('orgGdUrl') || {}).value || '').trim();
-  const token = ((document.getElementById('orgGdToken') || {}).value || '').trim();
+  const tokenIn = ((document.getElementById('orgGdToken') || {}).value || '').trim();
+  const token = url ? (tokenIn || gdCfg().token) : '';
   const strict = !!((document.getElementById('orgGdStrict') || {}).checked);
   if (email && !gdEmailOk(email)) return showError('รูปแบบอีเมลไม่ถูกต้อง', 'กรุณากรอกอีเมล Google Drive ที่ถูกต้อง เช่น headnurse@gmail.com');
   if (url && !gdUrlOk(url)) return showError('URL ไม่ปลอดภัย / ไม่ถูกต้อง', 'ต้องเป็นลิงก์ Google Apps Script ที่ขึ้นต้นด้วย<br><code>https://script.google.com/macros/s/.../exec</code> เท่านั้น');
@@ -27071,7 +27168,7 @@ function gdCardHTML(can) {
       <label>อีเมล Google Drive หัวหน้าหอผู้ป่วย (Whitelist)<input id="orgGdEmail" type="email" value="${q(c.email)}" placeholder="เช่น headnurse@gmail.com"${can ? '' : ' disabled'}></label>
       <label>ลิงก์หรือรหัสโฟลเดอร์ Google Drive ปลายทาง<input id="orgGdFolder" value="${q(c.folderId)}" placeholder="วางลิงก์โฟลเดอร์หรือ Folder ID (เว้นว่าง = Root Drive)"${can ? '' : ' disabled'}></label>
       <label>URL สะพานเชื่อมต่อ (Google Apps Script Web App)<input id="orgGdUrl" type="url" value="${q(c.url)}" placeholder="https://script.google.com/macros/s/.../exec"${can ? '' : ' disabled'}></label>
-      <label>รหัสลับเชื่อมต่อ (Secret Token · ≥ 8 ตัวอักษร)<input id="orgGdToken" type="password" autocomplete="new-password" value="${q(c.token)}" placeholder="ต้องตรงกับ SECRET_TOKEN ใน Apps Script"${can ? '' : ' disabled'}></label>
+      <label>รหัสลับเชื่อมต่อ (Secret Token · ≥ 8 ตัวอักษร)<input id="orgGdToken" type="password" autocomplete="new-password" value="" placeholder="${c.token ? '•••••••• (บันทึกไว้แล้ว — เว้นว่างหากไม่เปลี่ยน)' : 'ต้องตรงกับ SECRET_TOKEN ใน Apps Script'}"${can ? '' : ' disabled'}></label>
       <label class="org-gd-sw"><input type="checkbox" id="orgGdStrict"${c.strict ? ' checked' : ''}${can ? '' : ' disabled'}><span><b>🔒 บังคับจัดเก็บขึ้น Google Drive เท่านั้น (ห้ามดาวน์โหลดไฟล์ลงเครื่อง)</b><small>ทุกไฟล์ KPI และเอกสารหอผู้ป่วย (PDF / Excel) จะส่งตรงเข้า Google Drive สิทธิ์ Private และปิดการบันทึกไฟล์ลงเครื่องคอมพิวเตอร์ส่วนกลาง</small></span></label>
     </div>
     ${can ? `<div class="acc-actions"><button type="button" class="acc-btn pri" data-ev-click="h368">💾 บันทึกการผูก Drive</button><button type="button" class="acc-btn" data-ev-click="h369">🧪 ทดสอบเชื่อมต่อ</button><button type="button" class="acc-btn" data-ev-click="h370">📋 วิธีติดตั้ง v2</button></div>` : ''}
@@ -27569,6 +27666,7 @@ function drAutoFill(months) {
   if (typeof hasEditAccess === 'function' && !hasEditAccess()) return null;
   const y0 = state.year, m0 = state.month, w0 = state.warnings, out = [];
   months.forEach(ym => { const [yBE, m] = ym.split('-').map(Number);
+    if (!yBE || !m || monthLocked(yBE, m) || v1Frozen(yBE, m)) return;
     try {
       state.year = yBE; state.month = m;
       const people = state.nurses.filter(n => n.active && !isExt(n)).filter(inRoster()).sort((a, b) => a.order - b.order);
@@ -27592,13 +27690,23 @@ function drNotifyOverrides(notes, fill) {
 function drApplyToSchedule(months) {
   if (!drCloudReady) return 0;
   if (!state.requestApplied) state.requestApplied = {};
-  const prefixes = months.map(o => monthPrefix(o.y + 543, o.m));
-  const inRange = kk => prefixes.some(p => kk.startsWith(p));
+  const isBlockedYm = (yBE, mm) => !yBE || !mm || monthLocked(yBE, mm) || v1Frozen(yBE, mm);
+  const kkBlocked = kk => {
+    const bar = String(kk || '').indexOf('|');
+    if (bar <= 0) return true;
+    const ym = kk.slice(0, bar).split('-');
+    return isBlockedYm(+ym[0], +ym[1]);
+  };
+  const editableMonths = (months || []).filter(o => !isBlockedYm(o.y + 543, o.m));
+  if (!editableMonths.length) return 0;
+  const prefixes = editableMonths.map(o => monthPrefix(o.y + 543, o.m));
+  const inRange = kk => prefixes.some(p => kk.startsWith(p)) && !kkBlocked(kk);
   const known = new Set(state.nurses.map(n => n.id));
   const want = {};
   drRows.forEach(r => { if (!known.has(r.nurse_id)) return; const kk = drKey(r); if (inRange(kk)) want[kk] = r.code; });
   let changed = 0; const notes = [], ovMonths = new Set();
   Object.keys(want).forEach(kk => {
+    if (kkBlocked(kk)) return;
     const code = want[kk], cur = state.schedule[kk], applied = state.requestApplied[kk];
     if (DR_SHIFT_CODES.includes(code) && cur !== code) { const pk = parseCellKey(kk), ym = kk.slice(0, kk.indexOf('|')).split('-'); if (baDuWhy(pk.nid, pk.d, code, +ym[0], +ym[1])) return; }   /* build .678: ไม่ลงคำขอที่ทำให้เกิด ด → ช */
     if (applied === 'XW' && cur === 'X' && code === 'X') return;                   // v.122: X ที่ขอ = วันหยุดประจำสัปดาห์แล้ว (ไม่เสียคำร้อง)
@@ -27612,7 +27720,7 @@ function drApplyToSchedule(months) {
   });
   if (notes.length) drNotifyOverrides(notes, DR_AUTOFILL_ON ? drAutoFill([...ovMonths]) : null);
   Object.keys(state.requestApplied).forEach(kk => {
-    if (!inRange(kk) || want[kk]) return;
+    if (!inRange(kk) || kkBlocked(kk) || want[kk]) return;
     if (DR_SHIFT_CODES.includes(state.requestApplied[kk]) && state.pinnedShifts) delete state.pinnedShifts[kk];   // v.127
     if (state.schedule[kk] === state.requestApplied[kk]) delete state.schedule[kk];   // คำร้องถูกยกเลิก → ถอนออก (ถ้ายังไม่มีใครแก้ช่องนั้น)
     delete state.requestApplied[kk]; changed++;
@@ -30253,10 +30361,22 @@ async function swHeadEdit(r) {   // build .542: หัวหน้าหอแ�
   const res = await Swal.fire({ title: 'แก้ไขเวร', width: 'min(620px, 96vw)', customClass: { popup: 'swx-pop swh-pop swh-one' }, didOpen: el => { swhFit(el); swHeadNoteSync(); const i = document.getElementById('swHeadNote'); if (i) i.oninput = swHeadNoteSync; },
     html: `<div class="swx swx-md swh">${swxHeadView(r, { cells, err: off.length ? 'เวรในตาราง 2 ตอนนี้ไม่ตรงกับที่อนุมัติไว้: ' + off.map(c => { const n = state.nurses.find(x => x.id === c.nid); return `${mShortName(n ? n.name : '')} ${swFmtDate(c.iso)} = ${swWord(now(c))}`; }).join(' · ') : '' })}${swHeadNoteHTML(oldNote)}</div>`,
     showCancelButton: true, confirmButtonText: swhBtn('บันทึก', 'เปลี่ยนตาราง 2 ทันที'), cancelButtonText: 'ยกเลิก', confirmButtonColor: '#4f46e5',
-    preConfirm: () => ({ fin: cells.map((c, i) => ({ nid: c.nid, iso: c.iso, code: (document.getElementById('swAdj' + i) || {}).value || c.to })), note: ((document.getElementById('swHeadNote') || {}).value || '').trim() }) });
+    preConfirm: () => {
+      const fin = cells.map((c, i) => ({ nid: c.nid, iso: c.iso, code: (document.getElementById('swAdj' + i) || {}).value || c.to }));
+      const chgNow = fin.some((c, i) => c.code !== cells[i].to);
+      if (chgNow) {
+        const L = duChCellsErr(fin.map(c => ({ nid: c.nid, iso: c.iso, code: c.code === 'X' ? 'X' : (c.code || '') })));
+        if (L.length) { Swal.showValidationMessage('ห้ามเด็ดขาด ด → ช: ' + L.join(' · ')); return false; }
+      }
+      return { fin, note: ((document.getElementById('swHeadNote') || {}).value || '').trim() };
+    } });
   if (!res.isConfirmed) return;
   const fin = res.value.fin, note = res.value.note, chg = fin.some((c, i) => c.code !== cells[i].to);
   if (!chg && note === oldNote) return showInfo('ไม่มีการเปลี่ยนแปลง');
+  if (chg) {
+    const duErr = duChCellsErr(fin.map(c => ({ nid: c.nid, iso: c.iso, code: c.code === 'X' ? 'X' : (c.code || '') })));
+    if (duErr.length) return showError('แก้ไขเวรไม่ได้ — ผิดกฎ ด → ช', duChErrHTML(duErr) + '<br><small>กรุณาปรับเวรไม่ให้มี ด ต่อ ช (ทำงานต่อเนื่อง 16 ชม.)</small>');
+  }
   if (chg && !(await swPastGuard(fin.map(c => c.iso), 'การแก้ไขเวรที่อนุมัติแล้ว'))) return;
   const wasAdj = /หัวหน้าหอปรับเวร/.test(String(r.reason || '')), hadSet = !!swTagMap(r, 'set');   // build .557: แก้หมายเหตุอย่างเดียวได้ — คงป้ายเวรเดิม
   const reason = [note, chg || wasAdj ? 'หัวหน้าหอปรับเวร' : ''].filter(Boolean).join(' · ') + (keepTags ? ' ' + keepTags : '')
@@ -30388,7 +30508,13 @@ async function swApply0(r) {
     drWithMonth(y, m, () => { Object.entries(x.cells).forEach(([key, v]) => { const [id, dd] = key.split('|'); setShift(id, +dd, v === 'X' && !swCode(y, m, id, +dd) ? null : (v || null)); }); }); }
   state.dirty = true;
   try { refreshAllViews(); } catch (e) {}
-  try { const { error } = await supabaseClient.rpc('swap_mark_applied', { p_id: r.id }); if (error) throw error; r.applied = true; } catch (e) { console.warn('[swap] mark applied', e); }   // v.196: ตรวจ error จริง
+  let saved = null;
+  try { saved = await persistAll(); } catch (e) { console.warn('[swap] persistAll failed', e); }
+  if (!saved || saved.cloud !== true) {
+    console.warn('[swap] skip mark applied: cloud persist not confirmed', saved);
+    return false;
+  }
+  try { const { error } = await supabaseClient.rpc('swap_mark_applied', { p_id: r.id }); if (error) throw error; r.applied = true; } catch (e) { console.warn('[swap] mark applied', e); return false; }   // build .850: รอ persistAll ขึ้นคลาวด์สำเร็จก่อนค่อยตั้ง applied=true
   return true;
 }
 // อนุมัติจากเครื่องอื่นแล้ว แต่ยังไม่สลับ (เช่น อนุมัติจากมือถือแล้วเน็ตหลุด) → เครื่องหัวหน้าสลับให้เองเมื่อเวรยังตรงกับตอนขอ
@@ -30777,12 +30903,17 @@ function srCheck(R) {
   const out = {}; SR_ALL.forEach(it => { out[it.id] = []; });
   const days = daysInMonth(state.year, state.month), L = state.nurses.filter(inRoster()).filter(n => !isExt(n));
   const nm = n => mShortName(n.name), P = (n, d) => shiftParts(getShift(n.id, d) || '');
+  const otP = (n, d) => shiftParts((state.otSchedule || {})[k(n.id, d)] || '');
+  const prevY = state.month === 1 ? state.year - 1 : state.year, prevM = state.month === 1 ? 12 : state.month - 1, prevLast = daysInMonth(prevY, prevM);
+  const prevMLab = (typeof M_SHORT_MONTHS !== 'undefined' && M_SHORT_MONTHS[prevM - 1]) || `${prevM}`;
+  const prevP = n => { const key = kFor(prevY, prevM, n.id, prevLast); return shiftParts((state.schedule || {})[key] || '').concat(shiftParts((state.otSchedule || {})[key] || '')); };
   const v = id => (R[id] || {}).n;
   L.forEach(n => {
     let du = 0, wk = 0, tot = 0, dbl = 0, off = 0;
     for (let d = 1; d <= days; d++) {
-      const raw = getShift(n.id, d) || '', p = P(n, d), w = p.length > 0;
-      if (d > 1 && p.includes('ช') && P(n, d - 1).includes('ด')) out.duCh.push(`${nm(n)} · ดึกวันที่ ${d - 1} → เช้าวันที่ ${d}`);
+      const raw = getShift(n.id, d) || '', p = P(n, d), w = p.length > 0, curP = p.concat(otP(n, d));
+      if (d === 1 && curP.includes('ช') && prevP(n).includes('ด')) out.duCh.push(`${nm(n)} · ดึกวันที่ ${prevLast} ${prevMLab} → เช้าวันที่ 1`);
+      if (d > 1 && curP.includes('ช') && P(n, d - 1).concat(otP(n, d - 1)).includes('ด')) out.duCh.push(`${nm(n)} · ดึกวันที่ ${d - 1} → เช้าวันที่ ${d}`);
       du = p.includes('ด') ? du + 1 : 0; wk = w ? wk + 1 : 0;
       if (du === v('nightMax') + 1) out.nightMax.push(`${nm(n)} · ดึก ${du} คืน ถึงวันที่ ${d}`);
       if (wk === v('workMax') + 1) out.workMax.push(`${nm(n)} · ทำงาน ${wk} วันติด ถึงวันที่ ${d}`);
@@ -31103,7 +31234,8 @@ function otSplit(nid, base) {
   if (need > 0) QTYPES.forEach(t => { const add = Math.min(need, ca[t] - black[t]); black[t] += add; need -= add; });
   if (need < 0) ['ด', 'บ', 'ช'].forEach(t => { const min = t === 'ช' ? leaveM : 0; const cut = Math.min(-need, black[t] - min); black[t] -= cut; need += cut; });
   const red = {}; QTYPES.forEach(t => red[t] = Math.max(0, cnt[t] - black[t]));
-  if (isExt(n)) QTYPES.forEach(t => { red[t] = cnt[t]; black[t] = 0; });   // v.127: คนนอกหอ ทุกเวรเป็น OT (ตัวแดง)
+  const allOT = isExt(n) || otAllShifts(n, state.year, state.month);
+  if (allOT) QTYPES.forEach(t => { red[t] = cnt[t]; black[t] = 0; });   // v.127: คนนอกหอ / เดือนที่คิดทุกเวรเป็น OT ทุกเวรเป็น OT (ตัวแดง)
   else if (headFixed(n)) {   // build .362: หัวหน้าหอ — ตัวแดงตามกฎ (เวร OT แบบเก่าในตารางโอทีเป็นตัวแดงเสมอ)
     QTYPES.forEach(t => red[t] = 0);
     for (let d = 1; d <= days; d++) { headRuleRed(n, d).forEach(t => red[t]++); shiftParts(getOTShift(n.id, d) || '').forEach(t => red[t]++); }
@@ -31131,15 +31263,15 @@ function otSplit(nid, base) {
     const pr = otPropTarget(n, shiftCnt, base.va + base.t, base.workDays, 0, covT);   // build .565: เทศกาลไม่เพิ่มตัวแดง
     QTYPES.forEach(t => { red[t] = pr[t]; black[t] = Math.max(0, cnt[t] - pr[t]); });
   } else if (!OT_SPLIT_TABLE_ON) QTYPES.forEach(t => { red[t] = placed[t]; black[t] = Math.max(0, cnt[t] - placed[t]); });   // v.88: ไม่แยกตามตาราง — ตัวแดง = เวรในตารางโอทีจริง
-  const mismatch = !isExt(n) && (OT_SPLIT_TABLE_ON || OT_PROP_ON) && (OT_RED_TABLE_ON ? ['บ', 'ด'] : QTYPES).some(t => placed[t] !== red[t]);   // v.135: ตัวแดงใช้กำหนด OT บ่าย/ดึก — เช็กเฉพาะ บ/ด
+  const mismatch = !allOT && (OT_SPLIT_TABLE_ON || OT_PROP_ON) && (OT_RED_TABLE_ON ? ['บ', 'ด'] : QTYPES).some(t => placed[t] !== red[t]);   // v.135: ตัวแดงใช้กำหนด OT บ่าย/ดึก — เช็กเฉพาะ บ/ด
   const placedTotal = placed['ช'] + placed['บ'] + placed['ด'], redTotal = red['ช'] + red['บ'] + red['ด'];
   // ค่าบ่าย-ดึก: เวร บ/ด ปกติ + เวรควบ ชบ/ชด (ส่วน บ/ด ของวันควบ = OT 1 เวร ได้ค่า OT ตามอัตรา และได้ค่าบ่าย-ดึกด้วย — v.59)
   // หัวหน้าหอไม่ได้ค่าบ่าย-ดึกทุกกรณี (bdRateFor = 0) · วันเสาร์/วันหยุดที่หัวหน้าหอขึ้น ชบ = OT 2 เวร
   // v.60: ค่าบ่าย-ดึกได้ทุกเวร บ/ด ที่ขึ้นจริง — เวรปกติ, OT วันควบ และ OT วันที่ขึ้นเวรเดียว (พยาบาล 360 · ผู้ช่วยพยาบาล/อื่น ๆ 120 · หัวหน้าหอ 0)
   const dblBD = placedTotal > 0 ? dblOTBD : Math.min(dblDays, red['บ'] + red['ด']);
-  const bdRate = bdRateFor(n), bdShifts = OT_QUOTA_BLACK_ON ? Math.min(OT_BD_MAX, placedTotal > 0 ? (cnt['บ'] - placed['บ']) + (cnt['ด'] - placed['ด']) : black['บ'] + black['ด']) :   // v.165: ตัวดำ บ+ด ที่เหลือในตารางจริง (ยังไม่ลงแดง = ตามสูตร)
-       OT_RED_TABLE_ON ? Math.min(OT_BD_MAX, placedTotal > 0 ? placed['บ'] + placed['ด'] : red['บ'] + red['ด']) : cnt['บ'] + cnt['ด'];   // v.135: ค่า OT บ่ายดึก = ตัวแดง บ+ด ที่ลงในตารางจริง (ยังไม่ลง = ตามสูตร) ไม่เกิน 14   // v.127: ค่า OT บ่ายดึก = ตัวแดง บ+ด ไม่เกิน 14 เวร (7+7)
-  const blackNow = {}; QTYPES.forEach(t => blackNow[t] = placedTotal > 0 ? Math.max(0, cnt[t] - placed[t]) : Math.max(0, cnt[t] - red[t]));   // v.166: ตัวดำที่เหลือ (ในตารางจริง · ยังไม่ลงแดง = ตามสูตร)
+  const bdRate = bdRateFor(n), bdShifts = allOT ? 0 : (OT_QUOTA_BLACK_ON ? Math.min(OT_BD_MAX, placedTotal > 0 ? (cnt['บ'] - placed['บ']) + (cnt['ด'] - placed['ด']) : black['บ'] + black['ด']) :   // v.165: ตัวดำ บ+ด ที่เหลือในตารางจริง (ยังไม่ลงแดง = ตามสูตร)
+       OT_RED_TABLE_ON ? Math.min(OT_BD_MAX, placedTotal > 0 ? placed['บ'] + placed['ด'] : red['บ'] + red['ด']) : cnt['บ'] + cnt['ด']);   // v.135: ค่า OT บ่ายดึก = ตัวแดง บ+ด ที่ลงในตารางจริง (ยังไม่ลง = ตามสูตร) ไม่เกิน 14   // v.127: ค่า OT บ่ายดึก = ตัวแดง บ+ด ไม่เกิน 14 เวร (7+7)
+  const blackNow = {}; QTYPES.forEach(t => blackNow[t] = allOT ? 0 : (placedTotal > 0 ? Math.max(0, cnt[t] - placed[t]) : Math.max(0, cnt[t] - red[t])));   // v.166: ตัวดำที่เหลือ (ในตารางจริง · ยังไม่ลงแดง = ตามสูตร)
   return { quota: q, cnt, black, blackNow, red, placed, mismatch, placedTotal, redTotal, bdRate, bdShifts, dblDays, dblBD, bdPay: bdShifts * bdRate };
 }
 // v.167: ข้อความวิธีคิด OT หลัก / ตัวแดง / ตัวดำ / ค่าบ่ายดึก ของคนหนึ่ง (หน้าตารางโอที)
@@ -31186,7 +31318,7 @@ function redPlace(sup, want) {
 }
 // ปรับเป้าตัวแดงให้ลงได้จริง โดยคงจำนวน OT รวมเท่าเดิม (ส่วนที่ลงไม่ได้ย้ายไปประเภทอื่น: ช ก่อน → ด → บ)
 function redFeasible(n, red) {
-  if (!n || !n.id || isExt(n)) return red;
+  if (!n || !n.id || isExt(n) || otAllShifts(n, state.year, state.month)) return red;
   const sup = redSupply(n), tot = red['ช'] + red['บ'] + red['ด'];
   QTYPES.forEach(t => { if (red[t] < sup.lg[t]) red[t] = sup.lg[t]; });   // เวร OT เดิมเป็นตัวแดงอยู่แล้ว (ลดไม่ได้)
   let over = red['ช'] + red['บ'] + red['ด'] - tot;
@@ -31208,7 +31340,7 @@ function redSyncAll(force) {
   if (typeof hasEditAccess === 'function' && (!hasEditAccess() || isRestrictedUser() || monthLocked())) return 0;
   state.headRedOrder = state.headRedOrder || {}; let fixed = 0;
   const days = daysInMonth(state.year, state.month), mk = monthLockKey();
-  state.nurses.filter(inRoster()).filter(n => !isExt(n) && !headFixed(n)).forEach(n => {
+  state.nurses.filter(inRoster()).filter(n => !isExt(n) && !otAllShifts(n, state.year, state.month) && !headFixed(n)).forEach(n => {
     const sp = computeOTForNurse(n.id).split; if (QTYPES.every(t => sp.placed[t] === sp.red[t])) return;
     let sig = ''; for (let d = 1; d <= days; d++) sig += (getShift(n.id, d) || '-') + '/' + (getOTShift(n.id, d) || '') + ',';
     const key = 'sig|' + n.id + '|' + mk; if (!force && state.headRedOrder[key] === sig) return;
@@ -33733,14 +33865,7 @@ async function exportScheduleExcel() {
 }
 async function docFontReady() { try { await Promise.all(['400 20px "TH Sarabun New"', '700 20px "TH Sarabun New"'].map(f => document.fonts.load(f, 'กขค ตารางเวร 0123 ว/ด/ป'))); } catch (e) {} }
 function pdfThaiFont() { return DOC_FONT; }
-function bahtText(num) {   /* .660: จำนวนเงินเป็นตัวอักษร (แบบ BAHTTEXT ของ Excel) */
-  num = Math.round((+num || 0) * 100) / 100; if (!num) return 'ศูนย์บาทถ้วน';
-  const D = ['', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า'], P = ['', 'สิบ', 'ร้อย', 'พัน', 'หมื่น', 'แสน'];
-  const rd = str => { str = String(str); if (str.length > 6) return rd(str.slice(0, -6)) + 'ล้าน' + rd(str.slice(-6)); let o = ''; const L = str.length, nz = +str !== 0;
-    for (let i = 0; i < L; i++) { const d = +str[i], pos = L - 1 - i; if (!d) continue; if (pos === 0 && d === 1 && L > 1 && +str.slice(0, -1) > 0) o += 'เอ็ด'; else if (pos === 1 && d === 2) o += 'ยี่'; else if (!(pos === 1 && d === 1)) o += D[d]; o += P[pos]; } return nz ? o : ''; };
-  const b = Math.floor(num), st = Math.round((num - b) * 100);
-  return (b ? rd(b) + 'บาท' : '') + (st ? rd(st) + 'สตางค์' : 'ถ้วน');
-}
+function bahtText(num) { return thaiBahtText(num); }   /* .850: รวมใช้มาตรฐานเดียวกับ thaiBahtText (ตรง BAHTTEXT ทุกเคส) */
 async function drawScheduleFormCanvas(opts = {}) {
   const bdDoc = !!opts.bd, payDoc = !!opts.pay || bdDoc, otDoc = !!opts.ot || payDoc;   /* .691: bdDoc = คิดค่า บ+ด (แบบฟอร์มเดียวกับคิดค่าโอที) · .661: payDoc = ตาราง OT + ท้ายตาราง รวมวัน · จำนวนเงิน · วัน เดือน ปี · ลายมือชื่อผู้รับเงิน */
   await docFontReady();
@@ -33755,14 +33880,13 @@ async function drawScheduleFormCanvas(opts = {}) {
   const signers = getDocSigners(f);
   const people = state.nurses.filter(inRoster()).filter(extShown).filter(n => hasMonthDuty(n) || (!otDoc && n.active !== false && !isExt(n))).filter(n => !bdDoc || (!isNoBDPay(n) && bdRateFor(n) > 0)).filter(inSchedGroup).sort((a, b) => a.order - b.order);   // .693: ตารางเวร — บุคลากรในหอทุกคนมีชื่อ · .736: คิดค่า บ+ด ตัดผู้ไม่ได้ค่า บ+ด ออกและขยับลำดับขึ้น
   const rows = people.map(n => {
-    const cells = [], cnt = { 'ช': 0, 'บ': 0, 'ด': 0 };
+    const cells = [];
     for (let d = 1; d <= days; d++) {
       const reg = getShift(n.id, d) || getLeave(n.id, d) || '', ot = getOTShift(n.id, d) || '';
       const rp = shiftParts(reg), op = shiftParts(ot), red = otDoc ? getRedParts(n.id, d) : [];
-      rp.concat(op).forEach(t => cnt[t]++);
-      if (isVA(reg) || reg === 'T' || reg === 'ป') cnt['ช']++;   // .698: T (ประชุม) · ป (ป่วย) = เท่ากับเวร ช 1 เวรในเอกสาร                              // VA นับเป็นเวร (ช่อง ช) — ไม่คิด OT
       cells.push({ reg, ot, rp, op, red });
     }
+    const tl = shiftTally(n.id), cnt = { 'ช': tl.ch, 'บ': tl.ba, 'ด': tl.du };   // build .850: ใช้ shiftTally แหล่งเดียวกับหน้าเว็บและ Excel (ช นับ VA+T · ไม่นับ ป)
     const oc = computeOTForNurse(n.id), sp = oc.split || {}, noBD = isNoBDPay(n) || !(sp.bdRate > 0);
     return bdDoc ? { n, cells, cnt, ot: noBD ? 0 : (sp.bdShifts || 0), amt: noBD ? 0 : (sp.bdPay || 0), rate: noBD ? 0 : (sp.bdRate || 0) } : { n, cells, cnt, ot: oc.otUnits, amt: oc.amount || 0, rate: oc.rate || 0 };
   });
@@ -34657,7 +34781,7 @@ const AM_ERR = { unknown_dept: 'แผนกนี้ยังไม่ได้
   rate_limited: 'ส่งถี่เกินไป — ไม่เกิน 15 ข้อความ / 10 นาที รอสักครู่แล้วลองใหม่', empty: 'พิมพ์ข้อความก่อนส่ง', dept_off: 'แผนกนี้ถูกปิดใช้งานในระบบหลังบ้าน', net: 'เชื่อมต่อระบบหลังบ้านไม่ได้ — ตรวจอินเทอร์เน็ตแล้วลองใหม่' };
 let amMsgs = [], amLoaded = false, amErr = '', amBusy = false, amLoading = false, amUnread = 0, amLastPoll = 0, amUnChat = 0, amUnMail = 0;
 let amMode = (() => { try { return localStorage.getItem('smnc_am_mode') === 'mail' ? 'mail' : 'chat'; } catch (e) { return 'chat'; } })();
-const amCan = () => !!(currentLocalUser && currentLocalUser.role === 'superadmin');
+const amCan = () => !!(currentLocalUser && (currentLocalUser.role === 'admin' || currentLocalUser.role === 'head'));
 async function amCall(action, extra) {
   if (!supabaseClient || !currentUser) throw new Error('no_auth');
   let jwt = ''; try { const { data } = await supabaseClient.auth.getSession(); jwt = (data && data.session && data.session.access_token) || ''; } catch (e) {}
@@ -34752,10 +34876,20 @@ const AM_MAIL_EXT = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'heic', 'heif', 'pdf',
 const AM_MAIL_ACCEPT = AM_MAIL_EXT.map(e => '.' + e).join(',') + ',image/*';
 Object.assign(AM_ERR, { not_found: 'ไม่พบจดหมายนี้', file_gone: 'ไฟล์นี้ถูกลบแล้ว (เก็บไว้ 6 เดือน)', file_missing: 'อัปโหลดไฟล์ไม่สำเร็จ — ลองแนบใหม่', too_big: 'ไฟล์ใหญ่เกิน 10 MB', bad_type: 'ชนิดไฟล์นี้ส่งไม่ได้', too_many_files: 'แนบได้ไม่เกิน 5 ไฟล์ต่อฉบับ', no_subject: 'ใส่หัวเรื่องก่อนส่ง', storage: 'ที่เก็บไฟล์ขัดข้อง — ลองใหม่อีกครั้ง', upload: 'อัปโหลดไฟล์ไม่สำเร็จ — ตรวจอินเทอร์เน็ตแล้วลองใหม่' });
 const amMv = { list: [], loaded: false, err: '', open: 0, mail: null, items: [], files: [], compose: false, draft: { subject: '', body: '' }, reply: '', att: [], busy: false, loading: false };
-const amBlob = new Map();   /* id ไฟล์ → blob URL (รูปตัวอย่าง) */
+const amBlob = new Map(), AM_BLOB_MAX = 30;   /* id ไฟล์ → blob URL (รูปตัวอย่าง · จำกัดจำนวน + revokeObjectURL) */
+function amBlobClear(keepIds) {
+  const keep = keepIds ? new Set(keepIds) : null;
+  for (const [id, u] of Array.from(amBlob.entries())) {
+    if (keep && keep.has(id)) continue;
+    try { URL.revokeObjectURL(u); } catch (e) {}
+    amBlob.delete(id);
+  }
+}
+window.addEventListener('beforeunload', () => amBlobClear());
 function amSegBind(box) {
   box.querySelectorAll('.am-seg button').forEach(b => b.addEventListener('click', () => {
     const m = b.dataset.m; if (m === amMode) return;
+    if (amMode === 'mail' && m !== 'mail') amBlobClear();
     amMode = m; try { localStorage.setItem('smnc_am_mode', m); } catch (e) {}
     amRender();
   }));
@@ -34773,6 +34907,7 @@ async function amMailLoad(silent) {
   if (!silent || before !== JSON.stringify(amMv.list.map(m => [m.id, m.last_at, m.unread])) || amMv.err) { if (amMode === 'mail' && !amMv.open && !amMv.compose) amMailPaint(); }
 }
 async function amMailOpen(id, silent) {
+  if (amMv.open && amMv.open !== id) amBlobClear();
   amMv.open = id; amMv.compose = false;
   if (!silent) { amMv.mail = null; amMv.items = []; amMv.files = []; amMv.reply = ''; amMv.att = []; amMailPaint(); }
   try {
@@ -34827,8 +34962,8 @@ function amMailPaint() {
 }
 function amMailBind(w) {
   const q = id => w.querySelector('#' + id);
-  if (q('amBack')) q('amBack').addEventListener('click', () => { if (amMv.compose) { const s = q('amSubj'), b = q('amBody'); if (s) amMv.draft = { subject: s.value, body: b.value }; } amMv.compose = false; amMv.open = 0; amMv.mail = null; amMv.att = []; amMv.err = ''; amMailPaint(); amMailLoad(true); });
-  if (q('amNew')) q('amNew').addEventListener('click', () => { amMv.compose = true; amMv.open = 0; amMv.att = []; amMv.err = ''; amMailPaint(); const s = q('amSubj') || document.getElementById('amSubj'); if (s && !matchMedia('(pointer:coarse)').matches) s.focus(); });
+  if (q('amBack')) q('amBack').addEventListener('click', () => { if (amMv.compose) { const s = q('amSubj'), b = q('amBody'); if (s) amMv.draft = { subject: s.value, body: b.value }; } amBlobClear(); amMv.compose = false; amMv.open = 0; amMv.mail = null; amMv.att = []; amMv.err = ''; amMailPaint(); amMailLoad(true); });
+  if (q('amNew')) q('amNew').addEventListener('click', () => { amBlobClear(); amMv.compose = true; amMv.open = 0; amMv.att = []; amMv.err = ''; amMailPaint(); const s = q('amSubj') || document.getElementById('amSubj'); if (s && !matchMedia('(pointer:coarse)').matches) s.focus(); });
   w.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => amMailOpen(+b.dataset.open)));
   if (q('amPick')) q('amPick').addEventListener('click', () => q('amFile').click());
   if (q('amFile')) q('amFile').addEventListener('change', e => { amMailAddFiles(e.target.files); e.target.value = ''; });
@@ -34908,10 +35043,22 @@ async function amMailSend() {
   } finally { amMv.busy = false; const b2 = document.getElementById('amMailSend'); if (b2) { b2.disabled = false; b2.textContent = amMv.compose ? 'ส่งจดหมาย' : 'ตอบกลับ'; } }
 }
 async function amMailBlob(id) {
-  if (amBlob.has(id)) return amBlob.get(id);
+  if (amBlob.has(id)) {
+    const u = amBlob.get(id);
+    amBlob.delete(id); amBlob.set(id, u);
+    return u;
+  }
   const j = await amCall('mail_file', { file_id: id });
   const r = await fetch(j.url, { credentials: 'omit' }); if (!r.ok) throw new Error('file_gone');
-  const u = URL.createObjectURL(await r.blob()); amBlob.set(id, u); return u;
+  const u = URL.createObjectURL(await r.blob());
+  amBlob.set(id, u);
+  while (amBlob.size > AM_BLOB_MAX) {
+    const oldest = amBlob.entries().next().value;
+    if (!oldest) break;
+    try { URL.revokeObjectURL(oldest[1]); } catch (e) {}
+    amBlob.delete(oldest[0]);
+  }
+  return u;
 }
 async function amMailThumbs() {
   const btns = Array.from(document.querySelectorAll('#amRd .am-thumb[data-img]')).filter(b => !amBlob.has(+b.dataset.img));
@@ -34940,7 +35087,7 @@ async function amMailDownload(id) {
 }
 function amRender() {
   const box = document.getElementById('amPage'); if (!box) return;
-  if (!amCan()) { box.innerHTML = ''; return; }
+  if (!amCan()) { amBlobClear(); box.innerHTML = ''; return; }
   const ward = (state.orgInfo && String(state.orgInfo.ward || '').trim()) || 'หน่วยงานนี้';
   const touch = window.matchMedia && matchMedia('(pointer:coarse)').matches;
   const seg = `<div class="am-seg" role="tablist"><button type="button" data-m="chat" class="${amMode === 'chat' ? 'on' : ''}" role="tab" aria-selected="${amMode === 'chat'}">💬 แชต<i class="am-sd" style="display:none"></i></button><button type="button" data-m="mail" class="${amMode === 'mail' ? 'on' : ''}" role="tab" aria-selected="${amMode === 'mail'}">✉️ จดหมาย<i class="am-sd" style="display:none"></i></button></div>`;
