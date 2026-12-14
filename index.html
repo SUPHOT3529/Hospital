@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-VLjPOJOupgK66F9pm7QdeiGL8ehludTlCZezCY4N3G8=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-wOH7Ljj2Stlydez09LD6iW5sMriPDhZ4AcS8sBjCNwE=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -30903,12 +30903,17 @@ function srCheck(R) {
   const out = {}; SR_ALL.forEach(it => { out[it.id] = []; });
   const days = daysInMonth(state.year, state.month), L = state.nurses.filter(inRoster()).filter(n => !isExt(n));
   const nm = n => mShortName(n.name), P = (n, d) => shiftParts(getShift(n.id, d) || '');
+  const otP = (n, d) => shiftParts((state.otSchedule || {})[k(n.id, d)] || '');
+  const prevY = state.month === 1 ? state.year - 1 : state.year, prevM = state.month === 1 ? 12 : state.month - 1, prevLast = daysInMonth(prevY, prevM);
+  const prevMLab = (typeof M_SHORT_MONTHS !== 'undefined' && M_SHORT_MONTHS[prevM - 1]) || `${prevM}`;
+  const prevP = n => { const key = kFor(prevY, prevM, n.id, prevLast); return shiftParts((state.schedule || {})[key] || '').concat(shiftParts((state.otSchedule || {})[key] || '')); };
   const v = id => (R[id] || {}).n;
   L.forEach(n => {
     let du = 0, wk = 0, tot = 0, dbl = 0, off = 0;
     for (let d = 1; d <= days; d++) {
-      const raw = getShift(n.id, d) || '', p = P(n, d), w = p.length > 0;
-      if (d > 1 && p.includes('ช') && P(n, d - 1).includes('ด')) out.duCh.push(`${nm(n)} · ดึกวันที่ ${d - 1} → เช้าวันที่ ${d}`);
+      const raw = getShift(n.id, d) || '', p = P(n, d), w = p.length > 0, curP = p.concat(otP(n, d));
+      if (d === 1 && curP.includes('ช') && prevP(n).includes('ด')) out.duCh.push(`${nm(n)} · ดึกวันที่ ${prevLast} ${prevMLab} → เช้าวันที่ 1`);
+      if (d > 1 && curP.includes('ช') && P(n, d - 1).concat(otP(n, d - 1)).includes('ด')) out.duCh.push(`${nm(n)} · ดึกวันที่ ${d - 1} → เช้าวันที่ ${d}`);
       du = p.includes('ด') ? du + 1 : 0; wk = w ? wk + 1 : 0;
       if (du === v('nightMax') + 1) out.nightMax.push(`${nm(n)} · ดึก ${du} คืน ถึงวันที่ ${d}`);
       if (wk === v('workMax') + 1) out.workMax.push(`${nm(n)} · ทำงาน ${wk} วันติด ถึงวันที่ ${d}`);
@@ -31229,7 +31234,8 @@ function otSplit(nid, base) {
   if (need > 0) QTYPES.forEach(t => { const add = Math.min(need, ca[t] - black[t]); black[t] += add; need -= add; });
   if (need < 0) ['ด', 'บ', 'ช'].forEach(t => { const min = t === 'ช' ? leaveM : 0; const cut = Math.min(-need, black[t] - min); black[t] -= cut; need += cut; });
   const red = {}; QTYPES.forEach(t => red[t] = Math.max(0, cnt[t] - black[t]));
-  if (isExt(n)) QTYPES.forEach(t => { red[t] = cnt[t]; black[t] = 0; });   // v.127: คนนอกหอ ทุกเวรเป็น OT (ตัวแดง)
+  const allOT = isExt(n) || otAllShifts(n, state.year, state.month);
+  if (allOT) QTYPES.forEach(t => { red[t] = cnt[t]; black[t] = 0; });   // v.127: คนนอกหอ / เดือนที่คิดทุกเวรเป็น OT ทุกเวรเป็น OT (ตัวแดง)
   else if (headFixed(n)) {   // build .362: หัวหน้าหอ — ตัวแดงตามกฎ (เวร OT แบบเก่าในตารางโอทีเป็นตัวแดงเสมอ)
     QTYPES.forEach(t => red[t] = 0);
     for (let d = 1; d <= days; d++) { headRuleRed(n, d).forEach(t => red[t]++); shiftParts(getOTShift(n.id, d) || '').forEach(t => red[t]++); }
@@ -31257,15 +31263,15 @@ function otSplit(nid, base) {
     const pr = otPropTarget(n, shiftCnt, base.va + base.t, base.workDays, 0, covT);   // build .565: เทศกาลไม่เพิ่มตัวแดง
     QTYPES.forEach(t => { red[t] = pr[t]; black[t] = Math.max(0, cnt[t] - pr[t]); });
   } else if (!OT_SPLIT_TABLE_ON) QTYPES.forEach(t => { red[t] = placed[t]; black[t] = Math.max(0, cnt[t] - placed[t]); });   // v.88: ไม่แยกตามตาราง — ตัวแดง = เวรในตารางโอทีจริง
-  const mismatch = !isExt(n) && (OT_SPLIT_TABLE_ON || OT_PROP_ON) && (OT_RED_TABLE_ON ? ['บ', 'ด'] : QTYPES).some(t => placed[t] !== red[t]);   // v.135: ตัวแดงใช้กำหนด OT บ่าย/ดึก — เช็กเฉพาะ บ/ด
+  const mismatch = !allOT && (OT_SPLIT_TABLE_ON || OT_PROP_ON) && (OT_RED_TABLE_ON ? ['บ', 'ด'] : QTYPES).some(t => placed[t] !== red[t]);   // v.135: ตัวแดงใช้กำหนด OT บ่าย/ดึก — เช็กเฉพาะ บ/ด
   const placedTotal = placed['ช'] + placed['บ'] + placed['ด'], redTotal = red['ช'] + red['บ'] + red['ด'];
   // ค่าบ่าย-ดึก: เวร บ/ด ปกติ + เวรควบ ชบ/ชด (ส่วน บ/ด ของวันควบ = OT 1 เวร ได้ค่า OT ตามอัตรา และได้ค่าบ่าย-ดึกด้วย — v.59)
   // หัวหน้าหอไม่ได้ค่าบ่าย-ดึกทุกกรณี (bdRateFor = 0) · วันเสาร์/วันหยุดที่หัวหน้าหอขึ้น ชบ = OT 2 เวร
   // v.60: ค่าบ่าย-ดึกได้ทุกเวร บ/ด ที่ขึ้นจริง — เวรปกติ, OT วันควบ และ OT วันที่ขึ้นเวรเดียว (พยาบาล 360 · ผู้ช่วยพยาบาล/อื่น ๆ 120 · หัวหน้าหอ 0)
   const dblBD = placedTotal > 0 ? dblOTBD : Math.min(dblDays, red['บ'] + red['ด']);
-  const bdRate = bdRateFor(n), bdShifts = OT_QUOTA_BLACK_ON ? Math.min(OT_BD_MAX, placedTotal > 0 ? (cnt['บ'] - placed['บ']) + (cnt['ด'] - placed['ด']) : black['บ'] + black['ด']) :   // v.165: ตัวดำ บ+ด ที่เหลือในตารางจริง (ยังไม่ลงแดง = ตามสูตร)
-       OT_RED_TABLE_ON ? Math.min(OT_BD_MAX, placedTotal > 0 ? placed['บ'] + placed['ด'] : red['บ'] + red['ด']) : cnt['บ'] + cnt['ด'];   // v.135: ค่า OT บ่ายดึก = ตัวแดง บ+ด ที่ลงในตารางจริง (ยังไม่ลง = ตามสูตร) ไม่เกิน 14   // v.127: ค่า OT บ่ายดึก = ตัวแดง บ+ด ไม่เกิน 14 เวร (7+7)
-  const blackNow = {}; QTYPES.forEach(t => blackNow[t] = placedTotal > 0 ? Math.max(0, cnt[t] - placed[t]) : Math.max(0, cnt[t] - red[t]));   // v.166: ตัวดำที่เหลือ (ในตารางจริง · ยังไม่ลงแดง = ตามสูตร)
+  const bdRate = bdRateFor(n), bdShifts = allOT ? 0 : (OT_QUOTA_BLACK_ON ? Math.min(OT_BD_MAX, placedTotal > 0 ? (cnt['บ'] - placed['บ']) + (cnt['ด'] - placed['ด']) : black['บ'] + black['ด']) :   // v.165: ตัวดำ บ+ด ที่เหลือในตารางจริง (ยังไม่ลงแดง = ตามสูตร)
+       OT_RED_TABLE_ON ? Math.min(OT_BD_MAX, placedTotal > 0 ? placed['บ'] + placed['ด'] : red['บ'] + red['ด']) : cnt['บ'] + cnt['ด']);   // v.135: ค่า OT บ่ายดึก = ตัวแดง บ+ด ที่ลงในตารางจริง (ยังไม่ลง = ตามสูตร) ไม่เกิน 14   // v.127: ค่า OT บ่ายดึก = ตัวแดง บ+ด ไม่เกิน 14 เวร (7+7)
+  const blackNow = {}; QTYPES.forEach(t => blackNow[t] = allOT ? 0 : (placedTotal > 0 ? Math.max(0, cnt[t] - placed[t]) : Math.max(0, cnt[t] - red[t])));   // v.166: ตัวดำที่เหลือ (ในตารางจริง · ยังไม่ลงแดง = ตามสูตร)
   return { quota: q, cnt, black, blackNow, red, placed, mismatch, placedTotal, redTotal, bdRate, bdShifts, dblDays, dblBD, bdPay: bdShifts * bdRate };
 }
 // v.167: ข้อความวิธีคิด OT หลัก / ตัวแดง / ตัวดำ / ค่าบ่ายดึก ของคนหนึ่ง (หน้าตารางโอที)
@@ -31312,7 +31318,7 @@ function redPlace(sup, want) {
 }
 // ปรับเป้าตัวแดงให้ลงได้จริง โดยคงจำนวน OT รวมเท่าเดิม (ส่วนที่ลงไม่ได้ย้ายไปประเภทอื่น: ช ก่อน → ด → บ)
 function redFeasible(n, red) {
-  if (!n || !n.id || isExt(n)) return red;
+  if (!n || !n.id || isExt(n) || otAllShifts(n, state.year, state.month)) return red;
   const sup = redSupply(n), tot = red['ช'] + red['บ'] + red['ด'];
   QTYPES.forEach(t => { if (red[t] < sup.lg[t]) red[t] = sup.lg[t]; });   // เวร OT เดิมเป็นตัวแดงอยู่แล้ว (ลดไม่ได้)
   let over = red['ช'] + red['บ'] + red['ด'] - tot;
@@ -31334,7 +31340,7 @@ function redSyncAll(force) {
   if (typeof hasEditAccess === 'function' && (!hasEditAccess() || isRestrictedUser() || monthLocked())) return 0;
   state.headRedOrder = state.headRedOrder || {}; let fixed = 0;
   const days = daysInMonth(state.year, state.month), mk = monthLockKey();
-  state.nurses.filter(inRoster()).filter(n => !isExt(n) && !headFixed(n)).forEach(n => {
+  state.nurses.filter(inRoster()).filter(n => !isExt(n) && !otAllShifts(n, state.year, state.month) && !headFixed(n)).forEach(n => {
     const sp = computeOTForNurse(n.id).split; if (QTYPES.every(t => sp.placed[t] === sp.red[t])) return;
     let sig = ''; for (let d = 1; d <= days; d++) sig += (getShift(n.id, d) || '-') + '/' + (getOTShift(n.id, d) || '') + ',';
     const key = 'sig|' + n.id + '|' + mk; if (!force && state.headRedOrder[key] === sig) return;
@@ -34775,7 +34781,7 @@ const AM_ERR = { unknown_dept: 'แผนกนี้ยังไม่ได้
   rate_limited: 'ส่งถี่เกินไป — ไม่เกิน 15 ข้อความ / 10 นาที รอสักครู่แล้วลองใหม่', empty: 'พิมพ์ข้อความก่อนส่ง', dept_off: 'แผนกนี้ถูกปิดใช้งานในระบบหลังบ้าน', net: 'เชื่อมต่อระบบหลังบ้านไม่ได้ — ตรวจอินเทอร์เน็ตแล้วลองใหม่' };
 let amMsgs = [], amLoaded = false, amErr = '', amBusy = false, amLoading = false, amUnread = 0, amLastPoll = 0, amUnChat = 0, amUnMail = 0;
 let amMode = (() => { try { return localStorage.getItem('smnc_am_mode') === 'mail' ? 'mail' : 'chat'; } catch (e) { return 'chat'; } })();
-const amCan = () => !!(currentLocalUser && FULL_ACCESS_ROLES.includes(currentLocalUser.role));
+const amCan = () => !!(currentLocalUser && (currentLocalUser.role === 'admin' || currentLocalUser.role === 'head'));
 async function amCall(action, extra) {
   if (!supabaseClient || !currentUser) throw new Error('no_auth');
   let jwt = ''; try { const { data } = await supabaseClient.auth.getSession(); jwt = (data && data.session && data.session.access_token) || ''; } catch (e) {}
