@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-WrBAvJXCXg+eHIKlhlgjI1CwMHyZVH1oLELYCG8vdvg=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-CbexlnP9Bricwi+dgCjMUkGIzlcGuSs6zPzdGctNMGE=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-WrBAvJXCXg+eHIKlhlgjI1CwMHyZVH1oLELYCG8vdvg=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-VuvWSRkjFpa/C7SN5k6kZnmHUo4oFIjfbWT05R9eA1I=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -9306,7 +9306,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.15.879';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.16.880';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -10586,13 +10586,24 @@ window.addEventListener('resize', () => { try { accFitHeight(); } catch (e) {} }
 function isAdmin() {
   return !!(currentLocalUser && currentLocalUser.role === 'admin');
 }
+const ACC_CREATABLE_ROLES = ['head', 'deputy', 'nurse'];
+function accCanManageRole(targetRole) {
+  return isAdmin() && ACC_CREATABLE_ROLES.includes(String(targetRole || '').trim().toLowerCase());
+}
+function accCanManageTarget(acc) {
+  if (!isAdmin()) return false;
+  if (!acc) return true;
+  if (currentUser && acc.id && acc.id === currentUser.id) return false;
+  if (currentOrgOwnerId && acc.id && acc.id === currentOrgOwnerId) return false;
+  return accCanManageRole(acc.role);
+}
 // บัญชีค้าง = บัญชีที่ผูกกับพยาบาลที่ถูกลบไปแล้ว (เกิดจากเวอร์ชันก่อนที่ลบชื่อแล้วไม่ยกเลิกบัญชี) — ให้แอดมินยกเลิกได้ในคลิกเดียว
 async function renderOrphanAccounts() {
   const box = document.getElementById('userAccountsBox'); if (!box) return;
   const old = document.getElementById('orphanAccBox'); if (old) old.remove();
   const rows = await fetchOrgAppUsers(); if (!rows) return;
   const ids = new Set(state.nurses.map(n => n.id));
-  const orphans = rows.filter(r => r.role !== 'admin' && r.id !== (currentUser && currentUser.id) && (!r.nurse_id || !ids.has(r.nurse_id)));
+  const orphans = rows.filter(r => accCanManageTarget(r) && (!r.nurse_id || !ids.has(r.nurse_id)));
   if (!orphans.length) return;
   const el = document.createElement('div');
   el.id = 'orphanAccBox';
@@ -10622,8 +10633,8 @@ function renderUserAccountsList() {
         ${has ? `<span style="background:#dcfce7;color:#166534;font-size:.66rem;padding:1px 7px;border-radius:9999px;font-weight:700;white-space:nowrap">${acc.username}</span><span style="background:#e0f2fe;color:#075985;font-size:.66rem;padding:1px 7px;border-radius:9999px;white-space:nowrap">${roleLabel}</span>` : '<span style="background:#e2e8f0;color:#475569;font-size:.66rem;padding:1px 7px;border-radius:9999px;white-space:nowrap">ยังไม่มีบัญชี</span>'}
       </div>
       <div style="display:flex;gap:4px;flex-shrink:0">
-        <button type="button" class="btn-icon" data-ev-click="h93" data-ev-click-0="${n.id}" title="${has?'แก้ไขบัญชี':'สร้างบัญชีเข้าใช้งาน'}">🔑</button>
-        ${has ? `<button type="button" class="btn-icon danger" data-ev-click="h94" data-ev-click-0="${n.id}" title="ยกเลิกบัญชี">🚫</button>` : ''}
+        ${accCanManageTarget(acc) ? `<button type="button" class="btn-icon" data-ev-click="h93" data-ev-click-0="${n.id}" title="${has?'แก้ไขบัญชี':'สร้างบัญชีเข้าใช้งาน'}">🔑</button>` : ''}
+        ${has && accCanManageTarget(acc) ? `<button type="button" class="btn-icon danger" data-ev-click="h94" data-ev-click-0="${n.id}" title="ยกเลิกบัญชี">🚫</button>` : ''}
       </div>
     </div>`;
   }).join('');
@@ -10633,8 +10644,11 @@ async function openSetNurseCredDialog(nid) {
   const n = state.nurses.find(x => x.id === nid);
   if (!n) return;
   const acc = state.authUsers.find(u => u.nurseId === nid && u.active !== false && u.role !== 'admin'); // ไม่แตะบัญชีแอดมิน (แก้ได้ที่ 👑 ผู้ดูแลระบบ เท่านั้น)
+  if (acc && !accCanManageTarget(acc)) return showWarn('ไม่มีสิทธิ์จัดการบัญชีนี้', 'บทบาทของคุณไม่สามารถแก้ไขหรือรีเซ็ตรหัสผ่านของบัญชีระดับนี้ได้');
   const defaultRole = deriveDefaultRole(n.position);
-  const roleOpts = ['head','nurse'].concat((acc ? acc.role : defaultRole) === 'deputy' ? ['deputy'] : []).map(r => `<option value="${r}" ${((acc?acc.role:defaultRole)===r)?'selected':''}>${ROLE_LABELS[r]}</option>`).join('');
+  const _allowedRoles = ['head', 'deputy', 'nurse'].filter(r => accCanManageRole(r));
+  const _selRole = _allowedRoles.includes(acc ? acc.role : defaultRole) ? (acc ? acc.role : defaultRole) : (_allowedRoles[_allowedRoles.length - 1] || 'nurse');
+  const roleOpts = _allowedRoles.map(r => `<option value="${r}" ${_selRole === r ? 'selected' : ''}>${ROLE_LABELS[r]}</option>`).join('');
 
   if (!acc) {
     // สร้างบัญชีใหม่ — ต้องมีอินเทอร์เน็ตเชื่อมต่อ Supabase
@@ -11690,8 +11704,8 @@ async function kpiKbOpenDoc(docId) {
     html: `<div style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:#ecfeff;color:#0e7490;font-size:.8rem;font-weight:700;margin-bottom:10px">${badgeIcon} ${mEsc(docYm.fullLbl)}</div>
       <div style="display:flex;flex-direction:column;gap:9px">
         <button type="button" id="kbActPrev" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px 14px;border-radius:10px;border:none;background:linear-gradient(135deg,#0b5d85 0%,#0e7490 100%);color:#fff;font-size:.9rem;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(14,116,144,.25)">👁️ เปิดดูตัวอย่างเอกสาร (${mEsc(docYm.shortLbl)})</button>
-        ${hasDrive ? `<button type="button" id="kbActDrv" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px 14px;border-radius:10px;border:none;background:#2563eb;color:#fff;font-size:.9rem;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(37,99,235,.25)">${driveLbl}</button>` : ''}
-        <button type="button" id="kbActDl" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:.9rem;font-weight:700;cursor:pointer">⬇️ ดาวน์โหลดไฟล์ลงเครื่อง</button>
+        ${hasDrive && (!kpiStrictHideExport() || docId === 'ic_doc') ? `<button type="button" id="kbActDrv" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px 14px;border-radius:10px;border:none;background:#2563eb;color:#fff;font-size:.9rem;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(37,99,235,.25)">${driveLbl}</button>` : ''}
+        ${kpiStrictHideExport() ? '' : '<button type="button" id="kbActDl" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:.9rem;font-weight:700;cursor:pointer">⬇️ ดาวน์โหลดไฟล์ลงเครื่อง</button>'}
       </div>`,
     showConfirmButton: false, showCancelButton: true, cancelButtonText: 'ปิด',
     didOpen: () => {
@@ -12154,10 +12168,11 @@ async function kpiHtmlToPdfCanvas(innerHtml, cf, opts) {
       }
     }
     const cv = await Promise.race([
-      html2canvas(el, { scale: 2, backgroundColor: '#fff', logging: false,
+      html2canvas(el, { scale: 2, backgroundColor: '#fff', logging: false, scrollX: 0, scrollY: 0, windowWidth: wPx,
         ignoreElements: n => n !== el && !!n.classList && (n.classList.contains('tab-panel') || n.classList.contains('swal2-container') || n.id === 'kpiWrap') }),
       new Promise((_, j) => setTimeout(() => j(new Error('สร้างภาพเอกสารนานเกินไป — ลองกดซูม/เปลี่ยนค่าอีกครั้ง')), 20000))
     ]);
+    if (!cv || !cv.width || !cv.height) throw new Error('ไม่สามารถสร้างภาพตัวอย่างเอกสารได้ (พื้นที่ภาพว่างเปล่า)');
     if (cv) {
       if (breaks.length) cv._breaks = [...new Set(breaks)].sort((a, b) => a - b);
       if (groups.length) cv._groups = groups.sort((a, b) => a[0] - b[0]);
@@ -12346,11 +12361,11 @@ function kpiOpenDzDoc(gid) {
         ${gid === 'pi' ? `<a class="kpi-b" href="${mEsc(kpiPiFormUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">📝 ฟอร์มประเมิน HAPI (ทุกคน) ↗</a>` : ''}
         ${gid === 'pi' && kpiCanAccessDzDoc('pi') ? `<a class="kpi-b" href="${mEsc(kpiPiSheetUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">📊 เปิด Google Sheets HAPI ↗</a>` : ''}
         ${gid === 'pi' && isHead ? '<button type="button" class="kpi-b" id="kdocPiUrl" title="แก้ไขลิงก์ Google Form / Sheets แผลกดทับ">⚙️ ตั้งลิงก์ Form/Sheet</button>' : ''}
-        ${gid === '_stemi' && kpiCanAccessDzDoc('_stemi') ? '<button type="button" class="kpi-b" id="kdocDocx">📘 เปิด / แก้ไข Word (.docx)</button>' : ''}
+        ${gid === '_stemi' && kpiCanAccessDzDoc('_stemi') && !kpiStrictHideExport() ? '<button type="button" class="kpi-b" id="kdocDocx">📘 เปิด / แก้ไข Word (.docx)</button>' : ''}
         ${isHead ? '<button type="button" class="kpi-b" id="kdocOwners" title="มอบหมายพยาบาลผู้รับผิดชอบงานเอกสารนี้">👥 มอบหมายผู้รับผิดชอบ</button>' : ''}
         ${gid === '_stroke' ? `<a class="kpi-b" href="${mEsc(kpiStrokeSheetUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">📊 เปิด Google Sheets Stroke HA ↗</a>` : ''}
         ${gid === '_stroke' && isHead ? '<button type="button" class="kpi-b" id="kdocStUrl" title="แก้ไขลิงก์ Google Sheets Stroke HA">⚙️ ตั้งลิงก์ Sheet</button>' : ''}
-        ${kpiCanAccessDzDoc(gid) ? '<button type="button" class="kpi-b" id="kdocXls">🟩 ส่งออก Excel</button>' : ''}
+        ${kpiCanAccessDzDoc(gid) && !kpiStrictHideExport() ? '<button type="button" class="kpi-b" id="kdocXls">🟩 ส่งออก Excel</button>' : ''}
         <button type="button" class="kpi-b" id="kdocPdf">👁️ ดูตัวอย่าง PDF / พิมพ์</button>
         ${isHead ? '<button type="button" class="kpi-b pri" id="kdocSend">📤 บันทึกส่งไปส่วนกลาง ↗</button>' : '<button type="button" class="kpi-b pri" id="kdocSendHead">📤 ส่งไฟล์ให้หัวหน้าหอ</button>'}
       </div>
@@ -13685,9 +13700,9 @@ function kpiDzBackBar() {
       <span class="kdz-blkh">📂 เอกสารแผนก</span>
       <div class="kdz-blkb">
         <button type="button" class="kdz-doc doc" data-k="dz-doc" data-v="${mEsc(kpiGv)}" title="${kpiCanSee() ? 'เปิดดูเอกสารรวบรวมข้อมูลภายในแผนก' : 'ดูเอกสารและส่งให้หัวหน้าหอ'}">📄 เอกสาร</button>
-        ${kpiCanAccessDzDoc(kpiGv) ? `<button type="button" class="kdz-doc xls" data-k="dz-xls" data-v="${mEsc(kpiGv)}" title="ดาวน์โหลดไฟล์ Excel (.xlsx) ลงเครื่องส่วนตัว">🟩 .xlsx</button>` : ''}
+        ${kpiCanAccessDzDoc(kpiGv) && !kpiStrictHideExport() ? `<button type="button" class="kdz-doc xls" data-k="dz-xls" data-v="${mEsc(kpiGv)}" title="ดาวน์โหลดไฟล์ Excel (.xlsx) ลงเครื่องส่วนตัว">🟩 .xlsx</button>` : ''}
         <button type="button" class="kdz-doc pdf" data-k="dz-pdf" data-v="${mEsc(kpiGv)}" title="ดูตัวอย่าง PDF / พิมพ์จัดเก็บของแผนก">📕 .pdf</button>
-        ${kpiCanAccessDzDoc(kpiGv) ? `<button type="button" class="kdz-doc docx" data-k="dz-gdocs" data-v="${mEsc(kpiGv)}" title="ซิงค์ข้อมูลล่าสุดขึ้น Google Drive ตัวเองและเปิดบน docs.google.com">🌐 Google Docs</button>` : ''}
+        ${kpiCanAccessDzDoc(kpiGv) && !kpiStrictHideExport() ? `<button type="button" class="kdz-doc docx" data-k="dz-gdocs" data-v="${mEsc(kpiGv)}" title="ซิงค์ข้อมูลล่าสุดขึ้น Google Drive ตัวเองและเปิดบน docs.google.com">🌐 Google Docs</button>` : ''}
       </div>
     </div>`;
   return `<div class="kdz-bar kdz-bar2">
@@ -14361,7 +14376,18 @@ async function kpiTransferCase(r) {
     okSub = `${mEsc(r.pt_name || r.an)} → ${mEsc(kpiNm(v.to))} · เหตุผล: ${mEsc(v.why)}`;
   }
   const { data, error } = await supabaseClient.rpc('pi_transfer', rpcArgs);
-  if (error) return showError('โอนเคสไม่สำเร็จ', mEsc(error.message));
+  if (error) {
+    const _em = String(error.message || '');
+    const _th = /forbidden_transfer/i.test(_em)
+      ? 'ไม่มีสิทธิ์โอนเคสนี้ — เฉพาะเจ้าของเคสถาวรหรือผู้บริหารเท่านั้นที่โอนเคสต่อได้ (ผู้รับโอนชั่วคราวสามารถกดคืนเคสก่อนกำหนดได้เท่านั้น)'
+      : /no_active_temp_transfer/i.test(_em) ? 'ไม่พบรายการโอนเคสชั่วคราวที่กำลังใช้งานอยู่'
+      : /target_nurse_not_in_org/i.test(_em) ? 'ไม่พบพยาบาลปลายทางในหน่วยงานนี้'
+      : /invalid_temp_until/i.test(_em) ? 'วันเวลาสิ้นสุดการโอนชั่วคราวต้องมากกว่าเวลาปัจจุบัน'
+      : /permanent_reason_required/i.test(_em) ? 'กรุณาระบุเหตุผลการโอนเคสถาวร'
+      : /case_not_found/i.test(_em) ? 'ไม่พบข้อมูลเคสนี้ในระบบ'
+      : mEsc(_em);
+    return showError('โอนเคสไม่สำเร็จ', _th);
+  }
   if (data && data.id) {
     if (v.mode !== 'temp' && v.mode !== 'return_now' && !kpiCanSee() && kpiMe() && data.nurse_id !== kpiMe()) {
       kpiRows = (kpiRows || []).filter(x => x.id !== r.id);
@@ -15948,6 +15974,14 @@ function kpiPermKeyFromPdfKey(k) {
   const m = s.match(/^kpi(mr|ic|no|stat|pc|risk|sepsis|dm|phlebitis)(?:_|$)/i);
   return m ? m[1].toLowerCase() : '';
 }
+function gdStrictBlockHtml() {
+  return (typeof gdCanEdit === 'function' && gdCanEdit())
+    ? 'ไม่อนุญาตให้ดาวน์โหลดไฟล์ลงเครื่อง<br><small>กรุณาผูกบัญชี Google Drive ในเมนู <b>ข้อมูลหน่วยงาน</b> ก่อนส่งออกเอกสาร</small>'
+    : 'ส่งออกเอกสารได้เฉพาะหัวหน้า · กด 📤 ส่งให้หัวหน้า เพื่อให้หัวหน้าจัดเก็บขึ้น Google Drive';
+}
+function kpiStrictHideExport() {
+  return !!(typeof gdCfg === 'function' && gdCfg().strict) && !(typeof gdCanEdit === 'function' && gdCanEdit());
+}
 async function kpiDeliverDoc(blob, filename, category, noteHtml, mode, syncKey, permKey) {
   const normCat = typeof gdNormCat === 'function' ? gdNormCat(category, filename) : (category || 'KPI');
   const _pk = String(permKey || '').trim().toLowerCase();
@@ -15968,7 +16002,7 @@ async function kpiDeliverDoc(blob, filename, category, noteHtml, mode, syncKey, 
     if (!ready) {
       if (_strict) {
         if (typeof gdAudit === 'function') gdAudit('blocked_no_drive', filename, normCat, false, 'strict_mode_unlinked');
-        showWarn('🔒 โหมดป้องกันข้อมูลรั่วไหลเปิดอยู่', 'ไม่อนุญาตให้ดาวน์โหลดไฟล์ลงเครื่อง<br><small>กรุณาผูกบัญชี Google Drive ในเมนู <b>ข้อมูลหน่วยงาน</b> ก่อนส่งออกเอกสาร</small>');
+        showWarn('🔒 โหมดป้องกันข้อมูลรั่วไหลเปิดอยู่', gdStrictBlockHtml());
         return false;
       }
       const wr = await Swal.fire({
@@ -16020,7 +16054,7 @@ async function kpiDeliverDoc(blob, filename, category, noteHtml, mode, syncKey, 
       const er = await Swal.fire({
         icon: 'error',
         title: 'ซิงค์ขึ้น Google Drive ไม่สำเร็จ',
-        html: `<div style="font-size:.86rem;line-height:1.55;text-align:left"><div>${mEsc(errMsg)}</div>${prevLink}${_strict ? '<div style="margin-top:8px;font-size:.78rem;color:#b45309">🔒 โหมดป้องกันข้อมูลรั่วไหลเปิดอยู่ — ไม่อนุญาตให้ดาวน์โหลดลงเครื่อง</div>' : '<div style="margin-top:8px;font-size:.78rem;color:#64748b">สามารถกดดาวน์โหลดไฟล์ลงเครื่องไว้ใช้งานก่อนได้ทันทีครับ</div>'}</div>`,
+        html: `<div style="font-size:.86rem;line-height:1.55;text-align:left"><div>${mEsc(errMsg)}</div>${prevLink}${_strict ? `<div style="margin-top:8px;font-size:.78rem;color:#b45309">🔒 โหมดป้องกันข้อมูลรั่วไหลเปิดอยู่ — ${(typeof gdCanEdit === 'function' && gdCanEdit()) ? 'ไม่อนุญาตให้ดาวน์โหลดลงเครื่อง' : 'ส่งออกเอกสารได้เฉพาะหัวหน้า · กด 📤 ส่งให้หัวหน้า เพื่อให้หัวหน้าจัดเก็บขึ้น Google Drive'}</div>` : '<div style="margin-top:8px;font-size:.78rem;color:#64748b">สามารถกดดาวน์โหลดไฟล์ลงเครื่องไว้ใช้งานก่อนได้ทันทีครับ</div>'}</div>`,
         showConfirmButton: true, confirmButtonText: 'ปิด', confirmButtonColor: '#64748b',
         showDenyButton: !_strict, denyButtonText: '⬇️ ดาวน์โหลดลงเครื่องแทน', denyButtonColor: '#16a34a'
       });
@@ -17389,7 +17423,7 @@ function kpiDocMrHTML() {
       <div class="kdoc-box cloud">
         <div class="kdoc-boxh"><span>☁️ Google Drive / ส่งรายงาน</span></div>
         <div class="kdoc-boxa">
-          <button type="button" class="kpi-b kdoc-gbtn" data-k="doc-mr-gdocs" title="ซิงค์ข้อมูลล่าสุดขึ้น Google Drive ตัวเองและเปิดบน docs.google.com">🌐 เปิดบน Google Docs ↗</button>
+          ${kpiStrictHideExport() ? '' : '<button type="button" class="kpi-b kdoc-gbtn" data-k="doc-mr-gdocs" title="ซิงค์ข้อมูลล่าสุดขึ้น Google Drive ตัวเองและเปิดบน docs.google.com">🌐 เปิดบน Google Docs ↗</button>'}
           <button type="button" class="kpi-b" data-k="doc-mr-send-head">📤 ส่งให้หัวหน้า</button>
           <button type="button" class="kpi-b" data-k="doc-mr-copy">📋 คัดลอกสรุป</button>
         </div>
@@ -18359,8 +18393,10 @@ const KPI_DOC_ICONS = {
 };
 function kpiDocFilePillHTML(cfg) {
   const mk = (m, ic, ttl, k, extra) => `<button type="button" class="kdoc-fbtn" data-k="${k}"${extra || ''} data-m="${m}" title="${mEsc(ttl)}" aria-label="${mEsc(ttl)}">${ic}</button>`;
-  const drv = cfg.kDrive ? mk('gdocs', KPI_DOC_ICONS.drive, `ซิงค์ข้อมูลล่าสุดและเปิดบน docs.google.com: ${cfg.name}`, cfg.kDrive, cfg.extra) : '';
-  return `<span class="kdoc-fpill" role="group" aria-label="${mEsc(cfg.name)}">${mk('prev', KPI_DOC_ICONS.eye, `ดูตัวอย่าง ${cfg.name}`, cfg.kPrev, cfg.extra)}${mk('xls', KPI_DOC_ICONS.xls, `ดาวน์โหลด Excel ลงเครื่อง: ${cfg.name}`, cfg.kXls, cfg.extra)}${mk('pdf', KPI_DOC_ICONS.pdf, `PDF / พิมพ์: ${cfg.name}`, cfg.kPdf, cfg.extra)}${drv}</span>`;
+  const hideExp = kpiStrictHideExport();
+  const xlsBtn = hideExp ? '' : mk('xls', KPI_DOC_ICONS.xls, `ดาวน์โหลด Excel ลงเครื่อง: ${cfg.name}`, cfg.kXls, cfg.extra);
+  const drv = (!hideExp && cfg.kDrive) ? mk('gdocs', KPI_DOC_ICONS.drive, `ซิงค์ข้อมูลล่าสุดและเปิดบน docs.google.com: ${cfg.name}`, cfg.kDrive, cfg.extra) : '';
+  return `<span class="kdoc-fpill" role="group" aria-label="${mEsc(cfg.name)}">${mk('prev', KPI_DOC_ICONS.eye, `ดูตัวอย่าง ${cfg.name}`, cfg.kPrev, cfg.extra)}${xlsBtn}${mk('pdf', KPI_DOC_ICONS.pdf, `PDF / พิมพ์: ${cfg.name}`, cfg.kPdf, cfg.extra)}${drv}</span>`;
 }
 const KPI_IC_ALL_DEPTS = ['ผู้ป่วยหนัก', 'อายุรกรรมชาย', 'อายุรกรรมหญิง', 'ศัลยกรรมชาย', 'ศัลยกรรมหญิง', 'กุมารเวชกรรม', 'สูติ-นรีเวช', 'พิเศษ', 'ห้องคลอด', 'ไตเทียม', 'ห้องผ่าตัด', 'OPD', 'ER'];
 const KPI_NO_WARDS_ALL = ['OPD', 'ER', 'ICU', 'อายุรกรรมชาย', 'อายุรกรรมหญิง', 'ศัลยกรรมชาย', 'ศัลยกรรมหญิง', 'กุมารเวชกรรม', 'หลังคลอด', 'ห้องคลอด', 'ห้องผ่าตัด', 'พิเศษ'];
@@ -19657,9 +19693,9 @@ function kpiDocRiskHTML() {
         <div class="kdoc-boxbtns">
           <span class="kdoc-fpill" role="group" aria-label="${mEsc(fn)}">
             <button type="button" class="kdoc-fbtn" data-k="doc-risk-file" data-m="prev" title="ดูตัวอย่างรายงาน">${KPI_DOC_ICONS.eye}</button>
-            <button type="button" class="kdoc-fbtn" data-k="doc-risk-file" data-m="docx" title="ดาวน์โหลด Word (.docx)">📘</button>
+            ${kpiStrictHideExport() ? '' : '<button type="button" class="kdoc-fbtn" data-k="doc-risk-file" data-m="docx" title="ดาวน์โหลด Word (.docx)">📘</button>'}
             <button type="button" class="kdoc-fbtn" data-k="doc-risk-file" data-m="pdf" title="PDF / พิมพ์">${KPI_DOC_ICONS.pdf}</button>
-            <button type="button" class="kdoc-fbtn" data-k="doc-risk-file" data-m="gdocs" title="ซิงก์และเปิดบน Google Docs">${KPI_DOC_ICONS.drive}</button>
+            ${kpiStrictHideExport() ? '' : `<button type="button" class="kdoc-fbtn" data-k="doc-risk-file" data-m="gdocs" title="ซิงก์และเปิดบน Google Docs">${KPI_DOC_ICONS.drive}</button>`}
           </span>
         </div>
       </div>
@@ -20092,9 +20128,9 @@ function kpiDocSepsisHTML() {
         <div class="kdoc-boxbtns">
           <span class="kdoc-fpill" role="group" aria-label="${mEsc(fn)}">
             <button type="button" class="kdoc-fbtn" data-k="doc-sepsis-file" data-m="prev" title="ดูตัวอย่างเอกสาร 2 หน้า">${KPI_DOC_ICONS.eye}</button>
-            <button type="button" class="kdoc-fbtn" data-k="doc-sepsis-file" data-m="docx" title="ดาวน์โหลดไฟล์ Word (.docx) ลงเครื่อง">📘</button>
+            ${kpiStrictHideExport() ? '' : '<button type="button" class="kdoc-fbtn" data-k="doc-sepsis-file" data-m="docx" title="ดาวน์โหลดไฟล์ Word (.docx) ลงเครื่อง">📘</button>'}
             <button type="button" class="kdoc-fbtn" data-k="doc-sepsis-file" data-m="pdf" title="ดูตัวอย่าง PDF / พิมพ์">${KPI_DOC_ICONS.pdf}</button>
-            <button type="button" class="kdoc-fbtn" data-k="doc-sepsis-file" data-m="gdocs" title="ซิงก์ข้อมูลล่าสุดและเปิดบน Google Docs">${KPI_DOC_ICONS.drive}</button>
+            ${kpiStrictHideExport() ? '' : `<button type="button" class="kdoc-fbtn" data-k="doc-sepsis-file" data-m="gdocs" title="ซิงก์ข้อมูลล่าสุดและเปิดบน Google Docs">${KPI_DOC_ICONS.drive}</button>`}
           </span>
         </div>
       </div>
@@ -26908,6 +26944,10 @@ async function rosAdd() {   // เพิ่มบุคลากรจากห�
 async function deleteNurse(nid) {
   const n = state.nurses.find(x => x.id === nid);
   if (!n) return;
+  const hasActiveAcc = (state.authUsers || []).some(u => u.nurseId === nid && u.active !== false);
+  if (!isAdmin() && hasActiveAcc) {
+    return showWarn('ไม่สามารถลบรายชื่อได้', 'พยาบาลคนนี้มีบัญชีเข้าใช้งาน · ให้แอดมินหอผู้ป่วยยกเลิกบัญชีก่อน จึงจะลบรายชื่อได้');
+  }
   const acc = (state.authUsers || []).find(u => u.nurseId === nid && u.role !== 'admin' && u.active !== false);
   const r = await dangerConfirm('ลบพยาบาล?', `ลบ "<b>${n.name}</b>" และข้อมูลเวร/ล็อก/เวรโอทีทั้งหมดของคนนี้` +
     (acc ? `<br><br>⚠️ บัญชีเข้าใช้งาน "<b>${mEsc(acc.username)}</b>" จะถูก<b>ยกเลิกด้วย</b> — ชื่อผู้ใช้/รหัสผ่านเดิมใช้ไม่ได้อีก<br><small style="color:#64748b">ถ้าเพิ่มชื่อกลับมาภายหลัง แอดมินต้องสร้างบัญชีใหม่ให้</small>` : ''), '🗑 ลบรายชื่อ', 'ลบ');
@@ -26918,6 +26958,9 @@ async function deleteNurse(nid) {
     try { res = await revokeNurseAccounts(nid); } catch (e) { res = { deleted:0, deactivated:0, failed:[e.message] }; }
     Swal.close();
     if (res.failed.length) {
+      if (!isAdmin()) {
+        return showError('ยกเลิกบัญชีไม่สำเร็จ', revokeResultText(res) + '<br><br>พยาบาลคนนี้มีบัญชีเข้าใช้งาน · ให้แอดมินหอผู้ป่วยยกเลิกบัญชีก่อน จึงจะลบรายชื่อได้');
+      }
       const c = await confirmAct('ยกเลิกบัญชีไม่สำเร็จ', revokeResultText(res) + '<br><br>ยังต้องการลบรายชื่อพยาบาลต่อหรือไม่? (บัญชีอาจยังเข้าใช้งานได้)', 'ลบต่อ');
       if (!c.isConfirmed) return;
     }
@@ -29184,11 +29227,11 @@ function accDetailHTML(nid) {
   const acc = accOf(nid), pos = getPosition(n.position), isCustomPos = !POSITIONS[n.position];
   const q = v => mEsc(v == null ? '' : v);
   const posOpts = Object.keys(POSITIONS).filter(p => p !== HEAD_POS || isAdmin() || n.position === HEAD_POS).map(p => `<option value="${q(p)}"${p === n.position ? ' selected' : ''}>${POSITIONS[p].icon} ${q(p)}</option>`).join('') + `<option value="__custom__"${isCustomPos ? ' selected' : ''}>✏️ อื่น ๆ (พิมพ์เอง)</option>`;
-  const roleOpts = sel => ['head', 'nurse'].concat(sel === 'deputy' ? ['deputy'] : []).map(r => `<option value="${r}"${sel === r ? ' selected' : ''}>${ROLE_LABELS[r]}</option>`).join('');
-  const online = supabaseClient && currentUser, adm = isAdmin();
-  const dz = (acc && adm) ? `<div class="acc-dz-i"><div><b>🚫 ยกเลิกบัญชีเข้าใช้งาน</b><small>ชื่อผู้ใช้/รหัสผ่านเดิมใช้ล็อกอินไม่ได้อีก · รายชื่อและเวรยังอยู่</small></div><button type="button" class="acc-btn bad" data-ev-click="h195" data-ev-click-0="${nid}">ยกเลิกบัญชี</button></div>` : '';
+  const roleOpts = sel => { const ar = ['head', 'deputy', 'nurse'].filter(r => accCanManageRole(r)); const pick = ar.includes(sel) ? sel : (ar[ar.length - 1] || 'nurse'); return ar.map(r => `<option value="${r}"${pick === r ? ' selected' : ''}>${ROLE_LABELS[r]}</option>`).join(''); };
+  const online = supabaseClient && currentUser, adm = isAdmin(), canMng = adm && accCanManageTarget(acc);
+  const dz = (acc && canMng) ? `<div class="acc-dz-i"><div><b>🚫 ยกเลิกบัญชีเข้าใช้งาน</b><small>ชื่อผู้ใช้/รหัสผ่านเดิมใช้ล็อกอินไม่ได้อีก · รายชื่อและเวรยังอยู่</small></div><button type="button" class="acc-btn bad" data-ev-click="h195" data-ev-click-0="${nid}">ยกเลิกบัญชี</button></div>` : '';
   const delCard = `<details class="acc-card danger acc-dz"><summary>⚠️ โซนอันตราย <small>ยกเลิกบัญชี · ลบรายชื่อ</small></summary>${dz}<div class="acc-dz-i"><div><b>🗑 ลบรายชื่อนี้</b><small>ลบเวร/ล็อก/เวรโอทีทั้งหมดของคนนี้${acc ? ' และยกเลิกบัญชีด้วย' : ''} · กู้คืนไม่ได้</small></div><button type="button" class="acc-btn bad" data-ev-click="h187" data-ev-click-0="${nid}">ลบรายชื่อ</button></div></details>`;   /* .677: แถบบันทึกย้ายไปบล็อกหัว (accHeadHTML) · build .666: UX รอบ 4 — ปุ่มอันตรายรวมในโซนอันตราย (พับไว้) + แถบบันทึกทั้งหมดปุ่มเดียว */
-  if (!adm) return accHeadHTML(n, acc, pos) + accProfileHTML(n, nid, posOpts, isCustomPos) + `<div class="acc-card"><h4>🔐 บัญชีเข้าใช้งาน</h4>${acc ? `<div class="acc-ro"><span>ชื่อผู้ใช้ <b>${q(acc.username)}</b></span><span>บทบาท <b>${q(ROLE_LABELS[acc.role] || acc.role)}</b></span></div>` : '<div class="acc-ro"><span class="acc-pill no">ยังไม่มีบัญชี</span></div>'}</div>` + delCard;
+  if (!canMng) return accHeadHTML(n, acc, pos) + accProfileHTML(n, nid, posOpts, isCustomPos) + `<div class="acc-card"><h4>🔐 บัญชีเข้าใช้งาน</h4>${acc ? `<div class="acc-ro"><span>ชื่อผู้ใช้ <b>${q(acc.username)}</b></span><span>บทบาท <b>${q(ROLE_LABELS[acc.role] || acc.role)}</b></span></div>` : '<div class="acc-ro"><span class="acc-pill no">ยังไม่มีบัญชี</span></div>'}</div>` + delCard;
   const accBlock = acc ? `
       <div class="acc-grid">
         <label>ชื่อผู้ใช้<input id="acU" value="${q(acc.username)}" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></label>
@@ -29265,7 +29308,7 @@ async function accOrphanNote() {
   const el = document.getElementById('accOrphan'); if (!el) return;
   const rows = await fetchOrgAppUsers(); if (!rows) return;
   const ids = new Set(state.nurses.map(n => n.id));
-  const orphans = rows.filter(r => r.role !== 'admin' && r.id !== (currentUser && currentUser.id) && (!r.nurse_id || !ids.has(r.nurse_id)));
+  const orphans = rows.filter(r => accCanManageTarget(r) && (!r.nurse_id || !ids.has(r.nurse_id)));
   el.innerHTML = orphans.length ? `<div class="acc-orphan">⚠️ บัญชีค้าง ${orphans.length} บัญชี (รายชื่อถูกลบแล้วแต่ยังล็อกอินได้): ${orphans.map(o => `<b>${mEsc(o.username)}</b> <button type="button" class="acc-btn sm bad" data-ev-click="h208" data-ev-click-0="${o.id}">🚫</button>`).join(' · ')} <button type="button" class="acc-btn sm bad" data-ev-click="h207">ยกเลิกทั้งหมด</button></div>` : '';
   accFitHeight();
 }
@@ -29457,10 +29500,11 @@ async function revokeAccountById(acc) {
   const fn = await invokeAdminFn({ action: 'delete', targetUserId: acc.id });
   if (fn.ok) return 'deleted';
   console.warn('[Accounts] Edge Function delete unavailable/failed → fallback deactivate:', fn);
-  // สำรอง: ปิดบัญชี (แอปจะไม่ยอมให้บัญชีที่ปิดแล้วเข้าระบบ + ฐานข้อมูลก็ไม่ให้อ่านข้อมูล)
-  if (acc.username) await supabaseClient.from('username_directory').delete().eq('username_lower', String(acc.username).trim().toLowerCase()).eq('org_owner_id', currentOrgOwnerId);
-  const { error } = await supabaseClient.from('app_users').update({ active: false }).eq('id', acc.id).eq('org_owner_id', currentOrgOwnerId);
+  // สำรอง: ปิดบัญชี (ตรวจจำนวนแถวจริงผ่าน .select('id') — ถ้า RLS ไม่อนุญาตจะได้ 0 แถว ห้ามคืน 'deactivated')
+  const { data: updRows, error } = await supabaseClient.from('app_users').update({ active: false }).eq('id', acc.id).eq('org_owner_id', currentOrgOwnerId).select('id');
   if (error) throw new Error(error.message);
+  if (!Array.isArray(updRows) || updRows.length === 0) throw new Error('ไม่มีสิทธิ์ยกเลิกบัญชี');
+  if (acc.username) await supabaseClient.from('username_directory').delete().eq('username_lower', String(acc.username).trim().toLowerCase()).eq('org_owner_id', currentOrgOwnerId);
   return 'deactivated';
 }
 async function revokeNurseAccounts(nid) {
@@ -30185,7 +30229,7 @@ async function gdDeliver(blob, filename, category, noteHtml) {
   if (c.strict) {
     if (!ready) {
       gdAudit('blocked_no_drive', filename, normCat, false, 'strict_mode_unlinked');
-      showWarn('🔒 โหมดป้องกันข้อมูลรั่วไหลเปิดอยู่', 'ไม่อนุญาตให้ดาวน์โหลดไฟล์ลงเครื่อง<br><small>กรุณาผูกบัญชี Google Drive ในเมนู <b>ข้อมูลหน่วยงาน</b> ก่อนส่งออกเอกสาร</small>');
+      showWarn('🔒 โหมดป้องกันข้อมูลรั่วไหลเปิดอยู่', gdStrictBlockHtml());
       return false;
     }
     Swal.fire({ title: '☁️ กำลังจัดเก็บผ่าน Apps Script ⇄ Supabase...', html: `<small>${mEsc(filename)} · หมวด ${mEsc(normCat)}</small>`, allowOutsideClick: false, didOpen: () => Swal.showLoading() });
@@ -37717,8 +37761,11 @@ async function pdsDialog(o) {
     if (nx) nx.disabled = pgIdx >= n - 1;
     if (md) md.textContent = pgMode === 'single' ? '📑 ดูทุกหน้า' : '📄 ดูทีละหน้า';
   };
-  const paint = () => { const box = $('pdsPrev'); if (!box || !box._pages) return; const n = box._pages.length; pgIdx = Math.max(0, Math.min(n - 1, pgIdx)); syncNav(n);
-    const c = Object.assign({}, box._cfg, { wm: read().wm }), [pw, ph] = pdsPage(c), base = MOB ? (box.clientWidth - 18) / pw : Math.min((box.clientWidth - 24) / pw, (box.clientHeight - 24) / ph), k = base * zoom, wm = c.wm ? pdsWatermark(c) : '';
+  const paint = () => { const box = $('pdsPrev'); if (!box || !box._pages) return; const n = box._pages.length;
+    if (!n) { syncNav(0); box.innerHTML = '<div class="pds-err">⚠️ ไม่สามารถแสดงตัวอย่างเอกสารได้ — ไม่พบหน้าที่สร้างสำเร็จ กรุณาลองกดรีเซ็ตค่าหรือเปิดใหม่อีกครั้ง</div>'; return; }
+    pgIdx = Math.max(0, Math.min(n - 1, pgIdx)); syncNav(n);
+    const bw = Math.max(320, box.clientWidth || 720), bh = Math.max(360, box.clientHeight || 520);
+    const c = Object.assign({}, box._cfg, { wm: read().wm }), [pw, ph] = pdsPage(c), base = Math.max(0.2, MOB ? (bw - 18) / pw : Math.min((bw - 24) / pw, (bh - 24) / ph)), k = base * zoom, wm = c.wm ? pdsWatermark(c) : '';
     const renderOne = (p, i) => `<div class="pds-pg" data-pg="${i}" style="width:${pw * k}px;height:${ph * k}px"><img alt="" src="${p.url}" style="left:${p.x * k}px;top:${p.y * k}px;width:${p.w * k}px;height:${p.h * k}px">${wm ? `<img alt="" src="${wm}" style="left:0;top:0;width:100%;height:100%">` : ''}${guide && !MOB ? `<i class="pds-guide" style="left:${c.ml * k}px;top:${c.mt * k}px;right:${c.mr * k}px;bottom:${c.mb * k}px"></i>` : ''}<span>หน้า ${i + 1}/${n}</span></div>`;
     box.innerHTML = (n > 1 && pgMode === 'single') ? renderOne(box._pages[pgIdx], pgIdx) : box._pages.map(renderOne).join('');
     if (n > 1 && pgMode === 'all') { const el = box.querySelector(`.pds-pg[data-pg="${pgIdx}"]`); if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
@@ -37729,7 +37776,8 @@ async function pdsDialog(o) {
   const MOB = !!(window.matchMedia && matchMedia('(max-width:900px)').matches);   // build 11.0.2: มือถือ = ดูตาราง + ดาวน์โหลดเท่านั้น (ไม่มีตั้งค่า/พิมพ์)
   const isKpiPdf = !!(o.key && /^kpi/i.test(String(o.key)));
   let wantDrive = false, driveCfg = null;
-  const r = await Swal.fire({ title: o.title, width: MOB ? '96vw' : 'min(1400px, 97vw)', showConfirmButton: !MOB, showCancelButton: true, showDenyButton: true, confirmButtonText: '🖨 พิมพ์', denyButtonText: o.denyText || ((typeof gdCfg === 'function' && gdCfg().strict) ? '☁️ จัดเก็บขึ้น Google Drive' : '⬇️ ดาวน์โหลด PDF'), denyButtonColor: '#16a34a', cancelButtonText: MOB ? 'ปิด' : 'ยกเลิก', confirmButtonColor: '#0891b2', customClass: { container: 'prn-top', popup: MOB ? 'pds-mob pds-top' : 'pds-top' },
+  const _hideExp = typeof kpiStrictHideExport === 'function' && kpiStrictHideExport();
+  const r = await Swal.fire({ title: o.title, width: MOB ? '96vw' : 'min(1400px, 97vw)', showConfirmButton: !MOB, showCancelButton: true, showDenyButton: !_hideExp, confirmButtonText: '🖨 พิมพ์', denyButtonText: o.denyText || ((typeof gdCfg === 'function' && gdCfg().strict) ? '☁️ จัดเก็บขึ้น Google Drive' : '⬇️ ดาวน์โหลด PDF'), denyButtonColor: '#16a34a', cancelButtonText: MOB ? 'ปิด' : 'ยกเลิก', confirmButtonColor: '#0891b2', customClass: { container: 'prn-top', popup: MOB ? 'pds-mob pds-top' : 'pds-top' },
     html: `<div class="swp"><div class="swp-l">
       ${def.fh != null ? `<div class="swp-f pds-full pds-fz">ขนาดตัวอักษร (pt)<span class="pds-fz3">${num('pdsFs', c0.fs, 'ตาราง', 8, 24)}${num('pdsFh', c0.fh != null ? c0.fh : def.fh, 'หัวเรื่อง', 8, 28)}${num('pdsFf', c0.ff != null ? c0.ff : def.ff, 'ท้ายเอกสาร', 8, 28)}</span></div>${num('pdsSc', c0.scale, 'ขนาดตาราง (%)', 40, 100)}` : num('pdsFs', c0.fs, 'ขนาดตัวอักษร (pt)', 8, 24) + num('pdsSc', c0.scale, 'ขนาดตาราง (%)', 40, 100)}   <!-- .688: กลุ่มขนาดตัวอักษร 3 ช่อง -->
       <label class="swp-f">ขนาดกระดาษ<select id="pdsSz">${Object.keys(PDS_SZ).map(k => op(k, c0.size, k)).join('')}</select></label>
@@ -37743,7 +37791,7 @@ async function pdsDialog(o) {
       <button type="button" class="pds-reset" id="pdsReset">↺ ค่าเริ่มต้น</button>
     </div><div class="pds-r"><div class="pds-zb">${SW.length ? `<span class="pds-sws" id="pdsSws">${swHTML()}</span>` : ''}<span class="pds-nav" id="pdsNav" style="display:none"><button type="button" id="pdsPv" title="หน้าก่อนหน้า">◀</button><select id="pdsPgSel" title="เลือกหน้า"></select><button type="button" id="pdsNx" title="หน้าถัดไป">▶</button><button type="button" id="pdsPgMd" title="สลับดูทีละหน้า / ดูทุกหน้า">📑 ดูทุกหน้า</button></span><button type="button" id="pdsZo" title="ซูมออก">−</button><b id="pdsZl">100%</b><button type="button" id="pdsZi" title="ซูมเข้า">+</button><button type="button" id="pdsZf" title="พอดีกรอบ">พอดี</button></div>
       <div class="pds-box" id="pdsPrev"></div></div></div>`,
-    didOpen: () => { const ac = document.querySelector('.pds-top > .swal2-actions'); if (isKpiPdf && ac) { const db = document.createElement('button'); db.type = 'button'; db.id = 'pdsDriveBtn'; db.className = 'swal2-styled'; db.style.cssText = 'background:#2563eb;color:#fff;margin:0'; db.textContent = '🌐 เปิดบน Google Docs'; db.title = 'ซิงค์ไฟล์ PDF ล่าสุดขึ้น Google Drive ตัวเองและเปิดบน docs.google.com'; db.onclick = () => { driveCfg = read(); wantDrive = true; Swal.close(); }; const cb = ac.querySelector('.swal2-cancel'); if (cb) ac.insertBefore(db, cb); else ac.appendChild(db); } if (!MOB) { const zb = document.querySelector('.pds-top .pds-zb'); if (zb && ac) zb.appendChild(ac); }   // build .622/.811: ปุ่มพิมพ์/ดาวน์โหลด/ส่งขึ้น Drive/ยกเลิก
+    didOpen: () => { const ac = document.querySelector('.pds-top > .swal2-actions'); if (isKpiPdf && ac && !_hideExp) { const db = document.createElement('button'); db.type = 'button'; db.id = 'pdsDriveBtn'; db.className = 'swal2-styled'; db.style.cssText = 'background:#2563eb;color:#fff;margin:0'; db.textContent = '🌐 เปิดบน Google Docs'; db.title = 'ซิงค์ไฟล์ PDF ล่าสุดขึ้น Google Drive ตัวเองและเปิดบน docs.google.com'; db.onclick = () => { driveCfg = read(); wantDrive = true; Swal.close(); }; const cb = ac.querySelector('.swal2-cancel'); if (cb) ac.insertBefore(db, cb); else ac.appendChild(db); } if (!MOB) { const zb = document.querySelector('.pds-top .pds-zb'); if (zb && ac) zb.appendChild(ac); }   // build .622/.811: ปุ่มพิมพ์/ดาวน์โหลด/ส่งขึ้น Drive/ยกเลิก
       ['pdsFs', 'pdsFh', 'pdsFf', 'pdsSc', 'pdsSz', 'pdsOr', 'pdsFit', 'pdsMt', 'pdsMb', 'pdsMl', 'pdsMr'].forEach(id => { if (!$(id)) return; $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
       const clrSet = v => { $('pdsClr').value = v; document.querySelectorAll('#pdsClrSeg button').forEach(b => b.classList.toggle('on', b.dataset.c === v)); };   /* .687: สี / ขาว-ดำ เป็นปุ่มเลือก */
       $('pdsClrSeg').addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (!b || $('pdsClr').value === b.dataset.c) return; clrSet(b.dataset.c); draw(); });
