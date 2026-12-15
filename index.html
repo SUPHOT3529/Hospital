@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-S9sgaXpGQH57FKU9bqsTmrbFegKjAUVj+D3wSfj7g6g=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh https://cdnjs.cloudflare.com 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-p8E7nVxu5gLVLzgnCQ99j9OU76htpvNV0Z5vWg47jPo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-epVYR+0iFYieOhG0qfE8sJPe2PeYPS/PGlZxiFVyZ+4=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -9063,7 +9063,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.12.850';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.15.851';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -9739,7 +9739,7 @@ async function loadFromCloud(silent) {
     const { data, error } = await nsdRead(false);   // build .619
     if (error) throw error;
     if (data && data.data) {
-      if (isClientOutdated(data.data)) showUpdateBanner('กด โหลดเวอร์ชันใหม่ เพื่อใช้งานเวอร์ชันล่าสุด');
+      if (isClientOutdated(data.data)) checkForNewAppVersion();
       // ข้อมูลบนคลาวด์ยังเป็นเวอร์ชันเดียวกับที่มีอยู่ → ไม่ต้องทำอะไร (เทียบค่าเวลาจริง ไม่เทียบตัวอักษร)
       if (silent && sameTs(data.updated_at, lastKnownCloudUpdatedAt)) return;
       // มีการแก้ไขค้างในเครื่อง → ไม่เขียนทับ; รอบบันทึกอัตโนมัติ (~3 วิ) จะ "รวม" ข้อมูลใหม่นี้ให้เอง
@@ -10038,6 +10038,10 @@ function cmpVersion(a, b) {
   return 0;
 }
 function isClientOutdated(data) { return !!(data && data.minClientVersion && cmpVersion(data.minClientVersion, APP_VERSION) > 0); }
+function hideUpdateBanner() {
+  const el = document.getElementById('appUpdateBanner');
+  if (el) el.remove();
+}
 function showUpdateBanner(msg) {
   let el = document.getElementById('appUpdateBanner');
   if (!el) {
@@ -10048,20 +10052,30 @@ function showUpdateBanner(msg) {
   }
   el.innerHTML = `<span style="flex:1;line-height:1.35">🔄 <b>มีเวอร์ชันใหม่ของโปรแกรม</b>${msg ? `<br><small style="opacity:.8">${msg}</small>` : ''}</span><button data-ev-click="h85" style="flex-shrink:0;background:#22c55e;color:#fff;border:none;border-radius:10px;padding:9px 14px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap">⬇️ โหลดเวอร์ชันใหม่</button>`;
 }
-async function appLoadNewVersion(btn) {   // build .498: บันทึกงานค้างก่อน แล้วโหลดไฟล์ใหม่แบบไม่ใช้แคช
+async function appLoadNewVersion(btn) {   // build .851: ล้างแคช + Service Worker ก่อนรีโหลดจริง ป้องกันปุ่มค้าง
   if (btn) { btn.disabled = true; btn.textContent = '⏳ กำลังโหลด...'; }
   try { if (state.dirty && !cloudWriteBlocked && typeof persistAllNow === 'function') await Promise.race([persistAllNow(), new Promise(r => setTimeout(r, 4000))]); } catch (e) {}
-  location.replace(location.pathname + '?v=' + Date.now() + location.hash);
+  try { if (window.caches && caches.keys) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } } catch (e) {}
+  try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); } } catch (e) {}
+  hideUpdateBanner();
+  const base = location.pathname + (location.search ? location.search.replace(/([?&])v=\d+&?/g, '$1').replace(/[?&]$/, '') : '');
+  const sep = base.includes('?') ? '&' : '?';
+  location.replace(base + sep + 'v=' + Date.now() + location.hash);
 }
 try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(null, '', location.pathname + location.search.replace(/([?&])v=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}
 async function checkForNewAppVersion() {
-  if (!/^https?:/.test(location.protocol)) return;
+  if (!/^https?:/.test(location.protocol)) return false;
   try {
-    const res = await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) return;
-    const txt = await res.text(), m = txt.match(/const APP_VERSION = '([^']+)'/), dv = (txt.match(/const APP_DISPLAY_VERSION = '([^']+)'/) || [])[1];   // build .324: แสดงเลขรุ่นใหม่จากไฟล์บนเว็บ (เดิมแสดงรุ่นที่เปิดอยู่)
-    if (m && cmpVersion(m[1], APP_VERSION) > 0) showUpdateBanner('กด โหลดเวอร์ชันใหม่ เพื่อใช้งานเวอร์ชันล่าสุด');
-  } catch (e) {}
+    const res = await fetch(location.pathname + '?_vc=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return false;
+    const txt = await res.text(), m = txt.match(/const APP_VERSION = '([^']+)'/);
+    if (m && cmpVersion(m[1], APP_VERSION) > 0) {
+      showUpdateBanner('กด โหลดเวอร์ชันใหม่ เพื่อใช้งานเวอร์ชันล่าสุด');
+      return true;
+    }
+    if (m) hideUpdateBanner();
+    return false;
+  } catch (e) { return false; }
 }
 setTimeout(checkForNewAppVersion, 5000);
 setInterval(checkForNewAppVersion, 5 * 60 * 1000);
