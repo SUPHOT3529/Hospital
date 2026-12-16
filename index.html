@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-WrBAvJXCXg+eHIKlhlgjI1CwMHyZVH1oLELYCG8vdvg=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-VuvWSRkjFpa/C7SN5k6kZnmHUo4oFIjfbWT05R9eA1I=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-WrBAvJXCXg+eHIKlhlgjI1CwMHyZVH1oLELYCG8vdvg=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-X3G4h+HV23G5+3z7gfRFC/oQ4Ucb2U6l027z8fqCElM=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -9306,7 +9306,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.16.880';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.16.882';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -10670,7 +10670,7 @@ async function openSetNurseCredDialog(nid) {
         if (!username || !password) { Swal.showValidationMessage('กรอกชื่อผู้ใช้และรหัสผ่านให้ครบ'); return false; }
         const uErr = validateUsername(username);
         if (uErr) { Swal.showValidationMessage(uErr); return false; }
-        if (password.length < 8) { Swal.showValidationMessage('รหัสผ่านอย่างน้อย 8 ตัวอักษร (ข้อจำกัดของระบบยืนยันตัวตน)'); return false; }
+        const pe = selfPwErr(password); if (pe) { Swal.showValidationMessage(pe); return false; }
         if (findAuthUser(username)) { Swal.showValidationMessage('มีชื่อผู้ใช้นี้อยู่แล้ว กรุณาใช้ชื่ออื่น'); return false; }
         return {username, password, role};
       }
@@ -10721,7 +10721,7 @@ async function openSetNurseCredDialog(nid) {
       const newPassword = document.getElementById('cred-password2').value;
       if (!username) { Swal.showValidationMessage('กรอกชื่อผู้ใช้'); return false; }
       if (username.toLowerCase() !== acc.username.toLowerCase()) { const uErr = validateUsername(username); if (uErr) { Swal.showValidationMessage(uErr); return false; } }
-      if (newPassword && newPassword.length < 8) { Swal.showValidationMessage('รหัสผ่านใหม่ต้องมีอย่างน้อย 8 ตัวอักษร'); return false; }
+      if (newPassword) { const pe = selfPwErr(newPassword); if (pe) { Swal.showValidationMessage(pe); return false; } }
       const dup = state.authUsers.find(u => u.active !== false && u.username.toLowerCase() === username.toLowerCase() && u.id !== acc.id);
       if (dup) { Swal.showValidationMessage('มีชื่อผู้ใช้นี้อยู่แล้ว กรุณาใช้ชื่ออื่น'); return false; }
       return {username, role, newPassword};
@@ -10730,15 +10730,8 @@ async function openSetNurseCredDialog(nid) {
   if (!r2.isConfirmed) return;
   try {
     if (!supabaseClient) throw new Error('ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อแก้ไขบัญชี');
-    if (r2.value.username.toLowerCase() !== acc.username.toLowerCase()) {
-      // ใช้อีเมลจริงของบัญชีนี้จากสารบบ (อาจไม่ตรงกับที่คำนวณจากชื่อเดิม เช่นบัญชีโดเมนเก่า/เคยเปลี่ยนชื่อมาก่อน)
-      const realEmail = (await lookupDirectoryEmail(acc.username)) || usernameToEmail(acc.username);
-      const { error: insErr } = await supabaseClient.from('username_directory').upsert({ username_lower: r2.value.username.trim().toLowerCase(), email: realEmail, org_owner_id: currentOrgOwnerId });
-      if (insErr) throw new Error('เปลี่ยนชื่อผู้ใช้ไม่สำเร็จ: ' + insErr.message);
-      await supabaseClient.from('username_directory').delete().eq('username_lower', acc.username.trim().toLowerCase());
-    }
-    const { error: updErr } = await supabaseClient.from('app_users').update({ username: r2.value.username, role: r2.value.role }).eq('id', acc.id).eq('org_owner_id', currentOrgOwnerId).neq('role', 'admin');
-    if (updErr) throw new Error('บันทึกบัญชีไม่สำเร็จ: ' + updErr.message);
+    const { error: updErr } = await supabaseClient.rpc('acc_update_login', { p_user_id: acc.id, p_new_username: r2.value.username, p_role: r2.value.role });
+    if (updErr) throw new Error(accLoginRpcErr(updErr));
     acc.username = r2.value.username;
     acc.role = r2.value.role;
     state.dirty = true;
@@ -26913,7 +26906,7 @@ async function rosAdd() {   // เพิ่มบุคลากรจากห�
   if (accU || accP) {
     if (!accU) return showWarn('ยังไม่ครบ', 'กรอกชื่อผู้ใช้ (หรือเว้นว่างทั้งชื่อผู้ใช้และรหัสผ่าน)');
     const uErr = validateUsername(accU); if (uErr) return showWarn('ชื่อผู้ใช้ไม่ถูกต้อง', uErr);
-    if (accP.length < 8) return showWarn('รหัสผ่านสั้นเกินไป', 'อย่างน้อย 8 ตัวอักษร');
+    const pe = selfPwErr(accP); if (pe) return showWarn('รหัสผ่านไม่ตรงเงื่อนไข', pe);
     if (findAuthUser(accU)) return showWarn('ชื่อผู้ใช้ซ้ำ', 'มีชื่อผู้ใช้นี้อยู่แล้ว');
     if (!supabaseClient || !currentUser) return showError('ต้องเชื่อมต่ออินเทอร์เน็ต', 'การสร้างบัญชีต้องเชื่อมต่อระบบคลาวด์');
   }
@@ -29178,8 +29171,28 @@ function usernameToLegacyEmails(username) {
 }
 async function accDelete(nid) { if (!accCanStaff()) return; const had = state.nurses.length; await deleteNurse(nid); if (state.nurses.length < had) { accSel = null; accLastPw = null; } renderAccountsPage(); }
 function selfPwErr(pw) { if (pw.length < 8) return 'รหัสผ่านอย่างน้อย 8 ตัวอักษร'; if (!/[a-z]/.test(pw) || !/[A-Z]/.test(pw) || !/[0-9]/.test(pw) || !/[^A-Za-z0-9]/.test(pw)) return 'รหัสผ่านต้องมีพิมพ์ใหญ่ (A-Z) พิมพ์เล็ก (a-z) ตัวเลข (0-9) และอักขระพิเศษ (เช่น ! @ # $ %)'; return ''; }   // build .516: กฎตอนผู้ใช้เปลี่ยนรหัสเอง (ตรง Supabase)
-function accGenPw() { const a = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; const r = (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint32Array(8)) : Array.from({ length: 8 }, () => Math.floor(Math.random() * 1e9)); for (let i = 0; i < 8; i++) s += a[r[i] % a.length]; return s; }
-function accFill(id) { const el = document.getElementById(id); if (el) { el.value = accGenPw(); el.type = 'text'; } }
+function accLoginRpcErr(err) {
+  const m = String((err && err.message) || err || '');
+  if (/function.*does not exist|schema cache|42883|PGRST202/i.test(m)) return 'ฐานข้อมูลยังไม่ได้รันไฟล์ part1_acc_login_2569-12.sql';
+  if (/not_allowed/.test(m)) return 'ไม่มีสิทธิ์แก้ไขบัญชีนี้ (อนุญาตเฉพาะแอดมินหอผู้ป่วยและห้ามแก้แอดมินอื่น/เจ้าของ)';
+  if (/bad_role/.test(m)) return 'บทบาทไม่ถูกต้อง (กำหนดได้เฉพาะหัวหน้าหอผู้ป่วย รองหัวหน้า หรือพยาบาล และห้ามเปลี่ยนบทบาทตัวเอง)';
+  if (/bad_username/.test(m)) return 'ชื่อผู้ใช้ไม่ถูกต้อง (ต้องเป็นภาษาอังกฤษ/ตัวเลข ใช้ . - _ ได้ ยาว 3–30 ตัว และห้ามมี .. หรือลงท้ายด้วย .)';
+  if (/username_taken/.test(m)) return 'ชื่อผู้ใช้นี้ถูกใช้งานแล้ว กรุณาใช้ชื่ออื่น';
+  if (/not_found/.test(m)) return 'ไม่พบข้อมูลบัญชีผู้ใช้ในระบบ';
+  return m || 'เกิดข้อผิดพลาด';
+}
+function accGenPw() {
+  const c = (typeof globalThis !== 'undefined' && globalThis.crypto) || (typeof window !== 'undefined' && window.crypto);
+  if (!c || typeof c.getRandomValues !== 'function') throw new Error('เบราว์เซอร์ไม่รองรับการสุ่มรหัสผ่านแบบปลอดภัย (crypto.getRandomValues)');
+  const lo = 'abcdefghjkmnpqrstuvwxyz', up = 'ABCDEFGHJKLMNPQRSTUVWXYZ', dg = '23456789', sp = '!@#$%^&*_-+=?';
+  const all = lo + up + dg + sp, buf = new Uint32Array(1);
+  const randInt = n => { const lim = Math.floor(0x100000000 / n) * n; let v; do { c.getRandomValues(buf); v = buf[0]; } while (v >= lim); return v % n; };
+  const chars = [lo[randInt(lo.length)], up[randInt(up.length)], dg[randInt(dg.length)], sp[randInt(sp.length)]];
+  for (let i = chars.length; i < 12; i++) chars.push(all[randInt(all.length)]);
+  for (let i = chars.length - 1; i > 0; i--) { const j = randInt(i + 1); const t = chars[i]; chars[i] = chars[j]; chars[j] = t; }
+  return chars.join('');
+}
+function accFill(id) { const el = document.getElementById(id); if (!el) return; try { el.value = accGenPw(); el.type = 'text'; } catch (e) { showError('สุ่มรหัสผ่านไม่ได้', (e && e.message) || 'เบราว์เซอร์ไม่รองรับ crypto.getRandomValues'); } }
 function accPeek(id) { const el = document.getElementById(id); if (el) el.type = el.type === 'password' ? 'text' : 'password'; }
 function accInitials(name) { const s = String(name || '').replace(/^(นางสาว|น\.ส\.|นาง|นาย|ว่าที่\s*ร\.?ต\.?\s*(หญิง)?)\s*/, '').trim(); return s ? s[0] : '?'; }
 function accPeople() {
@@ -29402,7 +29415,7 @@ async function accCreate(nid) {
   if (!supabaseClient || !currentUser) return showError('ต้องเชื่อมต่ออินเทอร์เน็ต', 'การสร้างบัญชีต้องเชื่อมต่อระบบคลาวด์');
   const username = (document.getElementById('acU').value || '').trim(), password = document.getElementById('acP').value || '', role = document.getElementById('acR').value;
   const uErr = validateUsername(username); if (!username || uErr) return showWarn('ชื่อผู้ใช้ไม่ถูกต้อง', uErr || 'กรอกชื่อผู้ใช้');
-  if (password.length < 8) return showWarn('รหัสผ่านสั้นเกินไป', 'อย่างน้อย 8 ตัวอักษร');
+  const pe = selfPwErr(password); if (pe) return showWarn('รหัสผ่านไม่ตรงเงื่อนไข', pe);
   if (findAuthUser(username)) return showWarn('ชื่อผู้ใช้ซ้ำ', 'มีชื่อผู้ใช้นี้อยู่แล้ว');
   Swal.fire({ title: 'กำลังสร้างบัญชี...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
   try {
@@ -29429,14 +29442,8 @@ async function accSaveLogin(nid) {
   if (username === acc.username && role === acc.role) return showInfo('ไม่มีการเปลี่ยนแปลง', '');
   try {
     if (!supabaseClient) throw new Error('ต้องเชื่อมต่ออินเทอร์เน็ต');
-    if (username.toLowerCase() !== acc.username.toLowerCase()) {
-      const realEmail = (await lookupDirectoryEmail(acc.username)) || usernameToEmail(acc.username);
-      const { error: insErr } = await supabaseClient.from('username_directory').upsert({ username_lower: username.toLowerCase(), email: realEmail, org_owner_id: currentOrgOwnerId });
-      if (insErr) throw new Error('เปลี่ยนชื่อผู้ใช้ไม่สำเร็จ: ' + insErr.message);
-      await supabaseClient.from('username_directory').delete().eq('username_lower', acc.username.trim().toLowerCase());
-    }
-    const { error } = await supabaseClient.from('app_users').update({ username, role }).eq('id', acc.id).eq('org_owner_id', currentOrgOwnerId).neq('role', 'admin');
-    if (error) throw new Error('บันทึกบัญชีไม่สำเร็จ: ' + error.message);
+    const { error } = await supabaseClient.rpc('acc_update_login', { p_user_id: acc.id, p_new_username: username, p_role: role });
+    if (error) throw new Error(accLoginRpcErr(error));
     acc.username = username; acc.role = role; state.dirty = true;
     renderAccountsPage(); showSuccess('บันทึกบัญชีแล้ว', `${mEsc(username)} · ${mEsc(ROLE_LABELS[role] || role)}`);
   } catch (e) { showError('บันทึกไม่สำเร็จ', (e && e.message) || 'เกิดข้อผิดพลาด'); }
@@ -29445,7 +29452,7 @@ async function accResetPw(nid) {
   if (!isAdmin()) return;
   const n = state.nurses.find(x => x.id === nid), acc = accOf(nid); if (!n || !acc) return;
   const pw = (document.getElementById('acNP') || {}).value || '';
-  if (pw.length < 8) return showWarn('รหัสผ่านใหม่สั้นเกินไป', 'อย่างน้อย 8 ตัวอักษร (กด 🎲 เพื่อสุ่มได้)');
+  const pe = selfPwErr(pw); if (pe) return showWarn('รหัสผ่านไม่ตรงเงื่อนไข', pe);
   const c = await confirmAct('ตั้งรหัสผ่านใหม่?', `${mEsc(n.name)} (<b>${mEsc(acc.username)}</b>)<br>รหัสผ่านเดิมจะใช้ไม่ได้ทันที`, 'ตั้งรหัสผ่านใหม่'); if (!c.isConfirmed) return;
   Swal.fire({ title: 'กำลังตั้งรหัสผ่านใหม่...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
   try {
@@ -29572,6 +29579,7 @@ function renderSettingsPage() {
 async function adminCredSave(username, password) {
   ensureAdminAccountExists(); const admin = state.authUsers.find(u => u.role === 'admin');
   if (!username) return showWarn('กรอกชื่อผู้ใช้', '');
+  if (username.toLowerCase() !== String(admin.username || '').toLowerCase()) { const uErr = validateUsername(username); if (uErr) return showWarn('ชื่อผู้ใช้ไม่ถูกต้อง', uErr); }
   if (password) { const pe = selfPwErr(password); if (pe) return showWarn('รหัสผ่านไม่ตรงเงื่อนไข', pe); }
   const dup = state.authUsers.find(u => u.active !== false && u.username.toLowerCase() === username.toLowerCase() && u.id !== admin.id);
   if (dup) return showWarn('มีชื่อผู้ใช้นี้อยู่แล้ว', 'กรุณาใช้ชื่ออื่น');
@@ -29586,10 +29594,10 @@ async function adminCredApply(admin, r) {
         const { error } = await supabaseClient.auth.updateUser({ password: r.value.password });
         if (error) throw error;
       }
-      if (r.value.username.toLowerCase() !== admin.username.toLowerCase()) {
-        await supabaseClient.from('username_directory').delete().eq('username_lower', admin.username.trim().toLowerCase());
-        await supabaseClient.from('username_directory').upsert({ username_lower: r.value.username.trim().toLowerCase(), email: currentUser.email, org_owner_id: currentOrgOwnerId });
-        await supabaseClient.from('app_users').update({ username: r.value.username }).eq('id', admin.id);
+      if (r.value.username.toLowerCase() !== String(admin.username || '').toLowerCase()) {
+        if (!currentUser.id) throw new Error('ไม่พบรหัสบัญชีผู้ใช้ในระบบ กรุณาออกจากระบบแล้วเข้าสู่ระบบใหม่');
+        const { error: rpcErr } = await supabaseClient.rpc('acc_update_login', { p_user_id: currentUser.id, p_new_username: r.value.username });
+        if (rpcErr) throw new Error(accLoginRpcErr(rpcErr));
       }
     }
   } catch (e) {
@@ -29599,7 +29607,7 @@ async function adminCredApply(admin, r) {
   }
   admin.username = r.value.username;
   state.dirty = true;
-  if (currentLocalUser && currentLocalUser.id === admin.id) { currentLocalUser.username = admin.username; updateUserBadgeUI(); }
+  if (currentLocalUser && (currentLocalUser.id === admin.id || (currentUser && currentLocalUser.id === currentUser.id) || currentLocalUser.role === 'admin')) { currentLocalUser.username = admin.username; updateUserBadgeUI(); }
   showSuccess('บันทึกบัญชีผู้ดูแลระบบแล้ว'); try { renderSettingsPage(); } catch (e) {}
 }
 function openMyAccountDialog() {   // build .303
