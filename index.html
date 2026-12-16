@@ -2159,6 +2159,7 @@ body:not(.auth-ready):has(#authGate.hidden){background:#eef2f7!important}:root.d
 .auth-card .auth-notice{background:#ecfeff;color:#0e7490;border:1px solid #a5f3fc;border-radius:8px;padding:8px 10px;font-size:.82rem;font-weight:600;margin-bottom:10px;display:none}
 #forcePwOverlay{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 12px calc(24px + env(safe-area-inset-bottom,0px));background:rgba(15,23,42,.72);backdrop-filter:blur(4px);font-family:'Noto Sans Thai','IBM Plex Sans Thai',sans-serif}
 #forcePwOverlay.hidden{display:none}
+body:has(#forcePwOverlay:not(.hidden)) .swal2-container{z-index:10000!important}   /* hotfix .884a: กล่องแจ้งเตือนต้องอยู่เหนือหน้าบังคับเปลี่ยนรหัส */
 .fpw-card{width:100%;max-width:440px;background:#fff;border-radius:20px;padding:24px 20px;box-shadow:0 24px 64px rgba(15,23,42,.28);margin:auto;color:#0f172a}
 .fpw-card h2{font-size:1.25rem;font-weight:800;margin:0 0 4px;color:#0f172a}
 .fpw-step{font-size:.82rem;font-weight:700;color:#0891b2;margin-bottom:14px}
