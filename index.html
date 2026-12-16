@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-WrBAvJXCXg+eHIKlhlgjI1CwMHyZVH1oLELYCG8vdvg=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-X3G4h+HV23G5+3z7gfRFC/oQ4Ucb2U6l027z8fqCElM=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-g4CZ6cr2W8BLn4lbHarCDzTjqXwqVjzM7buupA/sYbE=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-az/sp0fJJ4xy/iSa1DnfacC6Xov/Wg9SLrsG3xGlhsQ=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -397,8 +397,6 @@ h191:function(event,__el){accPeek('acNP')
 h192:function(event,__el){accFill('acNP')
 },
 h193:function(event,__el){accResetPw(''+__el.getAttribute('data-ev-click-0')+'')
-},
-h194:function(event,__el){accAllowSelfEdit(''+__el.getAttribute('data-ev-click-0')+'')
 },
 h195:function(event,__el){accRevoke(''+__el.getAttribute('data-ev-click-0')+'')
 },
@@ -2158,6 +2156,26 @@ body:not(.auth-ready):has(#authGate.hidden){background:#eef2f7!important}:root.d
 .auth-card .auth-btn:hover{filter:brightness(1.06)}
 .auth-card .auth-btn:disabled{opacity:.6;cursor:not-allowed}
 .auth-card .auth-err{background:#fef2f2;color:#dc2626;border-radius:8px;padding:8px 10px;font-size:.78rem;margin-bottom:10px;display:none}
+.auth-card .auth-notice{background:#ecfeff;color:#0e7490;border:1px solid #a5f3fc;border-radius:8px;padding:8px 10px;font-size:.82rem;font-weight:600;margin-bottom:10px;display:none}
+#forcePwOverlay{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 12px calc(24px + env(safe-area-inset-bottom,0px));background:rgba(15,23,42,.72);backdrop-filter:blur(4px);font-family:'Noto Sans Thai','IBM Plex Sans Thai',sans-serif}
+#forcePwOverlay.hidden{display:none}
+.fpw-card{width:100%;max-width:440px;background:#fff;border-radius:20px;padding:24px 20px;box-shadow:0 24px 64px rgba(15,23,42,.28);margin:auto;color:#0f172a}
+.fpw-card h2{font-size:1.25rem;font-weight:800;margin:0 0 4px;color:#0f172a}
+.fpw-step{font-size:.82rem;font-weight:700;color:#0891b2;margin-bottom:14px}
+.fpw-lbl{display:block;font-size:.82rem;font-weight:600;color:#334155;margin:10px 0 4px}
+.fpw-pw{position:relative;display:flex;align-items:center}
+.fpw-card input{width:100%;height:46px;padding:0 12px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:16px;background:#f8fafc;color:#0f172a;box-sizing:border-box}
+.fpw-pw input{padding-right:44px}
+.fpw-card input:focus{outline:none;border-color:#0891b2;background:#fff;box-shadow:0 0 0 3px rgba(8,145,178,.15)}
+.fpw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:transparent;cursor:pointer;font-size:1rem;color:#64748b}
+.fpw-err{display:none;background:#fef2f2;color:#dc2626;border:1px solid #fecaca;border-radius:10px;padding:8px 10px;font-size:.82rem;margin-top:12px;line-height:1.45}
+.fpw-actions{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.fpw-btn-pri{width:100%;height:48px;border:0;border-radius:12px;background:linear-gradient(135deg,#0891b2,#2563eb);color:#fff;font-size:.98rem;font-weight:700;cursor:pointer}
+.fpw-btn-pri:disabled{opacity:.6;cursor:not-allowed}
+.fpw-btn-out{width:100%;height:42px;border:1.5px solid #cbd5e1;border-radius:12px;background:#fff;color:#475569;font-size:.9rem;font-weight:600;cursor:pointer}
+.fpw-hide{display:none!important}
+@media (max-width:640px){#forcePwOverlay{align-items:flex-start;padding:16px 12px calc(40px + env(safe-area-inset-bottom,0px))}.fpw-card{margin:0 auto;padding:20px 16px}}
+:root.dk .fpw-card{background:#0f172a;color:#f1f5f9}:root.dk .fpw-card h2{color:#f1f5f9}:root.dk .fpw-lbl{color:#cbd5e1}:root.dk .fpw-card input{background:#1e293b;border-color:#334155;color:#f8fafc}:root.dk .fpw-btn-out{background:#1e293b;border-color:#475569;color:#e2e8f0}:root.dk .auth-card .auth-notice{background:#164e63;color:#cffafe;border-color:#0891b2}
 .auth-card .auth-hint{margin-top:16px;font-size:.72rem;color:#94a3b8;text-align:center;line-height:1.65;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:9px 10px}
 @media (max-width:760px){.auth-illustration{display:none}.auth-shell{max-width:400px}.auth-card{padding:32px 26px}}
 #userBadge{font-size:.76rem}
@@ -2789,7 +2807,7 @@ table.schedule .cell.v-cmp{font-size:.56rem;font-weight:800;letter-spacing:-.3px
 .acc-rt b{font-size:.86rem;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .acc-rt small{font-size:.7rem;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .acc-pill{flex:0 0 auto;font-size:.68rem;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
-.acc-pill.ok{background:#dcfce7;color:#166534}.acc-pill.no{background:#fef3c7;color:#92400e}
+.acc-pill.ok{background:#dcfce7;color:#166534}.acc-pill.no{background:#fef3c7;color:#92400e}.acc-pill.pw{background:#ffedd5;color:#c2410c;margin-left:4px}
 .acc-detail{display:flex;flex-direction:column;gap:12px;min-width:0}
 .acc-dh{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 18px}
 .acc-dh h3{margin:0;font-size:1.15rem;color:#0f172a}
@@ -6016,6 +6034,7 @@ body:not(.sb-mini) .sidebar-brand .app-ver-row{padding-right:40px}}
 :root.dk .acc-rt small{color:#94a3b8}
 :root.dk .acc-pill.ok{background:#155e2e;color:#bdefd0}
 :root.dk .acc-pill.no{background:#645416;color:#f6ceb6}
+:root.dk .acc-pill.pw{background:#7c2d12;color:#fed7aa}
 :root.dk .acc-dh{background:#111a2e;border:1px solid #25324a}
 :root.dk .acc-dh h3{color:#f1f5f9}
 :root.dk .acc-dsub{color:#94a3b8}
@@ -8592,6 +8611,7 @@ document.addEventListener('DOMContentLoaded', () => { try { authLogoPaint(); con
       <h2>เข้าสู่ระบบ</h2>
       <div id="authUnit" class="auth-unit" style="display:none"></div>
       
+      <div class="auth-notice" id="authNotice"></div>
       <div class="auth-err" id="authErr"></div>
       <label class="fld-label">ชื่อผู้ใช้</label>
       <div class="auth-fld"><svg class="auth-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input type="text" id="authUsername" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="ชื่อผู้ใช้" autocomplete="username" data-ev-keydown="h1"></div>
@@ -8605,6 +8625,46 @@ document.addEventListener('DOMContentLoaded', () => { try { authLogoPaint(); con
       </div>
       <label class="auth-remember"><input type="checkbox" id="authRemember" checked><span>คงอยู่ในระบบ</span></label>
       <button type="button" class="auth-btn" id="authSubmitBtn" data-ev-click="h4">เข้าสู่ระบบ</button>
+    </div>
+  </div>
+</div>
+<div id="forcePwOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="fpwTitle">
+  <div class="fpw-card">
+    <h2 id="fpwTitle">ตั้งรหัสผ่านใหม่</h2>
+    <div id="fpwStep1">
+      <div class="fpw-step">ขั้นที่ 1/2 · ยืนยันตัวตน</div>
+      <label class="fpw-lbl" for="fpwOldUser">ชื่อผู้ใช้เดิม</label>
+      <input type="text" id="fpwOldUser" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="ชื่อผู้ใช้เดิม">
+      <label class="fpw-lbl" for="fpwOldPw">รหัสผ่านเดิม</label>
+      <div class="fpw-pw">
+        <input type="password" id="fpwOldPw" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password" placeholder="รหัสผ่านเดิม">
+        <button type="button" class="fpw-eye" id="fpwOldPwEye" aria-label="แสดงรหัสผ่าน">👁</button>
+      </div>
+      <div class="fpw-err" id="fpwErr1"></div>
+      <div class="fpw-actions">
+        <button type="button" class="fpw-btn-pri" id="fpwStep1Btn">ยืนยันตัวตน</button>
+        <button type="button" class="fpw-btn-out" id="fpwLogoutBtn1">ออกจากระบบ</button>
+      </div>
+    </div>
+    <div id="fpwStep2" class="fpw-hide">
+      <div class="fpw-step">ขั้นที่ 2/2 · ตั้งชื่อผู้ใช้และรหัสผ่านใหม่</div>
+      <label class="fpw-lbl" for="fpwNewUser">ชื่อผู้ใช้ใหม่</label>
+      <input type="text" id="fpwNewUser" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="ชื่อผู้ใช้ใหม่">
+      <label class="fpw-lbl" for="fpwNewPw">รหัสผ่านใหม่</label>
+      <div class="fpw-pw">
+        <input type="password" id="fpwNewPw" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="new-password" placeholder="อย่างน้อย 8 ตัว (A-Z, a-z, 0-9, สัญลักษณ์)">
+        <button type="button" class="fpw-eye" id="fpwNewPwEye" aria-label="แสดงรหัสผ่าน">👁</button>
+      </div>
+      <label class="fpw-lbl" for="fpwConfirmPw">ยืนยันรหัสผ่านใหม่</label>
+      <div class="fpw-pw">
+        <input type="password" id="fpwConfirmPw" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="new-password" placeholder="ยืนยันรหัสผ่านใหม่">
+        <button type="button" class="fpw-eye" id="fpwConfirmPwEye" aria-label="แสดงรหัสผ่าน">👁</button>
+      </div>
+      <div class="fpw-err" id="fpwErr2"></div>
+      <div class="fpw-actions">
+        <button type="button" class="fpw-btn-pri" id="fpwStep2Btn">ยืนยัน</button>
+        <button type="button" class="fpw-btn-out" id="fpwLogoutBtn2">ออกจากระบบ</button>
+      </div>
     </div>
   </div>
 </div>
@@ -9306,7 +9366,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.16.882';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.16.884';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -10382,7 +10442,7 @@ const EDGE_FN_UPDATE_HINT = 'วิธีแก้: Supabase Dashboard → <b>Ed
 async function fetchOrgAppUsers() {
   if (!supabaseClient || !currentOrgOwnerId) return null;
   const { data, error } = await supabaseClient.from('app_users')
-    .select('id, username, role, nurse_id, display_name, active').eq('org_owner_id', currentOrgOwnerId);
+    .select('id, username, role, nurse_id, display_name, active, pw_must_change').eq('org_owner_id', currentOrgOwnerId);
   if (error) { console.error('fetchOrgAppUsers error:', error); return null; }
   return data || [];
 }
@@ -10393,7 +10453,7 @@ async function syncAuthUsersFromCloud() {
   if (!rows) return false;
   const admins = (state.authUsers || []).filter(u => u.role === 'admin');
   const cloudAccounts = rows.filter(r => r.role !== 'admin').map(r => ({
-    id: r.id, username: r.username, role: r.role, nurseId: r.nurse_id, displayName: r.display_name, active: r.active !== false
+    id: r.id, username: r.username, role: r.role, nurseId: r.nurse_id, displayName: r.display_name, active: r.active !== false, pwMustChange: !!r.pw_must_change
   }));
   const next = admins.map(({password, ...u}) => u).concat(cloudAccounts);
   const before = JSON.stringify(state.authUsers || []);
@@ -10508,7 +10568,7 @@ function ensureAdminAccountExists() {
 // เพราะฟังก์ชันกลุ่มนี้กระทบบัญชีคนอื่นทั้งองค์กร ผลกระทบสูงกว่าการแก้ตารางเวรของตัวเอง
 // ==================== build .208: เมนูหลัก 🔑 บัญชีผู้ใช้งาน (แอดมิน) — ข้อมูลเฉพาะตัว + บัญชีเข้าใช้งาน + รีเซ็ตรหัสผ่าน ในหน้าเดียว ====================
 var drTlOpen = (() => { try { return localStorage.getItem('smnc_dr_tl') === '1'; } catch (e) { return false; } })();
-var accSel = null, accQuery = '', accFilter = 'all', accLastPw = null;
+var accSel = null, accAutoPickDone = false, accQuery = '', accFilter = 'all', accLastPw = null;
 // build .210: หน้าเดียวกันใช้ 2 ที่ — 🔑 บัญชีผู้ใช้งาน (แอดมิน) และ 👥 พยาบาล (หัวหน้าหอ/รองฯ/แอดมิน) · บัญชี/รีเซ็ตรหัสผ่าน = แอดมินเท่านั้น
 var ACC_MODE = 'admin', ACC_BOX = 'accPage';
 const accCanStaff = () => isAdmin() || (typeof hasEditAccess === 'function' && hasEditAccess() && !isRestrictedUser());
@@ -10554,14 +10614,15 @@ function renderAccountsPage(mode, boxId) { accBadgeUpdate();
   const adm = isAdmin(), staff = ACC_MODE === 'staff';
   const all = state.nurses, withAcc = all.filter(n => accOf(n.id)).length;
   const list = accPeople();
-  if (!accSel || !state.nurses.some(n => n.id === accSel)) accSel = (list[0] || {}).id || null;
+  if (accSel && !state.nurses.some(n => n.id === accSel)) accSel = null;
+  if (!accAutoPickDone) { accAutoPickDone = true; if (!accSel) accSel = (list[0] || {}).id || null; }
   const F0 = [['all', 'ทั้งหมด', all.length], ['has', 'มีบัญชี', withAcc], ['jad', '👩‍⚕️ พยาบาล', all.filter(n => !isExt(n) && grpKey(n) === 'jad').length], ['nong', '🤝 ผู้ช่วยฯ/อื่น ๆ', all.filter(n => !isExt(n) && grpKey(n) === 'nong').length], ['ext', '🤝 จากหน่วยงานอื่น', all.filter(isExt).length], ['turn', '🔄 เทิร์นงาน', all.filter(n => n.turn && n.turn.on).length]];   /* build .678: จัดเรียงตัวกรอง 3 × 2 */
   const F = ['all', 'has', 'turn', 'jad', 'nong', 'ext'].map(k2 => F0.find(f => f[0] === k2)).filter(Boolean).map(f => f[0] === 'ext' ? [f[0], '🤝 คนนอกหอ', f[2]] : f[0] === 'nong' ? [f[0], '🤝 ผู้ช่วยฯ', f[2]] : f);
   const row = n => { const acc = accOf(n.id), pos = getPosition(n.position);
     return `<button type="button" class="acc-row${n.id === accSel ? ' on' : ''}${n.active ? '' : ' off'}" data-ev-click="h86" data-ev-click-0="${n.id}">
       ${avatarHTML(n, pos.badge || '')}
       <span class="acc-rt"><b>${mEsc(n.name)}</b><small>${n.staffCode ? 'รหัส ' + mEsc(n.staffCode) + ' · ' : ''}${mEsc(n.position || '')}${isExt(n) ? ` · <em class="acc-ext">🤝 ${mEsc(n.extWard || 'หน่วยงานอื่น')}</em>` : ''}${n.turn && n.turn.on ? ` · <em class="acc-turnb">🔄 เทิร์นงาน${n.turn.note ? ' ' + mEsc(n.turn.note) : ''}</em>` : ''}</small></span>
-      ${acc ? `<span class="acc-pill ok">${mEsc(acc.username)}</span>` : '<span class="acc-pill no">ยังไม่มีบัญชี</span>'}</button>`; };
+      ${acc ? `<span class="acc-pill ok">${mEsc(acc.username)}</span>${acc.pwMustChange ? '<span class="acc-pill pw">รอเปลี่ยนรหัส</span>' : ''}` : '<span class="acc-pill no">ยังไม่มีบัญชี</span>'}</button>`; };
   box.innerHTML = `<div class="acc-head">
       <div class="acc-title"><h2>${staff ? '👥 พยาบาล / บุคลากร' : '🔑 บัญชีผู้ใช้งาน'}</h2><div class="acc-stats"><span>ทั้งหมด <b>${all.length}</b></span><span class="ok">มีบัญชี <b>${withAcc}</b></span><span class="no">ยังไม่มี <b>${all.length - withAcc}</b></span>${staff ? '' : `<button type="button" class="acc-addu" data-ev-click="h87" title="เพิ่มบุคลากร + บัญชีผู้ใช้งาน">บัญชีผู้ใช้+</button>`}</div></div>
       <div class="acc-tools">
@@ -10796,19 +10857,25 @@ async function adminResetNursePassword(targetUserId, newPassword) {
   throw new Error(res.message || 'เปลี่ยนรหัสผ่านไม่สำเร็จ');
 }
 async function disableNurseCred(nid) {
-  if (!isAdmin()) return showWarn('ต้องเป็นแอดมิน', 'ยกเลิกบัญชีเข้าใช้งานได้เฉพาะบัญชีแอดมิน เท่านั้น');
-  if (!supabaseClient || !currentUser) return showError('ต้องเชื่อมต่ออินเทอร์เน็ต', 'การยกเลิกบัญชีต้องเชื่อมต่อระบบคลาวด์');
+  if (!isAdmin()) { showWarn('ต้องเป็นแอดมิน', 'ยกเลิกบัญชีเข้าใช้งานได้เฉพาะบัญชีแอดมิน เท่านั้น'); return false; }
+  if (!supabaseClient || !currentUser) { showError('ต้องเชื่อมต่ออินเทอร์เน็ต', 'การยกเลิกบัญชีต้องเชื่อมต่อระบบคลาวด์'); return false; }
   const n = state.nurses.find(x => x.id === nid);
   const acc = state.authUsers.find(u => u.nurseId === nid && u.active !== false && u.role !== 'admin'); // ไม่แตะบัญชีแอดมิน (แก้ได้ที่ 👑 ผู้ดูแลระบบ เท่านั้น)
-  if (!acc) return;
-  const r = await dangerConfirm('ยกเลิกบัญชีเข้าใช้งาน?', `"${mEsc(n?n.name:'')}" จะล็อกอินด้วยชื่อผู้ใช้ "<b>${mEsc(acc.username)}</b>" ไม่ได้อีก<br><small style="color:#64748b">ชื่อผู้ใช้และรหัสผ่านเดิมจะถูกลบ — ถ้าจะให้ใช้งานอีก ต้องสร้างบัญชีใหม่</small>`, '🚫 ยกเลิกบัญชี', 'ยกเลิกบัญชี');
-  if (!r.isConfirmed) return;
+  if (!acc) return false;
+  const r = await dangerConfirm('ยกเลิกบัญชีเข้าใช้งาน?', `"${mEsc(n?n.name:'')}" จะล็อกอินด้วยชื่อผู้ใช้ "<b>${mEsc(acc.username)}</b>" ไม่ได้อีก<br><small style="color:#64748b">ชื่อผู้ใช้และรหัสผ่านเดิมจะถูกลบ — ถ้าจะให้ใช้งานอีก ต้องสร้างบัญชีใหม่</small>`, '🚫 ยกเลิกบัญชี', String(acc.username || '').trim(), { nurse: n, acc, caseInsensitive: true, wordLabel: 'ชื่อผู้ใช้' });
+  if (!r.isConfirmed) return false;
+  const r2 = await leaderDangerConfirm2(n, acc, '🚫 ยกเลิกบัญชี');
+  if (!r2.isConfirmed) return false;
   Swal.fire({title:'กำลังยกเลิกบัญชี...', allowOutsideClick:false, didOpen:()=>Swal.showLoading()});
   const res = await revokeNurseAccounts(nid);
   Swal.close();
+  const ok = !res.failed.length || !!(res.deleted || res.deactivated);
+  if (ok) { if (accSel === nid) accSel = null; accLastPw = null; accAutoPickDone = true; }
   renderUserAccountsList();
-  if (res.failed.length) showError('ยกเลิกบัญชีไม่สำเร็จบางส่วน', revokeResultText(res));
-  else showSuccess('ยกเลิกบัญชีแล้ว', revokeResultText(res));
+  const who = accWhoText(n, acc), rTxt = revokeResultText(res);
+  if (res.failed.length) showError('ยกเลิกบัญชีไม่สำเร็จบางส่วน', `${who}${rTxt ? '<br>' + rTxt : ''}`);
+  else showSuccess('ยกเลิกบัญชีแล้ว', `${who}${rTxt ? ' · ' + rTxt : ''}`);
+  return ok;
 }
 
 // ==================== INIT UI SELECTORS ====================
@@ -11163,6 +11230,7 @@ function tblFit() {
   window.tblFitSoon = () => { go(); setTimeout(go, 250); }; })();
 var curTabPrevScroll = null;
 function switchTab(tabName) {
+  if (typeof shouldForcePwChange === 'function' && shouldForcePwChange(currentLocalUser)) { if (typeof openForcePwModal === 'function') openForcePwModal(); return; }
   try { fpCloseAll(); } catch (e) {}
   mNavShow();   /* .676 */
   shRestore();   // build .336/.344: คืนหัวเพจเดิมก่อนเปลี่ยนเมนู
@@ -26936,15 +27004,18 @@ async function rosAdd() {   // เพิ่มบุคลากรจากห�
 
 async function deleteNurse(nid) {
   const n = state.nurses.find(x => x.id === nid);
-  if (!n) return;
+  if (!n) return false;
   const hasActiveAcc = (state.authUsers || []).some(u => u.nurseId === nid && u.active !== false);
   if (!isAdmin() && hasActiveAcc) {
-    return showWarn('ไม่สามารถลบรายชื่อได้', 'พยาบาลคนนี้มีบัญชีเข้าใช้งาน · ให้แอดมินหอผู้ป่วยยกเลิกบัญชีก่อน จึงจะลบรายชื่อได้');
+    showWarn('ไม่สามารถลบรายชื่อได้', 'พยาบาลคนนี้มีบัญชีเข้าใช้งาน · ให้แอดมินหอผู้ป่วยยกเลิกบัญชีก่อน จึงจะลบรายชื่อได้');
+    return false;
   }
   const acc = (state.authUsers || []).find(u => u.nurseId === nid && u.role !== 'admin' && u.active !== false);
-  const r = await dangerConfirm('ลบพยาบาล?', `ลบ "<b>${n.name}</b>" และข้อมูลเวร/ล็อก/เวรโอทีทั้งหมดของคนนี้` +
-    (acc ? `<br><br>⚠️ บัญชีเข้าใช้งาน "<b>${mEsc(acc.username)}</b>" จะถูก<b>ยกเลิกด้วย</b> — ชื่อผู้ใช้/รหัสผ่านเดิมใช้ไม่ได้อีก<br><small style="color:#64748b">ถ้าเพิ่มชื่อกลับมาภายหลัง แอดมินต้องสร้างบัญชีใหม่ให้</small>` : ''), '🗑 ลบรายชื่อ', 'ลบ');
-  if (!r.isConfirmed) return;
+  const cw = typeof accDeleteConfirmWord === 'function' ? accDeleteConfirmWord(n, acc) : { word: String((n && n.staffCode) || (acc && acc.username) || 'ลบรายชื่อ').trim(), ci: !!(n.staffCode || (acc && acc.username)), label: n.staffCode ? 'รหัส จนท.' : (acc && acc.username ? 'ชื่อผู้ใช้' : 'คำว่า') };
+  const r = await dangerConfirm('ลบพยาบาล?', `ลบ "<b>${mEsc(n.name)}</b>" และข้อมูลเวร/ล็อก/เวรโอทีทั้งหมดของคนนี้` +
+    (acc ? `<br><br>⚠️ บัญชีเข้าใช้งาน "<b>${mEsc(acc.username)}</b>" จะถูก<b>ยกเลิกด้วย</b> — ชื่อผู้ใช้/รหัสผ่านเดิมใช้ไม่ได้อีก<br><small style="color:#64748b">ถ้าเพิ่มชื่อกลับมาภายหลัง แอดมินต้องสร้างบัญชีใหม่ให้</small>` : ''), '🗑 ลบรายชื่อ', cw.word, { nurse: n, acc, caseInsensitive: cw.ci, wordLabel: cw.label });
+  if (!r.isConfirmed) return false;
+  if (typeof leaderDangerConfirm2 === 'function') { const r2 = await leaderDangerConfirm2(n, acc, '🗑 ลบรายชื่อ'); if (!r2.isConfirmed) return false; }
   let res = null;
   if (supabaseClient && currentUser) {
     Swal.fire({title:'กำลังลบและยกเลิกบัญชี...', allowOutsideClick:false, didOpen:()=>Swal.showLoading()});
@@ -26952,22 +27023,29 @@ async function deleteNurse(nid) {
     Swal.close();
     if (res.failed.length) {
       if (!isAdmin()) {
-        return showError('ยกเลิกบัญชีไม่สำเร็จ', revokeResultText(res) + '<br><br>พยาบาลคนนี้มีบัญชีเข้าใช้งาน · ให้แอดมินหอผู้ป่วยยกเลิกบัญชีก่อน จึงจะลบรายชื่อได้');
+        showError('ยกเลิกบัญชีไม่สำเร็จ', revokeResultText(res) + '<br><br>พยาบาลคนนี้มีบัญชีเข้าใช้งาน · ให้แอดมินหอผู้ป่วยยกเลิกบัญชีก่อน จึงจะลบรายชื่อได้');
+        return false;
       }
       const c = await confirmAct('ยกเลิกบัญชีไม่สำเร็จ', revokeResultText(res) + '<br><br>ยังต้องการลบรายชื่อพยาบาลต่อหรือไม่? (บัญชีอาจยังเข้าใช้งานได้)', 'ลบต่อ');
-      if (!c.isConfirmed) return;
+      if (!c.isConfirmed) return false;
     }
   } else if (acc) {
-    return showError('ต้องเชื่อมต่ออินเทอร์เน็ต', 'พยาบาลคนนี้มีบัญชีเข้าใช้งาน — ต้องออนไลน์เพื่อยกเลิกบัญชีไปพร้อมกัน');
+    showError('ต้องเชื่อมต่ออินเทอร์เน็ต', 'พยาบาลคนนี้มีบัญชีเข้าใช้งาน — ต้องออนไลน์เพื่อยกเลิกบัญชีไปพร้อมกัน');
+    return false;
   }
   // v.196: คีย์ช่องเป็น "2569-9|N123-5" — เดิมเทียบ startsWith(nid) จึงไม่เคยลบ · ลบทุกส่วนที่อ้างถึงช่องของคนนี้ทุกเดือน
   ['schedule','leaves','pinnedShifts','otSchedule','otCover','otRed','requestApplied','autoFill','absence'].forEach(sec => { const m = state[sec] || {}; Object.keys(m).forEach(key => { if (key.includes('|') && parseCellKey(key).nid === nid) delete m[key]; }); });
   Object.keys(state.weeklyOff || {}).forEach(key => { if (key.split('|')[1] === nid) delete state.weeklyOff[key]; });
   state.nurses = state.nurses.filter(x => x.id !== nid);
   state.authUsers = (state.authUsers || []).filter(u => u.nurseId !== nid || u.role === 'admin');
+  if (typeof accSel !== 'undefined' && accSel === nid) { accSel = null; if (typeof accLastPw !== 'undefined') accLastPw = null; }
+  if (typeof accAutoPickDone !== 'undefined') accAutoPickDone = true;
   state.dirty = true;
   refreshAllViews();
-  showSuccess('ลบเรียบร้อย', res && (res.deleted || res.deactivated) ? revokeResultText(res) : '');
+  if (typeof accSel !== 'undefined' && accSel === null && typeof accScrollToList === 'function') accScrollToList();
+  const who = typeof accWhoText === 'function' ? accWhoText(n, acc) : (mEsc(n.name || '') + (acc && acc.username ? ` (${mEsc(acc.username)})` : '')), rTxt = res && (res.deleted || res.deactivated) ? revokeResultText(res) : '';
+  showSuccess('ลบเรียบร้อย', `${who}${rTxt ? ' · ' + rTxt : ''}`);
+  return true;
 }
 
 // ==================== build .214: เมนู 🏥 ข้อมูลหน่วยงาน (หน้าแดชบอร์ด) — ตั้งค่าหน่วยงาน + คลังเอกสารประจำเดือน ====================
@@ -28728,6 +28806,7 @@ function migrateToNewAuthSystem() {
 }
 
 function showAuthErr(msg) {
+  const nt = document.getElementById('authNotice'); if (nt) { nt.textContent = ''; nt.style.display = 'none'; }
   const el = document.getElementById('authErr');
   el.textContent = msg;
   el.style.display = 'block';
@@ -28922,7 +29001,7 @@ async function onCloudAuthed(user, fresh) {
     let cached = null;
     try { cached = JSON.parse(localStorage.getItem(LOCAL_PROFILE_CACHE_KEY) || 'null'); } catch (e) {}
     if (cached && cached.id === user.id) {
-      profile = { org_owner_id: cached.orgOwnerId || user.id, role: cached.role, username: cached.username, display_name: cached.displayName, nurse_id: cached.nurseId };
+      profile = { org_owner_id: cached.orgOwnerId || user.id, role: cached.role, username: cached.username, display_name: cached.displayName, nurse_id: cached.nurseId, pw_must_change: !!cached.pwMustChange };
     } else {
       profile = { org_owner_id: user.id, role: 'nurse', username: (user.email || '').split('@')[0], display_name: '', nurse_id: null };
     }
@@ -28953,7 +29032,8 @@ async function onCloudAuthed(user, fresh) {
     displayName: (profile && profile.display_name) || (role === 'admin' ? 'ผู้ดูแลระบบ' : ''),
     nurseId: profile ? profile.nurse_id : null,
     orgOwnerId: currentOrgOwnerId,
-    selfEdited: !!(profile && profile.self_edited)   // v.174: เคยใช้สิทธิ์ "แก้ไขบัญชีของฉัน" (ชื่อผู้ใช้/รหัสผ่าน) ไปแล้วหรือยัง — แก้ได้ครั้งเดียว
+    selfEdited: !!(profile && profile.self_edited),
+    pwMustChange: !!(profile && profile.pw_must_change)   // build .884 (F-5): บังคับเปลี่ยนรหัสผ่าน
   };
   try { localStorage.setItem(LOCAL_PROFILE_CACHE_KEY, JSON.stringify(currentLocalUser)); } catch (e) {}
   cloudLoadedOnce = false; cloudWriteBlocked = false;   // v.196: ต้องโหลดคลาวด์สำเร็จก่อนจึงบันทึกได้
@@ -28966,6 +29046,7 @@ async function onCloudAuthed(user, fresh) {
   document.getElementById('authGate').classList.add('hidden'); document.body.classList.add('auth-ready');
   updateUserBadgeUI();
   applyRoleVisibility();
+  if (shouldForcePwChange(currentLocalUser)) { openForcePwModal(); return; }
   await loadFromCloud();
   if (hasEditAccess()) reqAutoApplyQuiet(state.year, state.month);
   if (dashIsActive()) { try { dashGoToday(); renderDashboard(); } catch (e) {} }
@@ -29169,7 +29250,7 @@ function usernameToLegacyEmails(username) {
   const local = String(username).trim().toLowerCase().replace(/[^a-z0-9._-]/g, '_');
   return LEGACY_ORG_EMAIL_DOMAINS.map(d => local + '@' + d);
 }
-async function accDelete(nid) { if (!accCanStaff()) return; const had = state.nurses.length; await deleteNurse(nid); if (state.nurses.length < had) { accSel = null; accLastPw = null; } renderAccountsPage(); }
+async function accDelete(nid) { if (!accCanStaff()) return; const had = state.nurses.length; await deleteNurse(nid); if (state.nurses.length < had) { accSel = null; accLastPw = null; accAutoPickDone = true; renderAccountsPage(); accScrollToList(); } }
 function selfPwErr(pw) { if (pw.length < 8) return 'รหัสผ่านอย่างน้อย 8 ตัวอักษร'; if (!/[a-z]/.test(pw) || !/[A-Z]/.test(pw) || !/[0-9]/.test(pw) || !/[^A-Za-z0-9]/.test(pw)) return 'รหัสผ่านต้องมีพิมพ์ใหญ่ (A-Z) พิมพ์เล็ก (a-z) ตัวเลข (0-9) และอักขระพิเศษ (เช่น ! @ # $ %)'; return ''; }   // build .516: กฎตอนผู้ใช้เปลี่ยนรหัสเอง (ตรง Supabase)
 function accLoginRpcErr(err) {
   const m = String((err && err.message) || err || '');
@@ -29221,7 +29302,7 @@ function accRenderList() {
   const rows = document.getElementById('accRows'); if (!rows) return renderAccountsPage();
   const list = accPeople();
   rows.innerHTML = list.map(n => { const acc = accOf(n.id), pos = getPosition(n.position);
-    return `<button type="button" class="acc-row${n.id === accSel ? ' on' : ''}${n.active ? '' : ' off'}" data-ev-click="h86" data-ev-click-0="${n.id}">${avatarHTML(n, pos.badge || '')}<span class="acc-rt"><b>${mEsc(n.name)}</b><small>${n.staffCode ? 'รหัส ' + mEsc(n.staffCode) + ' · ' : ''}${mEsc(n.position || '')}${isExt(n) ? ` · <em class="acc-ext">🤝 ${mEsc(n.extWard || 'หน่วยงานอื่น')}</em>` : ''}${n.turn && n.turn.on ? ` · <em class="acc-turnb">🔄 เทิร์นงาน${n.turn.note ? ' ' + mEsc(n.turn.note) : ''}</em>` : ''}</small></span>${acc ? `<span class="acc-pill ok">${mEsc(acc.username)}</span>` : '<span class="acc-pill no">ยังไม่มีบัญชี</span>'}</button>`; }).join('') || '<div class="acc-empty">ไม่พบรายชื่อ</div>';
+    return `<button type="button" class="acc-row${n.id === accSel ? ' on' : ''}${n.active ? '' : ' off'}" data-ev-click="h86" data-ev-click-0="${n.id}">${avatarHTML(n, pos.badge || '')}<span class="acc-rt"><b>${mEsc(n.name)}</b><small>${n.staffCode ? 'รหัส ' + mEsc(n.staffCode) + ' · ' : ''}${mEsc(n.position || '')}${isExt(n) ? ` · <em class="acc-ext">🤝 ${mEsc(n.extWard || 'หน่วยงานอื่น')}</em>` : ''}${n.turn && n.turn.on ? ` · <em class="acc-turnb">🔄 เทิร์นงาน${n.turn.note ? ' ' + mEsc(n.turn.note) : ''}</em>` : ''}</small></span>${acc ? `<span class="acc-pill ok">${mEsc(acc.username)}</span>${acc.pwMustChange ? '<span class="acc-pill pw">รอเปลี่ยนรหัส</span>' : ''}` : '<span class="acc-pill no">ยังไม่มีบัญชี</span>'}</button>`; }).join('') || '<div class="acc-empty">ไม่พบรายชื่อ</div>';
 }
 function accPick(nid) {   /* build .666: มีการแก้ไขค้าง → ถามก่อนเปลี่ยนคน */
   if (nid !== accSel && Object.keys(accDirtyParts()).length) { Swal.fire({ icon: 'warning', title: 'ยังไม่ได้บันทึก', html: 'มีการแก้ไขในฟอร์มที่ยังไม่บันทึก', showDenyButton: true, showCancelButton: true, confirmButtonText: '💾 บันทึกก่อน', denyButtonText: 'ทิ้งการแก้ไข', cancelButtonText: 'อยู่ต่อ', denyButtonColor: '#dc2626' })
@@ -29236,14 +29317,15 @@ function accPickGo(nid) {
 }
 function accDetailHTML(nid) {
   const n = state.nurses.find(x => x.id === nid);
-  if (!n) return '<div class="acc-empty">เลือกรายชื่อทางซ้ายเพื่อดู/แก้ไข</div>';
+  if (!n) return '<div class="acc-empty">เลือกรายชื่อ</div>';
   const acc = accOf(nid), pos = getPosition(n.position), isCustomPos = !POSITIONS[n.position];
   const q = v => mEsc(v == null ? '' : v);
   const posOpts = Object.keys(POSITIONS).filter(p => p !== HEAD_POS || isAdmin() || n.position === HEAD_POS).map(p => `<option value="${q(p)}"${p === n.position ? ' selected' : ''}>${POSITIONS[p].icon} ${q(p)}</option>`).join('') + `<option value="__custom__"${isCustomPos ? ' selected' : ''}>✏️ อื่น ๆ (พิมพ์เอง)</option>`;
   const roleOpts = sel => { const ar = ['head', 'deputy', 'nurse'].filter(r => accCanManageRole(r)); const pick = ar.includes(sel) ? sel : (ar[ar.length - 1] || 'nurse'); return ar.map(r => `<option value="${r}"${pick === r ? ' selected' : ''}>${ROLE_LABELS[r]}</option>`).join(''); };
   const online = supabaseClient && currentUser, adm = isAdmin(), canMng = adm && accCanManageTarget(acc);
   const dz = (acc && canMng) ? `<div class="acc-dz-i"><div><b>🚫 ยกเลิกบัญชีเข้าใช้งาน</b><small>ชื่อผู้ใช้/รหัสผ่านเดิมใช้ล็อกอินไม่ได้อีก · รายชื่อและเวรยังอยู่</small></div><button type="button" class="acc-btn bad" data-ev-click="h195" data-ev-click-0="${nid}">ยกเลิกบัญชี</button></div>` : '';
-  const delCard = `<details class="acc-card danger acc-dz"><summary>⚠️ โซนอันตราย <small>ยกเลิกบัญชี · ลบรายชื่อ</small></summary>${dz}<div class="acc-dz-i"><div><b>🗑 ลบรายชื่อนี้</b><small>ลบเวร/ล็อก/เวรโอทีทั้งหมดของคนนี้${acc ? ' และยกเลิกบัญชีด้วย' : ''} · กู้คืนไม่ได้</small></div><button type="button" class="acc-btn bad" data-ev-click="h187" data-ev-click-0="${nid}">ลบรายชื่อ</button></div></details>`;   /* .677: แถบบันทึกย้ายไปบล็อกหัว (accHeadHTML) · build .666: UX รอบ 4 — ปุ่มอันตรายรวมในโซนอันตราย (พับไว้) + แถบบันทึกทั้งหมดปุ่มเดียว */
+  const dzWho = `${q(n.name)}${acc && acc.username ? ` (${q(acc.username)})` : ''}`;
+  const delCard = `<details class="acc-card danger acc-dz"><summary>⚠️ โซนอันตราย · ${dzWho} <small>ยกเลิกบัญชี · ลบรายชื่อ</small></summary>${dz}<div class="acc-dz-i"><div><b>🗑 ลบรายชื่อนี้</b><small>ลบเวร/ล็อก/เวรโอทีทั้งหมดของคนนี้${acc ? ' และยกเลิกบัญชีด้วย' : ''} · กู้คืนไม่ได้</small></div><button type="button" class="acc-btn bad" data-ev-click="h187" data-ev-click-0="${nid}">ลบรายชื่อ</button></div></details>`;   /* .677: แถบบันทึกย้ายไปบล็อกหัว (accHeadHTML) · build .666: UX รอบ 4 — ปุ่มอันตรายรวมในโซนอันตราย (พับไว้) + แถบบันทึกทั้งหมดปุ่มเดียว */
   if (!canMng) return accHeadHTML(n, acc, pos) + accProfileHTML(n, nid, posOpts, isCustomPos) + `<div class="acc-card"><h4>🔐 บัญชีเข้าใช้งาน</h4>${acc ? `<div class="acc-ro"><span>ชื่อผู้ใช้ <b>${q(acc.username)}</b></span><span>บทบาท <b>${q(ROLE_LABELS[acc.role] || acc.role)}</b></span></div>` : '<div class="acc-ro"><span class="acc-pill no">ยังไม่มีบัญชี</span></div>'}</div>` + delCard;
   const accBlock = acc ? `
       <div class="acc-grid">
@@ -29262,8 +29344,7 @@ function accDetailHTML(nid) {
       <h4>🔑 รีเซ็ตรหัสผ่าน</h4>
       
       <div class="acc-grid one"><label>รหัสผ่านใหม่<span class="acc-pw"><input id="acNP" type="password" placeholder="อย่างน้อย 8 ตัวอักษร" autocomplete="new-password"><button type="button" data-ev-click="h191" title="แสดง/ซ่อน">👁</button><button type="button" data-ev-click="h192" title="สุ่มรหัสผ่าน">🎲</button></span></label></div>
-      <div class="acc-actions"><small class="acc-hint">พิมพ์รหัสผ่านใหม่แล้วกด 💾 บันทึกทั้งหมด</small>
-        <button type="button" class="acc-btn" data-ev-click="h194" data-ev-click-0="${nid}" title="ให้เจ้าของบัญชีใช้เมนู ⚙️ บัญชีของฉัน เปลี่ยนชื่อผู้ใช้/รหัสผ่านเองได้อีก 1 ครั้ง">♻️ ให้แก้บัญชีเองได้อีกครั้ง</button></div>
+      <div class="acc-actions"><small class="acc-hint">พิมพ์รหัสผ่านใหม่แล้วกด 💾 บันทึกทั้งหมด</small></div>
       ${accLastPw && accLastPw.nid === nid ? `<div class="acc-done">✅ ตั้งรหัสผ่านใหม่แล้ว — ชื่อผู้ใช้ <b>${q(accLastPw.u)}</b> · รหัสผ่าน <b class="acc-code">${q(accLastPw.p)}</b> <button type="button" class="acc-btn sm" data-ev-click="h196">📋 คัดลอก</button></div>` : ''}
     </div>
 ` : '';
@@ -29271,7 +29352,7 @@ function accDetailHTML(nid) {
 }
 function accHeadHTML(n, acc, pos) {
   const q = v => mEsc(v == null ? '' : v);
-  return `<div class="acc-dh">${accCanStaff() ? `<button type="button" class="acc-phwrap acc-phbtn" data-ev-click="h197" data-ev-click-0="${n.id}" title="แตะเพื่อเปลี่ยนรูป / ลบรูป">${avatarHTML(n, 'lg ' + (pos.badge || ''))}</button>` : `<span class="acc-phwrap">${avatarHTML(n, 'lg ' + (pos.badge || ''))}</span>`}<div><h3>${q(n.name)}</h3><div class="acc-dsub">${isExt(n) ? `<span class="acc-pill ext">🤝 มาช่วยจาก ${q(n.extWard || 'หน่วยงานอื่น')}</span> ` : ''}${pos.icon || ''} ${q(n.position)}${n.staffCode ? ' · รหัส จนท. ' + q(n.staffCode) : ''} · ${acc ? `<span class="acc-pill ok">${q(acc.username)} · ${q((ROLE_LABELS[acc.role] || acc.role).replace(/\s*\(.*\)/, ''))}</span>` : '<span class="acc-pill no">ยังไม่มีบัญชี</span>'}</div></div>${accSaveBarHTML(n.id)}</div>`;
+  return `<div class="acc-dh">${accCanStaff() ? `<button type="button" class="acc-phwrap acc-phbtn" data-ev-click="h197" data-ev-click-0="${n.id}" title="แตะเพื่อเปลี่ยนรูป / ลบรูป">${avatarHTML(n, 'lg ' + (pos.badge || ''))}</button>` : `<span class="acc-phwrap">${avatarHTML(n, 'lg ' + (pos.badge || ''))}</span>`}<div><h3>${q(n.name)}</h3><div class="acc-dsub">${isExt(n) ? `<span class="acc-pill ext">🤝 มาช่วยจาก ${q(n.extWard || 'หน่วยงานอื่น')}</span> ` : ''}${pos.icon || ''} ${q(n.position)}${n.staffCode ? ' · รหัส จนท. ' + q(n.staffCode) : ''} · ${acc ? `<span class="acc-pill ok">${q(acc.username)} · ${q((ROLE_LABELS[acc.role] || acc.role).replace(/\s*\(.*\)/, ''))}</span>${acc.pwMustChange ? '<span class="acc-pill pw">รอเปลี่ยนรหัส</span>' : ''}` : '<span class="acc-pill no">ยังไม่มีบัญชี</span>'}</div></div>${accSaveBarHTML(n.id)}</div>`;
 }
 function accProfileHTML(n, nid, posOpts, isCustomPos) {
   const q = v => mEsc(v == null ? '' : v);
@@ -29365,10 +29446,95 @@ async function accSaveAll(nid) {
     }
   } finally { accSavingAll = false; accDirtyUI(); }
 }
-async function dangerConfirm(title, html, okText, word) {   /* build .666: ปุ่มอันตรายทุกปุ่ม = พิมพ์คำยืนยันก่อน */
-  return Swal.fire({ icon: 'warning', title, html: `${html}<br><br><b style="color:#b91c1c">พิมพ์คำว่า ${mEsc(word)} เพื่อยืนยัน</b>`, input: 'text', inputPlaceholder: word, inputAttributes: { autocapitalize: 'off', autocorrect: 'off' },
-    showCancelButton: true, confirmButtonText: okText, cancelButtonText: 'ยกเลิก', confirmButtonColor: '#dc2626', focusCancel: false,
-    inputValidator: v => String(v || '').trim() === word ? undefined : `พิมพ์คำว่า "${word}" ให้ตรง` });
+function accScrollToList() {
+  try {
+    if (window.matchMedia && window.matchMedia('(max-width:900px)').matches) {
+      const l = document.querySelector('#' + ACC_BOX + ' .acc-list') || document.getElementById('accRows');
+      if (l && typeof l.scrollIntoView === 'function') l.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  } catch (e) {}
+}
+function accWhoText(n, acc) {
+  const nm = mEsc((n && n.name) || (acc && acc.displayName) || '');
+  const un = acc && acc.username ? mEsc(acc.username) : '';
+  if (nm && un) return `${nm} (${un})`;
+  return nm || un;
+}
+function accDeleteConfirmWord(n, acc) {
+  const code = String((n && n.staffCode) || '').trim();
+  if (code) return { word: code, ci: true, label: 'รหัส จนท.' };
+  const uname = String((acc && acc.username) || '').trim();
+  if (uname) return { word: uname, ci: true, label: 'ชื่อผู้ใช้' };
+  return { word: 'ลบรายชื่อ', ci: false, label: 'คำว่า' };
+}
+function accDangerTargetHTML(n, acc) {
+  const pos = n ? getPosition(n.position) : { badge: '' };
+  const av = n ? avatarHTML(n, 'lg ' + (pos.badge || '')) : '';
+  const nm = mEsc((n && n.name) || (acc && acc.displayName) || '');
+  const posTxt = mEsc((n && n.position) || '');
+  const codeTxt = n && n.staffCode ? `รหัส จนท. ${mEsc(n.staffCode)}` : '';
+  const roleShort = acc ? mEsc((ROLE_LABELS[acc.role] || acc.role || '').replace(/\s*\(.*\)/, '')) : 'ยังไม่มีบัญชี';
+  const unameTxt = acc && acc.username ? ` · ${mEsc(acc.username)}` : '';
+  const meta = [posTxt, codeTxt].filter(Boolean).join(' · ');
+  return `<div style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:12px;border-radius:12px;background:#fef2f2;border:1px solid #fecaca;text-align:left">${av}<div style="min-width:0;flex:1"><div style="font-weight:800;font-size:.95rem;color:#0f172a;word-break:break-word">${nm}</div>${meta ? `<div style="font-size:.8rem;color:#475569;margin-top:2px">${meta}</div>` : ''}<div style="font-size:.78rem;color:#991b1b;font-weight:700;margin-top:2px">${roleShort}${unameTxt}</div></div></div>`;
+}
+const LEADER_ROLES = ['head', 'deputy'];
+function isLeaderAcc(acc) {
+  return !!(acc && LEADER_ROLES.includes(String(acc.role || '').trim().toLowerCase()));
+}
+async function leaderDangerConfirm2(n, acc, okText) {   /* build .883: F4-3 ยืนยันชั้นที่ 2 สำหรับหัวหน้า/รองหัวหน้า (นับถอยหลัง 3 วินาที) */
+  if (!isLeaderAcc(acc)) return { isConfirmed: true };
+  const roleLabel = String(acc.role || '').toLowerCase() === 'head' ? 'หัวหน้าหอผู้ป่วย' : 'รองหัวหน้าหอผู้ป่วย';
+  const targetHtml = accDangerTargetHTML(n, acc);
+  let timer = null;
+  return Swal.fire({
+    icon: 'error',
+    title: 'ยืนยันซ้ำ: บัญชีหัวหน้าหอ/รองหัวหน้าหอ',
+    html: `${targetHtml}<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:.86rem;line-height:1.5;text-align:left"><b>⚠️ เป้าหมายเป็น${mEsc(roleLabel)}</b><br>• หากดำเนินการแล้ว ต้องสร้างบัญชีใหม่<br>• ลายเซ็นที่บันทึกไว้จะหาย</div>`,
+    showCancelButton: true,
+    confirmButtonText: `${okText} (3)`,
+    cancelButtonText: 'ยกเลิก',
+    confirmButtonColor: '#b91c1c',
+    focusCancel: true,
+    didOpen: el => {
+      const btn = (typeof Swal.getConfirmButton === 'function' ? Swal.getConfirmButton() : null) || (el && el.querySelector && el.querySelector('.swal2-confirm'));
+      if (!btn) return;
+      let sec = 3;
+      btn.disabled = true;
+      btn.textContent = `${okText} (${sec})`;
+      timer = setInterval(() => {
+        sec -= 1;
+        if (sec > 0) { btn.textContent = `${okText} (${sec})`; }
+        else { clearInterval(timer); timer = null; btn.disabled = false; btn.textContent = okText; }
+      }, 1000);
+    },
+    willClose: () => { if (timer) { clearInterval(timer); timer = null; } }
+  });
+}
+async function dangerConfirm(title, html, okText, word, opts) {   /* build .883: F4-2 ผูกคำยืนยันกับตัวบุคคล + การ์ดเป้าหมาย */
+  const o = opts || {};
+  const ci = o.caseInsensitive !== false;
+  const targetHtml = (o.nurse || o.acc) ? accDangerTargetHTML(o.nurse, o.acc) : '';
+  const targetWord = String(word || '').trim();
+  const lbl = o.wordLabel ? `พิมพ์${mEsc(o.wordLabel)} ` : 'พิมพ์คำว่า ';
+  return Swal.fire({
+    icon: 'warning',
+    title,
+    html: `${targetHtml}${html}<br><br><b style="color:#b91c1c">${lbl}${mEsc(targetWord)} เพื่อยืนยัน</b>`,
+    input: 'text',
+    inputPlaceholder: targetWord,
+    inputAttributes: { autocapitalize: 'off', autocorrect: 'off' },
+    showCancelButton: true,
+    confirmButtonText: okText,
+    cancelButtonText: 'ยกเลิก',
+    confirmButtonColor: '#dc2626',
+    focusCancel: false,
+    inputValidator: v => {
+      const got = String(v || '').trim();
+      const ok = ci ? (got.toLowerCase() === targetWord.toLowerCase()) : (got === targetWord);
+      return ok ? undefined : `พิมพ์ "${targetWord}" ให้ตรง`;
+    }
+  });
 }
 function accSaveProfile(nid) {
   if (!accCanStaff()) return;
@@ -29421,11 +29587,11 @@ async function accCreate(nid) {
   try {
     const newId = await createNurseAccountInCloud({ username, password, role, nurseId: nid, displayName: n.name });
     state.authUsers = (state.authUsers || []).filter(u => u.nurseId !== nid && u.id !== newId);
-    state.authUsers.push({ id: newId, username, role, nurseId: nid, displayName: n.name, active: true });
+    state.authUsers.push({ id: newId, username, role, nurseId: nid, displayName: n.name, active: true, pwMustChange: true });
     state.dirty = true;
     const v = await verifyAccountLogin(username, password);
     Swal.close(); accLastPw = { nid, u: username, p: password }; renderAccountsPage();
-    if (v.ok) Swal.fire({ icon: 'success', title: 'สร้างบัญชีเรียบร้อย', html: `${mEsc(n.name)}<br>ชื่อผู้ใช้ <b>${mEsc(username)}</b> · รหัสผ่าน <b>${mEsc(password)}</b><br><small style="color:#64748b">ทดสอบล็อกอินผ่านแล้ว ✓ — แจ้งข้อมูลนี้ให้เจ้าของบัญชี</small>`, confirmButtonColor: '#0891b2' });
+    if (v.ok) Swal.fire({ icon: 'success', title: 'สร้างบัญชีเรียบร้อย', html: `${mEsc(n.name)}<br>ชื่อผู้ใช้ <b>${mEsc(username)}</b> · รหัสผ่าน <b>${mEsc(password)}</b><br><small style="color:#64748b">ทดสอบล็อกอินผ่านแล้ว ✓ · ผู้ใช้ต้องเปลี่ยนรหัสเมื่อเข้าสู่ระบบครั้งแรก</small>`, confirmButtonColor: '#0891b2' });
     else showError('สร้างบัญชีแล้ว แต่ทดสอบล็อกอินไม่ผ่าน', loginVerifyFailHtml(v));
   } catch (e) {
     Swal.close();
@@ -29458,7 +29624,7 @@ async function accResetPw(nid) {
   try {
     const v = await resetPasswordWithRepair(acc, n, acc.username, acc.role, pw);
     Swal.close();
-    if (v.ok) { accLastPw = { nid, u: acc.username, p: pw }; renderAccountsPage(); showSuccess('ตั้งรหัสผ่านใหม่แล้ว', 'ทดสอบล็อกอินผ่านแล้ว ✓'); }
+    if (v.ok) { acc.pwMustChange = true; accLastPw = { nid, u: acc.username, p: pw }; renderAccountsPage(); showSuccess('ตั้งรหัสผ่านใหม่แล้ว', 'ทดสอบล็อกอินผ่านแล้ว ✓ · ผู้ใช้ต้องเปลี่ยนรหัสเมื่อเข้าสู่ระบบครั้งแรก'); }
     else showError('ตั้งรหัสผ่านใหม่แล้ว แต่ทดสอบล็อกอินไม่ผ่าน', loginVerifyFailHtml(v));
   } catch (e) { Swal.close(); showError('ตั้งรหัสผ่านใหม่ไม่สำเร็จ', ((e && e.message) || 'เกิดข้อผิดพลาด') + '<br><br><b>รหัสผ่านเดิมยังใช้ได้ตามปกติ</b>'); }
 }
@@ -29467,14 +29633,7 @@ function accCopy() {
   const t = `ชื่อผู้ใช้: ${accLastPw.u}\nรหัสผ่าน: ${accLastPw.p}`;
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => showSuccess('คัดลอกแล้ว', ''), () => showInfo('คัดลอกไม่ได้', 'จดชื่อผู้ใช้และรหัสผ่านจากหน้าจอแทน'));
 }
-async function accAllowSelfEdit(nid) {
-  if (!isAdmin()) return;
-  const acc = accOf(nid); if (!acc || !supabaseClient) return showWarn('ต้องเชื่อมต่ออินเทอร์เน็ต', '');
-  const { error } = await supabaseClient.from('app_users').update({ self_edited: false }).eq('id', acc.id).eq('org_owner_id', currentOrgOwnerId).neq('role', 'admin');
-  if (error) return showError('ทำไม่สำเร็จ', /self_edited|column/i.test(error.message || '') ? 'ฐานข้อมูลยังไม่มีคอลัมน์ self_edited — รัน supabase_self_profile.sql ก่อน' : error.message);
-  showSuccess('ให้แก้บัญชีเองได้อีกครั้งแล้ว', `${mEsc(acc.username)} ใช้เมนู ⚙️ บัญชีของฉัน ได้อีก 1 ครั้ง`);
-}
-async function accRevoke(nid) { await disableNurseCred(nid); accLastPw = null; renderAccountsPage(); }
+async function accRevoke(nid) { const ok = await disableNurseCred(nid); if (ok) { accSel = null; accLastPw = null; accAutoPickDone = true; } renderAccountsPage(); if (ok) accScrollToList(); }
 async function revokeOrphanAccount(id) {
   if (!isAdmin()) return showWarn('ต้องเป็นแอดมิน', 'ยกเลิกบัญชีได้เฉพาะบัญชีแอดมิน เท่านั้น');
   const rows = await fetchOrgAppUsers(); const o = (rows || []).find(r => r.id === id); if (!o) return renderOrphanAccounts();
@@ -29532,7 +29691,7 @@ function revokeResultText(res) {
   let t = '';
   if (res.deleted) t += `ยกเลิกบัญชีถาวร ${res.deleted} บัญชี`;
   if (res.deactivated) t += `${t ? ' · ' : ''}ปิดบัญชี ${res.deactivated} บัญชี (ลบถาวรไม่ได้เพราะ Edge Function ยังเป็นเวอร์ชันเก่า — อัปเดตตามไฟล์ admin_reset_password_function.ts ล่าสุด)`;
-  if (res.failed.length) t += `<br><span style="color:#dc2626">ไม่สำเร็จ: ${res.failed.join(', ')}</span>`;
+  if (res.failed.length) t += `<br><span style="color:#dc2626">ไม่สำเร็จ: ${res.failed.map(x => mEsc(x)).join(', ')}</span>`;
   return t;
 }
 async function openChangeAdminCredDialog() {
@@ -29615,62 +29774,231 @@ function openMyAccountDialog() {   // build .303
   if (currentLocalUser.role === 'admin') return openChangeAdminCredDialog();
   return myInfoNid() ? openMyInfoDialog() : openMyCredDialog();
 }
-async function openMyCredDialog() {   // เปลี่ยนชื่อผู้ใช้/รหัสผ่านของตัวเอง (ได้ 1 ครั้ง) — เมนูเดิม
+function shouldForcePwChange(u) {
+  return !!(u && u.pwMustChange === true && u.role !== 'admin');
+}
+let forcePwFailCount = 0, forcePwOldPassword = '', forcePwWired = false, forcePwBusy = false;
+
+function forcePwSetErr(step, msg) {
+  const el = document.getElementById(step === 1 ? 'fpwErr1' : 'fpwErr2');
+  if (!el) return;
+  el.textContent = msg || '';
+  el.style.display = msg ? 'block' : 'none';
+}
+
+function forcePwToggleEye(inputId) {
+  const inp = document.getElementById(inputId);
+  if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function forcePwClearDomPasswords() {
+  forcePwOldPassword = '';
+  ['fpwOldPw', 'fpwNewPw', 'fpwConfirmPw'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.value = ''; el.type = 'password'; }
+  });
+}
+
+async function forcePwSignOutToLogin(prefillUsername, noticeMsg) {
+  forcePwClearDomPasswords();
+  forcePwFailCount = 0;
+  const ov = document.getElementById('forcePwOverlay');
+  if (ov) ov.classList.add('hidden');
+  if (typeof sessQuiet !== 'undefined') sessQuiet = true;
+  if (typeof sessStop === 'function') try { sessStop(); } catch (e) {}
+  try { localStorage.removeItem(LOCAL_PROFILE_CACHE_KEY); } catch (e) {}
+  try { localStorage.removeItem(SESSION_SID_KEY); } catch (e) {}
+  if (typeof secWipeTraces === 'function') try { secWipeTraces(true); } catch (e) {}
+  try {
+    if (supabaseClient && supabaseClient.auth) {
+      const res = await Promise.race([
+        supabaseClient.auth.signOut(),
+        new Promise(r => setTimeout(() => r({ error: { message: 'timeout' } }), 4000))
+      ]);
+      if (res && res.error) {
+        try { await Promise.race([supabaseClient.auth.signOut({ scope: 'local' }), new Promise(r => setTimeout(r, 1500))]); } catch (e2) {}
+      }
+    }
+  } catch (e) {
+    try { if (supabaseClient && supabaseClient.auth) await supabaseClient.auth.signOut({ scope: 'local' }); } catch (e2) {}
+  }
+  if (typeof unsubscribeRealtimeSync === 'function') try { unsubscribeRealtimeSync(); } catch (e) {}
+  if (typeof presStop === 'function') try { presStop(); } catch (e) {}
+  currentLocalUser = null;
+  currentUser = null;
+  currentOrgOwnerId = null;
+  const badge = document.getElementById('userBadge'); if (badge) badge.style.display = 'none';
+  const btnOut = document.getElementById('btnLogout'); if (btnOut) btnOut.style.display = 'none';
+  const btnMy = document.getElementById('btnMyAccount'); if (btnMy) btnMy.style.display = 'none';
+  const au = document.getElementById('authUsername'); if (au) au.value = prefillUsername || '';
+  const ap = document.getElementById('authPassword'); if (ap) ap.value = '';
+  const ae = document.getElementById('authErr'); if (ae) { ae.textContent = ''; ae.style.display = 'none'; }
+  const an = document.getElementById('authNotice');
+  if (an) { an.textContent = noticeMsg || ''; an.style.display = noticeMsg ? 'block' : 'none'; }
+  const gate = document.getElementById('authGate'); if (gate) gate.classList.remove('hidden');
+}
+
+async function forcePwVerifyStep1(oldUser, oldPw) {
+  if (!currentLocalUser || !currentUser || !supabaseClient) {
+    return { ok: false, signedOut: false, error: 'ต้องเชื่อมต่ออินเทอร์เน็ต' };
+  }
+  const uIn = String(oldUser || '').trim().toLowerCase();
+  const uCur = String(currentLocalUser.username || '').trim().toLowerCase();
+  const pIn = String(oldPw || '');
+  const fail = async () => {
+    forcePwFailCount += 1;
+    if (forcePwFailCount >= 5) {
+      await forcePwSignOutToLogin('', 'ยืนยันตัวตนผิดเกิน 5 ครั้ง กรุณาเข้าสู่ระบบใหม่');
+      return { ok: false, signedOut: true, error: 'ชื่อผู้ใช้หรือรหัสผ่านเดิมไม่ถูกต้อง' };
+    }
+    return { ok: false, signedOut: false, error: 'ชื่อผู้ใช้หรือรหัสผ่านเดิมไม่ถูกต้อง' };
+  };
+  if (!uIn || !pIn || uIn !== uCur || !currentUser.email) {
+    return await fail();
+  }
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: currentUser.email,
+      password: pIn
+    });
+    if (error || !data || !data.user || data.user.id !== currentUser.id) {
+      return await fail();
+    }
+    forcePwFailCount = 0;
+    forcePwOldPassword = pIn;
+    return { ok: true, signedOut: false };
+  } catch (e) {
+    return await fail();
+  }
+}
+
+function forcePwValidateStep2(newUser, newPw, confirmPw, oldPw) {
+  const u = String(newUser || '').trim();
+  if (!u) return 'กรุณากรอกชื่อผู้ใช้';
+  const curU = String((currentLocalUser && currentLocalUser.username) || '').trim();
+  if (u.toLowerCase() !== curU.toLowerCase()) {
+    const uErr = validateUsername(u);
+    if (uErr) return uErr;
+  }
+  const pErr = selfPwErr(String(newPw || ''));
+  if (pErr) return pErr;
+  if (String(newPw || '') !== String(confirmPw || '')) return 'รหัสผ่านใหม่และยืนยันรหัสผ่านไม่ตรงกัน';
+  if (oldPw && String(newPw || '') === String(oldPw)) return 'รหัสผ่านใหม่ต้องไม่ซ้ำกับรหัสผ่านเดิม';
+  return '';
+}
+
+async function forcePwConfirmAndSave(newUser, newPw, confirmPw) {
+  if (!currentLocalUser || !currentUser || !supabaseClient) {
+    return { ok: false, error: 'ต้องเชื่อมต่ออินเทอร์เน็ต' };
+  }
+  const vErr = forcePwValidateStep2(newUser, newPw, confirmPw, forcePwOldPassword);
+  if (vErr) return { ok: false, error: vErr };
+  const u = String(newUser || '').trim();
+  const cf = await Swal.fire({
+    icon: 'warning',
+    title: 'โปรดจดจำชื่อผู้ใช้และรหัสผ่านเข้าใช้งานใหม่',
+    html: `<div style="font-size:.95rem">ชื่อผู้ใช้ใหม่: <b>${mEsc(u)}</b></div>`,
+    confirmButtonText: 'ตกลง',
+    showCancelButton: true,
+    cancelButtonText: 'ย้อนกลับไปแก้',
+    confirmButtonColor: '#0891b2',
+    allowOutsideClick: false,
+    allowEscapeKey: false
+  });
+  if (!cf || !cf.isConfirmed) return { ok: false, cancelled: true };
+  try {
+    if (u !== String(currentLocalUser.username || '')) {
+      const { data: uData, error: uErr } = await supabaseClient.rpc('self_force_username', { p_username: u });
+      if (uErr) throw uErr;
+      currentLocalUser.username = (uData && uData.username) || u;
+      try { localStorage.setItem(LOCAL_PROFILE_CACHE_KEY, JSON.stringify(currentLocalUser)); } catch (e) {}
+    }
+    const { error: pwErr } = await supabaseClient.auth.updateUser({ password: newPw });
+    if (pwErr) throw pwErr;
+    const { data: profChk, error: profChkErr } = await supabaseClient.from('app_users').select('pw_must_change').eq('id', currentUser.id).maybeSingle();
+    if (profChkErr || !profChk || profChk.pw_must_change !== false) {
+      throw new Error('ไม่สามารถยืนยันการเปลี่ยนรหัสผ่านได้ กรุณาลองใหม่');
+    }
+    if (typeof state !== 'undefined' && state && state.dirty && typeof hasEditAccess === 'function' && hasEditAccess() && typeof persistAll === 'function') {
+      try { await Promise.race([persistAll(), new Promise(r => setTimeout(r, 8000))]); } catch (e) {}
+    }
+    const finalUsername = currentLocalUser.username;
+    await forcePwSignOutToLogin(finalUsername, 'เข้าสู่ระบบด้วยบัญชีใหม่');
+    return { ok: true, username: finalUsername };
+  } catch (e) {
+    return { ok: false, error: myAccErrText(e) };
+  }
+}
+
+function forcePwWireEvents() {
+  if (forcePwWired) return;
+  forcePwWired = true;
+  const $ = id => document.getElementById(id);
+  const b1 = $('fpwStep1Btn'), b2 = $('fpwStep2Btn');
+  const o1 = $('fpwLogoutBtn1'), o2 = $('fpwLogoutBtn2');
+  const e1 = $('fpwOldPwEye'), e2 = $('fpwNewPwEye'), e3 = $('fpwConfirmPwEye');
+  if (e1) e1.addEventListener('click', () => forcePwToggleEye('fpwOldPw'));
+  if (e2) e2.addEventListener('click', () => forcePwToggleEye('fpwNewPw'));
+  if (e3) e3.addEventListener('click', () => forcePwToggleEye('fpwConfirmPw'));
+  const doOut = () => { if (!forcePwBusy) forcePwSignOutToLogin('', ''); };
+  if (o1) o1.addEventListener('click', doOut);
+  if (o2) o2.addEventListener('click', doOut);
+  if (b1) b1.addEventListener('click', async () => {
+    if (forcePwBusy) return;
+    forcePwBusy = true; b1.disabled = true; forcePwSetErr(1, '');
+    try {
+      const res = await forcePwVerifyStep1(($('fpwOldUser') || {}).value, ($('fpwOldPw') || {}).value);
+      if (res.ok) {
+        if ($('fpwOldPw')) $('fpwOldPw').value = '';
+        if ($('fpwStep1')) $('fpwStep1').classList.add('fpw-hide');
+        if ($('fpwStep2')) $('fpwStep2').classList.remove('fpw-hide');
+        if ($('fpwNewUser')) $('fpwNewUser').value = (currentLocalUser && currentLocalUser.username) || '';
+        forcePwSetErr(2, '');
+      } else if (!res.signedOut) {
+        forcePwSetErr(1, res.error || 'ชื่อผู้ใช้หรือรหัสผ่านเดิมไม่ถูกต้อง');
+      }
+    } finally { forcePwBusy = false; b1.disabled = false; }
+  });
+  if (b2) b2.addEventListener('click', async () => {
+    if (forcePwBusy) return;
+    forcePwBusy = true; b2.disabled = true; forcePwSetErr(2, '');
+    try {
+      const res = await forcePwConfirmAndSave(($('fpwNewUser') || {}).value, ($('fpwNewPw') || {}).value, ($('fpwConfirmPw') || {}).value);
+      if (!res.ok && !res.cancelled) {
+        forcePwSetErr(2, res.error || 'บันทึกไม่สำเร็จ');
+      }
+    } finally { forcePwBusy = false; b2.disabled = false; }
+  });
+}
+
+function openForcePwModal() {
+  if (!shouldForcePwChange(currentLocalUser)) return false;
+  forcePwWireEvents();
+  forcePwClearDomPasswords();
+  forcePwFailCount = 0;
+  const $ = id => document.getElementById(id);
+  if ($('fpwOldUser')) $('fpwOldUser').value = '';
+  if ($('fpwNewUser')) $('fpwNewUser').value = (currentLocalUser && currentLocalUser.username) || '';
+  if ($('fpwStep1')) $('fpwStep1').classList.remove('fpw-hide');
+  if ($('fpwStep2')) $('fpwStep2').classList.add('fpw-hide');
+  forcePwSetErr(1, '');
+  forcePwSetErr(2, '');
+  const ov = $('forcePwOverlay');
+  if (ov) ov.classList.remove('hidden');
+  return true;
+}
+
+async function openMyCredDialog() {   // build .884 (F-5 / W4)
   if (!currentLocalUser) return;
   if (currentLocalUser.role === 'admin') return openChangeAdminCredDialog();
-  if (!supabaseClient || !currentUser) return showWarn('ต้องเชื่อมต่ออินเทอร์เน็ต', 'แก้ไขบัญชีของตัวเองต้องเชื่อมต่อระบบคลาวด์');
-  if (currentLocalUser.selfEdited) {
-    return Swal.fire({ icon: 'info', title: '⚙️ บัญชีของฉัน', confirmButtonColor: '#0891b2', confirmButtonText: 'รับทราบ',
-      html: `<div style="text-align:left;font-size:.88rem">ชื่อผู้ใช้ปัจจุบัน: <b>${mEsc(currentLocalUser.username)}</b><br><br>
-        บัญชีนี้เคยใช้สิทธิ์เปลี่ยนชื่อผู้ใช้/รหัสผ่านไปแล้ว <b>1 ครั้ง</b> (แก้ได้เพียงครั้งเดียวเท่านั้น)<br><br>
-        หากลืมรหัสผ่านหรือชื่อผู้ใช้ที่ตั้งไว้ กรุณาติดต่อ<b>แอดมิน</b>หรือ<b>หัวหน้าหอผู้ป่วย</b>ให้ช่วยรีเซ็ตให้</div>` });
-  }
-  const r = await Swal.fire({
-    title: '⚙️ บัญชีของฉัน',
-    html: `<div style="text-align:left;font-size:.78rem;color:#dc2626;background:#fef2f2;border-radius:8px;padding:8px 10px;margin-bottom:8px">
-             ⚠️ เปลี่ยนชื่อผู้ใช้และ/หรือรหัสผ่านได้ <b>ครั้งเดียวเท่านั้น</b> — ตรวจสอบให้ถูกต้องก่อนบันทึก<br>ถ้าลืมภายหลัง ต้องให้แอดมิน/หัวหน้าหอผู้ป่วยช่วยรีเซ็ตให้
-           </div>
-           <input id="my-acc-username" autocapitalize="none" autocorrect="off" spellcheck="false" class="swal2-input" placeholder="ชื่อผู้ใช้ใหม่" value="${mEsc(currentLocalUser.username).replace(/"/g,'&quot;')}">
-           <input id="my-acc-password" autocapitalize="none" autocorrect="off" spellcheck="false" type="text" class="swal2-input" placeholder="รหัสผ่านใหม่ (เว้นว่างไว้ถ้าไม่เปลี่ยน)">`,
-    showCancelButton: true,
-    confirmButtonText: 'บันทึก (ใช้สิทธิ์ 1 ครั้ง)',
-    cancelButtonText: 'ยกเลิก',
-    confirmButtonColor: '#dc2626',
-    preConfirm: () => {
-      const username = document.getElementById('my-acc-username').value.trim();
-      const password = document.getElementById('my-acc-password').value;
-      if (!username || username.length < 3) { Swal.showValidationMessage('ชื่อผู้ใช้ต้องมีอย่างน้อย 3 ตัวอักษร'); return false; }
-      if (password) { const pe = selfPwErr(password); if (pe) { Swal.showValidationMessage(pe); return false; } }
-      if (username === currentLocalUser.username && !password) { Swal.showValidationMessage('ยังไม่ได้เปลี่ยนชื่อผู้ใช้หรือรหัสผ่าน'); return false; }
-      return { username, password };
-    }
+  if (shouldForcePwChange(currentLocalUser)) return openForcePwModal();
+  return Swal.fire({
+    icon: 'info',
+    title: '🔑 เปลี่ยนชื่อผู้ใช้ / รหัสผ่าน',
+    confirmButtonColor: '#0891b2',
+    confirmButtonText: 'รับทราบ',
+    html: `<div style="text-align:left;font-size:.9rem">ชื่อผู้ใช้ปัจจุบัน: <b>${mEsc(currentLocalUser.username)}</b><br><br>เปลี่ยนรหัสผ่านได้ครั้งเดียว หากต้องการเปลี่ยน ให้แอดมินแผนกรีเซ็ตรหัสให้ก่อน</div>`
   });
-  if (!r.isConfirmed) return;
-  const r2 = await confirmAct('ยืนยันการแก้ไข?', 'บันทึกแล้วจะ<b>แก้ไขซ้ำอีกไม่ได้</b> — ยืนยันข้อมูลถูกต้องแล้วใช่หรือไม่', 'ยืนยัน บันทึกเลย');
-  if (!r2.isConfirmed) return;
-  Swal.fire({ title: 'กำลังบันทึก...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-  try {
-    if (r.value.password) {
-      const { error } = await supabaseClient.auth.updateUser({ password: r.value.password });
-      if (error) throw error;
-    }
-    const newUsername = r.value.username !== currentLocalUser.username ? r.value.username : null;
-    const { data, error: rpcErr } = await supabaseClient.rpc('self_edit_profile', { p_username: newUsername });
-    if (rpcErr) throw rpcErr;
-    currentLocalUser.username = (data && data.username) || r.value.username;
-    currentLocalUser.selfEdited = true;
-    try { localStorage.setItem(LOCAL_PROFILE_CACHE_KEY, JSON.stringify(currentLocalUser)); } catch (e) {}
-    const au = state.authUsers && state.authUsers.find(u => u.id === currentLocalUser.id);
-    if (au) au.username = currentLocalUser.username;
-    updateUserBadgeUI();
-    Swal.close();
-    showSuccess('บันทึกบัญชีของฉันแล้ว', `ชื่อผู้ใช้ปัจจุบัน: <b>${mEsc(currentLocalUser.username)}</b>${r.value.password ? '<br>เปลี่ยนรหัสผ่านแล้ว' : ''}`);
-  } catch (e) {
-    console.error('self_edit_profile error:', e);
-    Swal.close();
-    const pwDone = r.value.password && /username_taken|bad_username/.test(String((e && e.message) || ''));
-    showError('บันทึกไม่สำเร็จ', myAccErrText(e) + (pwDone ? '<br><small style="color:#64748b">(รหัสผ่านใหม่ถูกบันทึกแล้ว — กดเมนูนี้อีกครั้งเพื่อลองตั้งชื่อผู้ใช้ใหม่)</small>' : ''));
-  }
 }
 function accAwayType() { const t = (document.querySelector('input[name=apAwayType]:checked') || {}).value, L = document.getElementById('apAwayWhatL'), I = document.getElementById('apAwayWhat');
   if (L) L.textContent = t === 'train' ? 'โครงการอบรม' : 'ตำแหน่ง / หน่วยงาน'; }
@@ -29942,7 +30270,7 @@ function renderMyInfoPage() {
       <label class="mip-row"><span>เบอร์โทร</span><input id="miTel" inputmode="tel" value="${q(n.phone)}" placeholder="081-234-5678" autocomplete="tel"></label>
     </div>
     <div class="mip-h">การเข้าสู่ระบบ</div>
-    <div class="mip-sec"><button type="button" class="mip-link" id="miCred"><span>🔑 เปลี่ยนชื่อผู้ใช้ / รหัสผ่าน</span><small>${currentLocalUser.selfEdited ? 'ใช้สิทธิ์แล้ว' : ''}</small><i>›</i></button></div>
+    <div class="mip-sec"><button type="button" class="mip-link" id="miCred"><span>🔑 เปลี่ยนชื่อผู้ใช้ / รหัสผ่าน</span><small>${currentLocalUser.pwMustChange ? 'ต้องเปลี่ยนรหัส' : 'เปลี่ยนได้ครั้งเดียว'}</small><i>›</i></button></div>
     <div class="mip-err" id="miErr"></div>
     <div class="mip-bar"><button type="button" class="mip-save" id="miSave">💾 บันทึก</button></div>
   </div>`;
@@ -29974,7 +30302,10 @@ function renderMyInfoPage() {
 // แอดมินใช้เมนู 👑 บัญชีผู้ดูแลระบบ (แก้ได้ไม่จำกัด) แทน — เมนูนี้จึงเปิดให้เฉพาะ role อื่น ๆ
 function myAccErrText(e) {
   const t = String((e && e.message) || e || '');
-  if (/already_edited/.test(t)) return 'ใช้สิทธิ์แก้ไขบัญชีของตัวเองไปแล้ว 1 ครั้ง — แก้ซ้ำไม่ได้อีก กรุณาติดต่อแอดมินหรือหัวหน้าหอผู้ป่วย';
+  if (/pw_change_locked|database error updating user/i.test(t)) return 'เปลี่ยนรหัสผ่านไม่ได้ · ต้องให้แอดมินแผนกรีเซ็ตรหัสให้ก่อน';
+  if (/same_password|different from the old password|should be different/i.test(t)) return 'รหัสผ่านใหม่ต้องไม่ซ้ำกับรหัสผ่านเดิม';
+  if (/not_allowed/i.test(t)) return 'เปลี่ยนรหัสผ่านไม่ได้ · ต้องให้แอดมินแผนกรีเซ็ตรหัสให้ก่อน';
+  if (/already_edited/.test(t)) return 'เปลี่ยนรหัสผ่านได้ครั้งเดียว หากต้องการเปลี่ยน ให้แอดมินแผนกรีเซ็ตรหัสให้ก่อน';
   if (/username_taken/.test(t)) return 'มีชื่อผู้ใช้นี้อยู่แล้ว กรุณาใช้ชื่ออื่น';
   if (/bad_username/.test(t)) return 'ชื่อผู้ใช้ต้องมี 3–40 ตัวอักษร ไม่มีช่องว่าง และห้ามใช้ < > " \' &';
   if (/not_member/.test(t)) return 'ไม่พบบัญชีนี้ในระบบ';
