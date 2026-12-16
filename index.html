@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-g4CZ6cr2W8BLn4lbHarCDzTjqXwqVjzM7buupA/sYbE=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-8B359xg3bnBniXJLhZZjFohvwwgiPaqbYz9wcoS6kuY='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-g4CZ6cr2W8BLn4lbHarCDzTjqXwqVjzM7buupA/sYbE=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-M9XafpLS4SGSty/KHxItl2J18Sz3JozFV8kmhCaUCQY='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -2543,6 +2543,9 @@ table.schedule .cell.v-cmp{font-size:.56rem;font-weight:800;letter-spacing:-.3px
 :root.dk .dr-more-pop{background:#111a2e;border-color:#25324a;box-shadow:0 12px 30px rgba(0,0,0,.36)}
 :root.dk .dr-mb-send.unlock{background:#111a2e;color:#e2e8f0;border-color:#25324a}
 :root.dk .sched-menu-tgl.ovf-has::after,:root.dk .dr-more-tgl::after{box-shadow:0 0 0 2px #111a2e}
+.sh-row2,.sw-cmd{display:contents}.acc-addu i{font-style:normal}.acc-addu-ic{display:none}
+@media (min-width:641px){.sw-tools>.sw-cmd>*{order:3}.sw-tools .sw-vsw{order:0}.sw-tools [data-ev-click="h148"]{order:1}.sw-tools .sw-rec-sw{order:2}}
+@media (max-width:640px){.sh-left .ot-head,.sh-left .sw-head,.sh-left .acc-head{flex-wrap:wrap!important;row-gap:6px!important}.sh-left .sw-head>h3{flex-basis:auto!important;flex:0 1 auto}.sh-left .acc-head .acc-title,.sh-left .sw-head .sw-tools{display:contents!important}.sh-left .acc-head .acc-tools,.sh-left .sw-head .sw-cmd{order:1;margin-left:auto}.sh-left .acc-head .sh-row2,.sh-left .sw-head .sh-row2{order:2}.sh-left .sw-head .sw-cmd{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.34)}.sh-row2{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%;padding-bottom:2px}.sh-row2>*{flex:0 0 auto}#shLeft .hb-pill .t{display:none}.acc-addu-t{display:none}.acc-addu-ic{display:inline}}
 .st-bar .sched-menu-tgl{padding:4px 12px;font-size:1.1rem;line-height:1.2;border-radius:10px}
 .st-more .sched-mode-bar{position:absolute;right:0;top:calc(100% + 6px);z-index:60;background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 12px 30px rgba(15,23,42,.18);padding:10px;flex-direction:column;align-items:stretch;gap:8px;min-width:230px;margin:0}
 .st-more .sched-mode-bar .sched-notes-btn{margin-left:0;text-align:left}
@@ -4163,12 +4166,12 @@ tr.drg-nong td.sticky-col{background:#fdf2f8}
 .drc2{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:14px;align-items:start}
 /* .694: ประวัติกิจกรรม Request Day — ตารางพอดีจอ · 5 รายการ เลื่อนขึ้นลง */
 .drl-card{margin-top:14px}
-.drl-sc{max-height:calc(var(--drl-rh,44px) * 5 + 40px);overflow-y:auto;overflow-x:hidden;border-radius:12px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.drl-sc{max-height:calc(var(--drl-rh,44px) * 5 + 84px);overflow:auto;border-radius:12px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .drl-card.all .drl-sc{max-height:none}
-.drl-t{width:100%!important;min-width:0!important;table-layout:fixed;font-size:.8rem}
-.drl-t col.c-no{width:5%}.drl-t col.c-tm{width:14%}.drl-t col.c-nm{width:24%}.drl-t col.c-ac{width:13%}.drl-t col.c-dt{width:11%}.drl-t col.c-ft{width:17%}.drl-t col.c-st{width:16%}
-.drl-t thead th{position:sticky;top:0;z-index:1;padding:7px 4px;font-size:.78rem}
-.drl-t td{padding:5px 4px;height:var(--drl-rh,42px);box-sizing:border-box;vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drl-t{font-size:.8rem}
+.drl-t thead th{position:static}
+.drl-t td{padding:5px 8px;height:var(--drl-rh,42px);box-sizing:border-box;vertical-align:middle;white-space:nowrap}
+.drl-a,.drl-s{max-width:none;overflow:visible}
 .drl-t td small{display:block;font-size:.7rem;color:#64748b;line-height:1.15}
 .drl-t td.drl-nm{text-align:left}.drl-t td.drl-nm small{color:#94a3b8}
 .drl-ft{white-space:nowrap}.drl-ft i{font-style:normal;color:#94a3b8;margin:0 3px}
@@ -4178,7 +4181,7 @@ tr.drg-nong td.sticky-col{background:#fdf2f8}
 .drl-a.ok,.drl-s.ok{background:#dcfce7;color:#166534}.drl-a.df,.drl-s.df{background:#e0e7ff;color:#3730a3}.drl-a.wt,.drl-s.wt{background:#fee2e2;color:#b91c1c}.drl-a.ch,.drl-s.ch{background:#fef3c7;color:#92400e}.drl-a.dl,.drl-s.dl{background:#f1f5f9;color:#dc2626}
 .drl-t tr.k-pend td{background:rgba(254,226,226,.35)}
 .drl-more{margin-top:10px;width:100%;padding:7px 14px;border:1px dashed #94a3b8;border-radius:10px;background:transparent;color:#475569;font:inherit;font-size:.82rem;cursor:pointer}
-@media (max-width:700px){.drl-t{font-size:.72rem}.drl-t .drl-no{display:none}.drl-t col.c-no{width:0}.drl-t col.c-tm{width:16%}.drl-t col.c-nm{width:25%}.drl-t col.c-ft{width:18%}.drl-a,.drl-s{padding:2px 5px;font-size:.66rem}}
+@media (max-width:700px){.drl-t{font-size:.72rem}.drl-a,.drl-s{padding:2px 5px;font-size:.66rem}}
 :root.dk .drl-t tr.k-pend td{background:rgba(127,29,29,.25)}:root.dk .drl-more{color:#cbd5e1}
 /* .696: เมนู 📄 เอกสาร — ขยายกว้างตามปุ่ม ชื่อแถว (พยาบาล/ผู้ช่วยฯ) ไม่ถูกบัง · จอแคบ ปุ่มตกบรรทัดใหม่ */
 .exp-docs{width:max-content;max-width:calc(100vw - 16px)}.exp-docs .exp-row{flex-wrap:wrap;row-gap:5px}.exp-docs .exp-row>span{flex:1 0 auto;min-width:max-content;overflow:visible;margin-right:8px}
@@ -4479,7 +4482,9 @@ body.sched-unpub #dashStats,body.sched-unpub .dash-charts,body.sched-unpub #dRos
 .lb-col:hover .sb-bar{filter:brightness(1.1)}
 .lb-val{font-size:clamp(.62rem,1.05vw,.76rem);font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
 .lb-track{max-width:34px;height:var(--lbh,200px)}
-.lb-lbl{font-size:.62rem;font-weight:700;color:#475569;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;height:40px;line-height:1}
+.lb-track{position:relative}
+.lb-nm{position:absolute;left:0;right:0;top:6px;bottom:6px;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+.lb-nm b{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:100%;font-size:.68rem;font-weight:700;line-height:1;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000}
 .lb-avg{position:absolute;left:0;right:0;bottom:calc(46px + var(--lbh,200px) * var(--avg) / 100);border-top:2px dashed rgba(15,23,42,.45);pointer-events:none}
 .lr-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:.72rem;font-weight:600;color:#475569;margin-top:6px}
 .lr-leg span{display:inline-flex;align-items:center;gap:5px}.lr-leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
@@ -4919,7 +4924,6 @@ table.dr-grid .cell.dr-pend,.cell.dr-pend{background:#fee2e2!important;color:#b9
   .ov-ring{display:flex;flex-direction:column;flex:1}
   .dash-charts .lb-chart{--lbh:330px;min-height:0;gap:clamp(2px,.45vw,5px)}
   .dash-charts .lb-val{font-size:.8rem}
-  .dash-charts .lb-lbl{font-size:.68rem;height:42px}
   .dash-charts .ig-pills{margin-bottom:14px}
   .dash-charts .ig-pills b{font-size:1.05rem}
   .dash-charts .lr-leg{font-size:.74rem;margin-top:12px;gap:6px 14px}
@@ -5570,7 +5574,6 @@ select.dr-mo-sel.dr-mo-lock,option.dr-mo-lock{color:#b45309!important}
   #tab-dashboard.dash-fit .dash-charts .lb-chart{--lbh:var(--lbhFit,330px)!important}
   #tab-dashboard.dash-fit .dash-charts .ig-pills{margin-bottom:8px!important}
   #tab-dashboard.dash-fit .dash-charts .lr-leg{margin-top:6px!important;font-size:.68rem!important}
-  #tab-dashboard.dash-fit .dash-charts .lb-lbl{height:36px!important}
 }
 .dr-xp.need:not(.on){color:#dc2626;font-weight:800}.dr-xp.full:not(.on){color:#16a34a}.dr-xp.busy{box-shadow:inset 0 0 0 2px #fb923c}
 :root.dk .dr-xp.need:not(.on){color:#f87171}:root.dk .dr-xp.full:not(.on){color:#4ade80}
@@ -6922,7 +6925,6 @@ html.w3d-full.w3d-mob .w3d{height:var(--w3dH,calc(100dvh - 300px))!important}htm
 :root.dk .lr-c1{fill:#f1f5f9}
 :root.dk .lr-c2{fill:#94a3b8}
 :root.dk .lb-val{color:#f1f5f9}
-:root.dk .lb-lbl{color:#94a3b8}
 :root.dk .lr-leg{color:#94a3b8}
 :root.dk .drw-sec{color:#f1f5f9}
 :root.dk .drw-def{background:#162038;border:1px solid #25324a}
@@ -9006,8 +9008,8 @@ document.addEventListener('DOMContentLoaded', () => { try { authLogoPaint(); con
   <section id="tab-ot" class="tab-panel">
     <div id="otStats" hidden></div>   <!-- build .344: เอาการ์ดสรุป 4 ใบออก -->
     <div id="otBanner"></div>
-    <div class="ot-head" id="otHead" style="display:flex;gap:8px;margin-bottom:10px;align-items:center"><span class="sh-ttl">💰 ตารางโอที</span><span class="hb-pill"><button type="button" class="btn-white" style="background:#fff;color:#0e7490;border:1px solid #a5f3fc" data-ev-click="h79" title="ดูตัวอย่าง">👁<span class="t"> ดูตัวอย่าง</span></button><button type="button" class="btn-white" style="background:#0891b2;color:#fff" data-ev-click="h80" title="Excel แบบฟอร์มเบิก OT — ไฟล์ Nurse และ Nurse Aide">🟩<span class="t"> Excel แบบฟอร์มเบิก OT</span></button><button type="button" class="btn-white" style="background:#dc2626;color:#fff" data-ev-click="h81" title="PDF">📄<span class="t"> PDF</span></button><button type="button" class="btn-white ot-coin-btn" data-ev-click="h352" title="PDF หลักฐานการจ่ายเงิน OT — ดูตัวอย่าง · พิมพ์ · ดาวน์โหลด"><svg class="ot-coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/><circle cx="12" cy="12" r="7.2" fill="#fcd34d" stroke="#d97706" stroke-width="1.1"/><path d="M8.6 7.3a2.6 2.6 0 0 1 .9-.4" stroke="#fff7ed" stroke-width="1.3" stroke-linecap="round" fill="none"/><text x="12" y="16.1" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e" font-family="Arial, sans-serif">฿</text></svg><span class="t"> จ่ายเงิน OT</span></button></span><div class="st-seg sched-group-switch ot-grp-sw" role="tablist" aria-label="เลือกกลุ่ม (ตารางโอที)"><button type="button" id="otGrpJad" data-ev-click="h65" title="พยาบาล">👩‍⚕️<span class="gcnt" id="otGrpCntJad"></span></button><button type="button" id="otGrpNong" data-ev-click="h66" title="ผู้ช่วยพยาบาล / พนักงาน">🤝<span class="gcnt" id="otGrpCntNong"></span></button><button type="button" id="otGrpAll" data-ev-click="h67" title="ทั้งหมด">👥</button></div><span id="otAuditChip" style="align-self:center"></span>
-      <div class="col-toggles" title="ซ่อน/แสดงคอลัมน์ตำแหน่งในตารางสรุป OT"><button type="button" id="tglOTCalc" class="col-tgl" data-ev-click="h82" title="แสดง/ซ่อนบรรทัดผลการคำนวณ OT ใต้ชื่อแต่ละคน">🧮 ผลการคำนวณ</button><button type="button" id="tglPosOT" class="col-tgl on" data-ev-click="h83">ตำแหน่ง</button></div></div>
+    <div class="ot-head" id="otHead" style="display:flex;gap:8px;margin-bottom:10px;align-items:center"><span class="sh-ttl">💰 ตารางโอที</span><span class="hb-pill"><button type="button" class="btn-white" style="background:#fff;color:#0e7490;border:1px solid #a5f3fc" data-ev-click="h79" title="ดูตัวอย่าง">👁<span class="t"> ดูตัวอย่าง</span></button><button type="button" class="btn-white" style="background:#0891b2;color:#fff" data-ev-click="h80" title="Excel แบบฟอร์มเบิก OT — ไฟล์ Nurse และ Nurse Aide">🟩<span class="t"> Excel แบบฟอร์มเบิก OT</span></button><button type="button" class="btn-white" style="background:#dc2626;color:#fff" data-ev-click="h81" title="PDF">📄<span class="t"> PDF</span></button><button type="button" class="btn-white ot-coin-btn" data-ev-click="h352" title="PDF หลักฐานการจ่ายเงิน OT — ดูตัวอย่าง · พิมพ์ · ดาวน์โหลด"><svg class="ot-coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/><circle cx="12" cy="12" r="7.2" fill="#fcd34d" stroke="#d97706" stroke-width="1.1"/><path d="M8.6 7.3a2.6 2.6 0 0 1 .9-.4" stroke="#fff7ed" stroke-width="1.3" stroke-linecap="round" fill="none"/><text x="12" y="16.1" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e" font-family="Arial, sans-serif">฿</text></svg><span class="t"> จ่ายเงิน OT</span></button></span><span class="dr-more"><button type="button" class="dr-more-tgl" aria-expanded="false" title="เครื่องมือเพิ่มเติม">⋯</button><div class="dr-more-pop"><div class="ovf-wrap on"><div class="st-pop-t">เครื่องมือ</div><div class="ovf-slot" id="otOvf"></div></div></div></span><div class="sh-row2"><div class="st-seg sched-group-switch ot-grp-sw" role="tablist" aria-label="เลือกกลุ่ม (ตารางโอที)"><button type="button" id="otGrpJad" data-ev-click="h65" title="พยาบาล">👩‍⚕️<span class="gcnt" id="otGrpCntJad"></span></button><button type="button" id="otGrpNong" data-ev-click="h66" title="ผู้ช่วยพยาบาล / พนักงาน">🤝<span class="gcnt" id="otGrpCntNong"></span></button><button type="button" id="otGrpAll" data-ev-click="h67" title="ทั้งหมด">👥</button></div><span id="otAuditChip" style="align-self:center"></span>
+      <div class="col-toggles" title="ซ่อน/แสดงคอลัมน์ตำแหน่งในตารางสรุป OT"><button type="button" id="tglOTCalc" class="col-tgl" data-ev-click="h82" title="แสดง/ซ่อนบรรทัดผลการคำนวณ OT ใต้ชื่อแต่ละคน">🧮 ผลการคำนวณ</button><button type="button" id="tglPosOT" class="col-tgl on" data-ev-click="h83">ตำแหน่ง</button></div></div></div>
     <div class="schedule-wrapper ot-wrapper" style="max-height:60vh"><table class="schedule" id="otTable"></table></div>
   </section>
   <section id="tab-nurses" class="tab-panel">
@@ -9368,7 +9370,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.16.888';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.16.889';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -10626,12 +10628,12 @@ function renderAccountsPage(mode, boxId) { accBadgeUpdate();
       <span class="acc-rt"><b>${mEsc(n.name)}</b><small>${n.staffCode ? 'รหัส ' + mEsc(n.staffCode) + ' · ' : ''}${mEsc(n.position || '')}${isExt(n) ? ` · <em class="acc-ext">🤝 ${mEsc(n.extWard || 'หน่วยงานอื่น')}</em>` : ''}${n.turn && n.turn.on ? ` · <em class="acc-turnb">🔄 เทิร์นงาน${n.turn.note ? ' ' + mEsc(n.turn.note) : ''}</em>` : ''}</small></span>
       ${acc ? `<span class="acc-pill ok">${mEsc(acc.username)}</span>${acc.pwMustChange ? '<span class="acc-pill pw">รอเปลี่ยนรหัส</span>' : ''}` : '<span class="acc-pill no">ยังไม่มีบัญชี</span>'}</button>`; };
   box.innerHTML = `<div class="acc-head">
-      <div class="acc-title"><h2>${staff ? '👥 พยาบาล / บุคลากร' : '🔑 บัญชีผู้ใช้งาน'}</h2><div class="acc-stats"><span>ทั้งหมด <b>${all.length}</b></span><span class="ok">มีบัญชี <b>${withAcc}</b></span><span class="no">ยังไม่มี <b>${all.length - withAcc}</b></span>${staff ? '' : `<button type="button" class="acc-addu" data-ev-click="h87" title="เพิ่มบุคลากร + บัญชีผู้ใช้งาน">บัญชีผู้ใช้+</button>`}</div></div>
+      <div class="acc-title"><h2>${staff ? '👥 พยาบาล / บุคลากร' : '🔑 บัญชีผู้ใช้งาน'}</h2><div class="sh-row2"><div class="acc-stats"><span>ทั้งหมด <b>${all.length}</b></span><span class="ok">มีบัญชี <b>${withAcc}</b></span><span class="no">ยังไม่มี <b>${all.length - withAcc}</b></span>${staff ? '' : `<button type="button" class="acc-addu" data-ev-click="h87" title="เพิ่มบุคลากร + บัญชีผู้ใช้งาน"><i class="acc-addu-t">บัญชีผู้ใช้+</i><i class="acc-addu-ic" aria-hidden="true">➕</i></button>`}</div></div></div>
       <div class="acc-tools">
         ${adm && !staff ? `<button type="button" class="acc-btn admin" data-ev-click="h58" title="บัญชีแอดมิน — เปลี่ยนชื่อผู้ใช้/รหัสผ่านของผู้ดูแลระบบ"><b class="adm-a">A</b><span class="t"> บัญชีแอดมิน</span></button>` : ''}
         ${staff ? `<button type="button" class="acc-btn" data-ev-click="h87" title="เพิ่ม/เอาออกจากตารางจัดเวรหลายคนพร้อมกัน">👥<span class="t"> เพิ่ม/เอาออกจากตาราง</span></button>` : ''}
         ${adm ? `<button type="button" class="acc-btn" data-ev-click="h89" title="ดึงข้อมูลบัญชีล่าสุดจากคลาวด์">🔄</button>` : ''}
-      </div></div>
+      <span class="dr-more"><button type="button" class="dr-more-tgl" aria-expanded="false" title="เครื่องมือเพิ่มเติม">⋯</button><div class="dr-more-pop"><div class="ovf-wrap on"><div class="st-pop-t">เครื่องมือ</div><div class="ovf-slot" id="accOvf"></div></div></div></span></div></div>
     <div id="accOrphan"></div>
     <div class="acc-body">
       <div class="acc-list">
@@ -21577,35 +21579,38 @@ function schedMenuPlace() {
 }
 addEventListener('resize', () => { try { schedMenuPlace(); } catch (e) {} });
 /* .660 (UX รอบ 2): แถบเครื่องมือล้นจอ → ยุบปุ่มที่ใช้น้อยเข้าเมนู ⋯ อัตโนมัติ (แทนการถูกตัดหาย) · จอกว้างพอ = คืนที่เดิม */
-const OVF = { sched: [], dr: [] }, OVF_T = {};
+const OVF = { sched: [], dr: [], ot: [], sw: [], acc: [] }, OVF_T = {};
 const OVF_ITEMS = {
   sched: ['#sfBar', '#lockSw', '@nolbl', '#verSeg', '#stBar .sched-group-switch', '#stSlot', '#stBar .st-save', '#stBar .sched-mode-switch'],
-  dr: ['.dr-tools .dr-exp-t', '.dr-tools [data-ev-click="h243"]', '.dr-tools [data-ev-click="h247"]', '.dr-tools [data-ev-click="h242"]', '.dr-tools .dr-add-ic', '.dr-tools [data-ev-click="h246"]']   /* .677: 🎉 เทศกาล ยุบเข้า ⋯ เป็นอันดับสุดท้าย */
+  dr: ['.dr-tools .dr-exp-t', '.dr-tools [data-ev-click="h243"]', '.dr-tools [data-ev-click="h247"]', '.dr-tools [data-ev-click="h242"]', '.dr-tools .dr-add-ic', '.dr-tools [data-ev-click="h246"]'],   /* .677: 🎉 เทศกาล ยุบเข้า ⋯ เป็นอันดับสุดท้าย */
+  ot: ['#otHead [data-ev-click="h352"]', '#otHead [data-ev-click="h81"]', '#otHead [data-ev-click="h80"]'],
+  sw: ['.sw-head [data-ev-click="h144"]', '.sw-head [data-ev-click="h143"]', '.sw-head .dr-ic'],
+  acc: ['.acc-head .acc-btn.admin']
 };
-function ovfOver(host) { if (host.scrollWidth > host.clientWidth + 1) return true; const bar = host.querySelector('#stBar, .dr-head-top'); if (bar && bar.offsetHeight > 66) return true;   /* ปุ่มถูกบีบจนขึ้นหลายแถว = ล้น */ const sl = host.querySelector('.st-slot'); return !!(sl && !sl.classList.contains('ovf-in') && sl.scrollWidth > sl.clientWidth + 1); }
+function ovfOver(host, key) { if (host.scrollWidth > host.clientWidth + 1) return true; const bar = host.querySelector('#stBar, .dr-head-top'); if (bar && bar.offsetHeight > 66) return true;   /* ปุ่มถูกบีบจนขึ้นหลายแถว = ล้น */ const sl = host.querySelector('.st-slot'); if (sl && !sl.classList.contains('ovf-in') && sl.scrollWidth > sl.clientWidth + 1) return true; if (innerWidth <= 640 && (key === 'ot' || key === 'sw' || key === 'acc')) { const btns = [...host.querySelectorAll('button')].filter(e => e.offsetWidth && e.offsetHeight && !e.closest('.sh-row2') && !e.closest('.dr-more-pop')); if (btns.length > 4) return true; } return false; }
 function ovfFit(key) {
   const list = OVF[key]; if (!list) return;
   list.splice(0).forEach(({ el, mk }) => { if (mk.isConnected && el) { mk.parentNode.insertBefore(el, mk); } mk.remove(); if (el) el.classList.remove('ovf-in'); });
   if (key === 'sched') { const sb = document.getElementById('stBar'); if (sb) sb.classList.remove('ovf-nolbl'); }
-  const host = document.getElementById('shLeft'), slot = document.getElementById(key === 'sched' ? 'schedOvf' : 'drOvf'); if (!slot) return;
-  const more = key === 'dr' ? slot.closest('.dr-more') : null;
+  const host = document.getElementById('shLeft'), slot = document.getElementById(key + 'Ovf'); if (!slot) return;
+  const more = key === 'sched' ? null : slot.closest('.dr-more'); if (more) { const tb = more.querySelector('.dr-more-tgl'); if (tb && !tb.onclick) tb.onclick = drMoreToggle; }
   if (host && host.contains(slot) && host.offsetParent !== null) {
     if (more) more.classList.add('on');
-    for (const q of OVF_ITEMS[key]) { if (!ovfOver(host)) break; if (q === '@nolbl') { (host.querySelector('#stBar') || host).classList.add('ovf-nolbl'); continue; } const el = host.querySelector(q); if (!el || !el.offsetWidth || slot.contains(el)) continue;
+    for (const q of OVF_ITEMS[key]) { if (!ovfOver(host, key)) break; if (q === '@nolbl') { (host.querySelector('#stBar') || host).classList.add('ovf-nolbl'); continue; } const el = host.querySelector(q); if (!el || !el.offsetWidth || slot.contains(el)) continue;
       const mk = document.createComment('ovf'); el.parentNode.insertBefore(mk, el); slot.appendChild(el); el.classList.add('ovf-in'); list.push({ el, mk }); }
   }
   const w = slot.closest('.ovf-wrap'); if (w) w.classList.toggle('on', list.length > 0);
   if (more && !list.length) { more.classList.remove('on', 'open'); }
   if (key === 'sched') { const t = document.getElementById('schedMenuTgl'); if (t) t.classList.toggle('ovf-has', list.length > 0); try { schedMenuPlace(); } catch (e) {} }
 }
-function ovfQueue(key) { (key ? [key] : ['sched', 'dr']).forEach(k => { clearTimeout(OVF_T[k]); OVF_T[k] = setTimeout(() => { try { ovfFit(k); const h = document.getElementById('shLeft'); if (h && ovfOver(h)) setTimeout(() => { try { if (ovfOver(h)) ovfFit(k); } catch (e) {} }, 400); } catch (e) { console.error(e); } }, 60); }); }
+function ovfQueue(key) { (key ? [key] : ['sched', 'dr', 'ot', 'sw', 'acc']).forEach(k => { clearTimeout(OVF_T[k]); OVF_T[k] = setTimeout(() => { try { ovfFit(k); const h = document.getElementById('shLeft'); if (h && ovfOver(h, k)) setTimeout(() => { try { if (ovfOver(h, k)) ovfFit(k); } catch (e) {} }, 400); } catch (e) { console.error(e); } }, 60); }); }
 addEventListener('resize', () => ovfQueue());
 try { document.fonts.ready.then(() => ovfQueue()); document.fonts.addEventListener('loadingdone', () => ovfQueue()); } catch (e) {}   /* ฟอนต์โหลดเสร็จ ความกว้างปุ่มเปลี่ยน → จัดใหม่ */
 (function ovfBoot() { const go = () => { const h = document.getElementById('shLeft'); if (!h || !window.ResizeObserver) return; let lw = 0; new ResizeObserver(() => { const w = h.clientWidth; if (w !== lw) { lw = w; ovfQueue(); } }).observe(h); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); })();
 function drMoreToggle(ev) {   /* .660: เมนู ⋯ ของ Request Day (ลอยแบบ fixed ไม่ถูกตัด) */
   if (ev) { ev.preventDefault(); ev.stopPropagation(); }
-  const m = document.querySelector('.dr-more'); if (!m) return; const pop = m.querySelector('.dr-more-pop'), b = m.querySelector('.dr-more-tgl'), open = !m.classList.contains('open');
+  const m = (ev && ev.target && ev.target.closest ? ev.target.closest('.dr-more') : null) || document.querySelector('.dr-more'); if (!m) return; const pop = m.querySelector('.dr-more-pop'), b = m.querySelector('.dr-more-tgl'), open = !m.classList.contains('open');
   m.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false');
   if (open) { const r = b.getBoundingClientRect(); pop.style.top = Math.round(r.bottom + 6) + 'px'; pop.style.right = Math.max(8, Math.round(innerWidth - r.right)) + 'px'; pop.style.maxHeight = Math.max(200, innerHeight - r.bottom - 20) + 'px';
     setTimeout(() => { const off = e => { if (!m.isConnected || !m.contains(e.target)) { m.classList.remove('open'); document.removeEventListener('click', off, true); } }; document.addEventListener('click', off, true); }, 0); }
@@ -23724,8 +23729,7 @@ function loadBarsHTML(list) {
     const code = mShortName(x.n.name).split(/\s+/)[0];
     return `<div class="lb-col" data-ev-click="h121" data-ev-click-0="${mEsc(x.n.id)}" title="${mEsc(x.n.name)}${x.n.staffCode ? ' · ' + mEsc(x.n.staffCode) : ''} — ปกติ ${x.reg} + OT ${x.ot || 0} = ${x.total} เวร">
       <div class="lb-val">${x.total}</div>
-      <div class="sb-track lb-track"><div class="sb-bar" style="height:${h}%;background:linear-gradient(180deg,${col},${col}cc)">${x.ot ? `<i class="sb-ot" style="height:${hOt}%"></i>` : ''}</div></div>
-      <div class="lb-lbl">${mEsc(code)}</div></div>`;
+      <div class="sb-track lb-track"><div class="sb-bar" style="height:${h}%;background:linear-gradient(180deg,${col},${col}cc)">${x.ot ? `<i class="sb-ot" style="height:${hOt}%"></i>` : ''}</div><span class="lb-nm"><b>${mEsc(code)}</b></span></div></div>`;
   }).join('');
   const used = [...new Set(list.map(x => posColorKey(x.n)))];
   const leg = Object.keys(POS_COLORS).filter(k => used.includes(k)).map(k => `<span><i style="background:${POS_COLORS[k][1]}"></i>${POS_COLORS[k][0]}</span>`).join('');
@@ -24931,8 +24935,8 @@ async function renderSwaps(doFetch) {
     wrap.innerHTML = `<div class="sw-page">
       <div class="card sw-head"><h3 style="margin:0">🔁<span class="sh-ttl-t"> แลกเวร-รับเวร</span></h3>
         
-        <div class="sw-tools">${head && me ? `<span class="sw-vsw sw-vsw-top"><button type="button" class="${head && (!me || swView === 'all') ? '' : 'on'}" data-ev-click="h146" title="ของฉัน">🙋<span class="sw-hide-s"> ของฉัน</span></button><button type="button" class="${head && (!me || swView === 'all') ? 'on' : ''}" data-ev-click="h147" title="ภาพรวมทุกคน">👥<span class="sw-hide-s"> ภาพรวม</span></button></span>` : ''}${head ? '<button type="button" class="btn-white" data-ev-click="h148" title="บันทึกเปลี่ยนเวร (หัวหน้า)">📝<span class="sw-hide-s sw-hide-m"> บันทึกเปลี่ยนเวร</span></button>' : ''}${head ? `<span class="swo2-seg sw-rec-sw sw-rec-top" title="กลุ่มของแบบบันทึกการแลกเวร"><button type="button" class="${recG === 'jad' ? 'on' : ''}" data-ev-click="h149" title="พยาบาล">👩‍⚕️<span class="sw-hide-s"> พยาบาล</span></button><button type="button" class="${recG === 'nong' ? 'on' : ''}" data-ev-click="h150" title="ผู้ช่วยพยาบาล / อื่น ๆ">🤝<span class="sw-hide-s"> ผู้ช่วยฯ</span></button></span>` : ''}<button type="button" class="btn-white" data-ev-click="h143" data-ev-click-0="${recG}" title="แบบบันทึกการแลกเวร · PDF (${recG === 'nong' ? 'ผู้ช่วยพยาบาล / อื่น ๆ' : 'พยาบาล'})">🖨<span class="sw-hide-s sw-hide-m"> PDF</span></button><button type="button" class="btn-white" data-ev-click="h144" data-ev-click-0="${recG}" title="แบบบันทึกการแลกเวร · Excel (${recG === 'nong' ? 'ผู้ช่วยพยาบาล / อื่น ๆ' : 'พยาบาล'})">🟩<span class="sw-hide-s sw-hide-m"> Excel</span></button><button type="button" class="dr-ic" data-ev-click="h139" title="โหลดใหม่">🔄</button>
-          <button type="button" class="sw-inbox-btn" data-ev-click="h145" title="กล่องข้อความ">📨<span class="sw-hide-s sw-hide-m"> กล่องข้อความ</span>${inboxN ? `<i class="sw-blink">${inboxN}</i>` : ''}</button></div>
+        <div class="sw-tools">${head ? `<div class="sh-row2">${me ? `<span class="sw-vsw sw-vsw-top"><button type="button" class="${head && (!me || swView === 'all') ? '' : 'on'}" data-ev-click="h146" title="ของฉัน">🙋<span class="sw-hide-s"> ของฉัน</span></button><button type="button" class="${head && (!me || swView === 'all') ? 'on' : ''}" data-ev-click="h147" title="ภาพรวมทุกคน">👥<span class="sw-hide-s"> ภาพรวม</span></button></span>` : ''}<span class="swo2-seg sw-rec-sw sw-rec-top" title="กลุ่มของแบบบันทึกการแลกเวร"><button type="button" class="${recG === 'jad' ? 'on' : ''}" data-ev-click="h149" title="พยาบาล">👩‍⚕️<span class="sw-hide-s"> พยาบาล</span></button><button type="button" class="${recG === 'nong' ? 'on' : ''}" data-ev-click="h150" title="ผู้ช่วยพยาบาล / อื่น ๆ">🤝<span class="sw-hide-s"> ผู้ช่วยฯ</span></button></span></div>` : ''}<span class="sw-cmd">${head ? '<button type="button" class="btn-white" data-ev-click="h148" title="บันทึกเปลี่ยนเวร (หัวหน้า)">📝<span class="sw-hide-s sw-hide-m"> บันทึกเปลี่ยนเวร</span></button>' : ''}<button type="button" class="btn-white" data-ev-click="h143" data-ev-click-0="${recG}" title="แบบบันทึกการแลกเวร · PDF (${recG === 'nong' ? 'ผู้ช่วยพยาบาล / อื่น ๆ' : 'พยาบาล'})">🖨<span class="sw-hide-s sw-hide-m"> PDF</span></button><button type="button" class="btn-white" data-ev-click="h144" data-ev-click-0="${recG}" title="แบบบันทึกการแลกเวร · Excel (${recG === 'nong' ? 'ผู้ช่วยพยาบาล / อื่น ๆ' : 'พยาบาล'})">🟩<span class="sw-hide-s sw-hide-m"> Excel</span></button><button type="button" class="dr-ic" data-ev-click="h139" title="โหลดใหม่">🔄</button>
+          <button type="button" class="sw-inbox-btn" data-ev-click="h145" title="กล่องข้อความ">📨<span class="sw-hide-s sw-hide-m"> กล่องข้อความ</span>${inboxN ? `<i class="sw-blink">${inboxN}</i>` : ''}</button><span class="dr-more"><button type="button" class="dr-more-tgl" aria-expanded="false" title="เครื่องมือเพิ่มเติม">⋯</button><div class="dr-more-pop"><div class="ovf-wrap on"><div class="st-pop-t">เครื่องมือ</div><div class="ovf-slot" id="swOvf"></div></div></div></span></span></div>
 </div>
       ${note}${me ? '' : (head ? '' : '<div class="dr-alert warn">บัญชีนี้ยังไม่ได้ผูกกับรายชื่อพยาบาล — ขอแลกเวรไม่ได้</div>')}
 
@@ -27082,7 +27086,7 @@ function renderOrgPage() {
     </div>`;
   };
   const _orgBeds = Math.max(1, +(O.beds) || 30), _orgMaxBeds = Math.max(_orgBeds, +(O.maxBeds) || 45), _orgExtraBeds = Math.max(0, _orgMaxBeds - _orgBeds), _orgMildMin = Math.max(1, Math.min(60, Math.round(+(O.mildLosMin) || 3))), _orgMildMax = Math.max(_orgMildMin, Math.min(90, Math.round(+(O.mildLosMax) || 5))), _orgSevMin = Math.max(1, Math.min(180, Math.round(+(O.sevLosMin) || 7))), _orgSevMax = Math.max(_orgSevMin, Math.min(365, Math.round(+(O.sevLosMax) || 14)));
-  box.innerHTML = `<div class="org-hero"><div class="org-hero-ic">🏥</div><div class="org-hero-tx"><small>ข้อมูลหน่วยงาน</small><b>${q(O.hospital || 'ยังไม่ได้ตั้งชื่อโรงพยาบาล')}</b><span>🩺 ${q(O.ward || 'ยังไม่ได้ตั้งชื่อหน่วยงาน')} · 🛏️ ${_orgBeds} เตียง (เสริมสูงสุด ${_orgMaxBeds} เตียง) · ⏱️ พักฟื้นไม่หนัก ${_orgMildMin}–${_orgMildMax} วัน / หนัก ${_orgSevMin}–${_orgSevMax} วัน</span></div><div class="org-hero-m"><b>📅 ${THAI_MONTHS[state.month - 1]} ${state.year}</b></div></div>
+  box.innerHTML = `<div class="org-hero"><div class="org-hero-ic">🏥</div><div class="org-hero-tx"><small>ข้อมูลหน่วยงาน</small><b>${q(O.hospital || 'ยังไม่ได้ตั้งชื่อโรงพยาบาล')}</b><span>🩺 ${q(O.ward || 'ยังไม่ได้ตั้งชื่อหน่วยงาน')}</span></div><div class="org-hero-m"><b>📅 ${THAI_MONTHS[state.month - 1]} ${state.year}</b></div></div>
     ${orgKpiHTML()}
     <div class="org-body">
       <div class="acc-card org-set">
@@ -32237,16 +32241,16 @@ function drLogHTML(V) {   /* .694: ตารางพอดีจอ (ไม่�
   const row = (x, i) => { const n = known.get(x.r.nurse_id), p = drParse(x.r.req_date), d = new Date(x.t), c = x.r.code, a = ACT[x.k] || ['', ''];
     const live = x.k !== 'pend' || drRows.some(q => q.pending && q.nurse_id === x.r.nurse_id && q.req_date === x.r.req_date), kk = live ? x.k : 'pendx';   /* .695: ขอแก้ไขที่ตัดสินแล้ว = ไม่แดง */
     const pd = x.k === 'pend' || x.k === 'rej', from = x.k === 'chg' ? x.from : pd || x.k === 'del' ? c : '', to = x.k === 'chg' || x.k === 'add' || x.k === 'dflt' ? c : pd ? (x.r.pend_code || '') : '';
-    const nmT = n ? mShortName(n.name) : 'ไม่พบรายชื่อ';   // .695: ชื่ออย่างเดียว (ไม่แสดงรหัส)
-    return `<tr class="drl-r k-${kk}"><td class="drl-no">${i + 1}</td><td class="drl-tm">${d.getDate()} ${M_SHORT_MONTHS[d.getMonth()]} ${String(d.getFullYear() + 543).slice(-2)}<small>${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} น.</small></td>
-      <td class="drl-nm" title="${mEsc(nmT)}">${mEsc(nmT)}</td>
-      <td><span class="drl-a ${a[1]}">${a[0]}</span></td><td>${p.d} ${M_SHORT_MONTHS[p.m - 1]}</td>
-      <td class="drl-ft">${from ? chip(from) : ''}${from && x.k !== 'del' ? '<i>→</i>' : ''}${(x.k === 'pend' || x.k === 'rej') && !x.r.pend_code ? '<span class="drl-dl">ยกเลิก</span>' : x.k === 'del' ? '' : chip(to)}</td>
-      <td><span class="drl-s ${live ? a[1] : 'df'}">${live ? (ST[x.k] || '') : 'ส่งคำขอแล้ว'}</span></td></tr>`; };
+    const nmT = n ? n.name : 'ไม่พบรายชื่อ';
+    return `<tr class="drl-r k-${kk}"><td>${i + 1}</td><td class="l">${mEsc(nmT)}</td>
+      <td><span class="drl-a ${a[1]}">${a[0]}</span></td><td>${swFmtDate(x.r.req_date)}</td>
+      <td>${from ? chip(from) : '<span class="drl-dash">—</span>'}</td>
+      <td>${(x.k === 'pend' || x.k === 'rej') && !x.r.pend_code ? '<span class="drl-dl">ยกเลิก</span>' : x.k === 'del' ? '<span class="drl-dl">ยกเลิก</span>' : chip(to)}</td>
+      <td><span class="drl-s ${live ? a[1] : 'df'}">${live ? (ST[x.k] || '') : 'ส่งคำขอแล้ว'}</span></td><td>${d.getDate()}/${d.getMonth() + 1}/${String(d.getFullYear() + 543).slice(-2)} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}</td></tr>`; };
   return `<div class="card drl-card${drLogMore ? ' all' : ''}" id="drLogCard"><div class="sw-sec sw-rec-h"><span>🕘 ประวัติกิจกรรม Request Day · ${THAI_MONTHS[V.m - 1]} ${V.y + 543} <small style="font-weight:600;color:#64748b">(${it.length} รายการ · ล่าสุดอยู่บน)</small></span></div>
-    <div class="drl-sc"><table class="sw-rec drl-t"><colgroup><col class="c-no"><col class="c-tm"><col class="c-nm"><col class="c-ac"><col class="c-dt"><col class="c-ft"><col class="c-st"></colgroup>
-      <thead><tr><th class="drl-no">ที่</th><th>บันทึกเมื่อ</th><th>ผู้ขอ</th><th>กิจกรรม</th><th>วันที่ขอ</th><th>จาก → เป็น</th><th>สถานะ</th></tr></thead>
-      <tbody>${it.length ? it.map(row).join('') : '<tr><td colspan="7" class="m-empty">ยังไม่มีกิจกรรม Request Day ในเดือนนี้</td></tr>'}</tbody></table></div>
+    <div class="schedule-wrapper drl-sc"><table class="sw-rec drl-t">
+      <thead><tr><th rowspan="2">ที่</th><th colspan="2">ผู้ขอ</th><th colspan="3">คำขอ</th><th rowspan="2">สถานะ</th><th rowspan="2">บันทึกเมื่อ</th></tr><tr><th>ชื่อ สกุล</th><th>กิจกรรม</th><th>ว/ด/ป</th><th>จากเวร</th><th>เป็นเวร</th></tr></thead>
+      <tbody>${it.length ? it.map(row).join('') : '<tr><td colspan="8" class="m-empty">ยังไม่มีกิจกรรม Request Day ในเดือนนี้</td></tr>'}</tbody></table></div>
     ${it.length > 5 ? `<button type="button" class="drl-more" id="drLogMore">${drLogMore ? '▲ ย่อ (แสดง 5 รายการ)' : `▼ แสดงทั้งหมด (${it.length})`}</button>` : ''}</div>`;
 }
 function drCalHTML(V) {
