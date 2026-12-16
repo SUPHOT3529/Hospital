@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-g4CZ6cr2W8BLn4lbHarCDzTjqXwqVjzM7buupA/sYbE=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-Oaa4NfJZHyRs6VmxrG5G+Xa78gzgvIMzYqR1M4C86a0=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-g4CZ6cr2W8BLn4lbHarCDzTjqXwqVjzM7buupA/sYbE=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-8B359xg3bnBniXJLhZZjFohvwwgiPaqbYz9wcoS6kuY='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -9110,7 +9110,7 @@ const OT_BD_SCHED_CAP = false;
 const otBDSchedFull = (n, t) => OT_BD_SCHED_CAP && otBDFull(n.id, t);
 function warnOTBD(nid) {
   const n = state.nurses.find(x => x.id === nid), c = otBDCount(nid);
-  if (n && !isNoBDPay(n) && c > OT_BD_MAX) showWarn('เกินเพดาน OT บ่าย+ดึก', `${n.name} มีเวร OT บ่าย+ดึก <b>${c} เวร</b> — เกิน ${OT_BD_MAX} เวร/เดือน`);
+  if (n && !isNoBDPay(n) && c > OT_BD_MAX) showWarn('เกินเพดาน OT บ่าย+ดึก', `${mEsc(n.name)} มีเวร OT บ่าย+ดึก <b>${c} เวร</b> — เกิน ${OT_BD_MAX} เวร/เดือน`);
 }
 // v.95: ผู้ช่วยพยาบาล/อื่น ๆ ไม่พอ → โยกพยาบาลมาช่วยเป็นเวร OT · ช่อง OT นั้นนับเป็นอัตรากำลังของกลุ่มผู้ช่วยฯ (ไม่นับเป็นอัตรากำลังพยาบาล)
 // แต่ค่าตอบแทนยังคิดตามตัวคน = ค่า OT + ค่าบ่ายดึก อัตราพยาบาลปกติ · state.otCover["ปี-เดือน|nid-d"] = 1
@@ -9162,8 +9162,8 @@ function hasAnyThisMonth(nid) { const days = daysInMonth(state.year, state.month
 const rowTag = n => { const c = []; if (isExt(n)) c.push('ext-row'); if (!hasAnyThisMonth(n.id)) c.push('empty-row'); return c.length ? ` class="${c.join(' ')}"` : ''; };
 const emptyTag = n => hasAnyThisMonth(n.id) ? '' : '<span class="empty-tag">⚪ ยังไม่ได้ลงเวรเดือนนี้</span>';
 const nameCellHTML = n => isExt(n)
-  ? `<td class="sticky-col name ext-name" title="${n.name} · คนนอกหอผู้ป่วย${n.extWard ? ' (' + n.extWard + ')' : ''} — ทุกเวรเป็น OT">${n.name}<span class="ext-tag">🤝 นอกหอ${n.extWard ? ' · ' + n.extWard : ''}</span>${emptyTag(n)}</td>`
-  : `<td class="sticky-col name" title="${n.name}">${n.name}${emptyTag(n)}</td>`;
+  ? `<td class="sticky-col name ext-name" title="${mEsc(n.name)} · คนนอกหอผู้ป่วย${n.extWard ? ' (' + n.extWard + ')' : ''} — ทุกเวรเป็น OT">${mEsc(n.name)}<span class="ext-tag">🤝 นอกหอ${n.extWard ? ' · ' + n.extWard : ''}</span>${emptyTag(n)}</td>`
+  : `<td class="sticky-col name" title="${mEsc(n.name)}">${mEsc(n.name)}${emptyTag(n)}</td>`;
 // build .597: กฎ "ไม่นับหัวหน้าหอในอัตรากำลัง" (orgInfo.schedRules.headNoCount) — มีผลเฉพาะการนับอัตรากำลังรายวัน/รายเวร
 function staffCounted(n) { return !(n && isHeadNurse(n) && ((srGet().headNoCount || {}).on)); }
 // build .602: หัวหน้าหอ — กำหนดการนับเข้าอัตรากำลัง ตามวัน จันทร์–อาทิตย์ + วันหยุดนักขัตฤกษ์ × เวร ช/บ (m: { '0'..'6', h: {ช,บ} } · 1 = นับ) · ด นับตามปกติ (หัวหน้าหอไม่ขึ้นเวรดึก)
@@ -9368,7 +9368,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.16.887';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.16.888';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -10492,7 +10492,7 @@ async function createNurseAccountInCloud({ username, password, role, nurseId, di
     console.log('[Accounts] created via Edge Function', fn.body.repaired ? '(repaired existing auth user)' : '');
     return fn.body.userId;
   }
-  if (fn.message === 'username_taken') throw new Error(takenMsg + '<br><small style="color:#94a3b8">(บัญชีนี้ผูกอยู่กับองค์กรอื่นบนเซิร์ฟเวอร์' + (fn.body && fn.body.detail ? ': ' + fn.body.detail : '') + ' — ถ้าเป็นบัญชีเก่าของพยาบาลในหอนี้ ให้อัปเดต Edge Function เป็น v3.2 แล้วลองใหม่)</small>');
+  if (fn.message === 'username_taken') throw new Error(takenMsg + '<br><small style="color:#94a3b8">(บัญชีนี้ผูกอยู่กับองค์กรอื่นบนเซิร์ฟเวอร์' + (fn.body && fn.body.detail ? ': ' + mEsc(fn.body.detail) : '') + ' — ถ้าเป็นบัญชีเก่าของพยาบาลในหอนี้ ให้อัปเดต Edge Function เป็น v3.2 แล้วลองใหม่)</small>');
   console.warn('[Accounts] Edge Function create unavailable/failed → fallback to client signUp:', fn);
 
   // 2) ทางสำรอง: สมัครจากหน้าเว็บด้วยไคลเอนต์แยก (ไม่แตะ session ของแอดมิน)
@@ -10512,7 +10512,7 @@ async function createNurseAccountInCloud({ username, password, role, nurseId, di
           'และรหัสผ่านที่กรอกไม่ตรงกับของเดิม จึงซ่อมจากหน้าเว็บไม่ได้<br><br>' +
           '<b>ทางเลือก 1 (แนะนำ):</b> อัปเดต Edge Function ให้เป็นเวอร์ชันใหม่ แล้วกดสร้างบัญชีด้วยชื่อเดิมอีกครั้ง — ระบบจะซ่อมบัญชีค้างให้อัตโนมัติ<br>' +
           EDGE_FN_UPDATE_HINT + '<br><br><b>ทางเลือก 2:</b> ใช้ชื่อผู้ใช้อื่นแทน' +
-          (fn.message ? `<br><br><small style="color:#94a3b8">รายละเอียด Edge Function: ${String(fn.message).replace(/</g,'&lt;')}</small>` : ''));
+          (fn.message ? `<br><br><small style="color:#94a3b8">รายละเอียด Edge Function: ${mEsc(fn.message)}</small>` : ''));
         throw e;
       }
       newId = siData.user.id;
@@ -10692,8 +10692,8 @@ function renderUserAccountsList() {
     const roleLabel = has ? (ROLE_LABELS[acc.role] || acc.role) : '';
     return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-bottom:1px solid #f1f5f9;font-size:.8rem">
       <div style="display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap">
-        <span style="font-weight:600;white-space:nowrap">${n.name}</span>
-        ${has ? `<span style="background:#dcfce7;color:#166534;font-size:.66rem;padding:1px 7px;border-radius:9999px;font-weight:700;white-space:nowrap">${acc.username}</span><span style="background:#e0f2fe;color:#075985;font-size:.66rem;padding:1px 7px;border-radius:9999px;white-space:nowrap">${roleLabel}</span>` : '<span style="background:#e2e8f0;color:#475569;font-size:.66rem;padding:1px 7px;border-radius:9999px;white-space:nowrap">ยังไม่มีบัญชี</span>'}
+        <span style="font-weight:600;white-space:nowrap">${mEsc(n.name)}</span>
+        ${has ? `<span style="background:#dcfce7;color:#166534;font-size:.66rem;padding:1px 7px;border-radius:9999px;font-weight:700;white-space:nowrap">${mEsc(acc.username)}</span><span style="background:#e0f2fe;color:#075985;font-size:.66rem;padding:1px 7px;border-radius:9999px;white-space:nowrap">${roleLabel}</span>` : '<span style="background:#e2e8f0;color:#475569;font-size:.66rem;padding:1px 7px;border-radius:9999px;white-space:nowrap">ยังไม่มีบัญชี</span>'}
       </div>
       <div style="display:flex;gap:4px;flex-shrink:0">
         ${accCanManageTarget(acc) ? `<button type="button" class="btn-icon" data-ev-click="h93" data-ev-click-0="${n.id}" title="${has?'แก้ไขบัญชี':'สร้างบัญชีเข้าใช้งาน'}">🔑</button>` : ''}
@@ -10770,7 +10770,7 @@ async function openSetNurseCredDialog(nid) {
   // — ต้องตั้งค่าไฟล์ admin_reset_password_function.ts บน Supabase ก่อนครั้งแรก ดูคำแนะนำที่แนบมาพร้อมไฟล์นี้)
   const r2 = await Swal.fire({
     title: `🔑 แก้ไขบัญชี: ${n.name}`,
-    html: `<input id="cred-username2" autocapitalize="none" autocorrect="off" spellcheck="false" class="swal2-input" value="${acc.username.replace(/"/g,'&quot;')}">
+    html: `<input id="cred-username2" autocapitalize="none" autocorrect="off" spellcheck="false" class="swal2-input" value="${mEsc(acc.username)}">
            <select id="cred-role2" class="swal2-select">${roleOpts}</select>
            <input id="cred-password2" autocapitalize="none" autocorrect="off" spellcheck="false" type="text" class="swal2-input" placeholder="ตั้งรหัสผ่านใหม่ (เว้นว่างถ้าไม่เปลี่ยน)">
            `,
@@ -10807,7 +10807,7 @@ async function openSetNurseCredDialog(nid) {
       } catch (pwErr) {
         console.error('reset password error:', pwErr);
         // ใช้ showError (ต้องกดปิดเอง) แทน toast ที่หายไปเองใน 2-3 วิ — ป้องกันไม่ให้พลาดเห็นว่ารหัสผ่านจริงๆ ยังไม่ถูกเปลี่ยน
-        showError('บันทึกชื่อผู้ใช้/บทบาทแล้ว แต่ "ตั้งรหัสผ่านใหม่ไม่สำเร็จ"', ((pwErr && pwErr.message) || 'เกิดข้อผิดพลาด') + '<br><br><b>รหัสผ่านเดิมของบัญชีนี้ยังใช้ได้อยู่ตามปกติ — ยังไม่ถูกเปลี่ยน</b>');
+        showError('บันทึกชื่อผู้ใช้/บทบาทแล้ว แต่ "ตั้งรหัสผ่านใหม่ไม่สำเร็จ"', mEsc((pwErr && pwErr.message) || 'เกิดข้อผิดพลาด') + '<br><br><b>รหัสผ่านเดิมของบัญชีนี้ยังใช้ได้อยู่ตามปกติ — ยังไม่ถูกเปลี่ยน</b>');
       }
     } else {
       showSuccess('บันทึกแล้ว');
@@ -10855,7 +10855,7 @@ async function adminResetNursePassword(targetUserId, newPassword) {
   if (res.ok) return true;
   if (res.unavailable) throw new Error('ยังไม่ได้ตั้งค่า Edge Function "admin-reset-password" บน Supabase<br><br>' + EDGE_FN_UPDATE_HINT);
   if (res.outdated) throw new Error('Edge Function บน Supabase ยังเป็นเวอร์ชันเก่า หรือยังเปิดตรวจ JWT แบบเก่าอยู่<br><br>' + EDGE_FN_UPDATE_HINT +
-    (res.message ? `<br><br><small style="color:#94a3b8">รายละเอียด: ${String(res.message).replace(/</g,'&lt;')}</small>` : ''));
+    (res.message ? `<br><br><small style="color:#94a3b8">รายละเอียด: ${mEsc(res.message)}</small>` : ''));
   throw new Error(res.message || 'เปลี่ยนรหัสผ่านไม่สำเร็จ');
 }
 async function disableNurseCred(nid) {
@@ -14745,7 +14745,7 @@ function kpiDzField(z, it, v) {   // ช่องกรอกตามชนิ�
     : it.type === 'choice' ? `<select data-dz="${nm}"><option value="">–</option>${(it.opts || []).map(o => `<option${String(val) === o ? ' selected' : ''}>${e(o)}</option>`).join('')}</select>`
     : it.type === 'scale' ? radios(kpiScaleOpts(it))
     : `<input data-dz="${nm}" maxlength="100" value="${e(val)}">`;
-  return `<label class="dz-f${it.type === 'scale' || it.type === 'yn' ? ' w2' : ''}"><span class="dz-l">${e(it.label)}</span>${f}</label>`;
+  return `<label class="dz-f${it.type === 'scale' || it.type === 'yn' ? ' w2' : ''}"><span class="dz-l">${mEsc(it.label)}</span>${f}</label>`;
 }
 const kpiDzRead = (root, z) => { const o = {}; z.items.forEach(it => { const nm = `dz|${z.id}|${it.id}`;
   const r = root.querySelector(`input[name="${CSS.escape(nm)}"]:checked`), x = root.querySelector(`[data-dz="${CSS.escape(nm)}"]`), v = r ? r.value : x ? x.value.trim() : '';
@@ -16937,7 +16937,7 @@ async function kpiOpenStemiDocxModal(fyOpt) {
     }).join('');
     const noteBlock = isEdit
       ? `<div class="sdx-sec sdx-sec2" style="width:${c.scale}%;font-size:${ffPx}px"><textarea id="sdxNotes" rows="9" class="sdx-note-ta" style="font-size:${ffPx}px" placeholder="หมายเหตุ Golden period &amp; Standing Order...">${mEsc(draft.notes)}</textarea><textarea id="sdxLink" rows="9" class="sdx-note-ta sdx-link-ta" style="font-size:${ffPx}px" placeholder="ลิงก์ / ช่องทางคีย์ข้อมูล / E-mail ส่งยอด...">${mEsc(draft.linkLine)}</textarea></div>`
-      : `<div class="sdx-sec sdx-sec2" style="width:${c.scale}%;font-size:${ffPx}px"><div>${String(draft.notes || '').split('\n').map((ln, idx) => `<div style="${idx <= 1 ? 'font-weight:700;' : ''}${idx === 1 ? 'text-decoration:underline;' : ''}">${mEsc(ln)}</div>`).join('')}</div><div style="font-weight:700">${String(draft.linkLine || '').split('\n').map(ln => `<div>${mEsc(ln)}</div>`).join('')}</div></div>`;
+      : `<div class="sdx-sec sdx-sec2" style="width:${c.scale}%;font-size:${ffPx}px"><div>${mEsc(String(draft.notes || '')).split('\n').map((ln, idx) => `<div style="${idx <= 1 ? 'font-weight:700;' : ''}${idx === 1 ? 'text-decoration:underline;' : ''}">${ln}</div>`).join('')}</div><div style="font-weight:700">${String(draft.linkLine || '').split('\n').map(ln => `<div>${mEsc(ln)}</div>`).join('')}</div></div>`;
     const mRowsHtml = draft.monthNotes.map((mn, i) => isEdit
       ? `<div class="sdx-mr" style="font-size:${ffPx + 1}px"><span class="sdx-ml">เดือน ${mEsc(mn.mName)}</span><input type="text" data-sdx-m="${i}" value="${mEsc(mn.text)}" class="sdx-mi" style="font-size:${ffPx + 1}px"></div>`
       : `<div class="sdx-mr" style="font-size:${ffPx + 1}px"><span class="sdx-ml">เดือน ${mEsc(mn.mName)}</span><span>${mEsc(mn.text)}</span></div>`
@@ -18661,7 +18661,7 @@ async function kpiDocNoFileAction(kind, mode) {
     }
     try {
       const blob = await kpiXlsxBook(sheets);
-      if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, meta.fn, 'KPI', `<small>${meta.title} · ปีงบฯ ${fk}</small>`, mode === 'xls' ? 'local' : mode, `no_${fk}_${kind}`, 'no');
+      if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, meta.fn, 'KPI', `<small>${mEsc(meta.title)} · ปีงบฯ ${fk}</small>`, mode === 'xls' ? 'local' : mode, `no_${fk}_${kind}`, 'no');
       else { saveAs(blob, meta.fn); showSuccess('ส่งออก Excel เรียบร้อย', meta.fn); }
     } catch (e) { showError('ส่งออกไม่สำเร็จ', mEsc(String(e.message || e))); }
     return;
@@ -19124,7 +19124,7 @@ function kpiDocStatHTML() {
     ${top10Cats.map(cat => {
       const list = fyObj.top10[cat.id] || [];
       return `<div class="kdoc-subcard">
-        <div class="kdoc-subch"><b>${cat.ic} ${cat.title}</b><button type="button" class="kpi-b sm" data-k="doc-stat-add-top10" data-cat="${cat.id}">＋ เพิ่มโรค</button></div>
+        <div class="kdoc-subch"><b>${cat.ic} ${mEsc(cat.title)}</b><button type="button" class="kpi-b sm" data-k="doc-stat-add-top10" data-cat="${cat.id}">＋ เพิ่มโรค</button></div>
         ${list.length ? `<div class="kdoc-ranklist">${list.map((it, idx) => `<div class="kdoc-rankrow" draggable="true" data-drag-cat="${cat.id}" data-drag-idx="${idx}">
           <span class="kdoc-dragh" title="ลากเพื่อจัดลำดับ (หรือใช้ปุ่ม ↑ ↓)" aria-hidden="true">⋮⋮</span>
           <span class="kdoc-rnum">${idx + 1}</span>
@@ -21306,7 +21306,7 @@ function renderSchedule() {
     html += '<tr data-nid="' + n.id + '"' + rowTag(n) + '>';
     html += `<td class="sticky-col no">${idx+1}</td>`;
     html += `${nameCellHTML(n)}`;
-    html += `<td class="sticky-col pos"><span class="pos-badge ${pos.badge}">${pos.icon} ${n.position}</span></td>`;
+    html += `<td class="sticky-col pos"><span class="pos-badge ${pos.badge}">${pos.icon} ${mEsc(n.position)}</span></td>`;
     for (let d=1; d<=days; d++) {
       const shift = getShift(n.id, d) || getLeave(n.id, d), swk = swMk[n.id + '|' + d];   // build .290
       const pinned = isPinned(n.id, d);
@@ -21775,7 +21775,7 @@ function cellApplyReg(nid, d) {
   const curLeave = getLeave(nid, d);
   // หัวหน้าหอ: ตารางเวรหลักลงได้เฉพาะเวรเช้า/ลา — บ่ายลงในตารางโอที · ไม่มีเวรดึก
   if (HEAD_RULES_ON && isHeadRole(nurse) && state.selectedShift && ((hasBa(state.selectedShift) && !mainOnly()) || hasDu(state.selectedShift)))
-    return showWarn('กฎหัวหน้าหอผู้ป่วย', `${nurse.name} ขึ้นเวรเช้าเป็นตัวยืน · <b>ไม่มีเวรดึก</b> · เวรบ่ายให้ลงใน 💰 ตารางโอที`);
+    return showWarn('กฎหัวหน้าหอผู้ป่วย', `${mEsc(nurse.name)} ขึ้นเวรเช้าเป็นตัวยืน · <b>ไม่มีเวรดึก</b> · เวรบ่ายให้ลงใน 💰 ตารางโอที`);
   { const why = state.selectedShift ? baDuWhy(nid, d, state.selectedShift) : ''; if (why) return showWarn('ลงเวรต่อเนื่อง 16 ชม. ไม่ได้', `${mEsc(nurse.name)} วันที่ ${d}: ${why}`); }   // v.195
   // BRANCH 1: PIN MODE
   if (state.pinMode) {
@@ -21826,7 +21826,7 @@ function cellApplyReg(nid, d) {
   if (hadOT) setOTShift(nid, d, null);
   setShift(nid, d, state.selectedShift);
   refreshRow(nid);
-  if (hadOT) showInfo('ลบเวร OT ของวันนี้แล้ว', `${nurse.name} วันที่ ${d} เป็นเวรควบ <b>${state.selectedShift}</b> — ใส่เวร OT (${hadOT}) ในวันเดียวกันไม่ได้`);
+  if (hadOT) showInfo('ลบเวร OT ของวันนี้แล้ว', `${mEsc(nurse.name)} วันที่ ${d} เป็นเวรควบ <b>${state.selectedShift}</b> — ใส่เวร OT (${hadOT}) ในวันเดียวกันไม่ได้`);
   else warnNightStreak(nurse, d, state.selectedShift);
 }
 // ลงเวรเองด้วยมือ: ยังลงได้ (จัดเวรได้อิสระ) แต่เตือนทันทีถ้าทำให้ดึกติดกันเกิน 2 วัน
@@ -21899,7 +21899,7 @@ function renderLeaves() {
     const pos = getPosition(n.position);
     html += `<tr${rowTag(n)}>`;
     html += `<td class="sticky-col no">${idx+1}</td>${nameCellHTML(n)}`;
-    html += `<td class="sticky-col pos"><span class="pos-badge ${pos.badge}">${pos.icon} ${n.position}</span></td>`;
+    html += `<td class="sticky-col pos"><span class="pos-badge ${pos.badge}">${pos.icon} ${mEsc(n.position)}</span></td>`;
     let v=0, t=0, ml=0;
     for (let d=1; d<=days; d++) {
       const lv = getLeave(n.id, d);
@@ -24429,12 +24429,12 @@ function renderMobileDash() {
     const target = c.need && r.have > c.need ? `<div class="m-btarget" style="bottom:calc(${c.need} * var(--step) + 3px)"></div>` : '';
     return `<div class="m-bcol"><div class="m-bval ${st}"><b>${val}</b><span>${sub}${hnc ? ` · +หัวหน้า ${hnc}` : ''}</span></div><div class="m-bar bar-${c.key}">${r.h}${target}</div></div>`;
   }).join('');
-  const axis = cols.map(c => `<div><span class="tag cell-${c.key}">${c.key} ${c.label}</span><small>${c.time}</small></div>`).join('');
+  const axis = cols.map(c => `<div><span class="tag cell-${c.key}">${c.key} ${mEsc(c.label)}</span><small>${c.time}</small></div>`).join('');
   const SC = countStaff(active), nAll = SC.total, nNong = SC.nong;
   const seg = hasNong ? `<div class="m-seg" role="tablist">${[['all', 'ทั้งหมด', nAll, SC.ext], ['jad', 'พยาบาล', SC.jad, SC.extJad], ['nong', 'ผู้ช่วยฯ/อื่น ๆ', nNong, SC.extNong]].map(([k2, t, c, x]) => `<button type="button" class="${grp === k2 ? 'on' : ''}" data-ev-click="h128" data-ev-click-0="${k2}" title="${t} ${c} คน${extNote(x)}">${t} <small>${c}</small>${x ? `<small class="sc-x">รวมหน่วยอื่น ${x}</small>` : ''}</button>`).join('')}</div>` : '';
   // v.161: สถานะอัตรากำลังรายเวรของวันนั้น — ครบ / ขาด / เกิน
   const stOf = (have, need) => !need ? ['', `${have} คน`] : have < need ? ['short', `ขาด ${need - have}`] : have > need ? ['over', `เกิน ${have - need}`] : ['ok', 'ครบ'];
-  const status = cols.map(c => { const hv = cntOf(c.people, c.key), [k2, t] = stOf(hv, c.need); return `<span class="m-status ${k2}" title="${c.label} มี ${hv} · อัตรากำลัง ${c.need}">${c.key} ${hv}/${c.need} · ${t}</span>`; }).join('');
+  const status = cols.map(c => { const hv = cntOf(c.people, c.key), [k2, t] = stOf(hv, c.need); return `<span class="m-status ${k2}" title="${mEsc(c.label)} มี ${hv} · อัตรากำลัง ${c.need}">${c.key} ${hv}/${c.need} · ${t}</span>`; }).join('');
   const navHtml = `<div class="m-daynav"><button type="button" data-ev-click="h129" ${d <= 1 ? 'disabled' : ''} aria-label="วันก่อนหน้า">‹</button>
     <div class="lbl"><b>${M_DAY_NAMES[dow]} ${d} ${M_SHORT_MONTHS[state.month-1]} ${state.year}</b>${hol ? `<small class="hol">🎌 ${mEsc(hol)}</small>` : (dow === 0 || dow === 6 ? '<small class="hol">วันหยุดสุดสัปดาห์</small>' : (today === d ? '<small>วันนี้</small>' : '<small>วันทำการ</small>'))}</div>
     <button type="button" data-ev-click="h130" ${d >= days ? 'disabled' : ''} aria-label="วันถัดไป">›</button></div>`;
@@ -25142,7 +25142,7 @@ function renderSummary() {
   active.forEach(n => {
     const s = computeNurseStats(n.id);
     const pos = getPosition(n.position);
-    html += `<div class="card" style="padding:12px"><div style="display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:8px"><div><div style="font-weight:700">${n.name}</div><span class="pos-badge ${pos.badge}" style="margin-top:4px">${pos.icon} ${n.position}</span></div><div style="text-align:right"><div style="font-size:1.6rem;font-weight:700;color:#0891b2">${s.total}</div><div style="font-size:.7rem;color:#64748b">เวรทำงาน</div></div></div>
+    html += `<div class="card" style="padding:12px"><div style="display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:8px"><div><div style="font-weight:700">${mEsc(n.name)}</div><span class="pos-badge ${pos.badge}" style="margin-top:4px">${pos.icon} ${mEsc(n.position)}</span></div><div style="text-align:right"><div style="font-size:1.6rem;font-weight:700;color:#0891b2">${s.total}</div><div style="font-size:.7rem;color:#64748b">เวรทำงาน</div></div></div>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:.74rem">
         <div style="background:#fef9c3;padding:4px 6px;border-radius:6px;text-align:center"><b style="color:#854d0e">ช(รวม)</b><br>${s.chTotal}</div>
         <div style="background:#fbcfe8;padding:4px 6px;border-radius:6px;text-align:center"><b style="color:#9d174d">บ(รวม)</b><br>${s.baTotal}</div>
@@ -25408,7 +25408,7 @@ function renderCombinedSchedule() {
   html += '</tr></thead><tbody>';
   state.nurses.filter(inRoster()).filter(extShown).filter(inSchedGroup).sort((a,b) => a.order - b.order).forEach((n, idx) => {
     const pos = getPosition(n.position);
-    html += `<tr data-nid="${n.id}"${rowTag(n)}><td class="sticky-col no">${idx+1}</td>${nameCellHTML(n)}<td class="sticky-col pos"><span class="pos-badge ${pos.badge}">${pos.icon} ${n.position}</span></td>`;
+    html += `<tr data-nid="${n.id}"${rowTag(n)}><td class="sticky-col no">${idx+1}</td>${nameCellHTML(n)}<td class="sticky-col pos"><span class="pos-badge ${pos.badge}">${pos.icon} ${mEsc(n.position)}</span></td>`;
     for (let d = 1; d <= days; d++) {
       const vw = otView(n.id, d), reg = vw.reg || null, ot = vw.ot || null;   // v.153: ตัวแดงบนเวรหลัก = OT
       let cell;
@@ -27746,7 +27746,7 @@ function renderHelp() {
   const secHTML = catsVis.map(c => `<section class="mh-sec c-${c.c}" data-cat="${c.id}">
       <div class="mh2-sec-h"><span class="g">${manSvg(MAN_CAT_IC[c.id])}</span><span class="t"><b>${c.t}</b><small>${c.d}</small></span><span class="n">${cnt(c.id)} หัวข้อ</span></div>
       ${topics.filter(t => t.cat === c.id).map((t, i) => `<details class="mh-topic c-${c.c}" id="man-${t.id}" data-cat="${c.id}" data-text="${mEsc(strip(t.title + ' ' + t.desc + ' ' + t.body))}"${i === 0 && c.id === (manCat === 'all' ? catsVis[0].id : manCat) ? ' open' : ''}>
-        <summary><span class="mh-ic">${ic(t.id)}</span><span class="mh-tt"><b>${t.title}</b><small>${t.desc}</small></span>${RB[t.role]}<span class="mh-chev">${manSvg('chev')}</span></summary>
+        <summary><span class="mh-ic">${ic(t.id)}</span><span class="mh-tt"><b>${mEsc(t.title)}</b><small>${mEsc(t.desc)}</small></span>${RB[t.role]}<span class="mh-chev">${manSvg('chev')}</span></summary>
         <div class="mh-body">${t.body}</div></details>`).join('')}</section>`).join('');
   grid.innerHTML = `<div class="mh-wrap mh2 L-${LAY}">
     <div class="mh2-hero no-ui-icons">
@@ -28217,7 +28217,7 @@ async function importRosterFiles(files) {
   const personRow = (p, sel) => {
     const cnt = Object.keys(p.months).filter(x => sel.has(x)).reduce((a, x) => a + Object.keys(p.months[x].reg).length + Object.keys(p.months[x].ot).length, 0);
     const alias = [...p.names].filter(nm => nm !== p.name);
-    return `<tr><td>${p.name}${alias.length ? `<div style="font-size:.68rem;color:#94a3b8">สะกดในไฟล์อื่น: ${alias.join(', ')}</div>` : ''}</td><td>${p.staffCode || '-'}</td><td>${p.match ? (p.codeConflict ? '⚠️ ' : p.matchFuzzy ? '≈ ' : '✅ ') + p.match.name : '<b style="color:#059669">➕ เพิ่มใหม่</b>'}${p.codeConflict ? `<div style="font-size:.68rem;color:#dc2626">รหัสไม่ตรง: ไฟล์ ${p.staffCode} · ในโปรแกรม ${p.match.staffCode} — ตรวจว่าเป็นคนเดียวกัน</div>` : p.matchFuzzy ? '<div style="font-size:.68rem;color:#b45309">จับคู่จากชื่อที่สะกดใกล้เคียง — ตรวจว่าเป็นคนเดียวกัน</div>' : ''}</td><td style="text-align:right">${cnt}</td></tr>`;
+    return `<tr><td>${mEsc(p.name)}${alias.length ? `<div style="font-size:.68rem;color:#94a3b8">สะกดในไฟล์อื่น: ${alias.join(', ')}</div>` : ''}</td><td>${mEsc(p.staffCode || '-')}</td><td>${p.match ? (p.codeConflict ? '⚠️ ' : p.matchFuzzy ? '≈ ' : '✅ ') + mEsc(p.match.name) : '<b style="color:#059669">➕ เพิ่มใหม่</b>'}${p.codeConflict ? `<div style="font-size:.68rem;color:#dc2626">รหัสไม่ตรง: ไฟล์ ${mEsc(p.staffCode)} · ในโปรแกรม ${mEsc(p.match.staffCode)} — ตรวจว่าเป็นคนเดียวกัน</div>` : p.matchFuzzy ? '<div style="font-size:.68rem;color:#b45309">จับคู่จากชื่อที่สะกดใกล้เคียง — ตรวจว่าเป็นคนเดียวกัน</div>' : ''}</td><td style="text-align:right">${cnt}</td></tr>`;
   };
   // ตารางรายชื่อ — แสดงเฉพาะคนที่มีเวรในเดือนที่เลือก (อัปเดตทันทีเมื่อติ๊กเดือน)
   function peopleBlock(sel) {
@@ -29628,7 +29628,7 @@ async function accResetPw(nid) {
     Swal.close();
     if (v.ok) { acc.pwMustChange = true; accLastPw = { nid, u: acc.username, p: pw }; renderAccountsPage(); showSuccess('ตั้งรหัสผ่านใหม่แล้ว', 'ทดสอบล็อกอินผ่านแล้ว ✓ · ผู้ใช้ต้องเปลี่ยนรหัสเมื่อเข้าสู่ระบบครั้งแรก'); }
     else showError('ตั้งรหัสผ่านใหม่แล้ว แต่ทดสอบล็อกอินไม่ผ่าน', loginVerifyFailHtml(v));
-  } catch (e) { Swal.close(); showError('ตั้งรหัสผ่านใหม่ไม่สำเร็จ', ((e && e.message) || 'เกิดข้อผิดพลาด') + '<br><br><b>รหัสผ่านเดิมยังใช้ได้ตามปกติ</b>'); }
+  } catch (e) { Swal.close(); showError('ตั้งรหัสผ่านใหม่ไม่สำเร็จ', mEsc((e && e.message) || 'เกิดข้อผิดพลาด') + '<br><br><b>รหัสผ่านเดิมยังใช้ได้ตามปกติ</b>'); }
 }
 function accCopy() {
   if (!accLastPw) return;
@@ -30431,7 +30431,7 @@ function gdParseFolder(v) {
 function gdEmailOk(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e || '').trim()); }
 function gdUrlOk(u) { return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(String(u || '').trim()); }
 function gdReady() { const c = gdCfg(); return gdEmailOk(c.email) && gdUrlOk(c.url) && c.token.length >= 32; }
-function gdCanEdit() { return !!(currentLocalUser && ['admin', 'head', 'superadmin'].includes(currentLocalUser.role)) && hasEditAccess(); }
+function gdCanEdit() { return !!(currentLocalUser && ['admin', 'head'].includes(currentLocalUser.role)) && hasEditAccess(); }
 function gdNormCat(category, filename) {
   const c = String(category || '').trim(), f = String(filename || '');
   if (GD_CATS.some(x => x[0] === c && x[0] !== 'all')) return c;
@@ -33573,7 +33573,7 @@ function swBatchHTML() {   // build .530: ชุดแลกเวร — แต
       <div class="sb-res">${res}</div></div>`; }).join('');
   const net = swBatchNet(), warns = swBatchWarns(net), bad = B.rows.some(r => r.v && r.v.err);
   return `<div class="card sw-sb swx"><div class="swx-top"><button type="button" class="btn-white swx-back" data-ev-click="h288"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>กลับ</button><span class="swx-cnt">📋 แลกเวรแยก-ยกเวร · ${THAI_MONTHS[B.m - 1]} ${B.yBE}</span></div>
-    ${B.multi ? swxPair(A, '', { name: `${swBatchRcvs().length} คน` }, swBatchRcvs().map(n => mShortName(n.name).split(' ')[0]).join(' · '), 'ผู้แลก', 'ผู้รับแลก') : swxPair(A, swNetOld(swBatchNet(), swMine()), R || { name: 'ยังไม่เลือก' }, R ? swNetOld(swBatchNet(), R.id) : '')}
+    ${B.multi ? swxPair(A, '', { name: `${swBatchRcvs().length} คน` }, swBatchRcvs().map(n => mEsc(mShortName(n.name).split(' ')[0])).join(' · '), 'ผู้แลก', 'ผู้รับแลก') : swxPair(A, swNetOld(swBatchNet(), swMine()), R || { name: 'ยังไม่เลือก' }, R ? swNetOld(swBatchNet(), R.id) : '')}
     ${rows}
     <button type="button" class="sb-add" data-ev-click="h289">➕ เพิ่มรายการ</button>
     ${net.length ? `<div class="swx-sum"><div class="swx-st">สรุปการแลก · ${net.length} ช่อง</div>${swxBatchGrid(net)}${swxLeg2()}</div>` : ''}
@@ -33599,7 +33599,7 @@ async function swBatchSendMulti() {
   const list = P.map((x, i) => { const R = state.nurses.find(n => n.id === x.rcv);
     return `<div class="swm-it"><span class="swm-no">${i + 1}</span><div class="swm-tx"><b>${mEsc(R ? R.name : '')}</b><small>${x.take && !x.give ? `รับเวร ${mEsc(swWord(x.take))} · ${x.dB} ${mo}` : x.take ? `แลก: ให้ ${mEsc(swWord(x.give))} (${x.d} ${mo}) · รับ ${mEsc(swWord(x.take))} (${x.dB} ${mo})` : `ยกเวร ${mEsc(swWord(x.give))} · ${x.d} ${mo}`}</small></div></div>`; }).join('');
   const r = await Swal.fire({ title: 'ยืนยันแลกเวรกับหลายคน', width: 'min(640px, 96vw)', showCancelButton: true, confirmButtonText: `ส่ง ${P.length} คำขอ`, cancelButtonText: 'กลับไปแก้', confirmButtonColor: '#4f46e5', customClass: { popup: 'swx-pop' },
-    html: `<div class="swx swx-md">${swxPair(A, `${P.length} คำขอ`, { name: `${swBatchRcvs().length} คน` }, swBatchRcvs().map(n => mShortName(n.name).split(' ')[0]).join(' · '), 'ผู้แลก', 'ผู้รับแลก')}${swxBatchGrid(net)}<div class="swm-l">${list}</div>${swWarnBox(wAll, 'ติดกฎ — ส่งได้ ต้องได้รับความยินยอมจากผู้รับและหัวหน้าหอ')}</div>`,
+    html: `<div class="swx swx-md">${swxPair(A, `${P.length} คำขอ`, { name: `${swBatchRcvs().length} คน` }, swBatchRcvs().map(n => mEsc(mShortName(n.name).split(' ')[0])).join(' · '), 'ผู้แลก', 'ผู้รับแลก')}${swxBatchGrid(net)}<div class="swm-l">${list}</div>${swWarnBox(wAll, 'ติดกฎ — ส่งได้ ต้องได้รับความยินยอมจากผู้รับและหัวหน้าหอ')}</div>`,
     preConfirm: () => ({ sign: swAutoSign(A.name), note: ((document.getElementById('swNote') || {}).value || '').trim() }) });
   if (!r.isConfirmed) return;
   const grp = 'mg' + Date.now().toString(36), ok = [], fail = [];
@@ -33756,7 +33756,7 @@ async function swPickDay(x) {
     const opts = (oldOk ? [{ k: 'old', label: '🔄 ขึ้นเวรชดเชยในวันหยุด (หัวหน้าหอกำหนดเวร)', cd: 'X', cx: '?' }] : []).concat(gm.map((o, i) => Object.assign({ k: 'g' + i }, o)));
     const mo = THAI_MONTHS_SHORT_DOT[m - 1], myF = q => swCode(yBE, m, me, q);
     const rr = await Swal.fire({ title: 'เลือกแบบการสลับเวร', width: 'min(560px, 96vw)', showCancelButton: true, confirmButtonText: 'ส่งคำขอ', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#4f46e5', customClass: { popup: 'swx-pop' },
-      html: `<div class="swx swx-md">${swxPair(A, `${d} ${mo} ⇄ ${x} ${mo}`, null, null, 'สลับเวรของตัวเอง')}${opts.length > 1 ? '<div class="swx-hint">แตะเลือก 1 แบบ</div>' : ''}<div class="sw-md-list">${opts.map(o => `<button type="button" class="sw-md swx-op${opts.length === 1 ? ' on' : ''}" data-k="${o.k}"><div class="swx-ot"><i class="swx-rd"></i>${o.label}</div>${swxGrid(m, [{ nm: mShortName(A.name), k: 'a', from: myF, to: { [d]: o.cd, [x]: o.cx } }], [d, x])}</button>`).join('')}</div>${swxLeg2()}</div>`,
+      html: `<div class="swx swx-md">${swxPair(A, `${d} ${mo} ⇄ ${x} ${mo}`, null, null, 'สลับเวรของตัวเอง')}${opts.length > 1 ? '<div class="swx-hint">แตะเลือก 1 แบบ</div>' : ''}<div class="sw-md-list">${opts.map(o => `<button type="button" class="sw-md swx-op${opts.length === 1 ? ' on' : ''}" data-k="${o.k}"><div class="swx-ot"><i class="swx-rd"></i>${mEsc(o.label)}</div>${swxGrid(m, [{ nm: mShortName(A.name), k: 'a', from: myF, to: { [d]: o.cd, [x]: o.cx } }], [d, x])}</button>`).join('')}</div>${swxLeg2()}</div>`,
       didOpen: swxMdOpen,
       preConfirm: () => { const b = document.querySelector('.sw-md.on'); if (!b) { Swal.showValidationMessage('แตะเลือกแบบที่ต้องการก่อน'); return false; } return b.dataset.k; } });
     if (!rr.isConfirmed) return;
@@ -34866,7 +34866,7 @@ function renderOTSchedule() {
   html += '</tr></thead><tbody>';
   state.nurses.filter(inRoster()).filter(extShown).filter(inSchedGroup).sort((a,b) => a.order - b.order).forEach((n, idx) => {
     const pos = getPosition(n.position);
-    html += `<tr data-nid="${n.id}"${rowTag(n)}><td class="sticky-col no">${idx+1}</td>${nameCellHTML(n)}<td class="sticky-col pos"><span class="pos-badge ${pos.badge}">${pos.icon} ${n.position}</span></td>`;
+    html += `<tr data-nid="${n.id}"${rowTag(n)}><td class="sticky-col no">${idx+1}</td>${nameCellHTML(n)}<td class="sticky-col pos"><span class="pos-badge ${pos.badge}">${pos.icon} ${mEsc(n.position)}</span></td>`;
     for (let d = 1; d <= days; d++) {
       // แสดงเวรปกติของวันนั้นด้วย (ดูอย่างเดียว) — คลิกช่องเพื่อเพิ่ม/ลบเวร OT ได้เหมือนเดิม
       const v = getOTShift(n.id, d), regRaw = getShift(n.id, d) || getLeave(n.id, d), red = getRedParts(n.id, d);
@@ -35183,7 +35183,7 @@ function renderOT(silent) {
         : (ty === null ? `<span style="color:#b45309;font-weight:700" title="ยังไม่ได้ใส่อายุงาน — ${ot.rateSrc === 'imported' ? 'ใช้อัตราจากไฟล์ที่นำเข้า' : 'คิดอัตรา ' + ot.rate + ' บาทไว้ก่อน'}">? ใส่</span>` : `${ty} ปี`);
       const rateTag = ot.rateSrc === 'custom' ? ' <span class="ot-tag" title="อัตรากำหนดเอง">เฉพาะ</span>' : ot.rateSrc === 'month' ? ' <span class="ot-tag" title="อัตราตามไฟล์เบิก OT ของเดือนนี้">ไฟล์</span>' : '';
       body += `<tr><td style="${td}">${i + 1}</td>
-        <td style="padding:5px 8px 5px 14px;font-weight:600;white-space:nowrap;text-align:left;vertical-align:middle">${n.name}</td>
+        <td style="padding:5px 8px 5px 14px;font-weight:600;white-space:nowrap;text-align:left;vertical-align:middle">${mEsc(n.name)}</td>
         ${otHidePos ? '' : `<td style="padding:5px 8px;font-weight:600;white-space:nowrap;text-align:left;vertical-align:middle">${mEsc(n.position || '')}</td>`}
         <td style="${td};cursor:pointer" data-ev-click="h327" data-ev-click-0="${n.id}">${tenCell}</td>
         ${QTYPES.map(t => `<td class="ot-sub-c"${t === 'ช' && ot.t ? ` title="รวมประชุม ${ot.t} วัน (นับเป็นเวรเช้า)"` : ''}>${sp.cnt[t] || 0}</td>`).join('')}
@@ -35235,7 +35235,7 @@ function renderOTPerNurseRates() {
     const tag = r.src === 'custom' ? '<span class="ot-tag">กำหนดเอง</span>' : r.src === 'unknown' ? '<span class="ot-tag warn">ยังไม่ใส่อายุงาน</span>' : r.src === 'imported' ? '<span class="ot-tag">จากไฟล์</span>' : r.src === 'month' ? '<span class="ot-tag">ตามไฟล์เบิกเดือนนี้</span>' : '';
     return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;border-bottom:1px solid #f1f5f9;font-size:.8rem">
       <div style="display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap">
-        <span style="font-weight:600;white-space:nowrap">${n.name}</span>
+        <span style="font-weight:600;white-space:nowrap">${mEsc(n.name)}</span>
         <span style="color:#64748b;font-size:.72rem">${OT_CAT_LABEL[cat]}${ty !== null ? ' · อายุงาน ' + ty + ' ปี' : ''}</span>
         <b style="color:#0e7490">${r.rate.toLocaleString()} ฿/วัน</b> ${tag}
         <span style="color:#7c3aed;font-size:.72rem">บ/ด ${bdRateFor(n)} ฿/เวร</span>
@@ -35334,7 +35334,7 @@ async function otReportCanvas(fk, fh, ff) {   /* .690: fh/ff = ขนาดห�
       ppl.forEach((n, i) => {
         const ot = computeOTForNurse(n.id), sp = ot.split, ty = tenureYears(n);
         go += ot.otUnits; ga += ot.amount; gb += sp.bdPay;
-        rowsHtml += `<tr><td style="${td}">${i+1}</td><td style="${td};text-align:left">${n.name}</td><td style="${td};text-align:left">${docPosOf(n)}</td>
+        rowsHtml += `<tr><td style="${td}">${i+1}</td><td style="${td};text-align:left">${mEsc(n.name)}</td><td style="${td};text-align:left">${docPosOf(n)}</td>
           <td style="${td}">${ty === null ? '-' : ty}</td><td style="${td};white-space:nowrap">${fmtCBD(sp.cnt)}</td><td style="${td}">${ot.workDays}</td>
           <td style="${td};color:#b91c1c">${ot.otUnits}</td><td style="${td}">${ot.rate.toLocaleString()}</td>
           <td style="${td};text-align:right;color:${ot.amount>0?'#b91c1c':'#94a3b8'}">${ot.amount.toLocaleString()}</td>
@@ -35349,7 +35349,7 @@ async function otReportCanvas(fk, fh, ff) {   /* .690: fh/ff = ขนาดห�
         <div style="font-size:${instFontSize}px;font-weight:600;color:#0c4a6e;max-width:900px;margin:0 auto;line-height:1.35;word-break:break-word">${instName}</div>
         <div style="font-size:20px;font-weight:700;margin-top:4px">รายงานค่าตอบแทนการปฏิบัติงานนอกเวลาราชการ (OT) และค่าเวรบ่าย-ดึก</div>
       </div>
-      <div style="text-align:center;font-size:13px;margin:10px 0 4px">หอผู้ป่วย <b>${state.orgInfo.ward || '...........................................'}</b> · ประจำเดือน <b>${monthYear}</b> · วันทำการ <b>${wdAll}</b> วัน (เวรปกติ ช${q[0]} บ${q[1]} ด${q[2]})</div>
+      <div style="text-align:center;font-size:13px;margin:10px 0 4px">หอผู้ป่วย <b>${mEsc(state.orgInfo.ward || '...........................................')}</b> · ประจำเดือน <b>${monthYear}</b> · วันทำการ <b>${wdAll}</b> วัน (เวรปกติ ช${q[0]} บ${q[1]} ด${q[2]})</div>
       <div style="text-align:center;font-size:11px;color:#475569;margin-bottom:10px">OT (วัน) = เวรที่ขึ้นจริงทั้งเดือน + ประชุม − วันทำการ (ไม่รวม X / VA) · ค่า OT/วัน: พยาบาล ≥5 ปี ${f.rn5} · &lt;5 ปี ${f.rn} · ผู้ช่วยพยาบาล ${f.pn} · อื่น ๆ ${f.other} · ค่าบ่าย-ดึก/เวร: พยาบาล ${bdR.rn} · ผู้ช่วยฯ/อื่น ๆ ${bdR.other} บาท</div>
       <table style="width:100%;border-collapse:collapse;font-size:12px">
         <thead><tr style="background:#0891b2;color:#fff">${['ที่','ชื่อ-นามสกุล','ตำแหน่ง','อายุงาน (ปี)','ขึ้นจริง ช/บ/ด','วันทำการ','OT (วัน)','อัตรา','ค่า OT','บ/ด (เวร)','ค่าบ่ายดึก','รวมรับ'].map(h => `<th style="padding:6px;border:1px solid #0e7490">${h}</th>`).join('')}</tr></thead>
@@ -37191,7 +37191,7 @@ async function runAutoScheduleV4() {
   const people = state.nurses.filter(n => n.active && !isExt(n)).filter(inRoster()).sort((a, b) => a.order - b.order);   // v.127: ไม่รวมคนนอกหอ
   if (!people.length) return showWarn('ไม่มีรายชื่อ', 'ยังไม่มีรายชื่อพยาบาล/ผู้ช่วยฯ ที่เปิดใช้งาน');
   const nJ = people.filter(n => grpKey(n) === 'jad'), nN = people.filter(n => grpKey(n) === 'nong');
-  const personRow = n => `<label style="display:flex;gap:6px;align-items:center;padding:2px 4px;font-size:.8rem"><input type="checkbox" class="asPerson" value="${n.id}" checked> <span>${n.name}${isHeadRole(n) ? ' ⭐' : ''}</span></label>`;
+  const personRow = n => `<label style="display:flex;gap:6px;align-items:center;padding:2px 4px;font-size:.8rem"><input type="checkbox" class="asPerson" value="${n.id}" checked> <span>${mEsc(n.name)}${isHeadRole(n) ? ' ⭐' : ''}</span></label>`;
   const grpBlock = (lbl, arr) => arr.length ? `<div style="font-size:.74rem;font-weight:800;color:#0e7490;margin:4px 2px 2px">${lbl} · ${arr.length} คน</div>${arr.map(personRow).join('')}` : '';
   const peopleListHtml = grpBlock('👩‍⚕️ พยาบาล (รวมหัวหน้าหอ)', nJ) + grpBlock('🤝 ผู้ช่วยพยาบาล / พนักงาน / อื่น ๆ', nN);
   const r = await Swal.fire({
@@ -38576,7 +38576,7 @@ const AM_ERR = { unknown_dept: 'แผนกนี้ยังไม่ได้
   rate_limited: 'ส่งถี่เกินไป — ไม่เกิน 15 ข้อความ / 10 นาที รอสักครู่แล้วลองใหม่', empty: 'พิมพ์ข้อความก่อนส่ง', dept_off: 'แผนกนี้ถูกปิดใช้งานในระบบหลังบ้าน', net: 'เชื่อมต่อระบบหลังบ้านไม่ได้ — ตรวจอินเทอร์เน็ตแล้วลองใหม่' };
 let amMsgs = [], amLoaded = false, amErr = '', amBusy = false, amLoading = false, amUnread = 0, amLastPoll = 0, amUnChat = 0, amUnMail = 0;
 let amMode = (() => { try { return localStorage.getItem('smnc_am_mode') === 'mail' ? 'mail' : 'chat'; } catch (e) { return 'chat'; } })();
-const amCan = () => !!(currentLocalUser && currentLocalUser.role === 'superadmin');
+const amCan = () => false;   /* A-11: ไม่มีบทบาท superadmin แล้ว · ADMIN APP ปิดไว้เหมือนเดิม (รอคำตัดสินเจ้าของ) */
 async function amCall(action, extra) {
   if (!supabaseClient || !currentUser) throw new Error('no_auth');
   let jwt = ''; try { const { data } = await supabaseClient.auth.getSession(); jwt = (data && data.session && data.session.access_token) || ''; } catch (e) {}
