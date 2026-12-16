@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-g4CZ6cr2W8BLn4lbHarCDzTjqXwqVjzM7buupA/sYbE=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-az/sp0fJJ4xy/iSa1DnfacC6Xov/Wg9SLrsG3xGlhsQ=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-g4CZ6cr2W8BLn4lbHarCDzTjqXwqVjzM7buupA/sYbE=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-fpADmezAjDYUy3AKjznOaoz0LBU0s5FwU7y4NtlWVks=' 'sha256-aHwP3FM9ucA9czl0cjsqbQwrP54O4RI7ATaa4LH2UgQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -2159,7 +2159,7 @@ body:not(.auth-ready):has(#authGate.hidden){background:#eef2f7!important}:root.d
 .auth-card .auth-notice{background:#ecfeff;color:#0e7490;border:1px solid #a5f3fc;border-radius:8px;padding:8px 10px;font-size:.82rem;font-weight:600;margin-bottom:10px;display:none}
 #forcePwOverlay{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 12px calc(24px + env(safe-area-inset-bottom,0px));background:rgba(15,23,42,.72);backdrop-filter:blur(4px);font-family:'Noto Sans Thai','IBM Plex Sans Thai',sans-serif}
 #forcePwOverlay.hidden{display:none}
-body:has(#forcePwOverlay:not(.hidden)) .swal2-container{z-index:10000!important}   /* hotfix .884a: กล่องแจ้งเตือนต้องอยู่เหนือหน้าบังคับเปลี่ยนรหัส */
+.swal2-container{z-index:10050!important} /* F-5: Swal ต้องอยู่เหนือ #forcePwOverlay */
 .fpw-card{width:100%;max-width:440px;background:#fff;border-radius:20px;padding:24px 20px;box-shadow:0 24px 64px rgba(15,23,42,.28);margin:auto;color:#0f172a}
 .fpw-card h2{font-size:1.25rem;font-weight:800;margin:0 0 4px;color:#0f172a}
 .fpw-step{font-size:.82rem;font-weight:700;color:#0891b2;margin-bottom:14px}
@@ -9367,7 +9367,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.16.884';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.16.885';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -27163,7 +27163,7 @@ async function openAddNurse() {
       const staffCode = document.getElementById('add-code').value.trim();
       if (!staffCode) { Swal.showValidationMessage('กรุณากรอกรหัสเจ้าหน้าที่'); return false; }
       const dupCode = state.nurses.find(x => (x.staffCode || '') === staffCode);
-      if (dupCode) { Swal.showValidationMessage(`รหัส ${staffCode} ซ้ำกับ ${dupCode.name}`); return false; }
+      if (dupCode) { Swal.showValidationMessage(`รหัส ${mEsc(staffCode)} ซ้ำกับ ${mEsc(dupCode.name)}`); return false; }
       return {
         name: document.getElementById('add-name').value.trim(),
         staffCode,
@@ -29002,9 +29002,9 @@ async function onCloudAuthed(user, fresh) {
     let cached = null;
     try { cached = JSON.parse(localStorage.getItem(LOCAL_PROFILE_CACHE_KEY) || 'null'); } catch (e) {}
     if (cached && cached.id === user.id) {
-      profile = { org_owner_id: cached.orgOwnerId || user.id, role: cached.role, username: cached.username, display_name: cached.displayName, nurse_id: cached.nurseId, pw_must_change: !!cached.pwMustChange };
+      profile = { org_owner_id: cached.orgOwnerId || user.id, role: cached.role, username: cached.username, display_name: cached.displayName, nurse_id: cached.nurseId, pw_must_change: cached.role !== 'admin' };
     } else {
-      profile = { org_owner_id: user.id, role: 'nurse', username: (user.email || '').split('@')[0], display_name: '', nurse_id: null };
+      profile = { org_owner_id: user.id, role: 'nurse', username: (user.email || '').split('@')[0], display_name: '', nurse_id: null, pw_must_change: true };
     }
   } else if (profile && profile.active === false) {
     return rejectCancelledAccount();
@@ -34043,9 +34043,9 @@ async function swOpen(id) {
             note = [note, `ไม่จัดทดแทน · ${rs === 'อื่น ๆ' ? tx : rs}${tx && rs !== 'อื่น ๆ' ? ' (' + tx + ')' : ''}`].filter(Boolean).join(' · '); }
           else { Swal.showValidationMessage('เลือก: ให้พยาบาลขึ้นแทน หรือ ไม่จัดทดแทน'); return false; }
         }
-        if (adjInfo && adjErr && !/⟦set:/.test(note)) { Swal.showValidationMessage('ตารางเวรเปลี่ยนไปแล้ว ลงตาราง 2 ตามคำขอไม่ได้ (' + adjErr + ') — ปรับ "เวรสุดท้าย" ก่อนอนุมัติ หรือกด ไม่อนุมัติ'); return false; }   /* .707: กันอนุมัติแล้วลงตารางไม่ได้ */
+        if (adjInfo && adjErr && !/⟦set:/.test(note)) { Swal.showValidationMessage('ตารางเวรเปลี่ยนไปแล้ว ลงตาราง 2 ตามคำขอไม่ได้ (' + mEsc(adjErr) + ') — ปรับ "เวรสุดท้าย" ก่อนอนุมัติ หรือกด ไม่อนุมัติ'); return false; }   /* .707: กันอนุมัติแล้วลงตารางไม่ได้ */
         { const r2 = Object.assign({}, r, { reason: note || r.reason }); if (isSelf && typeof pickCode !== 'undefined' && pickCode) r2.rcv_to = pickCode;   /* build .678: กฎตายตัว ด → ช */
-          const L = duChCellsErr(swFinalCells(r2)); if (L.length) { Swal.showValidationMessage('ห้ามเด็ดขาด ด → ช: ' + L.join(' · ')); return false; } }
+          const L = duChCellsErr(swFinalCells(r2)); if (L.length) { Swal.showValidationMessage('ห้ามเด็ดขาด ด → ช: ' + mEsc(L.join(' · '))); return false; } }
         return { sign: swAutoSign(hn), note, cover }; } });
     if (res.isConfirmed && !(await swPastGuard([r.req_date, r.rcv_date], 'การอนุมัติแลกเวร'))) return;   // build .501
     if (res.isConfirmed) {
