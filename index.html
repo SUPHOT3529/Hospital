@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-g4CZ6cr2W8BLn4lbHarCDzTjqXwqVjzM7buupA/sYbE=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-8dp2S579QFPq8Ecz2epqymC0nGnHHHZLC+dzTP+Z4xo='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-4CBySdBAOG7r+Kytx1sg9Z03Yoeuli2qmCnYq91TCoo=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-IFblAeyMszcTkJRsGjQn8ITIZMQGxrvopA0S6kv0qWo='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -347,6 +347,8 @@ h167:function(event,__el){document.getElementById('add-pos-custom').style.displa
 h168b:function(event,__el){const i=document.getElementById('add-pass');if(i)i.type=i.type==='password'?'text':'password';
 },
 h168:function(event,__el){rosAdd()
+},
+h168c:function(event,__el){rosAffSet(this.value)
 },
 h169:function(event,__el){document.querySelectorAll('.fp-ros .ros-cb').forEach(c=>c.checked=true)
 },
@@ -8240,6 +8242,8 @@ html.dk .fp-sec{color:#cbd5e1}html.dk .fp-fb{background:#3a2a0a;border-color:#a1
 .fp-ros .ros-bot{display:flex;align-items:center;gap:10px;margin-top:8px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:.8rem;flex-wrap:wrap}html.dk .fp-ros .ros-bot{border-top-color:#334155}.fp-ros .ros-bot .ch{border-radius:6px;padding:1px 6px;font-size:.72rem}
 .fp-ros .ros-bot .fp-save{width:auto;margin:0 0 0 auto;padding:8px 26px;background:#0891b2}
 .fp-ros .fl{display:block;font-size:.8rem;font-weight:700;color:#334155;margin:0 0 4px}
+.fp-ros .ros-aff{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.fp-ros .ros-aff label{display:flex;align-items:center;gap:6px;border:1.5px solid #cbd5e1;background:#fff;border-radius:10px;padding:9px 10px;font-size:.88rem;font-weight:700;color:#0f172a;min-height:42px;cursor:pointer;margin:0}.fp-ros .ros-aff label.on{border-color:#0891b2;background:#ecfeff}.fp-ros .ros-aff label.ext.on{border-color:#ea580c;background:#fff7ed}.fp-ros #add-ext-box[hidden]{display:none}.fp-ros .ros-aff-note{font-size:.78rem;color:#9a3412;margin:-4px 0 8px}
+html.dk .fp-ros .ros-aff label{background:#0f172a;color:#e2e8f0;border-color:#475569}html.dk .fp-ros .ros-aff label.on{background:#083344;border-color:#22d3ee}html.dk .fp-ros .ros-aff label.ext.on{background:#431407;border-color:#fb923c}html.dk .fp-ros .ros-aff-note{color:#fdba74}
 .fp-ros .fi{display:block;width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:10px;padding:9px 12px;font:inherit;font-size:.92rem;margin-bottom:8px;background:#fff;color:#0f172a;min-height:42px}
 html.dk .fp-ros .ros-row{background:#0f172a!important;border-color:#334155}html.dk .fp-ros .fi,html.dk .fp-ros .ros-tools input{background:#0f172a;color:#e2e8f0;border-color:#475569}
 @media(max-width:900px){.fp-grid{grid-template-columns:1fr}.fp-tbw,.fp-ot #otPerNurseBox,.fp-ros .ros-list{max-height:none}.fp-ros .ros-list{grid-template-columns:1fr}.fp-ros .ros-tools input{min-width:0;flex:1}.fp-ros .ros-bot .fp-save{width:100%;margin:0}}
@@ -9370,7 +9374,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.17.893';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.17.894';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -26931,6 +26935,8 @@ async function openRosterManager() {   // build .568: หน้าเต็ม �
       <label class="fl">ปีที่เริ่มงาน (พ.ศ.) หรือจำนวนปี</label><input id="add-tenure" class="fi" placeholder="เช่น 2564">
       <label class="fl">ตำแหน่ง</label><select id="add-pos" class="fi" data-ev-change="h167">${posOpts}<option value="__custom__">✏️ อื่น ๆ (พิมพ์เอง)...</option></select>
       <input id="add-pos-custom" class="fi" placeholder="พิมพ์ชื่อตำแหน่ง" style="display:none">
+      <label class="fl">สังกัด</label><div class="ros-aff"><label class="on"><input type="radio" name="add-aff" value="own" checked data-ev-change="h168c"> 🏥 ประจำหอ</label><label class="ext"><input type="radio" name="add-aff" value="ext" data-ev-change="h168c"> 🤝 มาช่วยจากหน่วยงานอื่น</label></div>
+      <div id="add-ext-box" hidden><label class="fl">หน่วยงานต้นสังกัด</label><input id="add-extw" class="fi" maxlength="80" autocomplete="off"><div class="ros-aff-note">ทุกเวรของคนนี้คิดเป็น OT · ไม่หักวันทำการ</div></div>
       ${isAdmin() ? `<details class="ros-acc"><summary class="ros-acc-h">🔑 บัญชีเข้าใช้งาน <small>(ไม่บังคับ)</small></summary>
         <label class="fl">ชื่อผู้ใช้</label><input id="add-user" class="fi" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40">
         <label class="fl">รหัสผ่าน</label><span class="ros-pw"><input id="add-pass" class="fi" type="password" autocomplete="new-password" placeholder="อย่างน้อย 8 ตัวอักษร"><button type="button" class="ros-eye" aria-label="แสดงรหัสผ่าน" data-ev-click="h168b">👁</button></span>
@@ -26954,6 +26960,10 @@ function rosFit() {
 }
 addEventListener('resize', () => { clearTimeout(window._rosT); window._rosT = setTimeout(() => { if (document.querySelector('.fp-ros')) rosFit(); }, 120); });
 let rosNew = null;
+function rosAffSet(v) {   // .894: ฟอร์มเพิ่มบุคลากร — สังกัด ประจำหอ / มาช่วยจากหน่วยงานอื่น
+  document.querySelectorAll('.fp-ros .ros-aff label').forEach(l => { const i = l.querySelector('input'); l.classList.toggle('on', !!(i && i.checked)); });
+  const b = document.getElementById('add-ext-box'); if (b) b.hidden = v !== 'ext';
+}
 function rosSave() {
   const onSet = new Set([...document.querySelectorAll('.fp-ros .ros-cb')].filter(c => c.checked).map(c => c.value)), clear = !!(document.getElementById('ros-clear') || {}).checked;
   const days = daysInMonth(state.year, state.month); let added = 0, removed = 0, cleared = 0;
@@ -26987,6 +26997,7 @@ async function rosAdd() {   // เพิ่มบุคลากรจากห�
   const id = 'N' + Date.now().toString().slice(-6), nn = { id, name, staffCode, position, order: state.nurses.length + 1, active: true };
   if (ten) nn.startYearBE = ten;
   if (phone) nn.phone = phone;
+  if ((document.querySelector('input[name=add-aff]:checked') || {}).value === 'ext') { nn.external = true; const ew = v('add-extw').slice(0, 80); if (ew) nn.extWard = ew; }   // .894: สังกัด = มาช่วยจากหน่วยงานอื่น → คนนอกหอ (ทุกเวรเป็น OT · v.127)
   state.nurses.push(nn); state.dirty = true; if (rosNew) rosNew.add(id);
   try { refreshAllViews(); } catch (e) {} try { renderNursesList(); } catch (e) {} try { updateBadgeCounts(); } catch (e) {}
   openRosterManager();
