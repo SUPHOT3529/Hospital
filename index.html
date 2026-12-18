@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-hzc2i2oevXonHR+sOY2cwlJFYq+zGkxZY2fj1GlFxiI=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-4GKnu0Z8BeERmc+SQUgoKEGkJ5l0wbyztNuO0YsY7OA=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-hzc2i2oevXonHR+sOY2cwlJFYq+zGkxZY2fj1GlFxiI=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-mQg6fuI8tz6j5iMkwY4r9bHIgskuYsEb8WXUydQLfsk=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -9834,7 +9834,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.18.904';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.18.905';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -14376,7 +14376,7 @@ function kpiP1DocsHubHTML() {
     const rec = spList.find(x => x.fy_be === fy);
     return rec && rec.metrics_json && rec.metrics_json[k] != null ? rec.metrics_json[k] : '–';
   };
-  return { bar, body: `<div class="kp1-box"><div class="kp1-box-h"><h3>📘 Service Profile ประจำปี (รองรับ 10+ ปีงบประมาณ)</h3><span class="kp1-chip c-teal">ปีงบปัจจุบัน ${curFy}</span></div>
+  return { bar, body: `<div class="kp1-box"><div class="kp1-box-h"><h3>📘 Service Profile ประจำปี (รองรับ 10+ ปีงบประมาณ)</h3><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="kp1-chip c-teal">ปีงบปัจจุบัน ${curFy}</span><button type="button" class="kp1-btn pri" data-k="p1-sp-save">💾 บันทึกยอดปีงบ ${curFy}</button></div></div>
     <div class="kp1-tbl-wrap"><table class="kp1-tbl"><thead><tr><th>ตัวชี้วัด</th><th>เป้า</th>${years.map(y => `<th>${y}</th>`).join('')}</tr></thead>
     <tbody>
       <tr><td>อัตราแผลกดทับ (HAPI)</td><td>&lt;2.0</td>${years.map(y => `<td>${mEsc(String(valOf(y, 'hapi')))}</td>`).join('')}</tr>
@@ -14519,6 +14519,27 @@ async function kpiP1HandleAction(k, el) {
     const r = await kpiP1ResolveFix(Number(el.dataset.id), false);
     if (r.ok) { showSuccess('ปิดงานแก้ไขเรียบร้อย', ''); renderKpi(); }
     else showError('ปิดงานไม่สำเร็จ', String((r.error && r.error.message) || r.error || ''));
+    return true;
+  }
+  if (k === 'p1-sp-save') {
+    if (!supabaseClient || !currentOrgOwnerId) return true;
+    const fy = kpiFyBe(), ym = kpiYm || kpiNowYm();
+    const pi = typeof kpiCalc === 'function' ? kpiCalc(ym) : {};
+    const D = typeof kpiWardDocStats === 'function' ? kpiWardDocStats(ym) : { mr: {} };
+    const stS = typeof kpiGrpStat === 'function' ? kpiGrpStat('_stroke', ym) : {};
+    const smS = typeof kpiGrpStat === 'function' ? kpiGrpStat('_stemi', ym) : {};
+    const metrics = {
+      hapi: pi.rate != null ? pi.rate : (pi.newIn || 0),
+      stroke_caremap: stS.pp != null ? Math.round(stS.pp) + '%' : '100%',
+      stemi_ekg10: smS.pp != null ? Math.round(smS.pp) + '%' : '100%',
+      mr_audit: D.mr && D.mr.avg != null ? D.mr.avg + '%' : '–',
+      saved_at: new Date().toISOString()
+    };
+    const { error } = await supabaseClient.from('kpi_service_profile_yearly').upsert({
+      org_owner_id: currentOrgOwnerId, fy_be: fy, metrics_json: metrics
+    }, { onConflict: 'org_owner_id,fy_be' });
+    if (!error) { await kpiP1SyncCloud(true); showSuccess('บันทึก Service Profile ปีงบ ' + fy + ' แล้ว', 'จัดเก็บถาวรรองรับย้อนหลัง 10+ ปี'); renderKpi(); }
+    else showError('บันทึก Service Profile ไม่สำเร็จ', String(error.message || error));
     return true;
   }
   return false;
@@ -17136,7 +17157,13 @@ function kpiCfgHTML() {
   const n = (k, v, mn, mx, ds = 'cf', step = '1') => `<input class="kc-n" data-${ds}="${k}" type="number" inputmode="decimal" step="${step}" min="${mn}" max="${mx}" value="${v}">`;
   const card = (ic, col, t, body, wide) => `<section class="kc-c${wide ? ' wide' : ''}" style="--kc:${col}"><header><span class="kc-ic">${ic}</span><b>${t}</b></header>${body}</section>`;
   const lo = i => i ? c.br[i - 1] + 1 : 6;
-  const piCrit = `<div class="kc kc-page">
+  const p1c = Object.assign({ due_day: 10, warn_days: 3, admit_exempt_d: 3, dc_exempt_d: 3, late_dc_days: 7, strict_discharge_guard: true }, kpiP1State.settings || {});
+  const p1Card = card('📅', '#0e7490', 'เกณฑ์งานเอกสาร KPI เฟส 1 (วันครบกำหนด & วินัยการบันทึก)', `<div class="kc-f">
+      <div class="kc-row">ครบกำหนดส่งเอกสารวันที่ <input class="kc-n" id="kp1DueDay" type="number" min="1" max="28" value="${p1c.due_day}"> ของเดือนถัดไป · เตือนล่วงหน้า <input class="kc-n" id="kp1WarnDays" type="number" min="1" max="15" value="${p1c.warn_days}"> วัน</div>
+      <div class="kc-row">ยกเว้นประเมินรับใหม่ท้ายเดือน <input class="kc-n" id="kp1AdmEx" type="number" min="0" max="10" value="${p1c.admit_exempt_d}"> วัน · จำหน่ายต้นเดือน <input class="kc-n" id="kp1DcEx" type="number" min="0" max="10" value="${p1c.dc_exempt_d}"> วัน</div>
+      <div class="kc-row">เกณฑ์จำหน่ายช้า ≥ <input class="kc-n" id="kp1LateDc" type="number" min="1" max="30" value="${p1c.late_dc_days}"> วัน · <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="kp1StrictDc"${p1c.strict_discharge_guard !== false ? ' checked' : ''}> ล็อกจำหน่ายหากยังไม่ประเมินเดือนนี้</label></div>
+    </div>`, true);
+  const piCrit = `<div class="kc kc-page">${p1Card}
     ${card('🛏️', '#8338ec', 'เกณฑ์กลุ่มเสี่ยง & ระดับ Braden (HAPI)', `<div class="kc-f">
       <div class="kc-row">กลุ่มเสี่ยง Braden ≤ ${n('brk', c.brk, 6, 23)} · ผ่านเฝ้าระวัง/ป้องกัน ≥ ${n('goal', c.goal, 50, 100)} %</div>
       <div class="kc-br">${KPI_BRL.map((l, i) => `<div class="kc-bl ${l[1]}"><span class="kc-dot"></span><b>${l[0]}</b><span class="kc-rg">${i < 4 ? `<em>${lo(i)}</em> – ${n('br' + i, c.br[i], 6, 22)}` : `<em>${lo(4)}</em> – 23`}</span></div>`).join('')}</div>
@@ -17271,7 +17298,23 @@ async function kpiCfgSave() {
   if (!stOk || !smOk) return e('กรอกตัวเลขเกณฑ์ Stroke HA และ STEMI/ACS ให้ครบทุกช่อง');
   const oi = Object.assign({}, state.orgInfo || {}); oi.kpiCfg = { bi: c.bi, brk: c.brk, svy: c.svy, br: c.br, acute: c.acute, heal: c.heal, every: c.every, goal: c.goal, stroke: c.stroke, stemi: c.stemi, dz: c.dz, ind: {} };
   state.orgInfo = oi; state.dirty = true;
-  try { await persistAll(); kpiCfgDirty = false; kpiCfgDraft = null; showSuccess('บันทึกการตั้งค่าแล้ว'); } catch (x) { return showError('บันทึกไม่สำเร็จ', mEsc(x.message || String(x))); }
+  try {
+    await persistAll();
+    if (supabaseClient && currentOrgOwnerId && document.getElementById('kp1DueDay')) {
+      const p1Payload = {
+        org_owner_id: currentOrgOwnerId,
+        due_day: Math.max(1, Math.min(28, Number(document.getElementById('kp1DueDay').value) || 10)),
+        warn_days: Math.max(1, Math.min(15, Number(document.getElementById('kp1WarnDays').value) || 3)),
+        admit_exempt_d: Math.max(0, Math.min(10, Number(document.getElementById('kp1AdmEx').value) || 3)),
+        dc_exempt_d: Math.max(0, Math.min(10, Number(document.getElementById('kp1DcEx').value) || 3)),
+        late_dc_days: Math.max(1, Math.min(30, Number(document.getElementById('kp1LateDc').value) || 7)),
+        strict_discharge_guard: !!document.getElementById('kp1StrictDc').checked
+      };
+      const upRes = await supabaseClient.from('kpi_doc_settings').upsert(p1Payload, { onConflict: 'org_owner_id' });
+      if (!upRes.error) kpiP1State.settings = Object.assign({}, kpiP1State.settings || {}, p1Payload);
+    }
+    kpiCfgDirty = false; kpiCfgDraft = null; showSuccess('บันทึกการตั้งค่าแล้ว');
+  } catch (x) { return showError('บันทึกไม่สำเร็จ', mEsc(x.message || String(x))); }
   renderKpi();
 }
 
@@ -17414,6 +17457,7 @@ async function kpiDeliverDoc(blob, filename, category, noteHtml, mode, syncKey, 
   }
   saveAs(blob, filename);
   if (typeof gdAudit === 'function') gdAudit('local_download', filename, normCat, true, 'kpi_local');
+  try { if (typeof kpiP1LogDownload === 'function') kpiP1LogDownload(_pk || normCat || 'kpi', kpiP1PeriodKey(), filename); } catch (e) {}
   const res = await Swal.fire({
     icon: 'success',
     title: '⬇️ ดาวน์โหลดลงเครื่องเรียบร้อย',
@@ -17599,7 +17643,12 @@ async function kpiEdit(r) {
         prevent: v('kfPrev'), new_status: v('kfNew'), discharge_date: v('kfDc') || null, nurse_id: v('kfNur') || null, note: v('kfNote') || null };
       o.watched = o.braden != null && o.braden <= KC().brk ? v('kfWat') === '1' : null;
       const prevHp = kpiHp(r), dcReas = v('kfDcReas');
-      o.hapi = Object.assign({}, prevHp, { ex: int('kfEx') || 0, pps: v('kfPps') || '', dev: v('kfDev') || '', dc: o.discharge_date ? Object.assign({}, prevHp.dc || {}, { reason: dcReas }) : null });   /* .738: คงข้อมูลทางคลินิกเดิม + เหตุผลจำหน่าย */
+      o.hapi = Object.assign({}, prevHp, { ex: int('kfEx') || 0, pps: v('kfPps') || '', dev: v('kfDev') || '', dc: o.discharge_date ? Object.assign({}, prevHp.dc || {}, { reason: dcReas }) : null });
+      if (o.discharge_date && !(r && r.discharge_date) && typeof kpiP1CanDischarge === 'function' && (!kpiP1State.settings || kpiP1State.settings.strict_discharge_guard !== false)) {
+        const _isSudden = /เสียชีวิต|Dead|ส่งต่อ|Refer|หนี|Against|ไม่สมัครใจ/i.test(dcReas || '');
+        const _dcChk = kpiP1CanDischarge(Object.assign({}, r || {}, o), kpiYm || kpiNowYm(), _isSudden);
+        if (!_dcChk.allowed) return err('⚠️ ยังจำหน่ายไม่ได้: ' + _dcChk.missing.join(' · ') + ' (หากจำหน่ายกะทันหัน/ส่งต่อ/เสียชีวิต ให้ระบุเหตุผลจำหน่าย)');
+      }   /* .738: คงข้อมูลทางคลินิกเดิม + เหตุผลจำหน่าย */
       o.new_date = o.new_status === 'เกิด' ? (v('kfNd') || null) : null; o.new_stage = o.new_status === 'เกิด' ? (v('kfNst') || null) : null; o.new_site = o.new_status === 'เกิด' ? (v('kfNsite') || null) : null;
       { const P = [...document.querySelectorAll('#kfDzL [data-v]')].map(x => x.dataset.v); o.diseases = P.filter(x => x.startsWith('id:')).map(x => x.slice(3)); o.__lib = P.filter(x => x.startsWith('lib:')).map(x => x.slice(4));
         if (!P.includes('pi:1')) Object.assign(o, { bi: null, braden: null, old_src: 'ไม่มี', old_stage: null, old_site: null, watched: null, new_date: null, new_stage: null, new_site: null, prevent: o.prevent || 'ครบ', new_status: o.discharge_date ? 'ไม่เกิด' : 'ติดตามอยู่' }); }   /* .730: ไม่ได้เลือกแผลกดทับ */   /* .729: ดรอปดาว */
