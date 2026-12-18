@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-hzc2i2oevXonHR+sOY2cwlJFYq+zGkxZY2fj1GlFxiI=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-Y8T0gJ1sRwc8BVfmXTzpquxS0miVKV8PEtlhJ6JOB9s=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-hzc2i2oevXonHR+sOY2cwlJFYq+zGkxZY2fj1GlFxiI=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-2pJ78qOQ6U+7KY1OreBuQcyuGvul1tGDLVDRNGsH2FE=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -9834,7 +9834,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.18.906';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.18.908';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -14372,18 +14372,41 @@ function kpiP1DocsHubHTML() {
   const curFy = kpiFyBe();
   const spList = kpiP1State.spYearly || [];
   const years = spList.length ? spList.slice(-6).map(x => x.fy_be) : [curFy - 4, curFy - 3, curFy - 2, curFy - 1, curFy];
-  const valOf = (fy, k) => {
-    const rec = spList.find(x => x.fy_be === fy);
-    return rec && rec.metrics_json && rec.metrics_json[k] != null ? rec.metrics_json[k] : '–';
+  const spBase = kpiSpBaseData();
+  const baseYrs = spBase.years;
+  const allYears = Array.from(new Set([...baseYrs, ...years, curFy])).sort((a, b) => a - b);
+  const recOf = fy => spList.find(x => x.fy_be === fy) || null;
+  const curRec = recOf(curFy);
+  const curM = (curRec && curRec.metrics_json) || {};
+  const valW = (fy, key, baseArr) => {
+    const r = recOf(fy);
+    if (r && r.metrics_json && r.metrics_json.wl && r.metrics_json.wl[key] != null && r.metrics_json.wl[key] !== '') return r.metrics_json.wl[key];
+    const idx = baseYrs.indexOf(fy);
+    return idx >= 0 ? baseArr[idx] : '–';
   };
-  return { bar, body: `<div class="kp1-box"><div class="kp1-box-h"><h3>📘 Service Profile ประจำปี (รองรับ 10+ ปีงบประมาณ)</h3><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="kp1-chip c-teal">ปีงบปัจจุบัน ${curFy}</span><button type="button" class="kp1-btn pri" data-k="p1-sp-save">💾 บันทึกยอดปีงบ ${curFy}</button></div></div>
-    <div class="kp1-tbl-wrap"><table class="kp1-tbl"><thead><tr><th>ตัวชี้วัด</th><th>เป้า</th>${years.map(y => `<th>${y}</th>`).join('')}</tr></thead>
-    <tbody>
-      <tr><td>อัตราแผลกดทับ (HAPI)</td><td>&lt;2.0</td>${years.map(y => `<td>${mEsc(String(valOf(y, 'hapi')))}</td>`).join('')}</tr>
-      <tr><td>Stroke Care Map</td><td>100%</td>${years.map(y => `<td>${mEsc(String(valOf(y, 'stroke_caremap')))}</td>`).join('')}</tr>
-      <tr><td>STEMI EKG ≤ 10 น.</td><td>100%</td>${years.map(y => `<td>${mEsc(String(valOf(y, 'stemi_ekg10')))}</td>`).join('')}</tr>
-      <tr><td>MR Audit</td><td>≥85%</td>${years.map(y => `<td>${mEsc(String(valOf(y, 'mr_audit')))}</td>`).join('')}</tr>
-    </tbody></table></div></div>` };
+  const valI = (fy, key, baseArr) => {
+    const r = recOf(fy);
+    if (r && r.metrics_json) {
+      if (r.metrics_json.ind && r.metrics_json.ind[key] != null && r.metrics_json.ind[key] !== '') return r.metrics_json.ind[key];
+      if (r.metrics_json[key] != null && r.metrics_json[key] !== '') return r.metrics_json[key];
+    }
+    const idx = baseYrs.indexOf(fy);
+    return idx >= 0 ? baseArr[idx] : '–';
+  };
+  const txt = kpiSpInheritText(spList, curFy, spBase.text);
+  const driveBtn = curM.drive_url ? `<a class="kp1-btn" href="${mEsc(curM.drive_url)}" target="_blank" rel="noopener">📂 เปิด Drive</a>` : '';
+  return { bar, body: `<div class="kp1-box"><div class="kp1-box-h"><h3>📘 Service Profile ประจำปี (รองรับ 10+ ปีงบประมาณ)</h3><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="kp1-chip c-teal">ปีงบ ${curFy}</span><button type="button" class="kp1-btn pri" data-k="p1-sp-save">💾 ดึงยอด KPI ปีงบ ${curFy}</button><button type="button" class="kp1-btn" data-k="p1-sp-edit">📝 แก้ไขข้อมูล</button><button type="button" class="kp1-btn ok" data-k="p1-sp-pdf">📄 ส่งออก PDF / Drive</button><button type="button" class="kp1-btn" data-k="p1-sp-archive">🔒 ปิดปีงบ &amp; แบ็กอัป</button>${kpiCanSee() ? '<button type="button" class="kp1-btn" data-k="p1-sp-purge">🧹 ล้าง DATA &gt;2 ปี</button>' : ''}${driveBtn}</div></div>
+    <div style="font-size:.74rem;color:var(--kp-mut);margin:4px 0 8px">ข้อมูลตั้งต้นปีงบ 2564–2569 · รองรับสืบทอดปีถัดไปอัตโนมัติ · PDF แสดง 6 ปีงบล่าสุด (ไม่ล้นหน้า A4) · DATA เก็บดิบ 2 ปีงบล่าสุด (ต้องแบ็กอัป Drive ก่อนล้าง)</div>
+    <div style="font-weight:700;font-size:.82rem;margin:8px 0 4px">1. ปริมาณงาน (Workload)</div>
+    <div class="kp1-tbl-wrap"><table class="kp1-tbl"><thead><tr><th>รายการ</th>${allYears.map(y => `<th>${y}</th>`).join('')}</tr></thead>
+    <tbody>${spBase.workload.map(w => `<tr><td>${mEsc(w.n)}</td>${allYears.map(y => `<td>${mEsc(String(valW(y, w.k, w.v)))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div style="font-weight:700;font-size:.82rem;margin:12px 0 4px">2. ตัวชี้วัดผลการดำเนินงาน (24 ข้อ · ปีงบ 2564–${curFy})</div>
+    <div class="kp1-tbl-wrap"><table class="kp1-tbl"><thead><tr><th>ตัวชี้วัด</th><th>เป้า</th>${allYears.map(y => `<th>${y}</th>`).join('')}</tr></thead>
+    <tbody>${spBase.indicators.map(it => it.hdr ? `<tr><td colspan="${allYears.length + 2}" style="font-weight:700;background:rgba(14,165,233,.12)">${mEsc(it.hdr)}</td></tr>`
+      : `<tr><td>${mEsc(it.n)}</td><td>${mEsc(it.t)}</td>${allYears.map(y => `<td>${mEsc(String(valI(y, it.k, it.v)))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <details style="margin-top:10px;border:1px solid var(--kp-bd,rgba(148,163,184,.25));border-radius:10px;padding:8px 10px"><summary style="cursor:pointer;font-weight:700;font-size:.82rem">📑 ดูเนื้อหาเอกสาร 6 หัวข้อ (บริบท · กระบวนการ · ระบบงาน · แผนปฏิบัติการ)</summary>
+      <div style="font-size:.76rem;line-height:1.55;margin-top:8px;white-space:pre-line"><b>1. บริบท/ขอบเขต/อัตรากำลัง/เครื่องมือ:</b>\n${mEsc(txt.context)}\n\n<b>2. กระบวนการสำคัญ (5 ข้อ):</b>\n${mEsc(txt.process)}\n\n<b>4. ระบบงานและการพัฒนาคุณภาพ (4.1–4.2):</b>\n${mEsc(txt.quality)}\n\n<b>5. การพัฒนาต่อเนื่อง:</b>\n${mEsc(txt.cont)}\n\n<b>6. แผนปฏิบัติการของหน่วยงาน:</b>\n${mEsc(txt.plan)}</div>
+    </details></div>` };
 }
 function kpiP1MyTodoHTML() {
   const _emWarn = kpiP1NeedDriveEmail() ? kpiP1DriveEmailBannerHTML() : '';
@@ -14524,25 +14547,298 @@ async function kpiP1HandleAction(k, el) {
   if (k === 'p1-sp-save') {
     if (!supabaseClient || !currentOrgOwnerId) return true;
     const fy = kpiFyBe(), ym = kpiYm || kpiNowYm();
+    const prev = ((kpiP1State.serviceProfile || []).find(x => x.fy_be === fy) || {}).metrics_json || {};
     const pi = typeof kpiCalc === 'function' ? kpiCalc(ym) : {};
     const D = typeof kpiWardDocStats === 'function' ? kpiWardDocStats(ym) : { mr: {} };
     const stS = typeof kpiGrpStat === 'function' ? kpiGrpStat('_stroke', ym) : {};
     const smS = typeof kpiGrpStat === 'function' ? kpiGrpStat('_stemi', ym) : {};
-    const metrics = {
-      hapi: pi.rate != null ? pi.rate : (pi.newIn || 0),
-      stroke_caremap: stS.pp != null ? Math.round(stS.pp) + '%' : '100%',
-      stemi_ekg10: smS.pp != null ? Math.round(smS.pp) + '%' : '100%',
-      mr_audit: D.mr && D.mr.avg != null ? D.mr.avg + '%' : '–',
+    const hapiVal = pi.rate != null ? pi.rate : (pi.newIn || 0);
+    const stVal = stS.pp != null ? Math.round(stS.pp) : 100;
+    const smVal = smS.pp != null ? Math.round(smS.pp) : 100;
+    const metrics = Object.assign({}, prev, {
+      hapi: hapiVal,
+      stroke_caremap: stVal + '%',
+      stemi_ekg10: smVal + '%',
+      mr_audit: D.mr && D.mr.avg != null ? D.mr.avg + '%' : (prev.mr_audit || '–'),
+      ind: Object.assign({}, prev.ind || {}, { hapi: hapiVal, stroke_caremap: stVal, stemi_ekg10: smVal }),
       saved_at: new Date().toISOString()
-    };
+    });
     const { error } = await supabaseClient.from('kpi_service_profile_yearly').upsert({
       org_owner_id: currentOrgOwnerId, fy_be: fy, metrics_json: metrics
     }, { onConflict: 'org_owner_id,fy_be' });
-    if (!error) { await kpiP1SyncCloud(true); showSuccess('บันทึก Service Profile ปีงบ ' + fy + ' แล้ว', 'จัดเก็บถาวรรองรับย้อนหลัง 10+ ปี'); renderKpi(); }
+    if (!error) { await kpiP1SyncCloud(true); showSuccess('บันทึกยอด KPI ปีงบ ' + fy + ' แล้ว', 'จัดเก็บถาวรในฐานข้อมูลเรียบร้อย'); renderKpi(); }
     else showError('บันทึก Service Profile ไม่สำเร็จ', String(error.message || error));
     return true;
   }
+  if (k === 'p1-sp-edit') {
+    await kpiSpEditModal();
+    return true;
+  }
+  if (k === 'p1-sp-pdf') {
+    await kpiSpExportPdf();
+    return true;
+  }
+  if (k === 'p1-sp-archive') {
+    await kpiSpArchiveBackup();
+    return true;
+  }
+  if (k === 'p1-sp-purge') {
+    await kpiSpPurgeOldData();
+    return true;
+  }
   return false;
+}
+function kpiSpBaseData() {   /* .907: ข้อมูลตั้งต้น Service Profile หอผู้ป่วยอายุรกรรมชาย ปีงบ 2564–2569 */
+  return {
+    years: [2564, 2565, 2566, 2567, 2568, 2569],
+    workload: [
+      { k: 'avg_pt', n: 'จำนวนผู้ป่วย/เฉลี่ยต่อวัน', v: ['17.45', '17.25', '16', '16', '27', '15'] },
+      { k: 'occ', n: 'อัตราการครองเตียง (%)', v: ['48.48', '48.05', '61.47', '61.47', '77', '98.21'] },
+      { k: 'los', n: 'ระยะเวลาวันนอนเฉลี่ย (วัน/คน)', v: ['4', '4', '4', '4', '4', '4'] },
+      { k: 'prod', n: 'ผลผลิต (Productivity)', v: ['-', '-', '155.84', '146.35', '136.18', '-'] }
+    ],
+    indicators: [
+      { hdr: 'ด้านคุณภาพการให้บริการพยาบาล (13 ข้อ)' },
+      { k: 'eq_unready', n: '1. อุปกรณ์ไม่พร้อมใช้เมื่อเกิดภาวะฉุกเฉิน', t: '0', v: [0,0,0,0,0,0] },
+      { k: 'wrong_id', n: '2. อุบัติการณ์ระบุตัวผู้ป่วยผิดคน', t: '0', v: [3,6,2,1,4,0] },
+      { k: 'cauti', n: '3. อัตราการติดเชื้อ CAUTI', t: '0', v: [0,0,0,0,0,0] },
+      { k: 'phlebitis', n: '4. อัตราหลอดเลือดดำอักเสบ ระดับ 3–5', t: '0', v: [0.91,1.33,1.2,1.05,1.2,0] },
+      { k: 'hap', n: '5. อัตราการเกิด HAP', t: '0', v: [0,0,0,0,0,0] },
+      { k: 'vap', n: '6. อัตราการเกิด VAP', t: '0', v: [0,0,0,0,0,0] },
+      { k: 'clin_e', n: '7. Clinical Risk ≥ ระดับ E', t: '0', v: [2,2,4,0,1,2] },
+      { k: 'med_e', n: '8. Med Error ≥ ระดับ E', t: '0', v: [0,0,0,0,0,2] },
+      { k: 'blood_err', n: '9. ความผิดพลาดในการให้เลือด', t: '0', v: [0,0,0,0,0,0] },
+      { k: 'hapi', n: '10. อัตราการเกิดแผลกดทับ (HAPI)', t: '0', v: [2.35,0.93,2.24,3.5,1.6,2.94] },
+      { k: 'fall', n: '11. อุบัติการณ์พลัดตก หกล้ม', t: '0', v: [0,0,1,0,0,0] },
+      { k: 'tube_out', n: '12. การเลื่อนหลุด ET/T-T tube/ICD', t: '0', v: [0,0,0,1,0,0] },
+      { k: 'complain', n: '13. ข้อร้องเรียนพฤติกรรมบริการ', t: '0', v: [0,0,2,1,0,1] },
+      { hdr: 'ด้านความปลอดภัยทางคลินิก (10 ข้อ)' },
+      { k: 'stemi_dead', n: '1. อัตราผู้ป่วย STEMI เสียชีวิต', t: '0', v: [0,0,1,0,0,0] },
+      { k: 'stemi_ekg10', n: '2. STEMI ได้รับ EKG ≤ 10 นาที', t: '100%', v: [100,100,100,100,100,100] },
+      { k: 'sepsis_dead', n: '3. อัตราผู้ป่วย Sepsis เสียชีวิต', t: '< 10%', v: [0,0,0,0,0,0] },
+      { k: 'stroke_caremap', n: '4. Stroke ได้รับการทำ Care Map', t: '100%', v: [100,100,100,100,100,100] },
+      { k: 'nstemi_caremap', n: '5. NSTEMI ได้รับการทำ Care Map', t: '100%', v: [100,100,100,100,100,100] },
+      { k: 'stroke_readm', n: '6. อัตรา Re-Admit โรคหลอดเลือดสมอง', t: '< 5%', v: [0.76,0,1.13,1.15,1.2,3.2] },
+      { k: 'dm_hypo', n: '7. Re-Admit DM (Hypoglycemia)', t: '< 5%', v: [0.7,2.9,1.8,0,0,0] },
+      { k: 'dm_hyper', n: '8. Re-Admit DM (Hyperglycemia)', t: '< 5%', v: [0,0,0.9,0,0,0] },
+      { k: 'stroke_hv', n: '9. Stroke ได้รับการส่งเยี่ยมบ้าน', t: '> 80%', v: [90.8,100,81.9,82.0,100,70.3] },
+      { k: 'nstemi_hv', n: '10. NSTEMI ได้รับการส่งเยี่ยมบ้าน', t: '> 80%', v: [100,100,100,100,100,70] },
+      { hdr: 'ด้านความพึงพอใจ (1 ข้อ)' },
+      { k: 'satisfy', n: '1. อัตราความพึงพอใจของผู้รับบริการ', t: '> 80%', v: [89.81,86.51,90.6,86,86,'-'] }
+    ],
+    text: {
+      context: 'ให้บริการผู้ป่วยเพศชายอายุ 15 ปีขึ้นไปโรคทางอายุรกรรม รวม 34 เตียง (Block Care 6, สามัญ 24, ห้องแยกโรค 2 ห้อง 4 เตียง) กลุ่มโรคสำคัญ Acute: Pneumonia, ACS, Stroke, Sepsis | Chronic: COPD, CKD\nอัตรากำลัง: หัวหน้าหอ 1, พยาบาลวิชาชีพ 12 (ช 5 / บ 3 / ด 3), ผู้ช่วยฯ/พนักงานฯ 4 (ช 2 / บ 2 / ด 2), เสมียน 1 (จ/พ/ศ)\nเครื่องมือ: รถ Emergency 1, Ventilator 4, Defib 2, EKG 2, Bedside Monitor 18 + Central, Infusion Pump 9, Syringe Pump 1 | เทคโนโลยี: HM Paperless, Hos-XP, X-Ray Pac, CT Scan',
+      process: '1. การเข้าถึงและเข้ารับบริการ (พึงพอใจ >80%, ข้อร้องเรียน=0)\n2. เตรียมความพร้อมอุปกรณ์ทุกเวร (ไม่พร้อมใช้=0)\n3. รับใหม่และประเมินแรกรับ/ระบุตัวผู้ป่วย (ผิดคน=0)\n4. การดูแลรักษาพยาบาลและเฝ้าระวังภาวะแทรกซ้อน (CAUTI/Phlebitis/HAP/VAP/Med Error≥E/Fall/Tube=0, HAPI<4.5)\n5. การวางแผนดูแลและจำหน่าย (STEMI EKG≤10น.=100%, Sepsis ตาย<10%, Stroke/NSTEMI Care Map & เยี่ยมบ้าน=100%)',
+      quality: '4.1 ระบบงานปัจจุบัน: Sepsis Bundle (qSOFA, Stat ATB≤1ชม., SOS Score), STEMI/NSTEMI Fast Track & Care Map, Stroke Fast Track & ประเมินกลืน + IMC 2 เตียง, DM เฝ้าระวังน้ำตาล <70/>400 + ส่งต่อ COC\n4.2 อยู่ระหว่างพัฒนา: ป้องกัน Phlebitis 3–5, FLOW FALL/Basic Fall Precaution, ป้องกัน HAP ด้วยนวัตกรรม 4 Change Box',
+      cont: '- จัดทำแนวทางการดูแลผู้ป่วย Pneumonia\n- พัฒนาการวางแผนดูแลและจำหน่ายกลุ่มโรคสำคัญ (Stroke, NSTEMI, DM, COPD, Palliative care) เพื่อลด Re-admit',
+      plan: '1. ทบทวนการดูแลผู้ป่วยร่วมกับแพทย์กรณี Dead/Refer และจัดการความเสี่ยงทางคลินิก\n2. ส่งบุคลากรอบรมภายนอก (ผู้ป่วยวิกฤต, Stroke, STEMI, Sepsis)\n3. ใช้ระบบพี่เลี้ยงสอนงาน/ประเมินบุคลากรใหม่\n4. ประเมินสมรรถนะรายโรคบุคลากรทางการพยาบาล'
+    }
+  };
+}
+async function kpiSpEditModal() {
+  if (!supabaseClient || !currentOrgOwnerId) return showWarn('ยังไม่พร้อม', 'กรุณาเข้าสู่ระบบก่อนแก้ไข Service Profile');
+  const fy = kpiFyBe(), base = kpiSpBaseData();
+  const prev = ((kpiP1State.serviceProfile || []).find(x => x.fy_be === fy) || {}).metrics_json || {};
+  const wl = prev.wl || {}, ind = prev.ind || {}, txt = kpiSpInheritText(kpiP1State.serviceProfile || [], fy, base.text);
+  const res = await Swal.fire({
+    title: `📝 แก้ไข Service Profile ปีงบ ${fy}`,
+    width: 640,
+    html: `<div style="text-align:left;max-height:62vh;overflow-y:auto;padding-right:4px;font-size:.82rem">
+      <div style="font-weight:700;margin-bottom:6px">1. ปริมาณงาน ปีงบ ${fy}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
+        ${base.workload.map(w => `<label style="display:block">${mEsc(w.n)}<input id="sp_wl_${w.k}" class="swal2-input" style="margin:3px 0 0;width:100%;height:34px;font-size:.82rem" value="${mEsc(String(wl[w.k] != null ? wl[w.k] : ''))}" placeholder="-"></label>`).join('')}
+      </div>
+      <div style="font-weight:700;margin:8px 0 6px">2. ตัวชี้วัดหลัก ปีงบ ${fy} (แก้ไขเพิ่มเติมจากยอด KPI)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
+        ${base.indicators.filter(x => !x.hdr).map(it => `<label style="display:block;font-size:.75rem">${mEsc(it.n)}<input id="sp_in_${it.k}" class="swal2-input" style="margin:2px 0 0;width:100%;height:32px;font-size:.8rem" value="${mEsc(String(ind[it.k] != null ? ind[it.k] : (prev[it.k] != null ? prev[it.k] : '')))}" placeholder="-"></label>`).join('')}
+      </div>
+      <div style="font-weight:700;margin:8px 0 4px">3. เนื้อหาเอกสาร 6 หัวข้อ</div>
+      <label style="display:block;margin-bottom:6px">บริบท/ขอบเขต/อัตรากำลัง/เครื่องมือ<textarea id="sp_tx_context" class="swal2-textarea" style="margin:3px 0 0;width:100%;height:74px;font-size:.78rem">${mEsc(txt.context)}</textarea></label>
+      <label style="display:block;margin-bottom:6px">กระบวนการสำคัญ (5 ข้อ)<textarea id="sp_tx_process" class="swal2-textarea" style="margin:3px 0 0;width:100%;height:68px;font-size:.78rem">${mEsc(txt.process)}</textarea></label>
+      <label style="display:block;margin-bottom:6px">ระบบงานและการพัฒนาคุณภาพ (4.1–4.2)<textarea id="sp_tx_quality" class="swal2-textarea" style="margin:3px 0 0;width:100%;height:68px;font-size:.78rem">${mEsc(txt.quality)}</textarea></label>
+      <label style="display:block;margin-bottom:6px">การพัฒนาต่อเนื่อง<textarea id="sp_tx_cont" class="swal2-textarea" style="margin:3px 0 0;width:100%;height:54px;font-size:.78rem">${mEsc(txt.cont)}</textarea></label>
+      <label style="display:block">แผนปฏิบัติการของหน่วยงาน<textarea id="sp_tx_plan" class="swal2-textarea" style="margin:3px 0 0;width:100%;height:62px;font-size:.78rem">${mEsc(txt.plan)}</textarea></label>
+    </div>`,
+    showCancelButton: true, confirmButtonText: '💾 บันทึก', cancelButtonText: 'ยกเลิก',
+    preConfirm: () => {
+      const nWl = {}, nInd = {};
+      base.workload.forEach(w => { const el = document.getElementById('sp_wl_' + w.k); if (el && el.value.trim() !== '') nWl[w.k] = el.value.trim(); });
+      base.indicators.filter(x => !x.hdr).forEach(it => { const el = document.getElementById('sp_in_' + it.k); if (el && el.value.trim() !== '') nInd[it.k] = el.value.trim(); });
+      const gv = id => (document.getElementById(id) || {}).value || '';
+      return { wl: nWl, ind: nInd, text: { context: gv('sp_tx_context'), process: gv('sp_tx_process'), quality: gv('sp_tx_quality'), cont: gv('sp_tx_cont'), plan: gv('sp_tx_plan') } };
+    }
+  });
+  if (!res.isConfirmed || !res.value) return;
+  const metrics = Object.assign({}, prev, {
+    wl: res.value.wl,
+    ind: res.value.ind,
+    text: res.value.text,
+    hapi: res.value.ind.hapi != null ? res.value.ind.hapi : prev.hapi,
+    stroke_caremap: res.value.ind.stroke_caremap != null ? res.value.ind.stroke_caremap : prev.stroke_caremap,
+    stemi_ekg10: res.value.ind.stemi_ekg10 != null ? res.value.ind.stemi_ekg10 : prev.stemi_ekg10,
+    saved_at: new Date().toISOString()
+  });
+  const { error } = await supabaseClient.from('kpi_service_profile_yearly').upsert({
+    org_owner_id: currentOrgOwnerId, fy_be: fy, metrics_json: metrics
+  }, { onConflict: 'org_owner_id,fy_be' });
+  if (!error) { await kpiP1SyncCloud(true); showSuccess('บันทึก Service Profile ปีงบ ' + fy + ' แล้ว', ''); renderKpi(); }
+  else showError('บันทึกไม่สำเร็จ', String(error.message || error));
+}
+async function kpiSpExportPdf() {
+  if (!(window.jspdf && window.jspdf.jsPDF) || typeof html2canvas === 'undefined') {
+    return showError('สร้าง PDF ไม่ได้', 'ไลบรารีสร้าง PDF ยังโหลดไม่เสร็จ กรุณาลองใหม่อีกครั้ง');
+  }
+  const fy = kpiFyBe(), base = kpiSpBaseData(), spList = kpiP1State.serviceProfile || [];
+  const allYears = Array.from(new Set([...base.years, ...spList.map(x => x.fy_be), fy])).sort((a, b) => a - b).slice(-6);
+  const recOf = y => spList.find(x => x.fy_be === y) || null;
+  const curM = ((recOf(fy) || {}).metrics_json) || {};
+  const txt = kpiSpInheritText(spList, fy, base.text);
+  const O = state.orgInfo || {}, hosp = O.hospital || 'โรงพยาบาลแหลมฉบัง จังหวัดชลบุรี', ward = O.ward || 'หอผู้ป่วยอายุรกรรมชาย';
+  const vW = (y, k, arr) => { const r = recOf(y); if (r && r.metrics_json && r.metrics_json.wl && r.metrics_json.wl[k] != null) return r.metrics_json.wl[k]; const i = base.years.indexOf(y); return i >= 0 ? arr[i] : '-'; };
+  const vI = (y, k, arr) => { const r = recOf(y); if (r && r.metrics_json) { if (r.metrics_json.ind && r.metrics_json.ind[k] != null) return r.metrics_json.ind[k]; if (r.metrics_json[k] != null) return r.metrics_json[k]; } const i = base.years.indexOf(y); return i >= 0 ? arr[i] : '-'; };
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'position:fixed;left:-99999px;top:0;width:794px;background:#fff;color:#0f172a;font-family:"Sarabun","TH Sarabun New",sans-serif;padding:28px 32px;box-sizing:border-box;font-size:12px;line-height:1.45';
+  const tblCss = 'width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:10.5px';
+  const thCss = 'border:1px solid #94a3b8;background:#e2e8f0;padding:4px 5px;text-align:center;font-weight:700';
+  const tdCss = 'border:1px solid #cbd5e1;padding:3px 5px;text-align:center';
+  wrap.innerHTML = `<div style="text-align:center;margin-bottom:10px">
+      <div style="font-size:15px;font-weight:700">${mEsc(hosp)}</div>
+      <div style="font-size:14px;font-weight:700">Service Profile: ${mEsc(ward)} (ปีงบประมาณ ${fy})</div>
+    </div>
+    <div style="font-weight:700;font-size:12.5px;margin-top:6px">1. บริบท ขอบเขตการให้บริการ อัตรากำลัง และเครื่องมือ</div>
+    <div style="white-space:pre-line;margin:3px 0 8px">${mEsc(txt.context)}</div>
+    <div style="font-weight:700;font-size:12.5px">ปริมาณงาน (ปีงบประมาณ ${allYears[0]}–${allYears[allYears.length - 1]})</div>
+    <table style="${tblCss}"><thead><tr><th style="${thCss};text-align:left">รายการ</th>${allYears.map(y => `<th style="${thCss}">${y}</th>`).join('')}</tr></thead>
+    <tbody>${base.workload.map(w => `<tr><td style="${tdCss};text-align:left">${mEsc(w.n)}</td>${allYears.map(y => `<td style="${tdCss}">${mEsc(String(vW(y, w.k, w.v)))}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    <div style="font-weight:700;font-size:12.5px">2. กระบวนการสำคัญ (Key Process)</div>
+    <div style="white-space:pre-line;margin:3px 0 8px">${mEsc(txt.process)}</div>
+    <div style="font-weight:700;font-size:12.5px">3. ตัวชี้วัดผลการดำเนินงาน (Performance Indicator)</div>
+    <table style="${tblCss}"><thead><tr><th style="${thCss};text-align:left">ตัวชี้วัด</th><th style="${thCss}">เป้า</th>${allYears.map(y => `<th style="${thCss}">${y}</th>`).join('')}</tr></thead>
+    <tbody>${base.indicators.map(it => it.hdr ? `<tr><td colspan="${allYears.length + 2}" style="border:1px solid #94a3b8;background:#f1f5f9;padding:4px 6px;font-weight:700;text-align:left">${mEsc(it.hdr)}</td></tr>`
+      : `<tr><td style="${tdCss};text-align:left">${mEsc(it.n)}</td><td style="${tdCss}">${mEsc(it.t)}</td>${allYears.map(y => `<td style="${tdCss}">${mEsc(String(vI(y, it.k, it.v)))}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    <div style="font-weight:700;font-size:12.5px">4. กระบวนการหรือระบบงานเพื่อบรรลุเป้าหมาย (4.1–4.2)</div>
+    <div style="white-space:pre-line;margin:3px 0 8px">${mEsc(txt.quality)}</div>
+    <div style="font-weight:700;font-size:12.5px">5. การพัฒนาต่อเนื่อง</div>
+    <div style="white-space:pre-line;margin:3px 0 8px">${mEsc(txt.cont)}</div>
+    <div style="font-weight:700;font-size:12.5px">6. แผนปฏิบัติการของหน่วยงาน</div>
+    <div style="white-space:pre-line;margin:3px 0 4px">${mEsc(txt.plan)}</div>`;
+  document.body.appendChild(wrap);
+  try {
+    const canvas = await html2canvas(wrap, { scale: 2, backgroundColor: '#fff', logging: false });
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    const pw = 210, ph = 297, m = 8, uw = pw - m * 2, uh = ph - m * 2;
+    const imgW = uw, imgH = (canvas.height * imgW) / canvas.width;
+    const pagePxH = Math.floor((uh / imgW) * canvas.width);
+    let yPx = 0, pageNo = 0;
+    while (yPx < canvas.height) {
+      const sliceH = Math.min(pagePxH, canvas.height - yPx);
+      const sc = document.createElement('canvas');
+      sc.width = canvas.width; sc.height = sliceH;
+      sc.getContext('2d').drawImage(canvas, 0, yPx, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
+      if (pageNo > 0) pdf.addPage();
+      pdf.addImage(sc.toDataURL('image/jpeg', 0.92), 'JPEG', m, m, uw, (sliceH * uw) / canvas.width);
+      yPx += sliceH; pageNo++;
+    }
+    const blob = pdf.output('blob');
+    const fn = `Service_Profile_${ward.replace(/[\s/\\:*?"<>|]+/g, '_')}_ปีงบ${fy}.pdf`;
+    if (typeof gdReady === 'function' && gdReady() && typeof gdUpload === 'function') {
+      const j = await gdUpload(blob, fn, 'Service Profile', { periodYm: String(fy), note: 'Service Profile ปีงบ ' + fy });
+      const dUrl = (j && (j.url || (j.fileId ? 'https://drive.google.com/file/d/' + j.fileId + '/view' : ''))) || '';
+      if (dUrl && supabaseClient && currentOrgOwnerId) {
+        const merged = Object.assign({}, curM, { drive_url: dUrl, pdf_exported_at: new Date().toISOString() });
+        await supabaseClient.from('kpi_service_profile_yearly').upsert({
+          org_owner_id: currentOrgOwnerId, fy_be: fy, metrics_json: merged
+        }, { onConflict: 'org_owner_id,fy_be' });
+        await kpiP1SyncCloud(true);
+        renderKpi();
+      }
+      const sr = await Swal.fire({
+        icon: 'success', title: 'ส่งออกและอัปโหลดขึ้น Drive แล้ว',
+        html: `<div style="font-size:.84rem">ไฟล์ <b>${mEsc(fn)}</b> (${pageNo} หน้า A4)<br>จัดเก็บที่ <b>Service Profile / ${fy}</b></div>`,
+        showCancelButton: true, confirmButtonText: '📂 เปิด Google Drive', cancelButtonText: '⬇️ ดาวน์โหลดด้วย'
+      });
+      if (sr.isConfirmed && dUrl) window.open(dUrl, '_blank', 'noopener,noreferrer');
+      else if (sr.dismiss === Swal.DismissReason.cancel) saveAs(blob, fn);
+    } else if (typeof kpiDeliverDoc === 'function') {
+      await kpiDeliverDoc(blob, fn, 'Service Profile', `<small>ไฟล์ PDF มาตรฐาน A4 (${pageNo} หน้า) · คงเลย์เอาต์สมบูรณ์</small>`);
+    } else {
+      saveAs(blob, fn);
+      showSuccess('ส่งออก Service Profile (PDF) เรียบร้อย', fn);
+    }
+  } catch (e) {
+    showError('สร้าง PDF ไม่สำเร็จ', mEsc(String((e && e.message) || e)));
+  } finally {
+    wrap.remove();
+  }
+}
+function kpiSpInheritText(spList, fy, baseText) {   /* .908: สืบทอดเนื้อหา 6 หัวข้อจากปีงบก่อนหน้าอัตโนมัติ */
+  const list = (spList || []).filter(x => x && x.fy_be <= fy && x.metrics_json && x.metrics_json.text).sort((a, b) => b.fy_be - a.fy_be);
+  return Object.assign({}, baseText, list.length ? list[0].metrics_json.text : {});
+}
+async function kpiSpArchiveBackup() {   /* .908: ปิดปีงบ & แบ็กอัปไฟล์ต้นฉบับขึ้น Google Drive (Archive_Yearly/<ปีงบ>) */
+  if (!supabaseClient || !currentOrgOwnerId) return showWarn('ยังไม่พร้อม', 'กรุณาเข้าสู่ระบบก่อนปิดปีงบ');
+  const curFy = kpiFyBe();
+  const yrs = [curFy, curFy - 1, curFy - 2, curFy - 3];
+  const pick = await Swal.fire({
+    title: '🔒 ปิดปีงบ & แบ็กอัปไฟล์ต้นฉบับขึ้น Drive',
+    html: `<div style="text-align:left;font-size:.84rem;line-height:1.55">ระบบจะรวบรวมข้อมูลดิบทั้งหมดของปีงบที่เลือก (ทะเบียนผู้ป่วย, เอกสาร 12 ชุด, ยอด Service Profile) เป็นไฟล์ต้นฉบับ <b>.json</b> อัปโหลดเก็บถาวรที่โฟลเดอร์ <b>Archive_Yearly/&lt;ปีงบ&gt;</b> บน Google Drive<br><br><label>เลือกปีงบประมาณ:<select id="sp_arc_fy" class="swal2-select" style="width:100%;margin:6px 0 0">${yrs.map(y => `<option value="${y}">ปีงบประมาณ ${y}</option>`).join('')}</select></label></div>`,
+    showCancelButton: true, confirmButtonText: '☁️ แบ็กอัปขึ้น Drive', cancelButtonText: 'ยกเลิก',
+    preConfirm: () => +(document.getElementById('sp_arc_fy') || {}).value || curFy
+  });
+  if (!pick.isConfirmed || !pick.value) return;
+  const fy = pick.value;
+  const fyStart = `${fy - 544}-10-01`, fyEnd = `${fy - 543}-09-30`;
+  const rawPts = (kpiRows || []).filter(r => r && ((r.admit_date >= fyStart && r.admit_date <= fyEnd) || (r.discharge_date && r.discharge_date >= fyStart && r.discharge_date <= fyEnd)));
+  const rawSubs = (kpiP1State.submissions || []).filter(s => s && s.fy_be === fy);
+  const prevRec = ((kpiP1State.serviceProfile || []).find(x => x.fy_be === fy) || {}).metrics_json || {};
+  const payload = {
+    schema: 'Hospital_KPI_Yearly_Archive_v1', fy_be: fy, fy_range: { from: fyStart, to: fyEnd },
+    exported_at: new Date().toISOString(), org: state.orgInfo || {},
+    service_profile: prevRec, patients_count: rawPts.length, patients: rawPts, submissions: rawSubs
+  };
+  const ward = ((state.orgInfo && state.orgInfo.ward) || 'หอผู้ป่วย').replace(/[\s/\\:*?"<>|]+/g, '_');
+  const fn = `Backup_Snapshot_${ward}_ปีงบ${fy}.json`;
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+  if (typeof gdReady === 'function' && gdReady() && typeof gdUpload === 'function') {
+    try {
+      const j = await gdUpload(blob, fn, 'Archive_Yearly', { periodYm: String(fy), note: `Backup ต้นฉบับปีงบ ${fy} (${rawPts.length} เคส)` });
+      const aUrl = (j && (j.url || (j.fileId ? 'https://drive.google.com/file/d/' + j.fileId + '/view' : ''))) || '';
+      const merged = Object.assign({}, prevRec, { archived: true, archive_drive_url: aUrl, archived_at: new Date().toISOString(), archived_cases: rawPts.length });
+      await supabaseClient.from('kpi_service_profile_yearly').upsert({
+        org_owner_id: currentOrgOwnerId, fy_be: fy, metrics_json: merged
+      }, { onConflict: 'org_owner_id,fy_be' });
+      await kpiP1SyncCloud(true); renderKpi();
+      showSuccess('ปิดปีงบและแบ็กอัป Drive สำเร็จ', `ไฟล์ ${fn} (${rawPts.length} เคส) เก็บที่ Archive_Yearly/${fy} แล้ว`);
+    } catch (e) { showError('อัปโหลดแบ็กอัปไม่สำเร็จ', mEsc(String((e && e.message) || e))); }
+  } else {
+    saveAs(blob, fn);
+    showWarn('ยังไม่ได้เชื่อมต่อ Google Drive', `ดาวน์โหลดไฟล์ ${fn} ลงเครื่องให้แล้ว — ต้องเชื่อมต่อ Drive และอัปโหลดให้สำเร็จก่อนจึงจะปลดล็อกการล้าง DATA เก่าได้ครับ`);
+  }
+}
+async function kpiSpPurgeOldData() {   /* .908: ล้างข้อมูลดิบย้อนหลังเกิน 2 ปีบน DATA (ต้องแบ็กอัป Drive แล้วเท่านั้น) */
+  if (!kpiCanSee() || !supabaseClient || !currentOrgOwnerId) return showError('เฉพาะหัวหน้าหอ/แอดมิน', 'สงวนสิทธิ์การล้างข้อมูลเก่าเฉพาะหัวหน้าหอและแอดมินครับ');
+  const curFy = kpiFyBe(), cutoffFy = curFy - 3;
+  const spList = kpiP1State.serviceProfile || [];
+  const eligible = spList.filter(x => x && x.fy_be <= cutoffFy && x.metrics_json && x.metrics_json.archived && x.metrics_json.archive_drive_url);
+  if (!eligible.length) {
+    return showWarn('ยังไม่มีปีงบที่พร้อมล้าง DATA', `นโยบายระบบ: เก็บข้อมูลดิบ 2 ปีงบล่าสุด (${curFy - 1}–${curFy}) · ปีงบที่เก่ากว่า (≤ ${cutoffFy}) ต้องกด "🔒 ปิดปีงบ & แบ็กอัป" ขึ้น Google Drive ให้สำเร็จก่อนจึงจะลบ DATA ดิบได้ครับ`);
+  }
+  const pick = await Swal.fire({
+    icon: 'warning', title: '🧹 ล้างข้อมูลดิบย้อนหลัง (>2 ปี) บน DATA',
+    html: `<div style="text-align:left;font-size:.84rem;line-height:1.55">เลือกปีงบที่ <b>แบ็กอัปต้นฉบับบน Google Drive แล้ว</b> เพื่อล้างเฉพาะข้อมูลดิบเคสที่จำหน่ายแล้วบน DATA (<b>ยอดสรุป Service Profile ยังเก็บถาวร 10+ ปี</b>):<br><select id="sp_prg_fy" class="swal2-select" style="width:100%;margin:8px 0 0">${eligible.map(x => `<option value="${x.fy_be}">ปีงบ ${x.fy_be} (แบ็กอัปแล้ว ✓)</option>`).join('')}</select></div>`,
+    showCancelButton: true, confirmButtonText: '🧹 ยืนยันล้าง DATA ดิบ', confirmButtonColor: '#dc2626', cancelButtonText: 'ยกเลิก',
+    preConfirm: () => +(document.getElementById('sp_prg_fy') || {}).value
+  });
+  if (!pick.isConfirmed || !pick.value) return;
+  const fy = pick.value, fyStart = `${fy - 544}-10-01`, fyEnd = `${fy - 543}-09-30`;
+  const { error } = await supabaseClient.from('pi_records').delete()
+    .eq('org_owner_id', currentOrgOwnerId)
+    .gte('discharge_date', fyStart).lte('discharge_date', fyEnd);
+  if (!error) {
+    await kpiLoad(true); renderKpi();
+    showSuccess(`ล้าง DATA ดิบปีงบ ${fy} เรียบร้อย`, 'ยอดสรุป Service Profile และไฟล์ต้นฉบับบน Google Drive ยังอยู่ครบถ้วน');
+  } else showError('ล้าง DATA ไม่สำเร็จ', String(error.message || error));
 }
 function kpiShell(body) {   /* .898: KPI Phase 1 — Role Pill + 5 Tabs with Notification Dots + Clinical SVG Icons + iOS Liquid Glass */
   const can = kpiCanSee(), isAdm = kpiIsAdmin(), isOwner = !can && kpiIsAnyDocOwner(), hasMe = !!kpiMe() && !isAdm;
