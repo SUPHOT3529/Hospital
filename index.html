@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-hzc2i2oevXonHR+sOY2cwlJFYq+zGkxZY2fj1GlFxiI=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-1fDs45NCKVX9arXKhRbBWvXyFgoKPFQ/JGJiU/y6igU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-hzc2i2oevXonHR+sOY2cwlJFYq+zGkxZY2fj1GlFxiI=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-eVz7RBG4DuWQoGkI1ATEVMHvws+alaU9cLBGLOXZ1Uk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -8614,7 +8614,76 @@ async function authLogoPaint() {
 document.addEventListener('DOMContentLoaded', () => { try { authLogoPaint(); const g = document.getElementById('authGate'); if (g) new MutationObserver(() => { if (!g.classList.contains('hidden')) { authLogoPaint(); document.body.classList.add('auth-ready'); } }).observe(g, { attributes: true, attributeFilter: ['class'] }); } catch (e) {} setTimeout(() => document.body.classList.add('auth-ready'), 8000); });   // build .622: กันหน้าแอปโผล่ก่อนหน้าล็อกอิน (สำรอง 8 วิ)
 </script>
 
-<style id="twBase">/* build .609: Tailwind v3 (Preflight + utilities ที่ใช้จริง) คอมไพล์ฝังแทน CDN */*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.visible{visibility:visible}.static{position:static}.\!fixed{position:fixed!important}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.block{display:block}.flex{display:flex}.table{display:table}.\!grid{display:grid!important}.grid{display:grid}.hidden{display:none}.shrink{flex-shrink:1}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.border{border-width:1px}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}</style></head>
+<style id="twBase">/* build .609: Tailwind v3 (Preflight + utilities ที่ใช้จริง) คอมไพล์ฝังแทน CDN */*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.visible{visibility:visible}.static{position:static}.\!fixed{position:fixed!important}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.block{display:block}.flex{display:flex}.table{display:table}.\!grid{display:grid!important}.grid{display:grid}.hidden{display:none}.shrink{flex-shrink:1}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.border{border-width:1px}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}</style><style id="kpiP1GlassCss">
+/* .897: KPI Phase 1 — iOS Liquid Glass + Clinical Nursing SVG Icons (Day & Night Mode) */
+#kpiWrap .kpi-svg-ic { display:inline-flex; align-items:center; justify-content:center; width:1.05em; height:1.05em; flex-shrink:0; }
+#kpiWrap .kpi-svg-ic svg { width:100%; height:100%; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; display:block; }
+#kpiWrap .kpi-tab .kl-short, #kpiWrap .kpi-seg .kl-short { display:none; }
+#kpiWrap .kpi-tabs {
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.88);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+  box-shadow: 0 4px 16px rgba(15,23,42,0.08), inset 0 1px 0 rgba(255,255,255,0.95);
+}
+#kpiWrap .kpi-tab {
+  border-radius: 999px !important;
+  border: 1px solid transparent !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform .18s cubic-bezier(.22,1,.36,1), background .18s, box-shadow .18s, color .18s;
+}
+#kpiWrap .kpi-tab:active { transform: scale(.96); }
+#kpiWrap .kpi-tab.on, #kpiWrap .kpi-tab.active {
+  background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(248,250,252,.88)) !important;
+  border-color: rgba(255,255,255,.98) !important;
+  color: #0e7490 !important;
+  box-shadow: 0 3px 12px rgba(14,116,144,.16), inset 0 1px 0 rgba(255,255,255,1) !important;
+}
+:root.dk #kpiWrap .kpi-tabs {
+  background: rgba(17,26,46,0.72);
+  border-color: rgba(148,163,184,0.22);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+:root.dk #kpiWrap .kpi-tab.on, :root.dk #kpiWrap .kpi-tab.active {
+  background: linear-gradient(180deg, rgba(56,189,248,.28), rgba(14,116,144,.24)) !important;
+  border-color: rgba(125,211,252,.42) !important;
+  color: #38bdf8 !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.28) !important;
+}
+#kpiWrap .kpi-b, #kpiWrap .btn-white {
+  border-radius: 999px;
+  transition: transform .18s cubic-bezier(.22,1,.36,1), filter .18s;
+}
+#kpiWrap .kpi-b:active, #kpiWrap .btn-white:active { transform: scale(.96); }
+@media (max-width: 640px) {
+  #kpiWrap .kpi-tabs {
+    display: grid !important;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    border-radius: 16px;
+    padding: 4px;
+    gap: 3px;
+    overflow: hidden;
+  }
+  #kpiWrap .kpi-tab {
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 2px !important;
+    font-size: 0.68rem !important;
+    border-radius: 12px !important;
+  }
+  #kpiWrap .kpi-tab .kl-full { display:none; }
+  #kpiWrap .kpi-tab .kl-short { display:inline; }
+  #kpiWrap .kpi-tab .kpi-svg-ic { width: 1.2rem; height: 1.2rem; }
+}
+</style>
+</head>
 <body>
 <div id="authGate" class="hidden">
   <div class="auth-blob auth-blob1"></div>
@@ -9400,7 +9469,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.17.896';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.18.897';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -11479,14 +11548,14 @@ const KPI_COND_CATALOG = [
   // ── กลุ่มที่ 1: กลุ่มภาวะอาการ / โรคทางคลินิก (group: 'cond') ──
   {
     id: 'pi', group: 'cond', ic: '🩹', title: 'แผลกดทับ (HAPI)', col: '#0e7490', status: 'ready',
-    permKey: 'pi', navType: 'gv', navVal: 'pi', defOwner: 'คุณสาวิตรี เนตรดี', monitor: 'หัวหน้าหอผู้ป่วย',
+    permKey: 'pi', navType: 'gv', navVal: 'pi', defOwner: '', monitor: 'หัวหน้าหอผู้ป่วย',
     items: [
       { t: 'อัตราการเกิดแผลกดทับ', goal: '2 ครั้ง / 1,000 วันนอน' }
     ]
   },
   {
     id: '_stroke', group: 'cond', ic: '🧠', title: 'โรคหลอดเลือดสมอง (STROKE)', col: '#2563eb', status: 'ready',
-    permKey: '_stroke', navType: 'gv', navVal: '_stroke', defOwner: 'คุณสุขภาวดี ลาภาพันธ์', monitor: 'หัวหน้าหอผู้ป่วย',
+    permKey: '_stroke', navType: 'gv', navVal: '_stroke', defOwner: '', monitor: 'หัวหน้าหอผู้ป่วย',
     items: [
       { t: 'อัตราผู้ป่วย STROKE เสียชีวิต', goal: '< ร้อยละ 10' },
       { t: 'อัตรา Readmit ของผู้ป่วย STROKE', goal: '< ร้อยละ 5' },
@@ -11495,7 +11564,7 @@ const KPI_COND_CATALOG = [
   },
   {
     id: '_stemi', group: 'cond', ic: '❤️', title: 'กล้ามเนื้อหัวใจขาดเลือด (STEMI / ACS)', col: '#dc2626', status: 'ready',
-    permKey: '_stemi', navType: 'gv', navVal: '_stemi', defOwner: 'คุณจันทร์ธิดา แสวงหาความสุข', monitor: 'หัวหน้าหอผู้ป่วย',
+    permKey: '_stemi', navType: 'gv', navVal: '_stemi', defOwner: '', monitor: 'หัวหน้าหอผู้ป่วย',
     items: [
       { t: 'อัตราผู้ป่วย STEMI เสียชีวิต', goal: 'ร้อยละ 0' },
       { t: 'อัตราผู้ป่วย STEMI ได้รับการทำ EKG ภายใน 10 นาที', goal: 'ร้อยละ 100' },
@@ -11504,7 +11573,7 @@ const KPI_COND_CATALOG = [
   },
   {
     id: '_doc_pc', group: 'cond', ic: '🕊️', title: 'การดูแลแบบประคับประคอง (Palliative Care)', col: '#7c3aed', status: 'ready',
-    permKey: 'pc', navType: 'doc', navVal: 'pc', defOwner: 'คุณวราภรณ์ กุลเพชรประสิทธิ์', monitor: 'หัวหน้าหอผู้ป่วย',
+    permKey: 'pc', navType: 'doc', navVal: 'pc', defOwner: '', monitor: 'หัวหน้าหอผู้ป่วย',
     items: [
       { t: 'อัตราผู้ป่วย Palliative care ที่รับยา Opioids ตามเกณฑ์', goal: 'ร้อยละ 40' },
       { t: 'อัตราผู้ป่วย Palliative มี Advance care plan ตามเกณฑ์', goal: 'ร้อยละ 60' }
@@ -11512,7 +11581,7 @@ const KPI_COND_CATALOG = [
   },
   {
     id: '_doc_sepsis', group: 'cond', ic: '🩸', title: 'ภาวะติดเชื้อในกระแสเลือด (Sepsis)', col: '#b91c1c', status: 'ready',
-    permKey: 'sepsis', navType: 'doc', navVal: 'sepsis', defOwner: 'คุณณัฐกาญจน์ ดวงก้อม', monitor: 'หัวหน้าหอผู้ป่วย',
+    permKey: 'sepsis', navType: 'doc', navVal: 'sepsis', defOwner: '', monitor: 'หัวหน้าหอผู้ป่วย',
     items: [
       { t: 'อัตราผู้ป่วย Sepsis เสียชีวิต', goal: '< ร้อยละ 10' },
       { t: '1-Hour Bundle ครบเกณฑ์ (Lactate · H/C · ATB · NSS)', goal: 'ร้อยละ 100' }
@@ -11520,7 +11589,7 @@ const KPI_COND_CATALOG = [
   },
   {
     id: '_doc_dm', group: 'cond', ic: '💉', title: 'โรคเบาหวาน (DM · Hypo / Hyperglycemia)', col: '#ea580c', status: 'ready',
-    permKey: 'dm', navType: 'doc', navVal: 'dm', defOwner: 'คุณสาวิตรี เนตรดี', monitor: 'หัวหน้าหอผู้ป่วย',
+    permKey: 'dm', navType: 'doc', navVal: 'dm', defOwner: '', monitor: 'หัวหน้าหอผู้ป่วย',
     items: [
       { t: 'อัตรา Readmit ผู้ป่วย DM ด้วยภาวะ Hypoglycemia', goal: '< ร้อยละ 5' },
       { t: 'อัตรา Readmit ผู้ป่วย DM ด้วยภาวะ Hyperglycemia', goal: '< ร้อยละ 5' }
@@ -11528,7 +11597,7 @@ const KPI_COND_CATALOG = [
   },
   {
     id: '_doc_phlebitis', group: 'cond', ic: '🩹', title: 'หลอดเลือดดำอักเสบ (Phlebitis ระดับ 3–5)', col: '#be185d', status: 'ready',
-    permKey: 'phlebitis', navType: 'doc', navVal: 'phlebitis', defOwner: 'คุณณัฐกาญจน์ ดวงก้อม', monitor: 'หัวหน้าหอผู้ป่วย',
+    permKey: 'phlebitis', navType: 'doc', navVal: 'phlebitis', defOwner: '', monitor: 'หัวหน้าหอผู้ป่วย',
     items: [
       { t: 'อัตราการเกิดหลอดเลือดดำอักเสบ ระดับ 3 – 5', goal: 'ร้อยละ 0' }
     ]
@@ -11536,14 +11605,14 @@ const KPI_COND_CATALOG = [
   // ── กลุ่มที่ 2: กลุ่มงานตัวชี้วัดและเอกสารคุณภาพหน่วยงาน (group: 'kpi') ──
   {
     id: '_doc_mr', group: 'kpi', ic: '📋', title: 'ความสมบูรณ์การบันทึกทางการพยาบาล (MR Audit)', col: '#0284c7', status: 'ready',
-    permKey: 'mr', navType: 'doc', navVal: 'mr', defOwner: 'คุณการัณย์ กุลยดิษฐ์', monitor: 'หัวหน้าหอผู้ป่วย',
+    permKey: 'mr', navType: 'doc', navVal: 'mr', defOwner: '', monitor: 'หัวหน้าหอผู้ป่วย',
     items: [
       { t: 'อัตราความสมบูรณ์ของการบันทึกทางการพยาบาล', goal: 'ร้อยละ 85' }
     ]
   },
   {
     id: '_doc_ic', group: 'kpi', ic: '🦠', title: 'การติดเชื้อในโรงพยาบาล (IC / HAI)', col: '#059669', status: 'ready',
-    permKey: 'ic', navType: 'doc', navVal: 'ic', defOwner: 'คุณทิพวัลย์ ดงพระจันทร์', monitor: 'หัวหน้าหอผู้ป่วย',
+    permKey: 'ic', navType: 'doc', navVal: 'ic', defOwner: '', monitor: 'หัวหน้าหอผู้ป่วย',
     items: [
       { t: 'อัตราการติดเชื้อทางเดินปัสสาวะ จากการคาสายสวนปัสสาวะ (CAUTI)', goal: '< 2 : 1,000 cathday' },
       { t: 'อัตราการเกิดปอดอักเสบในโรงพยาบาล (HAP)', goal: 'ร้อยละ 0' },
@@ -11552,7 +11621,7 @@ const KPI_COND_CATALOG = [
   },
   {
     id: '_doc_no', group: 'kpi', ic: '🏆', title: 'คุณภาพทางการพยาบาล / ความปลอดภัยผู้ป่วย (Nursing Outcome)', col: '#d97706', status: 'partial',
-    permKey: 'no', navType: 'doc', navVal: 'no', defOwner: 'คุณอุทัยทิพย์', monitor: 'หัวหน้าหอผู้ป่วย',
+    permKey: 'no', navType: 'doc', navVal: 'no', defOwner: '', monitor: 'หัวหน้าหอผู้ป่วย',
     items: [
       { t: 'อุบัติการณ์ความคลาดเคลื่อนจากการบริหารยา ระดับ ≥ E', goal: 'ร้อยละ 0' },
       { t: 'อุบัติการณ์การพลัดตกหกล้ม (Falling) · Readmit 28 วัน · ความพึงพอใจ', goal: 'ตามเกณฑ์ สวรส.' },
@@ -11615,7 +11684,7 @@ function kpiCondCatalogHTML() {
   const kpiList = KPI_COND_CATALOG.filter(c => c.group === 'kpi');
   return `<section class="kd-pn kcat-sec">
     <header class="kcat-hd">
-      <div><h4>📋 โครงสร้างหมวดหมู่เอกสารภาวะอาการและกลุ่มงานตัวชี้วัด (ปีงบประมาณ 2570)</h4></div>
+      <div><h4>โครงสร้างหมวดหมู่เอกสารภาวะอาการและกลุ่มงานตัวชี้วัด (ปีงบประมาณ ${kpiFyBe()})</h4></div>
       <div class="kcat-pills">
         <span class="kcat-pill">รวม ${KPI_COND_CATALOG.length} หมวด · ${totalInd} ตัวชี้วัด</span>
         <span class="kcat-pill ok">✅ พร้อมใช้งาน ${readyN}</span>
@@ -11647,7 +11716,7 @@ function kpiDashPlanHTML(cat) {
       <div><span>📂 สถานะแดชบอร์ดด้านใน</span><b>ยังไม่เริ่มสร้าง · รอไฟล์เอกสารต้นฉบับ</b></div>
     </div>
     <div class="kpi-tw"><table class="kpi-t kcor-t"><thead><tr><th>#</th><th class="l">ตัวชี้วัด</th><th>เกณฑ์การประเมิน</th><th>สถานะไฟล์</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <div class="kcat-plan-note">📌 บล็อกแดชบอร์ดนี้ร่างหัวข้อ เกณฑ์การประเมิน และผู้รับผิดชอบตามใบมอบหมายตัวชี้วัดปี 2570 ไว้เรียบร้อยแล้ว — เมื่อได้รับไฟล์ต้นฉบับจะสร้างแดชบอร์ดและแบบฟอร์มด้านในต่อทันทีครับ</div>
+    <div class="kcat-plan-note">📌 บล็อกแดชบอร์ดนี้ร่างหัวข้อ เกณฑ์การประเมิน และผู้รับผิดชอบตามใบมอบหมายตัวชี้วัดปีงบประมาณ ${kpiFyBe()} ไว้เรียบร้อยแล้ว — เมื่อได้รับไฟล์ต้นฉบับจะสร้างแดชบอร์ดและแบบฟอร์มด้านในต่อทันทีครับ</div>
   </section>`;
 }
 const kpiHasDz = (r, id) => Array.isArray(r && r.diseases) && r.diseases.includes(id);
@@ -11665,6 +11734,12 @@ function kpiCentralSaveLog(entry) {
   const arr = kpiCentralLog();
   arr.unshift(entry);
   try { localStorage.setItem('kpi_central_sent_v1', JSON.stringify(arr.slice(0, 30))); } catch (e) {}
+  try {
+    if (entry && entry.perm && typeof kpiP1MarkCentralSent === 'function') {
+      const ymStr = (typeof kpiYm !== 'undefined' && kpiYm) ? `${kpiYm.yBE}-${String(kpiYm.m).padStart(2, '0')}` : '';
+      if (ymStr) kpiP1MarkCentralSent(entry.perm, ymStr, entry.fileId || null, entry.url || null);
+    }
+  } catch (e) {}
 }
 function kpiCentralDocItems(gv) {
   const items = [];
@@ -13375,7 +13450,7 @@ async function renderKpi(reload) {
   const prevTabsEl = box.querySelector('.kpi-tabs'), prevTabsLeft = prevTabsEl ? prevTabsEl.scrollLeft : null;
   const prevSubEl = box.querySelector('.kdoc-subtabs'), prevSubLeft = prevSubEl ? prevSubEl.scrollLeft : null;
   if (reload || !kpiRows) { box.innerHTML = kpiShell('<div class="kpi-empty">กำลังโหลด…</div>'); kpiRestoreTabScroll(box, prevTabsLeft, prevSubLeft); try { shMount(); } catch (e) {} await kpiLoad(true); }
-  kpiRtStart();   /* .724: ซิงค์สด */
+  kpiRtStart();   /* .724: ซิงค์สด */ try { kpiP1SyncCloud(!!reload); } catch (e) {}
   let body = ''; try { body = kpiErr ? `<div class="kpi-empty bad">${mEsc(kpiErr)}</div>` : kpiView === 'sum' ? kpiSumHTML() : kpiView === 'dash' ? kpiDashHTML() : kpiView === 'team' ? kpiTeamHTML() : kpiView === 'cfg' ? kpiCfgHTML() : kpiView === 'daily' ? kpiDailyHTML() : kpiView === 'my' ? kpiMyHTML() : kpiView === 'docs' ? kpiDocsHTML() : kpiRegHTML(); } catch (e) { console.error('[KPI] render', kpiView, e); body = `<div class="kpi-empty bad">แสดงผลไม่สำเร็จ: ${mEsc(e && e.message || e)}</div>`; }
   box.innerHTML = kpiShell(body);
   kpiRestoreTabScroll(box, prevTabsLeft, prevSubLeft);
@@ -13393,10 +13468,151 @@ function kpiStSw(inCard, counts) {   /* .725/.824/.858: เลือกดู �
   const b = (k, ic, t, n) => `<button type="button" class="${kpiStG === k ? 'active on' : ''}" data-k="stg" data-v="${k}" title="${t}">${ic}${n == null ? '' : `<span class="gcnt">${n}</span>`}</button>`;
   return `<div class="st-seg sched-group-switch kpi-stg" role="tablist" aria-label="เลือกกลุ่ม (KPI รายบุคคล)">${b('jad', '👩‍⚕️', 'พยาบาล', nJ)}${b('nong', '🤝', 'ผู้ช่วยพยาบาล / อื่น ๆ', nN)}${b('all', '👥', 'ทั้งหมด', null)}</div>`;
 }
-function kpiShell(body) {   /* .738: KPI ระดับหอผู้ป่วย — พยาบาลเห็นเคสของตัวเอง + ภาพรวมหอ · หัวหน้าดูงานบันทึกทีม + โอนเคสได้ */
-  const can = kpiCanSee(), T = [['dash', '📈', 'ภาพรวม KPI'], ['sum', '📊', 'สรุปตัวชี้วัด'], ['reg', '📋', 'ทะเบียนผู้ป่วย'], ['docs', '📂', 'เอกสารตัวชี้วัด'], ...(can ? [['team', '📝', 'งานบันทึกทีม']] : [])];
-  if (kpiMe()) T.splice(0, 0, ['my', '🙋', 'เคสของฉัน']);
-  const tab = (t, cls) => `<button type="button" role="tab" class="${cls}${kpiView === t[0] ? ' active on' : ''}" data-k="view" data-v="${t[0]}" title="${t[2]}">${t[1]}<span class="kl">${t[2]}</span></button>`;
+function kpiFyBe(ym) {
+  const cur = ym || (typeof kpiYm !== 'undefined' && kpiYm) || (typeof kpiNowYm === 'function' ? kpiNowYm() : { yBE: new Date().getFullYear() + 543, m: new Date().getMonth() + 1 });
+  return cur.m >= 10 ? cur.yBE + 1 : cur.yBE;
+}
+function kpiIsAnyDocOwner() {
+  const me = typeof kpiMe === 'function' ? kpiMe() : null;
+  if (!me) return false;
+  if (typeof kpiDocOwnersMap !== 'undefined' && kpiDocOwnersMap) {
+    return Object.values(kpiDocOwnersMap).some(arr => Array.isArray(arr) && arr.includes(me));
+  }
+  try {
+    const st = typeof kpiDocStore === 'function' ? kpiDocStore() : {};
+    const ow = (st && st.docOwners) || {};
+    return Object.values(ow).some(arr => Array.isArray(arr) && arr.includes(me));
+  } catch (e) { return false; }
+}
+const KPI_P1_ICO = {
+  pulse: '<span class="kpi-svg-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>',
+  bed: '<span class="kpi-svg-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/><circle cx="7" cy="12" r="1.5"/></svg></span>',
+  doc: '<span class="kpi-svg-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></span>',
+  team: '<span class="kpi-svg-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>',
+  steth: '<span class="kpi-svg-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg></span>'
+};
+/* .897: KPI Phase 1 Cloud Workflow Helpers (10+ yr FY, 4-step Approval, 2-step Fix, Eval/Discharge Guard, Audit) */
+const kpiP1State = { submissions: [], fixRequests: [], settings: null, spYearly: [], loadedAt: 0 };
+async function kpiP1SyncCloud(force) {
+  if (!supabaseClient || !currentOrgOwnerId) return kpiP1State;
+  const now = Date.now();
+  if (!force && kpiP1State.loadedAt && (now - kpiP1State.loadedAt) < 28000) return kpiP1State;
+  kpiP1State.loadedAt = now;
+  try {
+    const [subRes, fixRes, cfgRes] = await Promise.all([
+      supabaseClient.from('kpi_doc_submissions').select('*').eq('org_owner_id', currentOrgOwnerId),
+      supabaseClient.from('kpi_case_fix_requests').select('*').eq('org_owner_id', currentOrgOwnerId).neq('status', 'resolved'),
+      supabaseClient.from('kpi_doc_settings').select('*').eq('org_owner_id', currentOrgOwnerId).maybeSingle()
+    ]);
+    if (!subRes.error && Array.isArray(subRes.data)) kpiP1State.submissions = subRes.data;
+    if (!fixRes.error && Array.isArray(fixRes.data)) kpiP1State.fixRequests = fixRes.data;
+    if (!cfgRes.error && cfgRes.data) kpiP1State.settings = cfgRes.data;
+  } catch (e) {}
+  return kpiP1State;
+}
+function kpiP1CheckMonthlyEval(r, ym) {
+  if (!r || !ym) return { ok: true, exempt: false, reason: '' };
+  const R = typeof kpiRange === 'function' ? kpiRange(ym) : null;
+  if (!R) return { ok: true, exempt: false, reason: '' };
+  const cfg = kpiP1State.settings || { admit_exempt_d: 3, dc_exempt_d: 3, late_dc_days: 7 };
+  const admitDay = r.admit_date && r.admit_date >= R.lo && r.admit_date <= R.hi ? Number(String(r.admit_date).slice(8, 10)) : 0;
+  const dcDay = r.discharge_date && r.discharge_date >= R.lo && r.discharge_date <= R.hi ? Number(String(r.discharge_date).slice(8, 10)) : 0;
+  if (admitDay && admitDay > (R.days - (cfg.admit_exempt_d || 3))) return { ok: true, exempt: true, reason: 'รับ 3 วันท้ายยกยอดเดือนหน้า' };
+  if (dcDay && dcDay <= (cfg.dc_exempt_d || 3)) return { ok: true, exempt: true, reason: 'จำหน่าย 3 วันแรกยกเว้นประเมิน' };
+  const hp = typeof kpiHp === 'function' ? kpiHp(r) : {};
+  const logs = Array.isArray(hp.evals) ? hp.evals : (Array.isArray(hp.daily) ? hp.daily : []);
+  const hasEval = logs.some(ev => {
+    const dt = String((ev && (ev.date || ev.at || ev.iso)) || '').slice(0, 10);
+    return dt >= R.lo && dt <= R.hi;
+  }) || !!(r.updated_at && String(r.updated_at).slice(0, 10) >= R.lo && String(r.updated_at).slice(0, 10) <= R.hi);
+  return { ok: hasEval, exempt: false, reason: hasEval ? '' : 'ยังไม่ประเมินเดือนนี้' };
+}
+function kpiP1CanDischarge(r, ym, isSudden) {
+  if (isSudden) return { allowed: true, missing: [] };
+  const ev = kpiP1CheckMonthlyEval(r, ym);
+  const missing = [];
+  if (!ev.ok) missing.push(ev.reason || 'ค้างประเมินประจำเดือน');
+  if (!r || !r.admit_date) missing.push('วันที่รับเข้า');
+  return { allowed: missing.length === 0, missing };
+}
+async function kpiP1SubmitDoc(permKey, periodKey, snapshot, isZero) {
+  if (!supabaseClient) return { ok: false, error: 'offline' };
+  const { data, error } = await supabaseClient.rpc('kpi_doc_submit', {
+    p_perm_key: permKey, p_period_key: periodKey, p_fy_be: kpiFyBe(),
+    p_snapshot_json: snapshot || {}, p_is_zero_case: !!isZero, p_template_ver: 'v1'
+  });
+  if (!error) await kpiP1SyncCloud(true);
+  return { ok: !error, data, error };
+}
+async function kpiP1ReviewDoc(permKey, periodKey, action, reason) {
+  if (!supabaseClient) return { ok: false, error: 'offline' };
+  const { data, error } = await supabaseClient.rpc('kpi_doc_review', {
+    p_perm_key: permKey, p_period_key: periodKey, p_action: action, p_reason: reason || null
+  });
+  if (!error) await kpiP1SyncCloud(true);
+  return { ok: !error, data, error };
+}
+async function kpiP1MarkCentralSent(permKey, periodKey, fileId, url) {
+  if (!supabaseClient) return { ok: false, error: 'offline' };
+  const { data, error } = await supabaseClient.rpc('kpi_doc_mark_central_sent', {
+    p_perm_key: permKey, p_period_key: periodKey, p_drive_file_id: fileId || null, p_drive_url: url || null
+  });
+  if (!error) await kpiP1SyncCloud(true);
+  return { ok: !error, data, error };
+}
+async function kpiP1LogDownload(permKey, periodKey, filename) {
+  if (!supabaseClient) return { ok: false, error: 'offline' };
+  const { error } = await supabaseClient.rpc('kpi_doc_log_download', {
+    p_perm_key: permKey, p_period_key: periodKey, p_filename: filename || ''
+  });
+  return { ok: !error, error };
+}
+async function kpiP1CreateFixReq(caseId, permKey, targetNurse, note) {
+  if (!supabaseClient) return { ok: false, error: 'offline' };
+  const { data, error } = await supabaseClient.rpc('kpi_fix_request_create', {
+    p_case_id: String(caseId), p_perm_key: permKey, p_target_nurse: targetNurse || null, p_note: note
+  });
+  if (!error) await kpiP1SyncCloud(true);
+  return { ok: !error, data, error };
+}
+async function kpiP1MarkFixed(reqId, reply) {
+  if (!supabaseClient) return { ok: false, error: 'offline' };
+  const { data, error } = await supabaseClient.rpc('kpi_fix_request_mark_fixed', { p_req_id: reqId, p_reply: reply || null });
+  if (!error) await kpiP1SyncCloud(true);
+  return { ok: !error, data, error };
+}
+async function kpiP1ResolveFix(reqId, reopen) {
+  if (!supabaseClient) return { ok: false, error: 'offline' };
+  const { data, error } = await supabaseClient.rpc('kpi_fix_request_resolve', { p_req_id: reqId, p_reopen: !!reopen });
+  if (!error) await kpiP1SyncCloud(true);
+  return { ok: !error, data, error };
+}
+function kpiShell(body) {   /* .897: KPI Phase 1 — 3 บทบาท (พยาบาลเคส 3 · เจ้าของเอกสาร 4 · หัวหน้า/รอง 5) + ไอคอนพยาบาล SVG + iOS Liquid Glass */
+  const can = kpiCanSee(), isOwner = !can && kpiIsAnyDocOwner(), hasMe = !!kpiMe();
+  let T;
+  if (can) {
+    T = [
+      ['dash', KPI_P1_ICO.pulse, 'ภาพรวม KPI', 'ภาพรวม'],
+      ['reg', KPI_P1_ICO.bed, 'ทะเบียนผู้ป่วย', 'ทะเบียน'],
+      ['docs', KPI_P1_ICO.doc, 'เอกสารตัวชี้วัด', 'เอกสาร'],
+      ['team', KPI_P1_ICO.team, 'งานบันทึกทีม', 'ทีม'],
+      ...(hasMe ? [['my', KPI_P1_ICO.steth, 'เคสของฉัน', 'เคสฉัน']] : [])
+    ];
+  } else if (isOwner) {
+    T = [
+      ...(hasMe ? [['my', KPI_P1_ICO.steth, 'เคสของฉัน', 'เคสฉัน']] : []),
+      ['reg', KPI_P1_ICO.bed, 'ทะเบียนผู้ป่วย', 'ทะเบียน'],
+      ['docs', KPI_P1_ICO.doc, 'เอกสารตัวชี้วัด', 'เอกสาร'],
+      ['dash', KPI_P1_ICO.pulse, 'ภาพรวม KPI', 'ภาพรวม']
+    ];
+  } else {
+    T = [
+      ...(hasMe ? [['my', KPI_P1_ICO.steth, 'เคสของฉัน', 'เคสฉัน']] : []),
+      ['reg', KPI_P1_ICO.bed, 'ทะเบียนผู้ป่วย', 'ทะเบียน'],
+      ['dash', KPI_P1_ICO.pulse, 'ภาพรวม KPI', 'ภาพรวม']
+    ];
+  }
+  const tab = (t, cls) => `<button type="button" role="tab" class="${cls}${kpiView === t[0] ? ' active on' : ''}" data-k="view" data-v="${t[0]}" title="${t[2]}">${t[1]}<span class="kl kl-full">${t[2]}</span><span class="kl kl-short">${t[3]}</span></button>`;
   if (kpiView === 'daily') {
     const dyCtx = kpiDyCtx(), dyCan = dyCtx ? kpiCanEditCase(dyCtx.r) : false;
     return `<div class="ot-head kpi-head kpi-head-sticky"><span class="sh-ttl">📝 ประเมินอาการผู้ป่วย</span><button type="button" class="kpi-back" data-k="cfgback" title="กลับไปหน้าเดิม">‹ กลับ</button>
