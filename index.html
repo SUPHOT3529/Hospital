@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-IattKhCpJIPAfyrIfwaJv5Idt/57wdoEhLCf5BbbsCE=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-r/ZBsXlMEAAkBsQC2b/qq4XuiL4cfGPszie6/IAwjTM=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-IattKhCpJIPAfyrIfwaJv5Idt/57wdoEhLCf5BbbsCE=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-Kg7wwQe7wot8FiSPhSdN27DZHuU7/T7SfEKM1QT8Pz8=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -9835,7 +9835,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.23.919';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.23.920';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -12660,6 +12660,22 @@ function kpiDzBuildPdfPages(gid) {
   }
   return [`<div class="kdoc-pdfprev"><div class="kp-hd"><h3>${mEsc(data.title)}</h3><div>${mEsc(head)} · ช่วงข้อมูล: <b>${mEsc(R.label)}</b> · จำนวน <b>${list.length}</b> ราย</div></div>${kpiDzRenderTable(data.cols, data.rows, data.leftIdx, data.statusCol, 'kp-tbl sm')}</div>`];
 }
+function kpiShotCss(el) {
+  const up = []; for (let p = el.parentElement; p; p = p.parentElement) up.push(p);
+  const hit = q => { if (/\.dk\b|:not\(|:root|:is\(|:where\(|:has\(/.test(q)) return true; q = q.replace(/::?(before|after|first-letter|first-line|marker|placeholder|selection|-webkit-[\w-]+|-moz-[\w-]+)/g, '').replace(/(^|[\s>+~,])(?=,|$)/g, '$1*');
+    try { return el.matches(q) || !!el.querySelector(q) || up.some(x => x.matches(q)); } catch (e) { return true; } };
+  const walk = L => { let t = ''; for (const r of L) { if (r.type === 1) { if (hit(r.selectorText)) t += r.cssText + '\n'; } else if (r.type === 4 || r.type === 12) { const x = walk(r.cssRules); if (x) t += r.cssText.slice(0, r.cssText.indexOf('{') + 1) + x + '}\n'; } else if (r.type !== 7) t += r.cssText + '\n'; } return t; };
+  let t = ''; for (const st of document.styleSheets) { const o = st.ownerNode; if (st.disabled || !o || o.localName !== 'style' || el.contains(o)) continue; try { const x = walk(st.cssRules); t += st.media && st.media.mediaText ? `@media ${st.media.mediaText}{${x}}` : x; } catch (e) {} }
+  return t;
+}
+async function kpiShot(el, opt) {   /* .920 */
+  const st = document.createElement('style'); st.textContent = kpiShotCss(el); document.head.prepend(st);   // วางไว้บนสุด → หน้าจอที่เปิดอยู่ไม่เปลี่ยน
+  try { const cv = await html2canvas(el, Object.assign({}, opt, { ignoreElements: n => !(n === el || el.contains(n) || n.contains(el) || n === st || n === document.head || n.localName === 'link') })); if (cv) cv._own = 1; return cv; } finally { st.remove(); }
+}
+const kpiShotFree = cv => { if (cv && cv._own) { cv.width = cv.height = 0; } };   // iPhone จำกัดหน่วยความจำภาพ ไม่คืน = หน้าเว็บถูกรีโหลด
+const kpiShotUrl = (c, src) => src._own ? c.toDataURL('image/jpeg', 0.95) : c.toDataURL('image/png');   // JPEG ใส่ PDF ได้ตรง ๆ · PNG ต้องถอดรหัสใหม่ทั้งภาพ (จอค้าง)
+let kpiFontP = null;
+const kpiFontOk = () => kpiFontP || (kpiFontP = Promise.race([document.fonts.load(`700 20px "${typeof pdfThaiFont === 'function' ? pdfThaiFont() : 'TH Sarabun New'}"`), new Promise(r => setTimeout(r, 1500))]).catch(() => {}));
 async function kpiHtmlToPdfCanvas(innerHtml, cf, opts) {
   if (cf && cf.__probe) { cf.__probe.push(innerHtml); return { width: 0 }; }
   const FONT = '"' + (typeof pdfThaiFont === 'function' ? pdfThaiFont() : 'TH Sarabun New') + '", Sarabun, sans-serif';
@@ -12699,7 +12715,7 @@ async function kpiHtmlToPdfCanvas(innerHtml, cf, opts) {
   const dk = !(cf && cf.__bg) && document.documentElement.classList.contains('dk');
   if (dk) document.documentElement.classList.remove('dk');
   try {
-    try { await Promise.race([document.fonts.load(`700 20px "${typeof pdfThaiFont === 'function' ? pdfThaiFont() : 'TH Sarabun New'}"`), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
+    await kpiFontOk();
     const rect0 = el.getBoundingClientRect();
     const yTop = n => Math.max(0, Math.floor((n.getBoundingClientRect().top - rect0.top) * 2));
     const yBot = n => Math.max(0, Math.ceil((n.getBoundingClientRect().bottom - rect0.top) * 2));
@@ -12745,8 +12761,7 @@ async function kpiHtmlToPdfCanvas(innerHtml, cf, opts) {
       }
     }
     const cv = await Promise.race([
-      html2canvas(el, { onclone: d => d.documentElement.classList.remove('dk'), scale: 2, backgroundColor: '#fff', logging: false, scrollX: 0, scrollY: 0, windowWidth: wPx,
-        ignoreElements: n => n !== el && !!n.classList && (n.classList.contains('tab-panel') || n.classList.contains('swal2-container') || n.id === 'kpiWrap') }),
+      kpiShot(el, { onclone: d => d.documentElement.classList.remove('dk'), scale: 2, backgroundColor: '#fff', logging: false, scrollX: 0, scrollY: 0, windowWidth: wPx }),
       new Promise((_, j) => setTimeout(() => j(new Error('สร้างภาพเอกสารนานเกินไป — ลองกดซูม/เปลี่ยนค่าอีกครั้ง')), 20000))
     ]);
     if (!cv || !cv.width || !cv.height) throw new Error('ไม่สามารถสร้างภาพตัวอย่างเอกสารได้ (พื้นที่ภาพว่างเปล่า)');
@@ -14830,7 +14845,7 @@ async function kpiSpExportPdf(cap) {
   const mk = async () => {
     document.body.appendChild(wrap);
     try {
-    const canvas = await html2canvas(wrap, { scale: 2, backgroundColor: '#fff', logging: false });
+    const canvas = await kpiShot(wrap, { scale: 2, backgroundColor: '#fff', logging: false });
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
     const pw = 210, ph = 297, m = 8, uw = pw - m * 2, uh = ph - m * 2;
@@ -14843,10 +14858,10 @@ async function kpiSpExportPdf(cap) {
       sc.width = canvas.width; sc.height = sliceH;
       sc.getContext('2d').drawImage(canvas, 0, yPx, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
       if (pageNo > 0) pdf.addPage();
-      pdf.addImage(sc.toDataURL('image/jpeg', 0.92), 'JPEG', m, m, uw, (sliceH * uw) / canvas.width);
+      pdf.addImage(sc.toDataURL('image/jpeg', 0.92), 'JPEG', m, m, uw, (sliceH * uw) / canvas.width); sc.width = sc.height = 0;
       yPx += sliceH; pageNo++;
     }
-    return pdf.output('blob');
+    kpiShotFree(canvas); return pdf.output('blob');
     } finally { wrap.remove(); }
   };
   if (cap) { kpiFsWin.push({ fn, html: async () => [wrap.innerHTML], make: mk }); return; }
@@ -17665,7 +17680,9 @@ async function kpiFsFileSig(f) {   // เนื้อหาจริงในไ
   for (const n of Object.keys(z.files).sort()) if (!z.files[n].dir && !/^docProps\//.test(n)) t += n + '\n' + await z.files[n].async('string');
   return kpiFsHash(t);
 }
-async function kpiFsIdle() { while (document.visibilityState !== 'visible' || Swal.isVisible() || Date.now() - kpiFsTap < 3000) await kpiFsNap(700); }
+const kpiFsTouch = (() => { try { return matchMedia('(pointer:coarse)').matches; } catch (e) { return false; } })();
+async function kpiFsIdle(ms) { while (document.visibilityState !== 'visible' || Swal.isVisible() || kpiView === 'daily' || Date.now() - kpiFsTap < (ms || 3000)) await kpiFsNap(700); }
+function kpiFsTry(fn, d) { try { const m = JSON.parse(localStorage.getItem('kfs_try') || '{}'); if (fn === null) { localStorage.removeItem('kfs_try'); return 0; } const n = m[fn] || 0; if (d > 0) m[fn] = n + 1; else if (d < 0) delete m[fn]; if (d) localStorage.setItem('kfs_try', JSON.stringify(m)); return n; } catch (e) { return 0; } }
 function kpiFsPlan(fy) {   // ทุกไฟล์ในเมนู KPI ของปีงบนั้น ทั้งที่มีและไม่มีผู้รับผิดชอบ
   const now = kpiNowYm(), end = kpiFyOf(now) === fy ? now : { yBE: fy, m: 9 }, L = [], add = (pk, t, run, ym, per) => L.push({ pk, t, run, ym: ym || end, per: per || 'fy' });
   const ms = KPI_FY_MONTHS.map(m => ({ yBE: m >= 10 ? fy - 1 : fy, m })).filter(y => y.yBE * 12 + y.m <= end.yBE * 12 + end.m);
@@ -17716,19 +17733,28 @@ async function kpiFsRun(force) {
       if (r.error) throw new Error(r.error.message); have[fy] = new Map((r.data || []).map(x => [x.filename, x]));
       kpiFsPlan(fy).forEach(j => L.push(Object.assign(j, { fy, cat })));
     }
-    kpiFs.bridge = 1; kpiFs.err = ''; kpiFs.done = 0; kpiFs.total = L.length; const out = [];
+    kpiFs.bridge = 1; kpiFs.err = ''; kpiFs.done = 0; kpiFs.total = L.length; const out = [], Q = []; if (force) kpiFsTry(null);
+    const step = () => { kpiFs.done = out.filter(x => !x.wait).length; kpiFsPaint(); }, bad = (x, e) => { x.err = String((e && e.message) || e); console.warn('[FILE KPI]', x.t, x.fn, e); if (++fail >= 4) throw e; };
+    const put = async (x, j, f, h) => { const u = await gdUpload(f.blob || await f.make(), f.fn, j.cat, { permKey: j.pk, note: 'ซิงก์ ' + h }); x.url = u.url; x.at = new Date().toISOString(); if (u.folderUrl) kpiFs.url = u.folderUrl; };
     for (const j of L) {
-      await kpiFsIdle(); same(); const x = { t: j.t, pk: j.pk, cat: j.cat, fn: '' };
+      await kpiFsIdle(); same(); const x = { t: j.t, pk: j.pk, cat: j.cat, fn: '' }; out.push(x);
       try {
         const f = await kpiFsGrab(j); x.fn = f.fn;
         if (f.none) x.none = 1;
         else {
           const h = await kpiFsFileSig(f), old = have[j.fy].get(f.fn);
           if (old && String(old.note || '').endsWith('ซิงก์ ' + h)) { x.url = old.drive_url; x.at = old.updated_at; }
-          else { const u = await gdUpload(f.blob || await f.make(), f.fn, j.cat, { permKey: j.pk, note: 'ซิงก์ ' + h }); x.url = u.url; x.at = new Date().toISOString(); if (u.folderUrl) kpiFs.url = u.folderUrl; }
+          else if (f.make) { x.wait = 1; Q.push([x, j, f, h]); }
+          else await put(x, j, f, h);
         }
-      } catch (e) { x.err = String((e && e.message) || e); console.warn('[FILE KPI]', j.t, x.fn, e); if (++fail >= 4) throw e; }
-      out.push(x); kpiFs.done = out.length; kpiFsPaint(); await kpiFsNap(40);
+      } catch (e) { bad(x, e); }
+      step(); await kpiFsNap(40);
+    }
+    for (const [x, j, f, h] of Q) {
+      await kpiFsIdle(kpiFsTouch ? 6000 : 3000); same(); x.wait = 0;
+      if (kpiFsTry(f.fn, 0) >= 2) { x.err = 'เครื่องนี้สร้างไฟล์นี้ไม่ไหว · เปิดซิงก์จากคอมพิวเตอร์'; fail++; }
+      else { kpiFsTry(f.fn, 1); try { await put(x, j, f, h); } catch (e) { bad(x, e); } finally { kpiFsTry(f.fn, -1); } }
+      step(); await kpiFsNap(kpiFsTouch ? 500 : 60);
     }
     kpiFs.list = out; kpiFs.at = Date.now(); if (fail) kpiFs.err = `ส่งไม่สำเร็จ ${fail} ไฟล์`; else kpiFs.sig = sig; kpiFsM.at = 0; kpiFsMineLoad();
   } catch (e) { kpiFs.err = String((e && e.message) || e); } finally { kpiFs.busy = false; kpiFsPaint(); }
@@ -17807,15 +17833,16 @@ function kpiStrictHideExport() {
 }
 async function kpiDeliverDoc(blob, filename, category, noteHtml, mode, syncKey, permKey) {
   if (mode === 'cap') { if (kpiFsOut) kpiFsOut.push({ fn: filename, blob }); return true; }
-  if (typeof kpiFsFolder === 'function') { category = kpiFsFolder(); kpiFs.sig = ''; }   /* .918: กดส่งเองก็ลงโฟลเดอร์เดียวกัน */
+  if (typeof kpiFsFolder === 'function') { category = kpiFsFolder(); if (!/\.(xlsx|docx)$/i.test(filename)) kpiFs.sig = ''; }   /* .918: กดส่งเองก็ลงโฟลเดอร์เดียวกัน */
   const normCat = typeof gdNormCat === 'function' ? gdNormCat(category, filename) : (category || 'KPI');
   const _pk = String(permKey || '').trim().toLowerCase();
   const _upExtra = _pk ? { permKey: _pk } : undefined;
+  const _upNote = async () => { try { if (typeof kpiFsFileSig === 'function' && /\.(xlsx|docx)$/i.test(filename)) return Object.assign({}, _upExtra, { note: 'ซิงก์ ' + await kpiFsFileSig({ blob }) }); } catch (e) {} return _upExtra; };
   const _strict = !!(typeof gdCfg === 'function' && gdCfg().strict);
   if (mode === 'silent_sync') {
     if (!(typeof gdReady === 'function' && gdReady())) return false;
     try {
-      const j = await gdUpload(blob, filename, normCat, _upExtra);
+      const j = await gdUpload(blob, filename, normCat, await _upNote());
       const docsUrl = kpiGoogleDocsUrl(j && j.fileId, (j && j.name) || filename, j && j.url);
       if (syncKey) kpiGdocsTrack(syncKey, { fileId: j && j.fileId, url: docsUrl, fn: (j && j.name) || filename }, _pk);
       return true;
@@ -17853,7 +17880,7 @@ async function kpiDeliverDoc(blob, filename, category, noteHtml, mode, syncKey, 
     }
     Swal.fire({ title: mode === 'gdocs' ? '🌐 กำลังซิงค์ข้อมูลล่าสุดและเปิด Google Docs...' : '☁️ กำลังส่งขึ้น Google Drive...', html: `<small>${mEsc(filename)} · หมวด ${mEsc(normCat)}</small>`, allowOutsideClick: false, didOpen: () => Swal.showLoading() });
     try {
-      const j = await gdUpload(blob, filename, normCat, _upExtra);
+      const j = await gdUpload(blob, filename, normCat, await _upNote());
       Swal.close();
       const docsUrl = kpiGoogleDocsUrl(j && j.fileId, (j && j.name) || filename, j && j.url);
       if (syncKey) kpiGdocsTrack(syncKey, { fileId: j && j.fileId, url: docsUrl, fn: (j && j.name) || filename }, _pk);
@@ -18961,9 +18988,8 @@ async function kpiPdfCanvas(k, cf, ym0) {
   if (cf && cf.__probe) { cf.__probe.push(el.innerHTML); return { width: 0 }; }
   document.body.appendChild(el);
   const dk = !(cf && cf.__bg) && document.documentElement.classList.contains('dk'); if (dk) document.documentElement.classList.remove('dk');
-  try { try { await Promise.race([document.fonts.load(`700 20px "${pdfThaiFont() || 'TH Sarabun New'}"`), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}   /* .726: Safari รอฟอนต์ค้าง → ไม่เกิน 1.5 วิ */
-    return await Promise.race([html2canvas(el, { onclone: d => d.documentElement.classList.remove('dk'), scale: 2, backgroundColor: '#fff', logging: false,
-      ignoreElements: n => n !== el && !!n.classList && (n.classList.contains('tab-panel') || n.classList.contains('swal2-container') || n.id === 'kpiWrap') }),   /* .726: ไม่โคลนหน้าแอป/ป๊อปอัป (ภาพตัวอย่างเดิม) → เร็วขึ้นบน iPad */
+  try { await kpiFontOk();   /* .726: Safari รอฟอนต์ค้าง → ไม่เกิน 1.5 วิ */
+    return await Promise.race([kpiShot(el, { onclone: d => d.documentElement.classList.remove('dk'), scale: 2, backgroundColor: '#fff', logging: false }),   /* .726: ไม่โคลนหน้าแอป/ป๊อปอัป (ภาพตัวอย่างเดิม) → เร็วขึ้นบน iPad */
       new Promise((_, j) => setTimeout(() => j(new Error('สร้างภาพเอกสารนานเกินไป — ลองกดซูม/เปลี่ยนค่าอีกครั้ง')), 20000))]); }
   finally { el.remove(); if (dk) document.documentElement.classList.add('dk'); }
 }
@@ -40003,7 +40029,7 @@ function pdsLayout(c, canvases) {
   const [pw, ph] = pdsPage(c), aw = pw - c.ml - c.mr, ah = ph - c.mt - c.mb, out = [], split = c.fit === 'width';
   canvases.forEach(cv => { if (!cv || !cv.width) return;
     let w = aw * (c.scale || 100) / 100, h = cv.height * w / cv.width;
-    if (h <= ah + 0.01 || !split) { if (h > ah) { w = w * ah / h; h = ah; } out.push({ url: cv.toDataURL('image/png'), x: c.ml + (aw - w) / 2, y: c.mt, w, h }); return; }
+    if (h <= ah + 0.01 || !split) { if (h > ah) { w = w * ah / h; h = ah; } out.push({ url: kpiShotUrl(cv, cv), x: c.ml + (aw - w) / 2, y: c.mt, w, h }); kpiShotFree(cv); return; }
     const pxPerMm = cv.width / w, sliceH = Math.floor(ah * pxPerMm);
     const brk = Array.isArray(cv._breaks) ? cv._breaks : null;
     const grps = Array.isArray(cv._groups) ? cv._groups : null;
@@ -40031,9 +40057,9 @@ function pdsLayout(c, canvases) {
       const g = s.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, s.width, totH);
       if (useHdr) g.drawImage(cv, 0, th[0], cv.width, hdrH, 0, 0, cv.width, hdrH);
       g.drawImage(cv, 0, y0, cv.width, hh, 0, hdrH, cv.width, hh);
-      out.push({ url: s.toDataURL('image/png'), x: c.ml + (aw - w) / 2, y: c.mt, w, h: totH / pxPerMm });
+      out.push({ url: kpiShotUrl(s, cv), x: c.ml + (aw - w) / 2, y: c.mt, w, h: totH / pxPerMm }); s.width = s.height = 0;
       y0 = y1;
-    } });
+    } kpiShotFree(cv); });
   return out;
 }
 function pdsWatermark(c) {
@@ -40047,7 +40073,7 @@ function pdsWatermark(c) {
 function pdsPDF(c, pages) {
   const [pw, ph] = pdsPage(c), { jsPDF } = window.jspdf, o = pw > ph ? 'landscape' : 'portrait', fmt = [Math.min(pw, ph), Math.max(pw, ph)], wm = c.wm ? pdsWatermark(c) : '';
   const pdf = new jsPDF({ orientation: o, unit: 'mm', format: fmt }); try { pdf.viewerPreferences({ PrintScaling: 'None' }); } catch (e) {}
-  pages.forEach((p, i) => { if (i) pdf.addPage(fmt, o); pdf.addImage(p.url, 'PNG', p.x, p.y, p.w, p.h, undefined, 'FAST'); if (wm) pdf.addImage(wm, 'PNG', 0, 0, pw, ph, 'pdsWm', 'FAST'); });   // build .615: บีบอัดภาพ (ไม่เสียคุณภาพ) — เดิมไม่บีบอัด ไฟล์ ≈ 28 MB/หน้า
+  pages.forEach((p, i) => { if (i) pdf.addPage(fmt, o); pdf.addImage(p.url, /^data:image\/jpeg/.test(p.url) ? 'JPEG' : 'PNG', p.x, p.y, p.w, p.h, undefined, 'FAST'); if (wm) pdf.addImage(wm, 'PNG', 0, 0, pw, ph, 'pdsWm', 'FAST'); });   // build .615: บีบอัดภาพ (ไม่เสียคุณภาพ) — เดิมไม่บีบอัด ไฟล์ ≈ 28 MB/หน้า
   return pdf;
 }
 function pdsGray(cv) {   /* .657: แปลงภาพเอกสารเป็นขาวดำ (ใช้กับทุกเอกสารตอนเลือก "ขาวดำ") */
