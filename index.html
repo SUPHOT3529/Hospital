@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-IattKhCpJIPAfyrIfwaJv5Idt/57wdoEhLCf5BbbsCE=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-UN+SEXM5DZubRCqjIatm5+OhoAnJ5hZ7ZIcD/P+jsA8=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-IattKhCpJIPAfyrIfwaJv5Idt/57wdoEhLCf5BbbsCE=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-VzyK9ZGYfsso/lfO8eeivMD67RBoS6c/r0GOX63G9Gw=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -9921,7 +9921,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.23.930';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.23.931';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -15280,10 +15280,10 @@ async function kpiSpExportPdf(cap) {
       const sr = await Swal.fire({
         icon: 'success', title: 'ส่งออกและอัปโหลดขึ้น Drive แล้ว',
         html: `<div style="font-size:.84rem">ไฟล์ <b>${mEsc(fn)}</b> (${pageNo} หน้า A4)<br>จัดเก็บที่ <b>${mEsc(kpiFsFolder(fy))}</b></div>`,
-        showCancelButton: true, confirmButtonText: '📂 เปิด Google Drive', cancelButtonText: '⬇️ ดาวน์โหลดด้วย'
+        showCancelButton: !gdCfg().strict, confirmButtonText: '📂 เปิด Google Drive', cancelButtonText: '⬇️ ดาวน์โหลดด้วย'
       });
       if (sr.isConfirmed && dUrl) window.open(dUrl, '_blank', 'noopener,noreferrer');
-      else if (sr.dismiss === Swal.DismissReason.cancel) saveAs(blob, fn);
+      else if (sr.dismiss === Swal.DismissReason.cancel && !gdCfg().strict) { saveAs(blob, fn); gdAudit('local_download', fn, 'KPI', true, 'service_profile'); }
     } else if (typeof kpiDeliverDoc === 'function') {
       await kpiDeliverDoc(blob, fn, 'Service Profile', `<small>ไฟล์ PDF มาตรฐาน A4 (${pageNo} หน้า) · คงเลย์เอาต์สมบูรณ์</small>`);
     } else {
@@ -15299,6 +15299,7 @@ function kpiSpInheritText(spList, fy, baseText) {   /* .908: สืบทอด�
   return Object.assign({}, baseText, list.length ? list[0].metrics_json.text : {});
 }
 async function kpiSpArchiveBackup() {   /* .908: ปิดปีงบ & แบ็กอัปไฟล์ต้นฉบับขึ้น Google Drive (Archive_Yearly/<ปีงบ>) */
+  if (!kpiCanSee()) return showError('เฉพาะหัวหน้าหอ/แอดมิน', 'ไฟล์แบ็กอัปมีข้อมูลผู้ป่วยทั้งปี');   /* .931 */
   if (!supabaseClient || !currentOrgOwnerId) return showWarn('ยังไม่พร้อม', 'กรุณาเข้าสู่ระบบก่อนปิดปีงบ');
   const curFy = kpiFyBe();
   const yrs = [curFy, curFy - 1, curFy - 2, curFy - 3];
@@ -15316,7 +15317,7 @@ async function kpiSpArchiveBackup() {   /* .908: ปิดปีงบ & แบ�
   const prevRec = ((kpiP1State.spYearly || []).find(x => x.fy_be === fy) || {}).metrics_json || {};
   const payload = {
     schema: 'Hospital_KPI_Yearly_Archive_v1', fy_be: fy, fy_range: { from: fyStart, to: fyEnd },
-    exported_at: new Date().toISOString(), org: state.orgInfo || {},
+    exported_at: new Date().toISOString(), org: Object.assign({}, state.orgInfo, { gdrive: undefined }),   /* .931: ตัดรหัสเชื่อมต่อ Drive */
     service_profile: prevRec, patients_count: rawPts.length, patients: rawPts, submissions: rawSubs
   };
   const ward = ((state.orgInfo && state.orgInfo.ward) || 'หอผู้ป่วย').replace(/[\s/\\:*?"<>|]+/g, '_');
@@ -15334,8 +15335,8 @@ async function kpiSpArchiveBackup() {   /* .908: ปิดปีงบ & แบ�
       showSuccess('ปิดปีงบและแบ็กอัป Drive สำเร็จ', `ไฟล์ ${fn} (${rawPts.length} เคส) เก็บที่ Archive_Yearly/${fy} แล้ว`);
     } catch (e) { showError('อัปโหลดแบ็กอัปไม่สำเร็จ', mEsc(String((e && e.message) || e))); }
   } else {
-    saveAs(blob, fn);
-    showWarn('ยังไม่ได้เชื่อมต่อ Google Drive', `ดาวน์โหลดไฟล์ ${fn} ลงเครื่องให้แล้ว — ต้องเชื่อมต่อ Drive และอัปโหลดให้สำเร็จก่อนจึงจะปลดล็อกการล้าง DATA เก่าได้ครับ`);
+    gdAudit('blocked_no_drive', fn, 'KPI', false, 'patient_backup');   /* .931: ข้อมูลผู้ป่วยทั้งปีไม่ลงเครื่อง */
+    showWarn('ยังไม่ได้เชื่อมต่อ Google Drive', 'ต้องเชื่อมต่อ Google Drive ก่อน จึงจะแบ็กอัปได้');
   }
 }
 async function kpiSpPurgeOldData() {   /* .908: ล้างข้อมูลดิบย้อนหลังเกิน 2 ปีบน DATA (ต้องแบ็กอัป Drive แล้วเท่านั้น) */
@@ -20267,6 +20268,14 @@ async function kpiDocMrExportXlsx(mode) {
   } catch (e) { if (mode === 'cap') throw e; showError('ส่งออกไม่สำเร็จ', mEsc(e.message || String(e))); }
 }
 
+function kpiNoPtName(t) {   /* .931: ข้อความที่มี HN/AN ของผู้ป่วยในทะเบียนอยู่แล้ว → ตัดชื่อออก */
+  let x = String(t || '');
+  (kpiRows || []).forEach(r => {
+    const nm = r && String(r.pt_name || '').trim();
+    if (nm.length > 1 && x.includes(nm) && [r.hn, r.an].some(v => v && x.includes(String(v)))) x = x.split(nm).join('').replace(/\s*·\s*(?=\(|,|$)/g, ' ').replace(/ {2,}/g, ' ');
+  });
+  return x.trim();
+}
 function kpiDocIcPtOpts() {
   const rows = Array.isArray(kpiRows) ? kpiRows : [];
   const seen = new Set(), out = [];
@@ -20320,7 +20329,7 @@ function kpiDocAutoMonth(fy, m) {
       if (s.cauti === 'Y') { tags.push('CAUTI'); devSet.add('Foley catheter'); }
       if (s.pneu === 'Y') tags.push('Pneumonia');
       hai += tags.length;
-      const lbl = [r.hn ? `HN ${r.hn}` : '', r.pt_name || ''].filter(Boolean).join(' ');
+      const lbl = r.hn ? `HN ${r.hn}` : r.an ? `AN ${r.an}` : '';   /* .931: ไม่ใส่ชื่อ */
       haiList.push((lbl || 'ผู้ป่วย') + ` (${tags.join('/')})`);
     }
     // Fall detection from Stroke clinical assessment
@@ -20350,7 +20359,7 @@ function kpiDocIcEffective(store, dept, fk, m) {
   return Object.assign({}, saved, {
     dc: saved.dc ?? '', days: saved.days ?? '',   /* .924: ยอดทั้งหอลงเอง */
     hai: pick(saved.hai, auto.hai),
-    haiCase: (saved.haiCase || '') || (hasPt ? auto.haiCase : ''),
+    haiCase: kpiNoPtName(saved.haiCase) || (hasPt ? auto.haiCase : ''),
     device: (saved.device || '') || (hasPt ? auto.device : ''),
     _auto: auto
   });
@@ -20503,7 +20512,7 @@ function kpiDocIcReadForm() {
   const dc = g('icDc'), days = g('icDays'), hai = g('icHai');
   return {
     dc: dc === '' ? '' : +dc, days: days === '' ? '' : +days, hai: hai === '' ? '' : +hai,
-    haiCase: g('icCase'), device: g('icDev'), annual: g('icAnn'), icRound: g('icRnd'), ...Object.fromEntries(KPI_IC70_F.map(([k, , id]) => [k, g(id) === '' ? '' : +g(id)])),
+    haiCase: kpiNoPtName(g('icCase')), device: g('icDev'), annual: g('icAnn'), icRound: g('icRnd'), ...Object.fromEntries(KPI_IC70_F.map(([k, , id]) => [k, g(id) === '' ? '' : +g(id)])),
     by: (currentLocalUser && currentLocalUser.name) || '', at: new Date().toISOString()
   };
 }
@@ -33203,10 +33212,11 @@ async function gdVaultOpen(fileId) {
     if (row.drive_url) window.open(row.drive_url, '_blank', 'noopener,noreferrer');
     return;
   }
-  const isInline = /\.(pdf|png|jpe?g|webp|gif|txt|html?)$/i.test(row.filename || '');
+  const isInline = /\.(pdf|png|jpe?g|webp|gif|txt|html?)$/i.test(row.filename || ''), noDl = c.strict && !isInline && (!!row.perm_key || /^(FILE KPI|KPI$|เวชระเบียน_IC$)/.test(row.category || '') || /^Backup_Snapshot_/.test(row.filename || ''));   /* .931 */
   const r = await Swal.fire({
     title: '📂 เปิดไฟล์จากคลังกลาง',
     html: `<div style="font-size:.86rem;line-height:1.55"><b>${mEsc(row.filename)}</b><br><small style="color:#64748b">หมวด: ${mEsc(row.category)} · ${gdFmtSize(row.size_bytes)}</small>${isHead ? '<div style="margin-top:6px;font-size:.78rem;color:#0f766e">👑 สิทธิ์หัวหน้าหอ: เปิดดูได้ทันทีผ่านระบบ (ไม่ต้องไปกดอนุมัติสิทธิ์ที่ Google Drive · ไฟล์ยังคงล็อก Private + DLP)</div>' : ''}</div>`,
+    showConfirmButton: !noDl,
     showDenyButton: true,
     showCancelButton: true,
     confirmButtonText: isInline ? '👁️ เปิดดูทันที (ไม่ต้องรออนุมัติ Drive)' : '⤓ เปิด / ดาวน์โหลดทันที',
