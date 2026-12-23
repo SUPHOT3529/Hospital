@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-IattKhCpJIPAfyrIfwaJv5Idt/57wdoEhLCf5BbbsCE=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-40ObBtVx0FRzZgnbji74OH9D6HEKJz7xyNusUxQkrP0=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-IattKhCpJIPAfyrIfwaJv5Idt/57wdoEhLCf5BbbsCE=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-P6iNkj2GwMAcrP+7Da1T5/Tn2cBcJDnXqSAsav/k39s=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -9875,7 +9875,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.23.925';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.23.926';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -11883,6 +11883,7 @@ function kpiWardSumGet(lo, hi) {
   if (kpiCanSee() || !lo || !hi) return null;
   const key = `${lo}|${hi}`;
   if (kpiWardSumCache[key]) return kpiWardSumCache[key];
+  if (kpiFsMiss) kpiFsMiss.push([lo, hi]);
   kpiWardSumLoadRange(lo, hi).then(d => { if (d && kpiOnTab() && typeof renderKpi === 'function') renderKpi(); });
   return null;
 }
@@ -13212,7 +13213,7 @@ function kpiStrokeSumHTML() {
 
 /* ---------- STEMI / NSTEMI / UA (Service Plan — 17 ตัวชี้วัด · ตรงเอกสาร 100%) ---------- */
 function kpiStemiCalcRange(R) {
-  if (!kpiCanSee() && R && R.lo && R.hi) {
+  if (!kpiCanSee() && kpiFsOwnG !== '_stemi' && R && R.lo && R.hi) {
     const ws = kpiWardSumGet(R.lo, R.hi);
     if (ws && ws.stemi) return Object.assign({ cases: [] }, ws.stemi);
   }
@@ -18009,7 +18010,31 @@ function kpiGoogleDocsUrl(fileId, filename, fallbackUrl) {
 /* .918: 📁 FILE KPI <ปีงบ> — ทุกไฟล์ KPI ในโฟลเดอร์เดียวของ Drive หัวหน้า · ทำงานเฉพาะเครื่องหัวหน้า/แอดมิน · อัปเฉพาะไฟล์ที่เนื้อหาเปลี่ยน */
 let kpiFsOut = null, kpiFsWin = null, kpiFsTap = 0;
 const kpiFs = { busy: false, sig: '', rowsAt: 0, at: 0, err: '', done: 0, total: 0, list: [], url: '', bridge: 0 };
-const kpiFsCan = () => !!(supabaseClient && currentOrgOwnerId && currentLocalUser && kpiCanSee() && gdCanEdit() && gdReady());
+const kpiFsHead = () => !!(supabaseClient && currentOrgOwnerId && currentLocalUser && kpiCanSee() && gdCanEdit() && gdReady());
+/* .926: ผู้รับผิดชอบเอกสารส่งเฉพาะไฟล์ของเอกสารตัวเอง ผ่านตัวกลางบน Supabase (ไม่มีรหัส Drive ในเครื่อง) */
+let kpiFsMiss = null, kpiFsOwnG = '';
+const kpiFsRelayS = { off: false };
+const kpiFsMine = pk => { const me = kpiMe(); return !!(me && pk && kpiDocOwners(pk).map(String).includes(String(me))); };
+const kpiFsOwner = () => !!(supabaseClient && supabaseClient.functions && !kpiFsRelayS.off && currentOrgOwnerId && currentLocalUser && !kpiCanSee() && kpiMe() && kpiDocOn() && Object.keys(kpiDocOwnersMap || {}).some(kpiFsMine));
+const kpiFsCan = () => kpiFsHead() || kpiFsOwner();
+async function kpiFsRelay(blob, fn, cat, pk, note) {
+  const { data, error } = await supabaseClient.functions.invoke('kpi-drive-relay', { body: { permKey: pk, category: cat, filename: String(fn).normalize('NFC'), note, dataBase64: await gdBlobToB64(blob) } });
+  if (!error && data && data.ok) return data;
+  const st = error && error.context && error.context.status; let c = '';
+  try { c = (await error.context.clone().json()).error || ''; } catch (e) {}
+  if (st === 404 || st === 409) kpiFsRelayS.off = true;   // ยังไม่ติดตั้งตัวกลาง / ยังไม่ผูก Drive → ให้เครื่องหัวหน้าทำตามเดิม
+  throw new Error(c || (error && error.message) || 'relay_failed');
+}
+async function kpiFsGrabSig(j, own) {   // ผู้รับผิดชอบ: ยอดรวมหอต้องโหลดครบก่อน มิฉะนั้นไม่ส่ง (กันไฟล์ตัวเลขขาดทับของเดิม)
+  for (let n = 0; ; n++) {
+    kpiFsMiss = own ? [] : null; kpiFsOwnG = own ? j.pk : '';
+    try {
+      const f = await kpiFsGrab(j), h = f.none ? '' : await kpiFsFileSig(f), L = kpiFsMiss || []; if (!L.length) return [f, h];
+      if (n >= 3) throw new Error('ยอดรวมหอยังโหลดไม่ครบ');
+      kpiFsMiss = null; for (const [lo, hi] of L) { for (let i = 0; i < 6 && !kpiWardSumCache[`${lo}|${hi}`]; i++) { await kpiWardSumLoadRange(lo, hi); if (!kpiWardSumCache[`${lo}|${hi}`]) await kpiFsNap(300); } if (!kpiWardSumCache[`${lo}|${hi}`]) throw new Error('ยอดรวมหอยังโหลดไม่ครบ'); }
+    } finally { kpiFsMiss = null; kpiFsOwnG = ''; }
+  }
+}
 const kpiFsNap = ms => new Promise(r => setTimeout(r, ms));
 function kpiFsHash(t) { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
   a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); }
@@ -18023,7 +18048,7 @@ const kpiFsTouch = (() => { try { return matchMedia('(pointer:coarse)').matches;
 async function kpiFsIdle(ms) { while (document.visibilityState !== 'visible' || Swal.isVisible() || kpiView === 'daily' || Date.now() - kpiFsTap < (ms || 3000)) await kpiFsNap(700); }
 function kpiFsTry(fn, d) { try { const m = JSON.parse(localStorage.getItem('kfs_try') || '{}'); if (fn === null) { localStorage.removeItem('kfs_try'); return 0; } const n = m[fn] || 0; if (d > 0) m[fn] = n + 1; else if (d < 0) delete m[fn]; if (d) localStorage.setItem('kfs_try', JSON.stringify(m)); return n; } catch (e) { return 0; } }
 function kpiFsPlan(fy) {   // ทุกไฟล์ในเมนู KPI ของปีงบนั้น ทั้งที่มีและไม่มีผู้รับผิดชอบ
-  const now = kpiNowYm(), end = kpiFyOf(now) === fy ? now : { yBE: fy, m: 9 }, L = [], add = (pk, t, run, ym, per) => L.push({ pk, t, run, ym: ym || end, per: per || 'fy' });
+  const now = kpiNowYm(), end = kpiFyOf(now) === fy ? now : { yBE: fy, m: 9 }, L = [], add = (pk, t, run, ym, per, hd) => L.push({ pk, t, run, ym: ym || end, per: per || 'fy', hd });   /* hd = มีเคสทั้งหอ สร้างได้เฉพาะเครื่องหัวหน้า */
   const ms = KPI_FY_MONTHS.map(m => ({ yBE: m >= 10 ? fy - 1 : fy, m })).filter(y => y.yBE * 12 + y.m <= end.yBE * 12 + end.m);
   add('', '📘 Service Profile', () => kpiSpExportPdf(true));
   [['_stroke', '🧠 Stroke HA'], ['_stemi', '❤️ STEMI / ACS'], ...(KC().dz || []).map(z => [z.id, kpiNmS(z.name)])].forEach(([g, t]) => { add(g, t, () => kpiExportDzById(g, 'cap')); add(g, t, () => kpiDzPreviewPdf(g)); });
@@ -18036,7 +18061,7 @@ function kpiFsPlan(fy) {   // ทุกไฟล์ในเมนู KPI ขอ
   add('', '👤 สถิติรายบุคคล', () => kpiExportPerson(true));
   [1, 2, 3, 4].forEach(q => { const y = ms.slice(q * 3 - 3, q * 3).pop(); if (y) { add('mr', '📋 เวชระเบียน', () => kpiDocMrExportXlsx('cap'), y); add('mr', '📋 เวชระเบียน', () => kpiDocMrPreviewPdf(true), y); } });
   ms.slice().reverse().forEach(y => { const pi = '🩹 แผลกดทับ (HAPI)';
-    add('pi', pi, () => kpiExportXlsx('cap'), y, 'month'); add('pi', pi, () => kpiDzPreviewPdf('pi'), y, 'month'); add('pi', pi, () => kpiExportPdf(), y, 'month');
+    add('pi', pi, () => kpiExportXlsx('cap'), y, 'month', 1); add('pi', pi, () => kpiDzPreviewPdf('pi'), y, 'month'); add('pi', pi, () => kpiExportPdf(), y, 'month', 1);
     add('sepsis', '🩸 Sepsis', () => kpiDocSepsisFileAction('cap'), y); add('sepsis', '🩸 Sepsis', () => kpiDocSepsisFileAction('pdf'), y);
     add('ic', '🦠 IC / HAI', () => kpiDocIcOfficialAction('pdf'), y); ['med', 'fall', 'readm'].forEach(k => add('no', no, () => kpiDocNoFileAction(k, 'pdf'), y)); });
   return L;
@@ -18060,29 +18085,30 @@ async function kpiFsData(force) {   // อ่านข้อมูลล่า�
 }
 async function kpiFsRun(force) {
   if (kpiFs.busy || !kpiFsCan()) return;
-  kpiFs.busy = true; const org = currentOrgOwnerId, same = () => { if (currentOrgOwnerId !== org || !kpiFsCan()) throw new Error('ออกจากระบบแล้ว'); };
+  kpiFs.busy = true; const org = currentOrgOwnerId, head = kpiFsHead(), same = () => { if (currentOrgOwnerId !== org || !kpiFsCan() || kpiFsHead() !== head) throw new Error('ออกจากระบบแล้ว'); };
   try {
     if (typeof JSZip === 'undefined' || typeof html2canvas === 'undefined' || !(window.jspdf && window.jspdf.jsPDF)) throw new Error('ไลบรารีสร้างไฟล์ยังโหลดไม่เสร็จ');
     if (force) kpiFsTry(null); await kpiLockRun(same);
     const sig = await kpiFsData(force); if (!force && sig === kpiFs.sig) return;
+    if (!head) kpiWardSumCache = {};
     same(); const now = kpiNowYm(), cur = kpiFyOf(now), fys = now.m >= 10 && cur > 2570 ? [cur, cur - 1] : [cur], L = [], have = {}; let fail = 0;
     for (const fy of fys) {
       const cat = kpiFsFolder(fy);
-      if (force || !kpiFs.bridge) { const g = await gdCallBridge({ action: 'list', category: cat, limit: 300 }); if (!(parseFloat(g.version) >= 2.6)) throw new Error('ต้องอัปเดตสะพาน Google Drive เป็น v2.6 ก่อน'); if (!g.supabaseSynced && g.files.length) await gdSbUpsert(g.files); }
+      if (head && (force || !kpiFs.bridge)) { const g = await gdCallBridge({ action: 'list', category: cat, limit: 300 }); if (!(parseFloat(g.version) >= 2.6)) throw new Error('ต้องอัปเดตสะพาน Google Drive เป็น v2.6 ก่อน'); if (!g.supabaseSynced && g.files.length) await gdSbUpsert(g.files); }
       const r = await supabaseClient.from('ward_files').select('filename,note,drive_url,updated_at').eq('org_owner_id', org).eq('category', cat).is('deleted_at', null).order('updated_at', { ascending: true });
       if (r.error) throw new Error(r.error.message); have[fy] = new Map((r.data || []).map(x => [x.filename, x]));
-      kpiFsPlan(fy).forEach(j => L.push(Object.assign(j, { fy, cat })));
+      kpiFsPlan(fy).filter(j => head || (!j.hd && kpiFsMine(j.pk))).forEach(j => L.push(Object.assign(j, { fy, cat })));
     }
     kpiFs.bridge = 1; kpiFs.err = ''; kpiFs.done = 0; kpiFs.total = L.length; const out = [], Q = []; if (force) kpiFsTry(null);
     const step = () => { kpiFs.done = out.filter(x => !x.wait).length; kpiFsPaint(); }, bad = (x, e) => { x.err = String((e && e.message) || e); console.warn('[FILE KPI]', x.t, x.fn, e); if (++fail >= 4) throw e; };
-    const put = async (x, j, f, h) => { const u = await gdUpload(f.blob || await f.make(), f.fn, j.cat, { permKey: j.pk, note: 'ซิงก์ ' + h }); x.url = u.url; x.at = new Date().toISOString(); if (u.folderUrl) kpiFs.url = u.folderUrl; };
+    const put = async (x, j, f, h) => { let b = f.blob; if (!b) { if (!head) { kpiFsOwnG = j.pk; kpiFsMiss = []; } try { b = await f.make(); if (kpiFsMiss && kpiFsMiss.length) throw new Error('ยอดรวมหอยังโหลดไม่ครบ'); } finally { kpiFsOwnG = ''; kpiFsMiss = null; } } const u = head ? await gdUpload(b, f.fn, j.cat, { permKey: j.pk, note: 'ซิงก์ ' + h }) : await kpiFsRelay(b, f.fn, j.cat, j.pk, 'ซิงก์ ' + h); x.url = u.url; x.at = new Date().toISOString(); if (u.folderUrl) kpiFs.url = u.folderUrl; };
     for (const j of L) {
       await kpiFsIdle(); same(); const x = { t: j.t, pk: j.pk, cat: j.cat, fn: '' }; out.push(x);
       try {
-        const f = await kpiFsGrab(j); x.fn = f.fn;
+        const [f, h] = await kpiFsGrabSig(j, !head); x.fn = f.fn;
         if (f.none) x.none = 1;
         else {
-          const h = await kpiFsFileSig(f), old = have[j.fy].get(f.fn);
+          const old = have[j.fy].get(f.fn);
           if (old && String(old.note || '').endsWith('ซิงก์ ' + h)) { x.url = old.drive_url; x.at = old.updated_at; }
           else if (f.make) { x.wait = 1; Q.push([x, j, f, h]); }
           else await put(x, j, f, h);
@@ -18096,7 +18122,7 @@ async function kpiFsRun(force) {
       else { kpiFsTry(f.fn, 1); try { await put(x, j, f, h); } catch (e) { bad(x, e); } finally { kpiFsTry(f.fn, -1); } }
       step(); await kpiFsNap(kpiFsTouch ? 500 : 60);
     }
-    kpiFs.list = out; kpiFs.at = Date.now(); if (fail) kpiFs.err = `ส่งไม่สำเร็จ ${fail} ไฟล์`; else kpiFs.sig = sig; kpiFsM.at = 0; kpiFsMineLoad();
+    kpiFs.list = out; kpiFs.at = Date.now(); if (fail) { kpiFs.err = `ส่งไม่สำเร็จ ${fail} ไฟล์`; kpiFs.sig = ''; } else kpiFs.sig = sig; kpiFsM.at = 0; kpiFsMineLoad();
   } catch (e) { kpiFs.err = String((e && e.message) || e); } finally { kpiFs.busy = false; kpiFsPaint(); }
 }
 /* .925: อนุมัติแล้ว → เครื่องหัวหน้า/แอดมินเก็บ PDF แยกไฟล์ต่อรุ่น ไม่ถูกซิงก์ทับ แล้วผูกกับสำเนาในฐานข้อมูล */
@@ -18108,7 +18134,7 @@ const kpiLockPdfOf = s => { const p = s && (s.snapshot_json || {}).pdf; return p
 const kpiLockWait = () => (kpiP1State.submissions || []).filter(s => (s.status === 'approved' || s.status === 'sent') && !s.data_changed_after_approve && !(s.snapshot_json || {}).pdf && KPI_LOCK_PDF[s.perm_key] && !kpiLock.none.has(kpiLockId(s)));
 function kpiLockFn(fn, s) { const d = new Date(s.reviewed_at), p = n => String(n).padStart(2, '0'); return `${String(fn).replace(/\.pdf$/i, '').slice(0, 95)}_อนุมัติ v${s.version_no} ${p(d.getDate())}-${p(d.getMonth() + 1)}-${p((d.getFullYear() + 543) % 100)} ${p(d.getHours())}.${p(d.getMinutes())}.${p(d.getSeconds())}.pdf`; }
 async function kpiLockRun(same) {
-  if (kpiLock.off || !kpiLockWait().length) return;
+  if (kpiLock.off || !kpiFsHead() || !kpiLockWait().length) return;
   await kpiP1SyncCloud(true); await kpiFsData(true); let done = 0;
   for (const s of kpiLockWait()) {
     const id = 'L|' + kpiLockId(s); if (kpiFsTry(id, 0) >= 2) continue;
@@ -18174,7 +18200,7 @@ async function kpiFsOpenMine(fn) {   // ผู้รับผิดชอบก�
   await kpiFsMineLoad(true); const x = kpiFsM.rows.find(r => r.filename === fn);
   await Swal.fire({ icon: x ? 'success' : 'info', title: x ? '📁 ไฟล์ใน Drive ของหัวหน้า' : 'ยังไม่มีไฟล์นี้ใน Drive ของหัวหน้า', html: `<b>${mEsc(fn)}</b>${x ? `<br><small>${mEsc(gdFmtDate(x.updated_at))}</small><br><a class="kfs-op" style="margin-top:10px" href="${mEsc(x.drive_url)}" target="_blank" rel="noopener">เปิดไฟล์ ↗</a>` : ''}`, confirmButtonText: 'ปิด' }); return !!x;
 }
-setTimeout(function kpiFsTick() { (kpiFsCan() ? kpiFsRun() : Promise.resolve()).finally(() => setTimeout(kpiFsTick, 60000)); }, 20000);
+setTimeout(function kpiFsTick() { (kpiFsHead() || (kpiOnTab() && kpiFsOwner()) ? kpiFsRun() : Promise.resolve()).finally(() => setTimeout(kpiFsTick, 60000)); }, 20000);
 function kpiGdocsGet(syncKey, perm) {
   if (!syncKey || !kpiDocOn()) return null;
   const ps = perm ? [perm] : Object.keys(kpiDocCloud.P);
