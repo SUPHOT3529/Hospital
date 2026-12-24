@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-raOiPL/W/gV1kd9G/9+FVamJeP9LTbB4ogcf9yizMq8=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-G8MuwIgN1xrA1Ay4nOwLmnpURBpSkG9jxckqCF/cNIQ=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-raOiPL/W/gV1kd9G/9+FVamJeP9LTbB4ogcf9yizMq8=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-3z7k1PIOi9Ozj5hcmRu8+gOdeYbhC2WjAYLuqF+O8eg=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -2154,8 +2154,8 @@ table.schedule.kpi-xt.dzt th.kx-sh.pu{white-space:normal;max-width:120px;line-he
 :root.dk .swib-done{background:#064e3b;color:#6ee7b7}:root.dk .swib-done.no{background:#4c0519;color:#fda4af}
 :root.dk .swib-st .ln{background:#25324a!important}:root.dk .swib-st .ln.go{background:#1e2a5a!important}
 
-body:not(.auth-ready):has(#authGate.hidden)>:not(#authGate):not(script):not(style){visibility:hidden!important}   /* build .622: ระหว่างตรวจสถานะล็อกอิน ไม่แสดงหน้าแอป (กันหน้าซ้อนชั่วขณะ) */
-body:not(.auth-ready):has(#authGate.hidden){background:#eef2f7!important}:root.dk body:not(.auth-ready):has(#authGate.hidden){background:#0b1220!important}
+body:not(.auth-ready)>#authGate.hidden~:not(script):not(style),body:not(.auth-ready)>#lgBg{visibility:hidden!important}   /* build .622: ระหว่างตรวจสถานะล็อกอิน ไม่แสดงหน้าแอป (กันหน้าซ้อนชั่วขณะ) */
+body:not(.auth-ready):not(#_){background:#eef2f7!important}:root.dk body:not(.auth-ready):not(#_){background:#0b1220!important}
 @keyframes authGradientMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 .auth-blob{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
 .auth-blob1{width:360px;height:360px;background:#fff;opacity:.16;top:-100px;left:-100px}
@@ -3051,7 +3051,7 @@ table.schedule .cell.v-cmp{font-size:.56rem;font-weight:800;letter-spacing:-.3px
 .online-pill{display:inline-flex;align-items:center;gap:7px;margin:9px 0 0 23px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#ecfeff;border-radius:999px;padding:3px 11px;font-family:inherit;font-size:.72rem;cursor:pointer;white-space:nowrap}
 .online-pill i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.28);animation:onlinePulse 2s ease-in-out infinite}
 .online-pill b{font-size:.84rem;color:#fff}
-@keyframes onlinePulse{50%{box-shadow:0 0 0 6px rgba(74,222,128,0)}}
+@keyframes onlinePulse{50%{opacity:.4}}
 .m-online{border:none;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:3px 9px;font-family:inherit;font-size:.74rem;font-weight:700;cursor:pointer;margin-right:6px}
 .pres-list{text-align:left;display:flex;flex-direction:column;gap:6px;max-height:55vh;overflow:auto}
 .pres-list div{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid #e2e8f0;border-radius:10px;font-size:.86rem}
@@ -3195,7 +3195,7 @@ table.schedule .cell.v-cmp{font-size:.56rem;font-weight:800;letter-spacing:-.3px
 /* build .520: พื้นหลังเวรของวันที่เลือก = เขียวมิ้น (การ์ดใหญ่ + วันที่เลือกในแถบ 7 วัน) */
 .m-hero-today .big[data-sc],:root.dk .m-hero-today .big[data-sc]{background:#a7f3d0!important;color:#065f46!important;text-shadow:none!important}
 .m-week-day.sel,:root.dk .m-week-day.sel{background:#a7f3d0!important;color:#065f46!important}
-@keyframes hbBlink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,255,255,.85)}50%{opacity:.45;box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+@keyframes hbBlink{0%,100%{opacity:1}50%{opacity:.45}}
 .m-hero-today{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.14);border-radius:12px;padding:10px}
 .m-hero-today .big{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;font-weight:800;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .m-hero-today .t1{font-size:.72rem;opacity:.85}
@@ -3406,7 +3406,7 @@ body.role-restricted #dashStats,body.role-restricted .dash-charts,body.role-rest
 .d-rings-chart .d-seg>path:first-of-type{filter:saturate(1.35) brightness(1.04)}.d-seg:hover path:first-of-type{filter:saturate(1.35) brightness(.93)}
 .d-rings-chart .d-rt{font-size:11px;font-weight:700;font-family:inherit;pointer-events:none}
 .d-rings-chart .d-rl{font-size:11px;font-weight:800;fill:#fff;font-family:inherit}
-.d-rings-chart .d-live-badge{animation:dLivePulse 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.d-rings-chart .d-live-badge{animation:dLivePulse 1.8s steps(9) infinite;transform-box:fill-box;transform-origin:center}
 @keyframes dLivePulse{50%{transform:scale(1.22)}}
 .d-leg-note .d-lg-h,.d-mkey .d-lg-h{font-weight:800;color:#0f172a;margin-left:4px}
 .d-rings-chart .d-ct{font-size:14px;font-weight:800;fill:#431407;font-family:inherit}
@@ -7771,8 +7771,9 @@ html.m-nav-hide .m-bottomnav{transform:translateY(calc(100% + 24px))!important;o
 #lgBg i:nth-child(1){width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;background:radial-gradient(circle,#22d3ee,transparent 68%);--d:38px;animation:lgF1 26s ease-in-out infinite alternate}
 #lgBg i:nth-child(2){width:40vmax;height:40vmax;right:-10vmax;top:8vmax;background:radial-gradient(circle,#818cf8,transparent 68%);--d:-30px;animation:lgF2 31s ease-in-out infinite alternate}
 #lgBg i:nth-child(3){width:38vmax;height:38vmax;left:24vmax;bottom:-18vmax;background:radial-gradient(circle,#f472b6,transparent 66%);--d:26px;opacity:.38;animation:lgF3 36s ease-in-out infinite alternate}
-#lgBg i:nth-child(4){width:26vmax;height:26vmax;right:16vmax;bottom:4vmax;background:radial-gradient(circle,#34d399,transparent 66%);--d:-22px;opacity:.32;animation:lgF1 40s ease-in-out infinite alternate-reverse}
-@keyframes lgF1{to{margin-left:8vmax;margin-top:6vmax}}@keyframes lgF2{to{margin-right:9vmax;margin-top:-5vmax}}@keyframes lgF3{to{margin-left:-7vmax;margin-bottom:6vmax}}
+#lgBg i:nth-child(4){width:26vmax;height:26vmax;right:16vmax;bottom:4vmax;background:radial-gradient(circle,#34d399,transparent 66%);--d:-22px;opacity:.32}
+@keyframes lgF1{to{translate:8vmax 6vmax}}@keyframes lgF2{to{translate:-9vmax -5vmax}}@keyframes lgF3{to{translate:-7vmax -6vmax}}
+@media (hover:none),(pointer:coarse){#lgBg i{animation:none!important}}   /* .939 */
 :root.dk #lgBg i{opacity:.33}:root.dk #lgBg i:nth-child(3){opacity:.22}:root.dk #lgBg i:nth-child(4){opacity:.2}
 :root.dk #lgBg{display:none!important}   /* build .669: โหมดกลางคืนไม่มีแสงฟุ้งวงกลมสีฟ้า/ม่วงที่พื้นหลัง */
 /* ฐานสี + ให้พื้นหลังมองทะลุถึงแสงด้านหลัง */
@@ -9838,7 +9839,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.24.938';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.24.939';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -10162,13 +10163,15 @@ function isFestivalHoliday(yBE, m, d) {
   return (m === 12 && d >= 29) || (m === 1 && d <= 3) || (m === 4 && d >= 12 && d <= 17);
 }
 // .896: วันลงตารางโอทีเทศกาล — หัวหน้ากำหนดใน 🎉 ขอหยุดเทศกาล → ⚙️ ตั้งค่าเทศกาล (requestWindow.festDays['2570'] = { ny:[iso], sk:[iso] }) · ยังไม่ตั้ง = วันหยุดราชการช่วงเทศกาล
+const festRangeMem = {};   /* .939 */
 function festRangeDays(yBE, tab, rg) {   /* .911: วันโอทีเทศกาลตั้งต้น = ทุกวันในช่วง เริ่ม–ถึง ของ ⚙️ ตั้งค่าขอวันหยุดเทศกาล (ปีใหม่: ธ.ค. ปีก่อน → ม.ค. ปี yBE) */
   if (!Array.isArray(rg) || rg.length !== 2) return [];
+  const mk = [yBE, tab, rg[0], rg[1]].join('|'); if (festRangeMem[mk]) return festRangeMem[mk].slice();
   const [sm, sd] = rg[0].split('-').map(Number), [em, ed] = rg[1].split('-').map(Number), gy = yBE - 543;
   const yOf = m => tab === 'ny' && m >= 7 ? gy - 1 : gy, out = [];
   const a = new Date(yOf(sm), sm - 1, sd), b = new Date(yOf(em), em - 1, ed);
   for (let t = new Date(a); t <= b && out.length < 62; t.setDate(t.getDate() + 1)) out.push(`${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`);
-  return out;
+  festRangeMem[mk] = out.slice(); return out;
 }
 function festAutoDays(yBE, tab) { return festRangeDays(yBE, tab, drCfg().fest[tab]); }
 function festDaysOf(yBE, tab) { const a = ((((state.requestWindow || {}).festDays || {})[yBE]) || {})[tab]; return Array.isArray(a) ? a.slice().sort() : festAutoDays(yBE, tab); }
@@ -10426,9 +10429,9 @@ async function photoSync(rev, legacy) {
     photoTableOk = true; photoRevLoaded = rev;
     const rows = {}; (data || []).forEach(r => { if (r && r.nurse_id && SEC_PHOTO_OK(r.photo)) rows[String(r.nurse_id)] = r.photo; });
     const old = legacy && Object.keys(legacy).length ? legacy : {};
-    state.photos = Object.assign({}, old, rows); photoSynced = Object.assign({}, rows);
+    const was = otpStab(state.photos || {}); state.photos = Object.assign({}, old, rows); photoSynced = Object.assign({}, rows);
     if (Object.keys(old).some(k => !(k in rows)) && hasEditAccess() && (isAdmin() || drCanManage())) state.dirty = true;   // ย้ายรูปเดิมเข้าตาราง (ครั้งเดียว)
-    try { refreshAllViews(); } catch (e) {}
+    if (otpStab(state.photos) !== was) try { refreshAllViews(); } catch (e) {}   /* .939 */
   } catch (e) {} finally { photoLoading = false; }
 }
 async function photoFlush() {   // ส่งเฉพาะรูปที่เปลี่ยน · คืนค่า true = มีการเปลี่ยน
@@ -10870,12 +10873,18 @@ try {   // .927: เบราว์เซอร์ยังเก็บหน้
     localStorage.setItem('smnc_app_build', APP_VERSION);
   } else if (/^https?:/.test(location.protocol) && cmpVersion(localStorage.getItem('smnc_app_build') || '0', APP_VERSION) > 0) location.replace(u + (u.includes('?') ? '&' : '?') + 'v=' + Date.now() + location.hash);
 } catch (e) {}
-async function checkForNewAppVersion() {
+const appTag = r => r.headers.get('etag') || r.headers.get('last-modified') || '';
+let appTagSeen = { t: '', n: false };
+async function checkForNewAppVersion() {   /* .939 */
   if (!/^https?:/.test(location.protocol)) return false;
   try {
+    const h = await fetch(location.pathname + '?_vc=' + Date.now(), { method: 'HEAD', cache: 'no-store' }), tag = h.ok ? appTag(h) : '';
+    if (tag && tag === appTagSeen.t) return appTagSeen.n;
+    if (tag && localStorage.getItem('smnc_app_tag') === APP_VERSION + ' ' + tag) { appTagSeen = { t: tag, n: false }; hideUpdateBanner(); return false; }
     const res = await fetch(location.pathname + '?_vc=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) return false;
-    const txt = await res.text(), m = txt.match(/const APP_VERSION = '([^']+)'/);
+    const txt = await res.text(), m = txt.match(/const APP_VERSION = '([^']+)'/), t2 = appTag(res);   /* จำป้ายของไฟล์ที่อ่านจริง */
+    if (m && t2) { appTagSeen = { t: t2, n: cmpVersion(m[1], APP_VERSION) > 0 }; if (m[1] === APP_VERSION) localStorage.setItem('smnc_app_tag', APP_VERSION + ' ' + t2); }
     if (m && cmpVersion(m[1], APP_VERSION) > 0) {
       showUpdateBanner('กด โหลดเวอร์ชันใหม่ เพื่อใช้งานเวอร์ชันล่าสุด');
       return true;
@@ -11385,12 +11394,14 @@ async function disableNurseCred(nid) {
 // ==================== INIT UI SELECTORS ====================
 // นาฬิกาเวลาปัจจุบันบนแถบด้านบน (อัปเดตทุกวินาที)
 const TB_DAY_NAMES = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const txtPut = (el, v) => { if (!el || el.textContent === v) return; const t = el.firstChild; if (t && t.nodeType === 3 && !t.nextSibling && v) t.nodeValue = v; else el.textContent = v; };   /* .939 */
 function tickTopbarClock() {
   const t = new Date();
   const el = document.getElementById('tbClockTime'), dl = document.getElementById('tbClockDate');
   if (!el) return;
-  el.textContent = t.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-  dl.textContent = `วัน${TB_DAY_NAMES[t.getDay()]}ที่ ${t.getDate()} ${THAI_MONTHS[t.getMonth()]} ${t.getFullYear() + 543}`;
+  if (document.hidden) return;   /* .939 */
+  txtPut(el, t.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }));
+  txtPut(dl, `วัน${TB_DAY_NAMES[t.getDay()]}ที่ ${t.getDate()} ${THAI_MONTHS[t.getMonth()]} ${t.getFullYear() + 543}`);
 }
 setInterval(tickTopbarClock, 1000);
 document.addEventListener('DOMContentLoaded', tickTopbarClock);
@@ -14866,7 +14877,7 @@ function kpiP1MyTodoHTML() {
   return `${_emWarn}<div class="kp1-todo"><div class="kp1-td-h"><b>📌 งานวันนี้</b><span class="kp1-dot">${L.length}</span></div>
     ${H.slice(0, 4).join('')}${H.length > 4 ? `<details class="kp1-td-m"><summary>อีก ${H.length - 4} รายการ</summary>${H.slice(4).join('')}</details>` : ''}</div>`;
 }
-function kpiTodoBadge(L) { const n = (L || kpiTodoList()).length; ['badgeKpi', 'mBadgeKpi'].forEach(id => { const e = document.getElementById(id); if (e) { e.textContent = n ? (n > 99 ? '99+' : String(n)) : ''; e.style.display = n ? '' : 'none'; } }); }
+function kpiTodoBadge(L) { const n = (L || kpiTodoList()).length; ['badgeKpi', 'mBadgeKpi'].forEach(id => { const e = document.getElementById(id); if (e) { txtPut(e, n ? (n > 99 ? '99+' : String(n)) : ''); const d = n ? '' : 'none'; if (e.style.display !== d) e.style.display = d; } }); }
 async function kpiTodoGo(d) {   // เปิดตรงจุด: เคส → หน้าประเมิน/แก้เคส · เอกสาร → การ์ดเอกสารของเดือนนั้น
   if (!kpiOnTab()) { switchTab('kpi'); for (let i = 0; i < 100 && (kpiBusy || !kpiRows); i++) await kpiFsNap(100); }
   if (d.id) { const r = (kpiRows || []).find(x => String(x.id) === String(d.id)); if (!r) { kpiView = 'my'; renderKpi(); return; } const e = document.createElement('i'); e.dataset.k = d.ev ? 'daily' : 'edit'; e.dataset.id = r.id; e.hidden = true; const box = document.getElementById('kpiWrap'); box.appendChild(e); e.click(); e.remove(); return; }
@@ -25156,7 +25167,7 @@ function dRingsSVG(rings, centerTitle, pre = 'd') {
     if (live) {
       const gid = pre + 'eg' + ri;
       defs += `<linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${E[1]}"/><stop offset=".5" stop-color="${E[2]}"/><stop offset="1" stop-color="${E[1]}"/>`
-        + `<animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="3.6s" repeatCount="indefinite"/></linearGradient>`;
+        + `<animateTransform attributeName="gradientTransform" type="rotate" calcMode="discrete" values="${Array.from({ length: 36 }, (_, i) => i * 10 + ' .5 .5').join(';')}" dur="3.6s" repeatCount="indefinite"/></linearGradient>`;
       edge = `<g filter="url(#${pre}glow)" pointer-events="none"><circle cx="${cx}" cy="${cy}" r="${f2(r2 + 1)}" fill="none" stroke="url(#${gid})" stroke-width="4"/><circle cx="${cx}" cy="${cy}" r="${f2(r1 - 1)}" fill="none" stroke="url(#${gid})" stroke-width="4"/></g>`;
     } else if (rg.key === 'off') edge = `<g pointer-events="none"><circle cx="${cx}" cy="${cy}" r="${f2(r2 + .8)}" fill="none" stroke="${E[0]}" stroke-width="2.2"/><circle cx="${cx}" cy="${cy}" r="${f2(r1 - .8)}" fill="none" stroke="${E[0]}" stroke-width="2.2"/></g>`;
     else edge = `<g pointer-events="none" opacity=".45"><circle cx="${cx}" cy="${cy}" r="${f2(r2 + .8)}" fill="none" stroke="${E[0]}" stroke-width="1.8"/><circle cx="${cx}" cy="${cy}" r="${f2(r1 - .8)}" fill="none" stroke="${E[0]}" stroke-width="1.8"/></g>`;
@@ -29663,7 +29674,7 @@ function lgMark() {   // ใส่คลาสเอฟเฟกต์ให้�
   clearTimeout(lgMarkT); lgMarkT = setTimeout(() => { if (!document.documentElement.classList.contains('lg')) return;
     document.querySelectorAll(LG_SP).forEach(e => { if (!e.classList.contains('lg-sp')) { e.classList.add('lg-sp'); if (getComputedStyle(e).position === 'static') e.classList.add('lg-rel'); } });   // build 10.8.1: ตั้ง relative เฉพาะชิ้นที่เป็น static (ไม่ทับ absolute/sticky/fixed)
     if (!lgReduced()) document.querySelectorAll(LG_TILT).forEach((e, i) => { if (!e.classList.contains('lg-tilt')) { e.classList.add('lg-tilt', 'lg-in'); e.style.setProperty('--i', i % 8); setTimeout(() => e.classList.remove('lg-in'), 1200); } });
-    document.querySelectorAll('.btn-white,.btn-ghost,.tab-btn,.m-bottomnav button,.ov-blk').forEach(e => e.classList.add('lg-press'));
+    document.querySelectorAll(':is(.btn-white,.btn-ghost,.tab-btn,.m-bottomnav button,.ov-blk):not(.lg-press)').forEach(e => e.classList.add('lg-press'));
   }, 60);
 }
 let lgCur = null, lgRaf = 0, lgEv = null;
@@ -32425,13 +32436,7 @@ function reqSetDefault() {
   try { renderSchedule(); renderDashboard(); } catch (e) {}
   showSuccess('ตั้งเป็นค่าเริ่มต้นแล้ว', STAFF_TABLE_ON ? 'ผู้ช่วยฯ/อื่น ๆ ใช้ค่านี้ทุกเดือนที่ยังไม่ได้ตั้งเฉพาะ · พยาบาลยังตามตารางวันทำการ' : 'ใช้กับเดือนนี้ และทุกเดือนที่ยังไม่ได้ตั้งค่าเฉพาะ');
 }
-function drBkkToday() {
-  try {
-    const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
-    const g = t => +parts.find(p => p.type === t).value;
-    return { y: g('year'), m: g('month'), d: g('day') };
-  } catch (e) { const t = new Date(); return { y: t.getFullYear(), m: t.getMonth() + 1, d: t.getDate() }; }
-}
+function drBkkToday() { const t = new Date(Date.now() + 25200000); return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() }; }   /* .939: เวลาไทย = UTC+7 คงที่ */
 function drAddMonth(y, m, delta) { const t = new Date(y, m - 1 + delta, 1); return { y: t.getFullYear(), m: t.getMonth() + 1 }; }
 function drOffNqWhy(n, iso) {   /* build .665: เหตุผลที่ไม่นับโควตา (ตรงกับ drOffCounted) */
   if (!n) return ''; if (turnOn(n, iso)) return 'เทิร์นงาน'; if (n.position === HEAD_POS) return 'หัวหน้าหอ';
