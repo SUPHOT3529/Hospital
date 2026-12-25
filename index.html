@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-nJ8HrFhTEywubG2YOftDkVnUNaAbr41OtUJWpVijbsg=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-wJuKoikQdqWIFh1In/gUaOXxrFb5Z4PiluOlSQDyp4E=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-nJ8HrFhTEywubG2YOftDkVnUNaAbr41OtUJWpVijbsg=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-MYRp0sK3wZcl9m92Yjij2HmqN1r7nDw1aGRdC6aRMhY=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -10016,7 +10016,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.25.946';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.26.947';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -12163,7 +12163,7 @@ const KPI_COND_CATALOG = [
     id: 'pi', group: 'cond', ic: '🩹', title: 'แผลกดทับ (HAPI)', col: '#0e7490', status: 'ready',
     permKey: 'pi', navType: 'gv', navVal: 'pi', defOwner: '', monitor: 'หัวหน้าหอผู้ป่วย',
     items: [
-      { t: 'อัตราการเกิดแผลกดทับ', goal: '2 ครั้ง / 1,000 วันนอน' }
+      { t: 'อัตราการเกิดแผลกดทับ', goal: '≤ 2 : 1,000 วันนอน' }
     ]
   },
   {
@@ -15533,7 +15533,7 @@ function kpiSpBaseData() {   /* .907: ข้อมูลตั้งต้น Se
       { k: 'clin_e', n: '7. Clinical Risk ≥ ระดับ E', t: '0', v: [2,2,4,0,1,2] },
       { k: 'med_e', n: '8. Med Error ≥ ระดับ E', t: '0', v: [0,0,0,0,0,2] },
       { k: 'blood_err', n: '9. ความผิดพลาดในการให้เลือด', t: '0', v: [0,0,0,0,0,0] },
-      { k: 'hapi', n: '10. อัตราการเกิดแผลกดทับ (HAPI)', t: '0', v: [2.35,0.93,2.24,3.5,1.6,2.94] },
+      { k: 'hapi', n: '10. อัตราการเกิดแผลกดทับ (HAPI)', t: '≤ 2', v: [2.35,0.93,2.24,3.5,1.6,2.94] },
       { k: 'fall', n: '11. อุบัติการณ์พลัดตก หกล้ม', t: '0', v: [0,0,1,0,0,0] },
       { k: 'tube_out', n: '12. การเลื่อนหลุด ET/T-T tube/ICD', t: '0', v: [0,0,0,1,0,0] },
       { k: 'complain', n: '13. ข้อร้องเรียนพฤติกรรมบริการ', t: '0', v: [0,0,2,1,0,1] },
@@ -15553,7 +15553,7 @@ function kpiSpBaseData() {   /* .907: ข้อมูลตั้งต้น Se
     ],
     text: {
       context: 'ให้บริการผู้ป่วยเพศชายอายุ 15 ปีขึ้นไปโรคทางอายุรกรรม รวม 34 เตียง (Block Care 6, สามัญ 24, ห้องแยกโรค 2 ห้อง 4 เตียง) กลุ่มโรคสำคัญ Acute: Pneumonia, ACS, Stroke, Sepsis | Chronic: COPD, CKD\nอัตรากำลัง: หัวหน้าหอ 1, พยาบาลวิชาชีพ 12 (ช 5 / บ 3 / ด 3), ผู้ช่วยฯ/พนักงานฯ 4 (ช 2 / บ 2 / ด 2), เสมียน 1 (จ/พ/ศ)\nเครื่องมือ: รถ Emergency 1, Ventilator 4, Defib 2, EKG 2, Bedside Monitor 18 + Central, Infusion Pump 9, Syringe Pump 1 | เทคโนโลยี: HM Paperless, Hos-XP, X-Ray Pac, CT Scan',
-      process: '1. การเข้าถึงและเข้ารับบริการ (พึงพอใจ >80%, ข้อร้องเรียน=0)\n2. เตรียมความพร้อมอุปกรณ์ทุกเวร (ไม่พร้อมใช้=0)\n3. รับใหม่และประเมินแรกรับ/ระบุตัวผู้ป่วย (ผิดคน=0)\n4. การดูแลรักษาพยาบาลและเฝ้าระวังภาวะแทรกซ้อน (CAUTI/Phlebitis/HAP/VAP/Med Error≥E/Fall/Tube=0, HAPI<4.5)\n5. การวางแผนดูแลและจำหน่าย (STEMI EKG≤10น.=100%, Sepsis ตาย<10%, Stroke/NSTEMI Care Map & เยี่ยมบ้าน=100%)',
+      process: '1. การเข้าถึงและเข้ารับบริการ (พึงพอใจ >80%, ข้อร้องเรียน=0)\n2. เตรียมความพร้อมอุปกรณ์ทุกเวร (ไม่พร้อมใช้=0)\n3. รับใหม่และประเมินแรกรับ/ระบุตัวผู้ป่วย (ผิดคน=0)\n4. การดูแลรักษาพยาบาลและเฝ้าระวังภาวะแทรกซ้อน (CAUTI/Phlebitis/HAP/VAP/Med Error≥E/Fall/Tube=0, HAPI≤2)\n5. การวางแผนดูแลและจำหน่าย (STEMI EKG≤10น.=100%, Sepsis ตาย<10%, Stroke/NSTEMI Care Map & เยี่ยมบ้าน=100%)',
       quality: '4.1 ระบบงานปัจจุบัน: Sepsis Bundle (qSOFA, Stat ATB≤1ชม., SOS Score), STEMI/NSTEMI Fast Track & Care Map, Stroke Fast Track & ประเมินกลืน + IMC 2 เตียง, DM เฝ้าระวังน้ำตาล <70/>400 + ส่งต่อ COC\n4.2 อยู่ระหว่างพัฒนา: ป้องกัน Phlebitis 3–5, FLOW FALL/Basic Fall Precaution, ป้องกัน HAP ด้วยนวัตกรรม 4 Change Box',
       cont: '- จัดทำแนวทางการดูแลผู้ป่วย Pneumonia\n- พัฒนาการวางแผนดูแลและจำหน่ายกลุ่มโรคสำคัญ (Stroke, NSTEMI, DM, COPD, Palliative care) เพื่อลด Re-admit',
       plan: '1. ทบทวนการดูแลผู้ป่วยร่วมกับแพทย์กรณี Dead/Refer และจัดการความเสี่ยงทางคลินิก\n2. ส่งบุคลากรอบรมภายนอก (ผู้ป่วยวิกฤต, Stroke, STEMI, Sepsis)\n3. ใช้ระบบพี่เลี้ยงสอนงาน/ประเมินบุคลากรใหม่\n4. ประเมินสมรรถนะรายโรคบุคลากรทางการพยาบาล'
