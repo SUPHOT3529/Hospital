@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-raOiPL/W/gV1kd9G/9+FVamJeP9LTbB4ogcf9yizMq8=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-aYpsjM0itHo5YwG49YTycFT1cPmLlVoodBsPpq45nSQ=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-raOiPL/W/gV1kd9G/9+FVamJeP9LTbB4ogcf9yizMq8=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-WkLwo/vEbYLSjGf3LsGnvWcZPF32/t+kKiwh/ic4t0w=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -1946,6 +1946,21 @@ table.schedule.kpi-xt.dzt th.kx-sh.pu{white-space:normal;max-width:120px;line-he
 .dyp-h h4{margin:0 0 8px;font-size:.9rem}.dyp-h h4 small{color:var(--k-mu);font-weight:600}
 .dyp-h tr[data-k]{cursor:pointer}.dyp-del{color:#dc2626!important;border-color:#fecaca!important}
 @media (max-width:1100px){.dyp-g{grid-template-columns:1fr}.dyp-h{position:static}}
+/* .945: ฟอร์มรายผู้ป่วย จัดคอลัมน์ให้ตรงกันทุกขนาดจอ */
+.kpi-f textarea{border:1px solid #cbd5e1;border-radius:9px;padding:8px 10px;font:inherit;font-weight:400;font-size:16px;line-height:1.45;background:#fff;color:#0f172a;width:100%;min-height:74px;box-sizing:border-box;resize:vertical}
+.kpi-f input::placeholder,.kpi-f textarea::placeholder{color:#94a3b8;opacity:1}
+.kpi-f label.kf-ck{flex-direction:row;align-items:center;gap:8px;min-height:42px;padding:6px 10px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc;cursor:pointer;box-sizing:border-box;line-height:1.3}
+.kpi-f label.kf-ck input{-webkit-appearance:auto;appearance:auto;flex:none;width:20px;height:20px;margin:0;padding:0;accent-color:#0e7490}
+.kpi-f label.kf-ck:has(input:checked){background:#ecfeff;border-color:#0e7490;color:#155e75}
+.kf-pr{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:6px;min-width:0;align-self:stretch;align-items:stretch}.kpi-f .kf-pr>input{height:auto;min-height:42px}
+.kpi-f.kf-pop{gap:10px 12px;padding:2px 4px 4px 0;max-height:70vh;overflow:auto;overflow-x:hidden}
+.kf-pop .kpi-fs{margin-top:8px}.kf-pop .kpi-fs:first-child{margin-top:0}
+.kf-lv{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}.kpi-f .kf-lv label{align-items:center}.kpi-f .kf-lv input{text-align:center;padding:4px}
+.kf-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dyp-s .kpi-f.kf-3{grid-template-columns:repeat(auto-fill,minmax(188px,1fr))}
+:root.dk .kpi-f textarea{background:#0c1426;color:#e2e8f0;border-color:#334155}:root.dk .kpi-f input::placeholder,:root.dk .kpi-f textarea::placeholder{color:#7c8ba3}
+:root.dk .kpi-f label.kf-ck{background:#0c1426;border-color:#334155}:root.dk .kpi-f label.kf-ck:has(input:checked){background:#164e6355;border-color:#22d3ee;color:#a5f3fc}
+@media (max-width:760px){.dyp-s .kpi-f.kf-3{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi-f.kf-3 label.lw{grid-column:1/-1}.kf-lv{grid-template-columns:repeat(5,minmax(0,1fr))}.kpi-f label.kf-ck,.kpi-f.kf-pop input:not([type=checkbox]),.kpi-f.kf-pop select{min-height:44px}}
 /* .730: ผู้ป่วยของฉัน */
 .my-k{margin-bottom:12px}
 .my-g{margin:4px 0 14px}.my-g h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:1rem;font-weight:800}
@@ -9861,7 +9876,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.25.944';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.25.945';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -13371,37 +13386,37 @@ function kpiStemiRegTable(rows) {
 function kpiStrokeFormHTML(r) {
   const s = kpiStrk(r);
   const op = (L, cur, empty) => (empty ? `<option value="">${empty}</option>` : '') + L.map(x => `<option value="${mEsc(x)}"${String(cur || '') === String(x) ? ' selected' : ''}>${mEsc(x)}</option>`).join('');
-  const yn = (id, lbl, cur) => `<label>${lbl}<select id="${id}">${op(['', 'Y', 'N'], cur || '')}</select></label>`;
-  return `<section class="dyp-s" style="--kc:#2563eb"><h4>🧠 แบบฟอร์ม Stroke HA (ข้อมูลตาม MED ช.xlsx)</h4><div class="kpi-f dy">
+  const yn = (id, lbl, cur, w) => `<label${w ? ' class="lw"' : ''}>${lbl}<select id="${id}">${[['', '–'], ['Y', 'ใช่ (Y)'], ['N', 'ไม่ใช่ (N)']].map(([v, t]) => `<option value="${v}"${String(cur || '') === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`;
+  return `<section class="dyp-s" style="--kc:#2563eb"><h4>🧠 แบบฟอร์ม Stroke HA (ข้อมูลตาม MED ช.xlsx)</h4><div class="kpi-f dy kf-3">
     <div class="kpi-fs w2">1. ข้อมูลแรกรับ & ปัจจัยเสี่ยงโรคร่วม</div>
     <label>เพศ<select id="stSex">${op(ST_SEX, s.sex, '–')}</select></label>
     <label>อายุ (ปี)<input id="stAge" type="number" min="0" max="120" value="${mEsc(s.age ?? '')}"></label>
-    <label>สิทธิการรักษา<select id="stIns">${op(ST_INS, s.ins, '–')}</select></label>
-    <label>เวลา Admit<input id="stAdmT" type="time" value="${mEsc(s.admT || '')}"></label>
-    <label>ช่องทางการรับเข้า<select id="stSrc">${op(ST_SRC, s.src, '–')}</select></label>
-    <label>การวินิจฉัย (Stroke Type)<select id="stType">${op(ST_TYPE, s.type, '–')}</select></label>
-    <label>ประวัติ Stroke<select id="stHist">${op(ST_HIST, s.hist, '–')}</select></label>
-    <label>หอผู้ป่วย / เตียง<select id="stUnit">${op(ST_UNIT, s.unit, '–')}</select></label>
+    <label class="lw">สิทธิการรักษา<select id="stIns">${op(ST_INS, s.ins, '–')}</select></label>
+    <label class="lw">เวลา Admit<input id="stAdmT" type="time" value="${mEsc(s.admT || '')}"></label>
+    <label class="lw">ช่องทางการรับเข้า<select id="stSrc">${op(ST_SRC, s.src, '–')}</select></label>
+    <label class="lw">การวินิจฉัย (Stroke Type)<select id="stType">${op(ST_TYPE, s.type, '–')}</select></label>
+    <label class="lw">ประวัติ Stroke<select id="stHist">${op(ST_HIST, s.hist, '–')}</select></label>
+    <label class="lw">หอผู้ป่วย / เตียง<select id="stUnit">${op(ST_UNIT, s.unit, '–')}</select></label>
     ${yn('stHt', 'ความดันโลหิตสูง (HT)', s.ht)}${yn('stDm', 'เบาหวาน (DM)', s.dm)}
     ${yn('stHd', 'โรคหัวใจ (Heart Disease)', s.hd)}${yn('stBmi', 'BMI > 25', s.bmi)}
-    ${yn('stSmoke', 'สูบบุหรี่', s.smoke)}${yn('stQuit', 'ส่งคลินิกเลิกบุหรี่', s.quit)}${yn('stAlc', 'ดื่มสุรา', s.alc)}
+    ${yn('stSmoke', 'สูบบุหรี่', s.smoke)}${yn('stQuit', 'ส่งคลินิกเลิกบุหรี่', s.quit)}${yn('stAlc', 'ดื่มสุรา', s.alc, 1)}
 
     <div class="kpi-fs w2">2. ระบบ Stroke Fast-track & rt-PA</div>
     <label>Onset ถึง รพ. (ชม.)<input id="stOnset" type="number" step="0.1" min="0" value="${mEsc(s.onset ?? '')}"></label>
     ${yn('stOnsetU', 'ไม่ทราบเวลา Onset', s.onsetU)}
-    <label>Door to Lab (นาที)<input id="stDtl" type="number" min="0" value="${mEsc(s.dtl ?? '')}"></label>
-    <label>การให้ยา rt-PA<select id="stRtpa">${op(ST_RTPA, s.rtpa, '–')}</select></label>
+    <label class="lw">Door to Lab (นาที)<input id="stDtl" type="number" min="0" value="${mEsc(s.dtl ?? '')}"></label>
+    <label class="lw">การให้ยา rt-PA<select id="stRtpa">${op(ST_RTPA, s.rtpa, '–')}</select></label>
     <label>Door to Needle (นาที)<input id="stDtn" type="number" min="0" value="${mEsc(s.dtn ?? '')}"></label>
     ${yn('stBleed', 'เกิด Bleeding หลัง rt-PA', s.bleed)}
-    <label>Mechanical Thrombectomy<select id="stMt">${op(ST_MT, s.mt, '–')}</select></label>
-    <label>Door to Refer รพ.ศูนย์ (นาที)<input id="stDtr" type="number" min="0" value="${mEsc(s.dtr ?? '')}"></label>
+    <label class="lw">Mechanical Thrombectomy<select id="stMt">${op(ST_MT, s.mt, '–')}</select></label>
+    <label class="lw">Door to Refer รพ.ศูนย์ (นาที)<input id="stDtr" type="number" min="0" value="${mEsc(s.dtr ?? '')}"></label>
 
     <div class="kpi-fs w2">3. คุณภาพการพยาบาลและความปลอดภัยใน Ward (SIMPLE)</div>
-    <label>คัดกรองการกลืนก่อนให้อาหาร/ยา<select id="stSwal">${op(ST_SWAL, s.swal, '–')}</select></label>
-    <label>กายภาพบำบัด ≤ 72 ชม.<select id="stPt">${op(ST_PT, s.pt, '–')}</select></label>
+    <label class="lw">คัดกรองการกลืนก่อนให้อาหาร/ยา<select id="stSwal">${op(ST_SWAL, s.swal, '–')}</select></label>
+    <label class="lw">กายภาพบำบัด ≤ 72 ชม.<select id="stPt">${op(ST_PT, s.pt, '–')}</select></label>
     ${yn('stCmap', 'ได้รับการทำ Care Map', s.cmap)}${yn('stEdu', 'ได้รับสุขศึกษา Stroke', s.edu)}${yn('stPneu', 'Aspiration Pneumonia ใน Ward', s.pneu)}
     ${yn('stCauti', 'CAUTI ใน Ward', s.cauti)}${yn('stPi2', 'แผลกดทับระดับ 2+ ใน Ward', s.pi2)}
-    ${yn('stFall', 'พลัดตกหกล้ม (Fall) ใน Ward', s.fall)}${yn('stRrt', 'อาการทรุดลงเรียก RRT / CPR', s.rrt)}
+    ${yn('stFall', 'พลัดตกหกล้ม (Fall) ใน Ward', s.fall)}${yn('stRrt', 'อาการทรุดลงเรียก RRT / CPR', s.rrt, 1)}
 
     <div class="kpi-fs w2">4. ผลลัพธ์ทางคลินิก (แรกรับ vs จำหน่าย) & IMC / COC</div>
     <label>BI แรกรับ (0–20)<input id="stBi0" type="number" min="0" max="20" value="${mEsc(s.bi0 ?? '')}"></label>
@@ -13410,23 +13425,23 @@ function kpiStrokeFormHTML(r) {
     <label>NIHSS จำหน่าย<input id="stNih1" type="number" min="0" max="42" value="${mEsc(s.nih1 ?? '')}"></label>
     <label>mRS แรกรับ (0–6)<input id="stMrs0" type="number" min="0" max="6" value="${mEsc(s.mrs0 ?? '')}"></label>
     <label>mRS จำหน่าย (0–6)<input id="stMrs1" type="number" min="0" max="6" value="${mEsc(s.mrs1 ?? '')}"></label>
-    <label>Palliative Care (Z515)<select id="stPalli">${op(ST_PALLI, s.palli, '–')}</select></label>
+    <label class="lw">Palliative Care (Z515)<select id="stPalli">${op(ST_PALLI, s.palli, '–')}</select></label>
     ${yn('stReadm', 'Unplanned Re-admit 28 วัน', s.readm)}
     ${yn('stImc', 'ส่งต่อ Intermediate Care (IMC)', s.imc)}
-    <label>การดูแลต่อเนื่อง / เยี่ยมบ้าน<select id="stCoc">${op(ST_CONT, s.coc, '–')}</select></label>
-    ${yn('stCocRep', 'ได้รับการตอบกลับเยี่ยมบ้านจาก รพ.สต.', s.cocRep)}
+    <label class="lw">การดูแลต่อเนื่อง / เยี่ยมบ้าน<select id="stCoc">${op(ST_CONT, s.coc, '–')}</select></label>
+    ${yn('stCocRep', 'ได้รับการตอบกลับเยี่ยมบ้านจาก รพ.สต.', s.cocRep, 1)}
   </div></section>`;
 }
 
 function kpiStemiFormHTML(r) {
   const s = kpiStm(r);
   const op = (L, cur, empty) => (empty ? `<option value="">${empty}</option>` : '') + L.map(x => `<option value="${mEsc(x)}"${String(cur || '') === String(x) ? ' selected' : ''}>${mEsc(x)}</option>`).join('');
-  const yn = (id, lbl, cur) => `<label>${lbl}<select id="${id}">${op(['', 'Y', 'N'], cur || '')}</select></label>`;
+  const yn = (id, lbl, cur, w) => `<label${w ? ' class="lw"' : ''}>${lbl}<select id="${id}">${[['', '–'], ['Y', 'ใช่ (Y)'], ['N', 'ไม่ใช่ (N)']].map(([v, t]) => `<option value="${v}"${String(cur || '') === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`;
   const pciVal = String(s.pci || '').trim(), pciPreset = ['ไม่ได้ทำ', 'รพ.ชลบุรี', 'รพ.พญาไท'];
   const isPciOth = !!pciVal && !pciPreset.includes(pciVal), pciSel = isPciOth ? 'รพ.อื่น' : pciVal, pciOthVal = (isPciOth && pciVal !== 'รพ.อื่น') ? pciVal : '';
-  return `<section class="dyp-s" style="--kc:#dc2626"><h4>❤️ แบบฟอร์ม Service Plan STEMI / NSTEMI / UA (ตรงเอกสาร 17 ข้อ)</h4><div class="kpi-f dy">
+  return `<section class="dyp-s" style="--kc:#dc2626"><h4>❤️ แบบฟอร์ม Service Plan STEMI / NSTEMI / UA (ตรงเอกสาร 17 ข้อ)</h4><div class="kpi-f dy kf-3">
     <div class="kpi-fs w2">1. กลุ่มโรค & Fast Track STEMI</div>
-    <label>กลุ่มโรค ACS<select id="smGrp">${op(['STEMI', 'NSTEMI', 'Unstable angina'], s.grp, '– เลือก –')}</select></label>
+    <label class="lw">กลุ่มโรค ACS<select id="smGrp">${op(['STEMI', 'NSTEMI', 'Unstable angina'], s.grp, '– เลือก –')}</select></label>
     ${yn('smGold', 'Warning sign ใน Golden period ≤ 12 ชม.', s.gold)}
     ${yn('smEkg10', 'ทำ EKG ภายใน 10 นาที', s.ekg10)}
     ${yn('smDx20', 'Door to Diagnosis ภายใน 20 นาที', s.dx20)}
@@ -13435,9 +13450,9 @@ function kpiStemiFormHTML(r) {
     <div class="kpi-fs w2">2. การเปิดหลอดเลือด (SK / Primary PCI)</div>
     ${yn('smSk', 'ได้รับยา SK', s.sk)}
     <label>Door to Needle Time (นาที)<input id="smDtn" type="number" min="0" value="${mEsc(s.dtn ?? '')}"></label>
-    <label>ทำ Primary PCI<select id="smPci">${op(['ไม่ได้ทำ', 'รพ.ชลบุรี', 'รพ.พญาไท', 'รพ.อื่น'], pciSel, '–')}</select></label>
-    <label id="smPciOtherWrap"${isPciOth ? '' : ' style="display:none"'}>ชื่อโรงพยาบาล (รพ.อื่น)<input id="smPciOther" maxlength="100" value="${mEsc(pciOthVal)}" placeholder="ระบุชื่อโรงพยาบาล"></label>
-    <label>Door to Balloon Time (นาที)<input id="smDtb" type="number" min="0" value="${mEsc(s.dtb ?? '')}"></label>
+    <label class="lw">ทำ Primary PCI<select id="smPci">${op(['ไม่ได้ทำ', 'รพ.ชลบุรี', 'รพ.พญาไท', 'รพ.อื่น'], pciSel, '–')}</select></label>
+    <label class="lw" id="smPciOtherWrap"${isPciOth ? '' : ' style="display:none"'}>ชื่อโรงพยาบาล (รพ.อื่น)<input id="smPciOther" maxlength="100" value="${mEsc(pciOthVal)}" placeholder="ระบุชื่อโรงพยาบาล"></label>
+    <label class="lw">Door to Balloon Time (นาที)<input id="smDtb" type="number" min="0" value="${mEsc(s.dtb ?? '')}"></label>
 
     <div class="kpi-fs w2">3. Standing Order NSTEMI / STEMI ในหอผู้ป่วย</div>
     <label>GRACE Risk Score (คะแนน)<input id="smGrace" type="number" min="0" value="${mEsc(s.grace ?? '')}"></label>
@@ -13450,7 +13465,7 @@ function kpiStemiFormHTML(r) {
     <div class="kpi-fs w2">4. ACS Registry & ติดตามต่อเนื่อง (COC)</div>
     ${yn('smReg', 'ลงข้อมูลในโปรแกรม ACS Registry แล้ว', s.reg)}
     ${yn('smCoc', 'ส่งต่อ COC ติดตามอาการต่อเนื่อง', s.coc)}
-    ${yn('smVis', 'ได้รับการเยี่ยมบ้านจาก รพ.สต./ชุมชน', s.vis)}
+    ${yn('smVis', 'ได้รับการเยี่ยมบ้านจาก รพ.สต./ชุมชน', s.vis, 1)}
     <label class="w2">การนัดพบแพทย์ Cardio / หมายเหตุส่งต่อ<input id="smCardio" maxlength="160" value="${mEsc(s.cardio || '')}" placeholder="เช่น นัดพบแพทย์ cardio รพ.ชลบุรี"></label>
   </div></section>`;
 }
@@ -19035,7 +19050,7 @@ async function kpiEdit(r) {
     <label>วันที่ Admit<input id="kfAdm" type="date" disabled data-unlock-date="1" value="${mEsc(r.admit_date || '')}"></label>
     <label>HN<input id="kfHn" maxlength="20" value="${mEsc(r.hn || '')}" autocomplete="off"></label>
     <label><span>AN <i>*</i></span><input id="kfAn" maxlength="20" value="${mEsc(r.an || '')}" autocomplete="off"></label>
-    <label class="w2">ชื่อ-สกุล<input id="kfName" maxlength="80" value="${mEsc(r.pt_name || '')}" autocomplete="off"></label>
+    <label>ชื่อ-สกุล<input id="kfName" maxlength="80" value="${mEsc(r.pt_name || '')}" autocomplete="off"></label>
     <div class="kpi-fs">โรค / ภาวะที่ติดตาม (ประเมินรายวัน)</div>${kpiDzPick(r.diseases || [], can, piOn)}
     <div class="kf-pi" id="kfPi"${piOn ? '' : ' hidden'}><div class="kpi-fs">🩹 แผลกดทับ · ประเมินแรกรับ</div>
     <label>BI แรกรับ (0–20)<input id="kfBi" type="number" inputmode="numeric" min="0" max="20" value="${r.bi ?? ''}"></label>
@@ -22663,19 +22678,17 @@ async function kpiDocRiskEditTop5(cat, idx) {
   if (!kpiCanAccessDzDoc('risk')) return;
   const store = kpiDocStore(), fk = String(kpiDocRiskFy), fyObj = kpiDocRiskFyObj(store, fk);
   const cur = idx >= 0 && fyObj.top5[cat][idx] ? fyObj.top5[cat][idx] : { title: '', events: '', rating: 6, sev: {}, action: '' };
-  const sevInputs = KPI_RISK_LVLS.map(lv => `<label style="font-size:.76rem;display:flex;flex-direction:column;align-items:center"><b>${lv}</b><input id="rks_${lv}" type="number" min="0" value="${cur.sev && cur.sev[lv] ? cur.sev[lv] : ''}" style="width:44px;padding:4px;border:1px solid #cbd5e1;border-radius:6px;text-align:center"></label>`).join('');
+  const sevInputs = KPI_RISK_LVLS.map(lv => `<label>${lv}<input id="rks_${lv}" type="number" inputmode="numeric" min="0" value="${cur.sev && cur.sev[lv] ? cur.sev[lv] : ''}"></label>`).join('');
   const res = await Swal.fire({
     title: idx >= 0 ? '✎ แก้ไขรายการความเสี่ยง' : '➕ เพิ่มรายการความเสี่ยง',
     width: 640,
-    html: `<div style="text-align:left;display:flex;flex-direction:column;gap:8px">
-      <label style="font-size:.82rem;font-weight:700">รายการความเสี่ยง<input id="rkTtl" class="swal2-input" style="width:100%;margin:4px 0 0" value="${mEsc(cur.title || '')}" placeholder="เช่น การสื่อสารส่งตรวจ / ให้ยาผิดขนาด"></label>
-      <label style="font-size:.82rem;font-weight:700">เหตุการณ์ความเสี่ยงที่พบ<textarea id="rkEv" class="swal2-textarea" style="width:100%;margin:4px 0 0;min-height:60px" placeholder="- ระบุเหตุการณ์ย่อย">${mEsc(cur.events || '')}</textarea></label>
-      <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
-        <label style="font-size:.82rem;font-weight:700">Rating Risk (L×S)<input id="rkRat" type="number" min="1" max="25" class="swal2-input" style="width:90px;margin:4px 0 0" value="${cur.rating || 6}"></label>
-        <div style="display:flex;gap:4px;flex-wrap:wrap">${sevInputs}</div>
-      </div>
-      <label style="font-size:.82rem;font-weight:700;display:flex;justify-content:space-between"><span>แนวทางป้องกัน / แก้ไข (WI, CGI, QA)</span><span id="rkActCnt" class="kdoc-ccnt" aria-live="polite">${String(cur.action || '').length}/600</span></label>
-      <textarea id="rkAct" maxlength="600" class="swal2-textarea" style="width:100%;margin:0;min-height:74px" placeholder="1. ทบทวนแนวทางปฏิบัติ...">${mEsc(cur.action || '')}</textarea>
+    html: `<div class="kpi-f kf-pop">
+      <label class="w2">รายการความเสี่ยง<input id="rkTtl" value="${mEsc(cur.title || '')}" placeholder="เช่น การสื่อสารส่งตรวจ / ให้ยาผิดขนาด"></label>
+      <label class="w2">เหตุการณ์ความเสี่ยงที่พบ<textarea id="rkEv" placeholder="- ระบุเหตุการณ์ย่อย">${mEsc(cur.events || '')}</textarea></label>
+      <div class="kpi-fs">จำนวนครั้ง แยกตามระดับความรุนแรง A–I</div>
+      <div class="kf-lv w2">${sevInputs}</div>
+      <label class="w2">Rating Risk (L×S) 1–25<input id="rkRat" type="number" inputmode="numeric" min="1" max="25" value="${cur.rating || 6}"></label>
+      <label class="w2"><span class="kf-hd"><span>แนวทางป้องกัน / แก้ไข (WI, CGI, QA)</span><span id="rkActCnt" class="kdoc-ccnt" aria-live="polite">${String(cur.action || '').length}/600</span></span><textarea id="rkAct" maxlength="600" placeholder="1. ทบทวนแนวทางปฏิบัติ...">${mEsc(cur.action || '')}</textarea></label>
     </div>`,
     didOpen: () => {
       const ta = document.getElementById('rkAct'), cnt = document.getElementById('rkActCnt');
@@ -23059,46 +23072,38 @@ async function kpiDocSepsisEditModal(idx) {
   const res = await Swal.fire({
     title: isNew ? '🩸 เพิ่มผู้ป่วย Sepsis' : `✏️ แก้ไขข้อมูลผู้ป่วย Sepsis (${mEsc(c.name || '')})`,
     width: 'min(820px, 96vw)',
-    html: `<div style="text-align:left;font-size:.84rem;max-height:70vh;overflow:auto;padding-right:4px">
-      <div style="font-weight:800;color:#b91c1c;margin:4px 0 6px;border-bottom:1px solid #fecaca;padding-bottom:3px">1. ข้อมูลผู้ป่วย &amp; การวินิจฉัย (Dx.)</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px">
-        <label>ว/ด/ป<input id="spDate" class="kpi-in" value="${mEsc(c.date || (isNew ? defDate : ''))}" placeholder="เช่น 3/12/69"></label>
-        <label>เวลาแพทย์ Dx.<input id="spTime" class="kpi-in" value="${mEsc(c.dxTime || '')}" placeholder="เช่น 18.20น."></label>
-        <label>ชื่อ - สกุล<input id="spName" class="kpi-in" list="spPtList" value="${mEsc(c.name || '')}" placeholder="ชื่อ-นามสกุลผู้ป่วย"></label><datalist id="spPtList">${kpiDocSepsisPtDatalist()}</datalist>
-        <label>HN<input id="spHn" class="kpi-in" value="${mEsc(c.hn || '')}" placeholder="เช่น 691255404"></label>
-        <label>ประเภทการวินิจฉัย<select id="spDxType" class="kpi-in"><option value="sepsis"${c.dxType !== 'shock' ? ' selected' : ''}>Sepsis + โรคร่วม</option><option value="shock"${c.dxType === 'shock' ? ' selected' : ''}>Septic shock + โรคร่วม</option></select></label>
-        <label style="grid-column:span 2">รายละเอียด Dx. / โรคร่วม<input id="spDxDet" class="kpi-in" value="${mEsc(c.dxDetail || '')}" placeholder="เช่น Pneumonia sepsis / R/O IE with septic shock"></label>
-        <label style="display:flex;align-items:center;gap:6px;padding-top:18px"><input id="spNewW" type="checkbox"${c.newInWard ? ' checked' : ''}> <b>รายใหม่เกิดขึ้นที่ Ward</b></label>
-      </div>
-      <div style="font-weight:800;color:#0e7490;margin:12px 0 6px;border-bottom:1px solid #bae6fd;padding-bottom:3px">2. การรักษา Rx. (1-Hour Bundle &amp; ดูแลวิกฤติ 3 ชม.)</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px">
-        <div style="display:flex;gap:6px;align-items:center"><label style="display:flex;align-items:center;gap:5px;white-space:nowrap"><input id="spLacOk" type="checkbox"${c.lactateOk ? ' checked' : ''}> Blood lactate ≤1h</label><input id="spLacTm" class="kpi-in" value="${mEsc(c.lactateTime || '')}" placeholder="เวลา เช่น 18.22น."></div>
-        <div style="display:flex;gap:6px;align-items:center"><label style="display:flex;align-items:center;gap:5px;white-space:nowrap"><input id="spHcOk" type="checkbox"${c.hcOk ? ' checked' : ''}> H/C ≤1h</label><input id="spHcTm" class="kpi-in" value="${mEsc(c.hcTime || '')}" placeholder="เวลา เช่น 18.23น."></div>
-        <div style="display:flex;gap:6px;align-items:center"><label style="display:flex;align-items:center;gap:5px;white-space:nowrap"><input id="spAtbOk" type="checkbox"${c.atbOk ? ' checked' : ''}> ATB ≤1h</label><input id="spAtbTm" class="kpi-in" value="${mEsc(c.atbTime || '')}" placeholder="เวลา เช่น 18.50น."></div>
-        <div style="display:flex;gap:6px;align-items:center"><label style="display:flex;align-items:center;gap:5px;white-space:nowrap"><input id="spNssOk" type="checkbox"${c.nssNoContraOk ? ' checked' : ''}> NSS 30ml/kg (ไม่มีข้อห้าม)</label><input id="spNssTm" class="kpi-in" value="${mEsc(c.nssNoContraTime || '')}" placeholder="เวลาเริ่ม-สิ้นสุด"></div>
-        <div style="display:flex;gap:6px;align-items:center"><label style="display:flex;align-items:center;gap:5px;white-space:nowrap"><input id="spNssCOk" type="checkbox"${c.nssContraOk ? ' checked' : ''}> NSS (มีข้อห้าม)</label><input id="spNssCTm" class="kpi-in" value="${mEsc(c.nssContraTime || '')}" placeholder="ระบุเวลา/เหตุผล"></div>
-        <div style="display:flex;gap:6px;align-items:center"><label style="display:flex;align-items:center;gap:5px;white-space:nowrap"><input id="spCritOk" type="checkbox"${c.crit3hOk ? ' checked' : ''}> ดูแลวิกฤติ ≤3 ชม.</label><input id="spCritNt" class="kpi-in" value="${mEsc(c.crit3hNote || '')}" placeholder="หมายเหตุ (ถ้ามี)"></div>
-      </div>
-      <div style="font-weight:800;color:#047857;margin:12px 0 6px;border-bottom:1px solid #a7f3d0;padding-bottom:3px">3. สถานะจำหน่าย</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px">
-        <label>สถานะ<select id="spDcSt" class="kpi-in"><option value=""${!c.dcStatus ? ' selected' : ''}>— ยังรักษาอยู่ —</option><option value="dc"${c.dcStatus === 'dc' ? ' selected' : ''}>จำหน่ายจากตึก (D/C)</option><option value="refer"${c.dcStatus === 'refer' ? ' selected' : ''}>Refer ส่งต่อ</option><option value="dead"${c.dcStatus === 'dead' ? ' selected' : ''}>Dead (เสียชีวิต)</option></select></label>
-        <label>วันที่จำหน่าย / Refer / Dead<input id="spDcDt" class="kpi-in" value="${mEsc(c.dcDate || '')}" placeholder="เช่น 11/12/69"></label>
-        <label style="grid-column:span 2">รายละเอียดจำหน่าย (ถ้า Refer: สถานที่ + เหตุผล ตามสิทธิ์/เกินศักยภาพ)<input id="spDcDet" class="kpi-in" value="${mEsc(c.dcDetail || '')}" placeholder="เช่น refer รพ.ชลบุรี (เกินศักยภาพ)"></label>
-      </div>
-      <div style="font-weight:800;color:#6d28d9;margin:12px 0 6px;border-bottom:1px solid #ddd6fe;padding-bottom:3px">4. หน้า 2 — ประเมินความรวดเร็ว · HAD · ภาวะแทรกซ้อน · COC</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px">
-        <label>วินิจฉัยรวดเร็วภายใน 1 hr.<select id="spRap" class="kpi-in"><option value=""${!c.rapidDx1h ? ' selected' : ''}>–</option><option value="yes"${c.rapidDx1h === 'yes' ? ' selected' : ''}>√ ภายใน 1 hr.</option><option value="no"${c.rapidDx1h === 'no' ? ' selected' : ''}>× เกิน 1 hr.</option></select></label>
-        <label>มารักษาภายใน 3 วัน<select id="spW3d" class="kpi-in"><option value=""${!c.within3d ? ' selected' : ''}>–</option><option value="yes"${c.within3d === 'yes' ? ' selected' : ''}>√ ภายใน 3 วัน</option><option value="no"${c.within3d === 'no' ? ' selected' : ''}>× เกิน 3 วัน</option></select></label>
-        <label style="grid-column:span 2">จำนวนวัน &amp; อาการก่อนมา รพ.<input id="spW3dNt" class="kpi-in" value="${mEsc(c.within3dNote || '')}" placeholder="เช่น 1 day ไข้ / 4 วัน ไข้ ไอ เสมหะ"></label>
-        <label>Monitor HAD (Levophed)<select id="spHad" class="kpi-in"><option value=""${!c.hadLevophed ? ' selected' : ''}>ไม่ได้ใช้</option><option value="ER"${c.hadLevophed === 'ER' ? ' selected' : ''}>√ เริ่มที่ ER</option><option value="Ward"${c.hadLevophed === 'Ward' ? ' selected' : ''}>√ เริ่มที่ Ward</option><option value="ER+Ward"${c.hadLevophed === 'ER+Ward' ? ' selected' : ''}>√ ER ต่อเนื่อง Ward</option></select></label>
-        <label>หมายเหตุ HAD<input id="spHadNt" class="kpi-in" value="${mEsc(c.hadNote || '')}" placeholder="ถ้ามี"></label>
-        <label style="grid-column:span 2">หมายเหตุ (ย้าย ICU หลัง Admit กี่ hr. / Non resuscitation / Palliative)<input id="spIcu" class="kpi-in" value="${mEsc(c.noteIcu || '')}" placeholder="เช่น ย้าย ICU หลัง Admit 4 hr."></label>
-        <label style="display:flex;align-items:center;gap:6px"><input id="spCpr" type="checkbox"${c.unplanCpr ? ' checked' : ''}> Unplan CPR</label>
-        <label style="display:flex;align-items:center;gap:6px"><input id="spSh6" type="checkbox"${c.shockInWard6h ? ' checked' : ''}> เกิด Septic shock ใน Ward ≤6 hr.</label>
-        <label style="display:flex;align-items:center;gap:6px"><input id="spRe3" type="checkbox"${c.readmit3m ? ' checked' : ''}> Readmit ภายใน 3 เดือน</label>
-        <label style="display:flex;align-items:center;gap:6px"><input id="spCoc" type="checkbox"${c.cocOk ? ' checked' : ''}> ส่งต่อเยี่ยมบ้าน (COC)</label>
-        <label style="grid-column:span 2">เหตุผลที่ส่ง COC (ระบุ เช่น Bed sore, On Cath)<input id="spCocR" class="kpi-in" value="${mEsc(c.cocReason || '')}" placeholder="เช่น Bed sore, On Foley's cath"></label>
-      </div>
+    html: `<div class="kpi-f kf-pop">
+      <div class="kpi-fs">1. ข้อมูลผู้ป่วยและการวินิจฉัย (Dx.)</div>
+      <label>ชื่อ - สกุล<input id="spName" list="spPtList" value="${mEsc(c.name || '')}" placeholder="เลือกหรือพิมพ์ชื่อผู้ป่วย"></label><datalist id="spPtList">${kpiDocSepsisPtDatalist()}</datalist>
+      <label>HN<input id="spHn" value="${mEsc(c.hn || '')}" placeholder="เช่น 691255404"></label>
+      <label>วันที่ (ว/ด/ป)<input id="spDate" value="${mEsc(c.date || (isNew ? defDate : ''))}" placeholder="เช่น 3/12/69"></label>
+      <label>เวลาที่แพทย์วินิจฉัย (Dx.)<input id="spTime" value="${mEsc(c.dxTime || '')}" placeholder="เช่น 18.20น."></label>
+      <label>ประเภทการวินิจฉัย<select id="spDxType"><option value="sepsis"${c.dxType !== 'shock' ? ' selected' : ''}>Sepsis + โรคร่วม</option><option value="shock"${c.dxType === 'shock' ? ' selected' : ''}>Septic shock + โรคร่วม</option></select></label>
+      <label class="kf-ck"><input id="spNewW" type="checkbox"${c.newInWard ? ' checked' : ''}> <span>รายใหม่ เกิดขึ้นที่ Ward</span></label>
+      <label class="w2">รายละเอียด Dx. / โรคร่วม<input id="spDxDet" value="${mEsc(c.dxDetail || '')}" placeholder="เช่น Pneumonia sepsis / R/O IE with septic shock"></label>
+      <div class="kpi-fs">2. การรักษา Rx. — ติ๊กเมื่อทำทันเวลา แล้วใส่เวลาในช่องขวา</div>
+      <div class="kf-pr"><label class="kf-ck"><input id="spLacOk" type="checkbox"${c.lactateOk ? ' checked' : ''}> <span>Blood lactate ≤1h</span></label><input id="spLacTm" aria-label="Blood lactate ≤1h — เวลาหรือหมายเหตุ" value="${mEsc(c.lactateTime || '')}" placeholder="เช่น 18.22น."></div>
+      <div class="kf-pr"><label class="kf-ck"><input id="spHcOk" type="checkbox"${c.hcOk ? ' checked' : ''}> <span>H/C ≤1h</span></label><input id="spHcTm" aria-label="H/C ≤1h — เวลาหรือหมายเหตุ" value="${mEsc(c.hcTime || '')}" placeholder="เช่น 18.23น."></div>
+      <div class="kf-pr"><label class="kf-ck"><input id="spAtbOk" type="checkbox"${c.atbOk ? ' checked' : ''}> <span>ATB ≤1h</span></label><input id="spAtbTm" aria-label="ATB ≤1h — เวลาหรือหมายเหตุ" value="${mEsc(c.atbTime || '')}" placeholder="เช่น 18.50น."></div>
+      <div class="kf-pr"><label class="kf-ck"><input id="spCritOk" type="checkbox"${c.crit3hOk ? ' checked' : ''}> <span>ดูแลวิกฤติ ≤3 ชม.</span></label><input id="spCritNt" aria-label="ดูแลวิกฤติ ≤3 ชม. — เวลาหรือหมายเหตุ" value="${mEsc(c.crit3hNote || '')}" placeholder="หมายเหตุ"></div>
+      <div class="kf-pr"><label class="kf-ck"><input id="spNssOk" type="checkbox"${c.nssNoContraOk ? ' checked' : ''}> <span>NSS 30 ml/kg (ไม่มีข้อห้าม)</span></label><input id="spNssTm" aria-label="NSS 30 ml/kg (ไม่มีข้อห้าม) — เวลาหรือหมายเหตุ" value="${mEsc(c.nssNoContraTime || '')}" placeholder="เริ่ม–สิ้นสุด"></div>
+      <div class="kf-pr"><label class="kf-ck"><input id="spNssCOk" type="checkbox"${c.nssContraOk ? ' checked' : ''}> <span>NSS (มีข้อห้าม)</span></label><input id="spNssCTm" aria-label="NSS (มีข้อห้าม) — เวลาหรือหมายเหตุ" value="${mEsc(c.nssContraTime || '')}" placeholder="เวลา/เหตุผล"></div>
+      <div class="kpi-fs">3. สถานะจำหน่าย</div>
+      <label>สถานะ<select id="spDcSt"><option value=""${!c.dcStatus ? ' selected' : ''}>— ยังรักษาอยู่ —</option><option value="dc"${c.dcStatus === 'dc' ? ' selected' : ''}>จำหน่ายจากตึก (D/C)</option><option value="refer"${c.dcStatus === 'refer' ? ' selected' : ''}>Refer ส่งต่อ</option><option value="dead"${c.dcStatus === 'dead' ? ' selected' : ''}>Dead (เสียชีวิต)</option></select></label>
+      <label>วันที่จำหน่าย / Refer / Dead<input id="spDcDt" value="${mEsc(c.dcDate || '')}" placeholder="เช่น 11/12/69"></label>
+      <label class="w2">รายละเอียดจำหน่าย (ถ้า Refer: สถานที่ + เหตุผล ตามสิทธิ์/เกินศักยภาพ)<input id="spDcDet" value="${mEsc(c.dcDetail || '')}" placeholder="เช่น refer รพ.ชลบุรี (เกินศักยภาพ)"></label>
+      <div class="kpi-fs">4. หน้า 2 — ความรวดเร็ว · HAD · ภาวะแทรกซ้อน · COC</div>
+      <label>วินิจฉัยรวดเร็วภายใน 1 hr.<select id="spRap"><option value=""${!c.rapidDx1h ? ' selected' : ''}>–</option><option value="yes"${c.rapidDx1h === 'yes' ? ' selected' : ''}>√ ภายใน 1 hr.</option><option value="no"${c.rapidDx1h === 'no' ? ' selected' : ''}>× เกิน 1 hr.</option></select></label>
+      <label>มารักษาภายใน 3 วัน<select id="spW3d"><option value=""${!c.within3d ? ' selected' : ''}>–</option><option value="yes"${c.within3d === 'yes' ? ' selected' : ''}>√ ภายใน 3 วัน</option><option value="no"${c.within3d === 'no' ? ' selected' : ''}>× เกิน 3 วัน</option></select></label>
+      <label class="w2">จำนวนวัน &amp; อาการก่อนมา รพ.<input id="spW3dNt" value="${mEsc(c.within3dNote || '')}" placeholder="เช่น 1 day ไข้ / 4 วัน ไข้ ไอ เสมหะ"></label>
+      <label>Monitor HAD (Levophed)<select id="spHad"><option value=""${!c.hadLevophed ? ' selected' : ''}>ไม่ได้ใช้</option><option value="ER"${c.hadLevophed === 'ER' ? ' selected' : ''}>√ เริ่มที่ ER</option><option value="Ward"${c.hadLevophed === 'Ward' ? ' selected' : ''}>√ เริ่มที่ Ward</option><option value="ER+Ward"${c.hadLevophed === 'ER+Ward' ? ' selected' : ''}>√ ER ต่อเนื่อง Ward</option></select></label>
+      <label>หมายเหตุ HAD<input id="spHadNt" value="${mEsc(c.hadNote || '')}" placeholder="ถ้ามี"></label>
+      <label class="kf-ck"><input id="spCpr" type="checkbox"${c.unplanCpr ? ' checked' : ''}> <span>Unplan CPR</span></label>
+      <label class="kf-ck"><input id="spSh6" type="checkbox"${c.shockInWard6h ? ' checked' : ''}> <span>เกิด Septic shock ใน Ward ≤6 hr.</span></label>
+      <label class="kf-ck"><input id="spRe3" type="checkbox"${c.readmit3m ? ' checked' : ''}> <span>Readmit ภายใน 3 เดือน</span></label>
+      <label class="kf-ck"><input id="spCoc" type="checkbox"${c.cocOk ? ' checked' : ''}> <span>ส่งต่อเยี่ยมบ้าน (COC)</span></label>
+      <label class="w2">เหตุผลที่ส่ง COC<input id="spCocR" value="${mEsc(c.cocReason || '')}" placeholder="เช่น Bed sore, On Foley's cath"></label>
+      <label class="w2">หมายเหตุ (ย้าย ICU หลัง Admit กี่ hr. / Non resuscitation / Palliative)<input id="spIcu" value="${mEsc(c.noteIcu || '')}" placeholder="เช่น ย้าย ICU หลัง Admit 4 hr."></label>
     </div>`,
     showCancelButton: true,
     confirmButtonText: '💾 บันทึกข้อมูล',
