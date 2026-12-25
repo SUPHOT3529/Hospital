@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-nJ8HrFhTEywubG2YOftDkVnUNaAbr41OtUJWpVijbsg=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-wJuKoikQdqWIFh1In/gUaOXxrFb5Z4PiluOlSQDyp4E=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-nJ8HrFhTEywubG2YOftDkVnUNaAbr41OtUJWpVijbsg=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-MGRljHQyXJOQ25Y6LvIHMIYHJMjf6k658lDV29D9vto=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -10016,7 +10016,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.25.946';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.26.947';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -12163,7 +12163,7 @@ const KPI_COND_CATALOG = [
     id: 'pi', group: 'cond', ic: '🩹', title: 'แผลกดทับ (HAPI)', col: '#0e7490', status: 'ready',
     permKey: 'pi', navType: 'gv', navVal: 'pi', defOwner: '', monitor: 'หัวหน้าหอผู้ป่วย',
     items: [
-      { t: 'อัตราการเกิดแผลกดทับ', goal: '2 ครั้ง / 1,000 วันนอน' }
+      { t: 'อัตราการเกิดแผลกดทับ', goal: '≤ 2 : 1,000 วันนอน' }
     ]
   },
   {
@@ -14523,6 +14523,7 @@ const KPI_CENTRAL_SHEET = {
 const KPI_NSO_F = [['n91', '9.1 พยาบาลวิชาชีพที่ผ่านการอบรมเฉพาะทาง (คน)'], ['n92', '9.2 พยาบาลที่จบ ป.โท ทางการพยาบาล (คน)'], ['n93', '9.3 พยาบาลที่จบ ป.เอก ทางการพยาบาล (คน)'], ['n94', '9.4 พยาบาลวิชาชีพทั้งหมด (คน)'],
   ['n101', '10.1 ผลรวมคะแนนความพึงพอใจของบุคลากร'], ['n102', '10.2 ผลรวมคะแนนเต็มของแบบสอบถาม'], ['n121', '12.1 พยาบาลวิชาชีพที่โอนย้าย/ลาออก (คน)'], ['n122', '12.2 พยาบาลวิชาชีพทั้งหมดในรอบปี (คน)']];
 const KPI_IC70_F = [['vap', 'อุบัติการณ์ VAP (ครั้ง)', 'icVap'], ['ventDays', 'วันรวม on Ventilator (วัน)', 'icVent'], ['cauti', 'อุบัติการณ์ CAUTI (ครั้ง)', 'icCauti'], ['cathDays', 'วันรวม on cath. (วัน)', 'icCath'], ['clabsi', 'อุบัติการณ์ CLABSI (ครั้ง)', 'icClabsi'], ['cvcDays', 'วันรวม on CVC (วัน)', 'icCvc']];
+const kpiCentralOpt = (k, fy, m) => ({ hosp: true, opt: true, at: `คอลัมน์ "${THAI_MONTHS_SHORT_DOT[m - 1].replace(/\./g, '')} ${String(m >= 10 ? fy - 1 : fy).slice(-2)}" · ไม่บังคับกรอก`, url: kpiCentralLink(k), old: fy > 2569 && kpiCentralLink(k) === KPI_CENTRAL_SHEET[k] ? fy : 0 });   /* .947: ไฟล์ส่วนกลาง 2 ชีตนี้มีเฉพาะปีงบ 2569 */
 const kpiP1IsCentral = key => ['pi', 'no', 'ic'].includes(key);
 const kpiCentralLink = k => { const u = String(k === 'ic70' ? kpiDocStore().ic70Url || '' : (kpiDocStore().noLinks || {})[k] || '').trim(); return /^https:\/\//.test(u) ? u : KPI_CENTRAL_SHEET[k]; };
 function kpiCentralPlan(key, pk) {   // ยอดของงวดนั้นจากที่บันทึกไว้จริง (ไม่ใช้ค่าประมาณจากทะเบียน KPI เพราะไม่ใช่ผู้ป่วยทั้งหอ)
@@ -14542,14 +14543,14 @@ function kpiCentralPlan(key, pk) {   // ยอดของงวดนั้น�
   return [{ n: '💊 MED Error', at: col + ' · แถว 6–7', url: kpiCentralLink('med'), k: 'med', ks: ['med', 'days'], sep: '\n', cells: [['อุบัติการณ์ระดับ C ขึ้นไป', n(r.med)], ['วันนอนรวม', n(r.days)]] },
     { n: '⚠️ Falling', at: col, url: kpiCentralLink('fall'), k: 'fall', ks: ['fall', 'fallGI', 'fallDays', 'fallCatch'], cells: [['ระดับ C–F (แถว 6)', n(r.fall)], ['ระดับ G–I (แถว 8)', n(r.fallGI)], ['วันนอนในเดือน (แถว 10)', n(r.fallDays)], ['ดักจับความเสี่ยง (แถว 11)', n(r.fallCatch)]] },
     { n: '🔄 Re-admit', at: col + ' · แถว 6–7', url: kpiCentralLink('readm'), k: 'readm', ks: ['readm', 'prevDc'], sep: '\n', cells: [['กลับเข้ารักษาใน 28 วัน', n(r.readm)], ['จำหน่ายเดือนก่อนหน้า', n(r.prevDc)]] },
-    { n: '😊 ความพึงพอใจ', at: `คอลัมน์ ${THAI_MONTHS[m - 1]}`, hosp: true, url: kpiCentralLink('sat'), cells: [['6.1 ผลรวมคะแนนที่ได้', n(r.satScore)], ['6.2 ผลรวมคะแนนเต็ม', n(r.satFull)]] },
-    { n: '👩‍⚕️ NSO', at: `คอลัมน์ ${THAI_MONTHS[m - 1]}`, hosp: true, url: kpiCentralLink('nso'), cells: KPI_NSO_F.map(([k, t]) => [t, n(so[k])]) }];
+    { n: '😊 ความพึงพอใจ', ...kpiCentralOpt('sat', fy, m), cells: [['6.1 ผลรวมคะแนนที่ได้', n(r.satScore)], ['6.2 ผลรวมคะแนนเต็ม', n(r.satFull)]] },
+    { n: '👩‍⚕️ NSO', ...kpiCentralOpt('nso', fy, m), cells: KPI_NSO_F.map(([k, t]) => [t, n(so[k])]) }];
 }
 function kpiCentralFill(key) {   /* .946: พาไปหน้าที่กรอกยอดส่งส่วนกลาง */
   if (key === 'pi') return kpiPiTotEdit();
   const e = document.createElement('i'); e.dataset.tab = key; return kpiP1HandleAction('p1-openform', e);
 }
-const kpiCentralMiss = P => P.flatMap(p => p.cells.filter(c => c[1] === '').map(c => p.n + ': ' + c[0]));   /* .923 */
+const kpiCentralMiss = P => P.filter(p => !p.opt).flatMap(p => p.cells.filter(c => c[1] === '').map(c => p.n + ': ' + c[0]));   /* .923 */
 /* .930: ลงยอดในชีตส่วนกลางโดยตรงผ่าน kpi-sheet-link (Google Sheets API ฝั่งเซิร์ฟเวอร์) · ช่องที่มีเลขอื่นอยู่ต้องติ๊กยืนยันก่อนทับ */
 const kpiSheetS = { off: false };
 const KPI_SHEET_ERR = { sheet_no_access: 'เปิดชีตไม่ได้ (สิทธิ์แก้ไขถูกปิด)', tab_not_found: 'ไม่พบแท็บของเดือนนี้', layout_changed: 'หัวตารางในชีตเปลี่ยนไป ให้ลงเอง', incomplete: 'ยังลงยอดไม่ครบ', cell_has_formula: 'ช่องปลายทางเป็นสูตร ให้ลงเอง', sheet_changed: 'ชีตถูกแก้ระหว่างนี้ ตรวจค่าใหม่อีกครั้ง', needs_confirm: 'มีเลขอื่นอยู่แล้ว ต้องติ๊กยืนยันก่อน', google_busy: 'Google ไม่ว่าง ลองใหม่ใน 1 นาที', verify_failed: 'อ่านกลับแล้วไม่ตรง ให้เปิดชีตตรวจ', too_many_requests: 'ลงบ่อยเกินไป รอ 10 นาที', ward_name_missing: 'ยังไม่ได้ตั้งชื่อหอ', google_auth_failed: 'กุญแจเชื่อม Google ใช้ไม่ได้' };
@@ -14592,7 +14593,7 @@ async function kpiCentralDlg(key, pk) {   // ตรวจยอด → คัด
   const html = P.map(p => {
     const full = p.sep && p.cells.length && p.cells.every(c => c[1] !== ''), body = [...p.cells, ...(p.more || [])].map(chip).join('');
     if (full) cp.push(p.cells.map(c => c[1]).join(p.sep));
-    return `<section class="kcx-s"><h4>${mEsc(p.n)}</h4><small>${mEsc(p.at)}</small>${p.hosp ? '<div class="kcx-w">⚠️ ชีตนี้เป็นยอดรวมทั้งโรงพยาบาล ห้ามวางทับยอดเดิม</div>' : ''}<div class="kcx-g">${body}</div>${p.k ? `<div class="kcx-au" data-au="${mEsc(p.k)}"></div>` : ''}
+    return `<section class="kcx-s"><h4>${mEsc(p.n)}</h4><small>${mEsc(p.at)}</small>${p.hosp ? '<div class="kcx-w">⚠️ ชีตนี้เป็นยอดรวมทั้งโรงพยาบาล ห้ามวางทับยอดเดิม</div>' : ''}${p.old ? `<div class="kcx-w">⚠️ ลิงก์นี้เป็นไฟล์ปีงบ 2569 ยังไม่มีคอลัมน์ของเดือนนี้ อย่าเพิ่งวางยอด · ได้ลิงก์ปีงบ ${p.old} จากส่วนกลางแล้ว ตั้งที่ปุ่ม ⚙️ แก้ไขลิงก์</div>` : ''}<div class="kcx-g">${body}</div>${p.k ? `<div class="kcx-au" data-au="${mEsc(p.k)}"></div>` : ''}
       <div class="kcx-a">${full ? `<button type="button" data-cp="${cp.length - 1}">📋 คัดลอกทั้งชุด</button>` : ''}<a href="${mEsc(p.url || '')}" target="_blank" rel="noopener noreferrer">เปิด ↗</a></div></section>`;
   }).join('');
   const miss = kpiCentralMiss(P), cs = kpiP1SubFor(key, pk), fill = miss.length > 0 && kpiP1Doer(key);   /* .946 */
@@ -14691,6 +14692,7 @@ async function kpiP1PromptMyDriveEmail(reason) {
       const s = String(v || '').trim().toLowerCase();
       if (!s) return 'กรุณากรอกอีเมล Google Drive ของคุณ';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)) return 'รูปแบบอีเมลไม่ถูกต้อง (ตัวอย่าง: name@gmail.com)';
+      if (kpiEmTypo(s)) return 'น่าจะพิมพ์ผิด · อีเมล Google ต้องลงท้าย @gmail.com';
       return null;
     }
   });
@@ -14706,7 +14708,7 @@ async function kpiP1PromptMyDriveEmail(reason) {
   const me = typeof kpiMe === 'function' ? kpiMe() : null;
   kpiP1State.myDriveEmail = email;
   if (me) kpiP1State.ownerEmails[String(me)] = email;
-  showSuccess('บันทึกอีเมล Google Drive แล้ว', `เชื่อมสิทธิ์กับ ${mEsc(email)} เรียบร้อย สามารถเปิด ลิงก์ และดาวน์โหลดเอกสารได้ทันที`);
+  showSuccess('บันทึกอีเมล Google Drive แล้ว', `${mEsc(email)}<br>ถ้าเพิ่งเปลี่ยนอีเมล ไฟล์ใน Drive จะเปิดได้หลังเครื่องหัวหน้าหรือแอดมินเปิดโปรแกรมครั้งถัดไป`);
   if (typeof renderKpi === 'function') renderKpi();
   return true;
 }
@@ -15533,7 +15535,7 @@ function kpiSpBaseData() {   /* .907: ข้อมูลตั้งต้น Se
       { k: 'clin_e', n: '7. Clinical Risk ≥ ระดับ E', t: '0', v: [2,2,4,0,1,2] },
       { k: 'med_e', n: '8. Med Error ≥ ระดับ E', t: '0', v: [0,0,0,0,0,2] },
       { k: 'blood_err', n: '9. ความผิดพลาดในการให้เลือด', t: '0', v: [0,0,0,0,0,0] },
-      { k: 'hapi', n: '10. อัตราการเกิดแผลกดทับ (HAPI)', t: '0', v: [2.35,0.93,2.24,3.5,1.6,2.94] },
+      { k: 'hapi', n: '10. อัตราการเกิดแผลกดทับ (HAPI)', t: '≤ 2', v: [2.35,0.93,2.24,3.5,1.6,2.94] },
       { k: 'fall', n: '11. อุบัติการณ์พลัดตก หกล้ม', t: '0', v: [0,0,1,0,0,0] },
       { k: 'tube_out', n: '12. การเลื่อนหลุด ET/T-T tube/ICD', t: '0', v: [0,0,0,1,0,0] },
       { k: 'complain', n: '13. ข้อร้องเรียนพฤติกรรมบริการ', t: '0', v: [0,0,2,1,0,1] },
@@ -15553,7 +15555,7 @@ function kpiSpBaseData() {   /* .907: ข้อมูลตั้งต้น Se
     ],
     text: {
       context: 'ให้บริการผู้ป่วยเพศชายอายุ 15 ปีขึ้นไปโรคทางอายุรกรรม รวม 34 เตียง (Block Care 6, สามัญ 24, ห้องแยกโรค 2 ห้อง 4 เตียง) กลุ่มโรคสำคัญ Acute: Pneumonia, ACS, Stroke, Sepsis | Chronic: COPD, CKD\nอัตรากำลัง: หัวหน้าหอ 1, พยาบาลวิชาชีพ 12 (ช 5 / บ 3 / ด 3), ผู้ช่วยฯ/พนักงานฯ 4 (ช 2 / บ 2 / ด 2), เสมียน 1 (จ/พ/ศ)\nเครื่องมือ: รถ Emergency 1, Ventilator 4, Defib 2, EKG 2, Bedside Monitor 18 + Central, Infusion Pump 9, Syringe Pump 1 | เทคโนโลยี: HM Paperless, Hos-XP, X-Ray Pac, CT Scan',
-      process: '1. การเข้าถึงและเข้ารับบริการ (พึงพอใจ >80%, ข้อร้องเรียน=0)\n2. เตรียมความพร้อมอุปกรณ์ทุกเวร (ไม่พร้อมใช้=0)\n3. รับใหม่และประเมินแรกรับ/ระบุตัวผู้ป่วย (ผิดคน=0)\n4. การดูแลรักษาพยาบาลและเฝ้าระวังภาวะแทรกซ้อน (CAUTI/Phlebitis/HAP/VAP/Med Error≥E/Fall/Tube=0, HAPI<4.5)\n5. การวางแผนดูแลและจำหน่าย (STEMI EKG≤10น.=100%, Sepsis ตาย<10%, Stroke/NSTEMI Care Map & เยี่ยมบ้าน=100%)',
+      process: '1. การเข้าถึงและเข้ารับบริการ (พึงพอใจ >80%, ข้อร้องเรียน=0)\n2. เตรียมความพร้อมอุปกรณ์ทุกเวร (ไม่พร้อมใช้=0)\n3. รับใหม่และประเมินแรกรับ/ระบุตัวผู้ป่วย (ผิดคน=0)\n4. การดูแลรักษาพยาบาลและเฝ้าระวังภาวะแทรกซ้อน (CAUTI/Phlebitis/HAP/VAP/Med Error≥E/Fall/Tube=0, HAPI≤2)\n5. การวางแผนดูแลและจำหน่าย (STEMI EKG≤10น.=100%, Sepsis ตาย<10%, Stroke/NSTEMI Care Map & เยี่ยมบ้าน=100%)',
       quality: '4.1 ระบบงานปัจจุบัน: Sepsis Bundle (qSOFA, Stat ATB≤1ชม., SOS Score), STEMI/NSTEMI Fast Track & Care Map, Stroke Fast Track & ประเมินกลืน + IMC 2 เตียง, DM เฝ้าระวังน้ำตาล <70/>400 + ส่งต่อ COC\n4.2 อยู่ระหว่างพัฒนา: ป้องกัน Phlebitis 3–5, FLOW FALL/Basic Fall Precaution, ป้องกัน HAP ด้วยนวัตกรรม 4 Change Box',
       cont: '- จัดทำแนวทางการดูแลผู้ป่วย Pneumonia\n- พัฒนาการวางแผนดูแลและจำหน่ายกลุ่มโรคสำคัญ (Stroke, NSTEMI, DM, COPD, Palliative care) เพื่อลด Re-admit',
       plan: '1. ทบทวนการดูแลผู้ป่วยร่วมกับแพทย์กรณี Dead/Refer และจัดการความเสี่ยงทางคลินิก\n2. ส่งบุคลากรอบรมภายนอก (ผู้ป่วยวิกฤต, Stroke, STEMI, Sepsis)\n3. ใช้ระบบพี่เลี้ยงสอนงาน/ประเมินบุคลากรใหม่\n4. ประเมินสมรรถนะรายโรคบุคลากรทางการพยาบาล'
@@ -18878,6 +18880,7 @@ async function kpiFsFileSig(f) {   // เนื้อหาจริงในไ
 const kpiFsTouch = (() => { try { return matchMedia('(pointer:coarse)').matches; } catch (e) { return false; } })();
 async function kpiFsIdle(ms) { while (document.visibilityState !== 'visible' || Swal.isVisible() || kpiView === 'daily' || Date.now() - kpiFsTap < (ms || 3000)) await kpiFsNap(700); }
 function kpiFsTry(fn, d) { try { const m = JSON.parse(localStorage.getItem('kfs_try') || '{}'); if (fn === null) { localStorage.removeItem('kfs_try'); return 0; } const n = m[fn] || 0; if (d > 0) m[fn] = n + 1; else if (d < 0) delete m[fn]; if (d) localStorage.setItem('kfs_try', JSON.stringify(m)); return n; } catch (e) { return 0; } }
+const kpiDocKeyOf = g => (KPI_P1_DOCS.find(d => d.gv === g) || { key: g }).key;   /* .947: รหัสหน้าโรค → รหัสเอกสาร (เจ้าของไฟล์) */
 function kpiFsPlan(fy) {   // ทุกไฟล์ในเมนู KPI ของปีงบนั้น ทั้งที่มีและไม่มีผู้รับผิดชอบ
   const now = kpiNowYm(), end = kpiFyOf(now) === fy ? now : { yBE: fy, m: 9 }, L = [], add = (pk, t, run, ym, per, hd) => L.push({ pk, t, run, ym: ym || end, per: per || 'fy', hd });   /* hd = มีเคสทั้งหอ สร้างได้เฉพาะเครื่องหัวหน้า */
   const dr = (k, y) => { if (kpiSendOk(kpiP1SubFor(k, kpiP1PeriodKey(y)))) return; const d = KPI_P1_DOCS.find(x => x.key === k); add(k, `${d.ic} ${d.name} · ${kpiP1PkTx(k, kpiP1PeriodKey(y))}`, () => kpiSendRun(k, y), y, KPI_SEND[k].per, k === 'pi'); };   /* .941: มีไฟล์ส่งแล้ว = ไม่ต้องมีร่าง */
@@ -18915,12 +18918,44 @@ async function kpiFsData(force) {   // อ่านข้อมูลล่า�
   const P = {}; Object.keys(kpiDocCloud.P).sort().forEach(p => { const d = Object.assign({}, (kpiDocCloud.P[p] || {}).data); delete d.gdocs; delete d.central; P[p] = d; });
   const O = state.orgInfo || {}; return kpiFsHash(JSON.stringify([APP_VERSION, kpiToday(), (kpiP1State.submissions || []).map(x => [x.perm_key, x.period_key, x.status, !!x.data_changed_after_approve, x.version_no, x.central_sent_at]), (kpiP1State.fixRequests || []).map(x => [x.id, x.status]), kpiP1State.settings, kpiDocOwnersMap, kpiRows, [...kpiDaily], P, kpiP1State.spYearly, O.hospital, O.ward, O.kpiCfg, (state.nurses || []).map(n => [n.id, n.name])]));
 }
+/* .947: สิทธิ์ไฟล์ใน Drive ตรงกับผู้รับผิดชอบและอีเมลล่าสุดเสมอ — จำเฉพาะลายนิ้วมือของรายชื่อที่ตั้งสิทธิ์สำเร็จแล้ว ไม่เก็บอีเมล */
+let kpiShareAt = 0;
+function kpiShareMem(m) {
+  const org = String(currentOrgOwnerId || ''); try { if (m) localStorage.setItem('kfs_share', JSON.stringify(m)); const o = m || JSON.parse(localStorage.getItem('kfs_share') || '{}'); if (o.org === org && o.k) return o; } catch (e) {}
+  return { org, k: {} };
+}
+const kpiShareSig = (key, em) => { const L = kpiDocOwners(key).map(id => em[String(id)] || '').filter(Boolean).sort(); return L.length ? kpiFsHash(L.join('|')) : ''; };
+async function kpiShareSync(keys, em) {
+  const o = { files: 0, added: 0, removed: 0, skip: 0, err: '' };
+  for (const key of keys) {
+    const sig = kpiShareSig(key, em);
+    try {
+      const r = await gdCallBridge({ action: 'kpi_share_sync', permKey: key }); if (!r || !r.ok) throw new Error((r && r.error) || 'Google Drive ไม่ตอบกลับ');
+      ['files', 'added', 'removed'].forEach(k => { o[k] += +r[k] || 0; }); if (r.skippedRemove) o.skip++;
+      else { const m = kpiShareMem(); m.k[key] = sig; kpiShareMem(m); }
+    } catch (e) { o.err = String((e && e.message) || e); break; }
+  }
+  return o;
+}
+async function kpiShareRun(same, force) {   // เครื่องหัวหน้า/แอดมิน: อีเมลหรือผู้รับผิดชอบเปลี่ยนจากที่ไหนก็ตาม → ตั้งสิทธิ์ไฟล์ให้ตรง
+  if (!kpiFsHead() || (!force && Date.now() - kpiShareAt < 600000)) return; kpiShareAt = Date.now();
+  const r = await supabaseClient.from('kpi_doc_editor_emails').select('nurse_id,email').eq('org_owner_id', currentOrgOwnerId); if (r.error || !Array.isArray(r.data)) return;
+  const em = {}; r.data.forEach(x => { if (x && x.nurse_id && x.email) em[String(x.nurse_id)] = String(x.email).trim().toLowerCase(); }); if (!Object.keys(em).length && !Object.keys(kpiShareMem().k).length) return;
+  if (!kpiDocOwnersMap) await kpiDocOwnersLoad(); if (!kpiDocOwnersMap) return;
+  for (const key of KPI_P1_DOCS.map(d => d.key)) { if (kpiShareSig(key, em) === (kpiShareMem().k[key] || '')) continue; await kpiFsIdle(); same(); const o = await kpiShareSync([key], em); if (o.err) { console.warn('[FILE KPI] share', key, o.err); return; } }
+}
+/* .947: จับอีเมลที่พิมพ์ gmail.com ผิด (เช่น gmaip.com) ซึ่งเปิดไฟล์ไม่ได้ */
+function kpiEmTypo(e) {
+  const a = String(e || '').trim().toLowerCase().split('@')[1] || '', b = 'gmail.com'; if (a === b || a[0] !== 'g') return false;
+  let p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; }
+  return p[b.length] <= 2;
+}
 async function kpiFsRun(force) {
   if (kpiFs.busy || !kpiFsCan()) return;
   kpiFs.busy = true; const org = currentOrgOwnerId, head = kpiFsHead(), same = () => { if (currentOrgOwnerId !== org || !kpiFsCan() || kpiFsHead() !== head) throw new Error('ออกจากระบบแล้ว'); };
   try {
     if (typeof JSZip === 'undefined' || typeof html2canvas === 'undefined' || !(window.jspdf && window.jspdf.jsPDF)) throw new Error('ไลบรารีสร้างไฟล์ยังโหลดไม่เสร็จ');
-    if (force) kpiFsTry(null); await kpiLockRun(same);
+    if (force) kpiFsTry(null); if (head) await kpiShareRun(same, force).catch(e => { if (/ออกจากระบบ/.test(e.message)) throw e; console.warn('[FILE KPI] share', e); }); await kpiLockRun(same);
     const sig = await kpiFsData(force); if (!force && sig === kpiFs.sig) return;
     if (!head) kpiWardSumCache = {};
     same(); const now = kpiNowYm(), cur = kpiFyOf(now), fys = now.m >= 10 && cur > 2570 ? [cur, cur - 1] : [cur], L = [], have = {}; let fail = 0;
@@ -19040,7 +19075,7 @@ function kpiFsMain(key) {   // ไฟล์บันทึก (Excel/Word) ข�
 }
 /* .941: บอกว่าไฟล์ทำงานแต่ละไฟล์คืออะไร */
 const KPI_WORK_LB = [[/\(แก้มือ /, 'สำเนาที่มีคนแก้ใน Drive · โปรแกรมไม่ได้ใช้'], [/^ลงยอด \d{4}\.xlsx$/, 'แบบลงยอดส่วนกลาง ทุกแผนก 12 เดือน'], [/^ลงยอด_IC_HAI_/, 'สรุปยอดเฉพาะหอเรา 12 เดือน'], [/^MED error/, 'แบบฟอร์ม MED Error 12 เดือน'], [/^FALLING/, 'แบบฟอร์ม Falling 12 เดือน'], [/^Readmit/, 'แบบฟอร์ม Re-admit 12 เดือน'], [/^พึงพอใจ/, 'แบบฟอร์มความพึงพอใจ 12 เดือน'], [/^NursingOutcome_/, 'สรุปรวม 4 ตัวชี้วัดของหอ'],
-  [/^KPI_ServicePlan_STEMI/, 'ทะเบียนและตัวชี้วัด STEMI ทั้งปี'], [/^ServicePlan_STEMI_.*docx$/, 'รายงาน Service Plan STEMI (Word)'], [/^KPI_Stroke/, 'ทะเบียนและตัวชี้วัด Stroke ทั้งปี'], [/^KPI_แผลกดทับ/, 'ทะเบียนและตัวชี้วัด HAPI ของเดือนนี้'], [/^Sepsis_Form_/, 'แบบฟอร์ม Sepsis ของเดือนนี้ (Word)'], [/^ตรวจสอบเวชระเบียน_/, 'ผลตรวจเวชระเบียนของไตรมาสนี้'], [/^DM_/, 'สรุปเบาหวาน 12 เดือน'], [/^PC_/, 'สรุป Palliative 12 เดือน'], [/^รายงาน_Phlebitis/, 'แบบบันทึก Phlebitis ทั้งปี'], [/^สถิติปี/, 'สถิติหอ 12 เดือน'], [/^สรุปงานบริหารความเสี่ยง/, 'สรุปความเสี่ยงทั้งปี (Word)']];
+  [/^KPI_ServicePlan_STEMI/, 'ทะเบียนและตัวชี้วัด STEMI ทั้งปี'], [/^ServicePlan_STEMI_.*docx$/, 'รายงาน Service Plan STEMI (Word)'], [/^KPI_Stroke/, 'ทะเบียนและตัวชี้วัด Stroke ทั้งปี'], [/^KPI_แผลกดทับ/, 'ทะเบียนและตัวชี้วัด HAPI ของเดือนนี้'], [/^KPI_.+_รายเดือน_/, 'ทะเบียนผู้ป่วยของเดือนนี้'], [/^Sepsis_Form_/, 'แบบฟอร์ม Sepsis ของเดือนนี้ (Word)'], [/^ตรวจสอบเวชระเบียน_/, 'ผลตรวจเวชระเบียนของไตรมาสนี้'], [/^DM_/, 'สรุปเบาหวาน 12 เดือน'], [/^PC_/, 'สรุป Palliative 12 เดือน'], [/^รายงาน_Phlebitis/, 'แบบบันทึก Phlebitis ทั้งปี'], [/^สถิติปี/, 'สถิติหอ 12 เดือน'], [/^สรุปงานบริหารความเสี่ยง/, 'สรุปความเสี่ยงทั้งปี (Word)']];
 const kpiWorkLb = fn => (KPI_WORK_LB.find(x => x[0].test(String(fn).normalize('NFC'))) || [0, 'ไฟล์ที่มีคนเก็บไว้เอง'])[1];
 const kpiFsRow = x => `<a class="kfs-f" href="${mEsc(x.drive_url)}" target="_blank" rel="noopener"><b>${mEsc(x.filename)}</b><small>${mEsc(kpiWorkLb(x.filename))} · แก้ล่าสุด ${mEsc(gdFmtDate(x.updated_at))}</small></a>`;
 function kpiSendCur(key) {   // ไฟล์ของงวดที่ดูอยู่: ไฟล์ส่ง · ร่าง · ฉบับที่ยกเลิก
@@ -19939,6 +19974,7 @@ async function kpiExportStemiDocx(fyOpt, cfgOpt, mode) {
 /* ---------- .798/.805: มอบหมายผู้รับผิดชอบงานเอกสาร + สตูดิโอแก้ไขไฟล์ Word (.docx) STEMI/ACS โครงสร้างเดียวกับ PDF Studio ---------- */
 async function kpiAssignDocOwnersModal(gid, onDone) {
   if (!kpiCanSee()) return showError('เฉพาะหัวหน้าหอเท่านั้น', 'สิทธิ์การมอบหมายผู้รับผิดชอบงานเอกสารสงวนไว้เฉพาะหัวหน้าหอครับ');
+  if (!kpiDocOwnersMap) await kpiDocOwnersLoad();
   const cur = new Set(kpiDocOwners(gid));
   const nurses = (state.nurses || []).filter(n => n && n.id && !kpiIsAdminNurseId(n.id));
   if (!nurses.length) return showWarn('ยังไม่มีรายชื่อพยาบาล', 'กรุณาเพิ่มรายชื่อพยาบาลในหอผู้ป่วยก่อนครับ');
@@ -19979,6 +20015,7 @@ async function kpiAssignDocOwnersModal(gid, onDone) {
           Swal.showValidationMessage(`รูปแบบอีเมลไม่ถูกต้อง: ${mEsc(val)}`);
           return false;
         }
+        if (val && val !== origEmails[nid] && kpiEmTypo(val)) { Swal.showValidationMessage(`น่าจะพิมพ์ผิด: ${mEsc(val)} · อีเมล Google ต้องลงท้าย @gmail.com`); return false; }
         emails[nid] = val;
       }
       return { ids, emails };
@@ -20012,10 +20049,14 @@ async function kpiAssignDocOwnersModal(gid, onDone) {
   let syncLine = '';
   if (typeof gdReady === 'function' && gdReady()) {
     try {
-      const sr = await gdCallBridge({ action: 'kpi_share_sync', permKey: gid });
-      if (sr && sr.ok) {
-        const skipMsg = sr.skippedRemove ? '<div style="margin-top:4px;font-size:.8rem;color:#b45309">⚠️ ยังไม่ถอนสิทธิ์ เพราะเชื่อม Supabase ไม่ได้</div>' : '';
-        syncLine = `<div style="margin-top:6px;font-size:.82rem;color:#0f766e">☁️ ซิงก์สิทธิ์ Drive (${sr.files || 0} ไฟล์): เพิ่ม ${sr.added || 0} · ถอน ${sr.removed || 0}</div>${skipMsg}`;
+      const em = Object.assign({}, origEmails, nextEmails), ch = Object.keys(nextEmails).filter(n => (nextEmails[n] || '') !== (origEmails[n] || ''));
+      const keys = [gid].concat(KPI_P1_DOCS.map(d => d.key).filter(k => k !== gid && kpiDocOwners(k).map(String).some(n => ch.includes(n))));   /* .947: อีเมลเปลี่ยน = ทุกเอกสารของคนนั้น */
+      Swal.fire({ title: 'กำลังตั้งสิทธิ์ไฟล์ใน Google Drive…', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      const sr = await kpiShareSync(keys, em);
+      if (sr.err) syncLine = `<div style="margin-top:6px;font-size:.82rem;color:#b45309">⚠️ บันทึกแล้ว แต่ยังตั้งสิทธิ์ไฟล์ใน Drive ไม่ครบ ระบบจะลองใหม่เองเมื่อเครื่องหัวหน้าหรือแอดมินเปิดโปรแกรมอยู่ (${mEsc(sr.err)})</div>`;
+      else {
+        const skipMsg = sr.skip ? '<div style="margin-top:4px;font-size:.8rem;color:#b45309">⚠️ ยังไม่ถอนสิทธิ์ เพราะเชื่อม Supabase ไม่ได้</div>' : '';
+        syncLine = `<div style="margin-top:6px;font-size:.82rem;color:#0f766e">☁️ ตั้งสิทธิ์ Drive แล้ว ${keys.length} เอกสาร (${sr.files} ไฟล์): เพิ่ม ${sr.added} · ถอน ${sr.removed}</div>${skipMsg}`;
       }
     } catch (syncErr) {
       syncLine = `<div style="margin-top:6px;font-size:.82rem;color:#b45309">⚠️ บันทึกแล้ว แต่ซิงก์สิทธิ์ Drive ไม่สำเร็จ: ${mEsc(syncErr && syncErr.message || String(syncErr))}</div>`;
@@ -20392,7 +20433,7 @@ async function kpiExportCustomDzXlsx(gid, mode) {
   const s1 = kpiXlsxRegSheet(gid, 'ทะเบียนผู้ป่วย', list, R.label);
   try {
     const blob = await kpiXlsxBook([s1]), fn = `KPI_${nm.replace(/^[^\p{L}]+/u, '')}_${R.label.replace(/[\s/\\:*?"<>|·]+/g, '_')}.xlsx`;
-    if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, fn, 'KPI', `<small>${mEsc(kpiGrpNm(gid))} · ตรงตามรูปแบบ PDF</small>`, mode || 'local', 'dz_' + gid, gid);
+    if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, fn, 'KPI', `<small>${mEsc(kpiGrpNm(gid))} · ตรงตามรูปแบบ PDF</small>`, mode || 'local', 'dz_' + gid, kpiDocKeyOf(gid));
     else { saveAs(blob, fn); showSuccess('ส่งออก Excel เรียบร้อย', fn); }
   } catch (e) { if (mode === 'cap') throw e; showError('ส่งออกไม่สำเร็จ', mEsc(String(e.message || e))); }
 }
