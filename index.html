@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-nJ8HrFhTEywubG2YOftDkVnUNaAbr41OtUJWpVijbsg=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-cezAb7/eR0wjKq/G4S6zPZk0FgEQADQGt0OU7qp+/2E=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-nJ8HrFhTEywubG2YOftDkVnUNaAbr41OtUJWpVijbsg=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-yn/HASymHircM0eFpWEYl3Pc4Wlx9gbPKplJ7rM0dWk=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -10016,7 +10016,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.26.948';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.26.949';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -12031,7 +12031,7 @@ async function kpiDocOwnersLoad() {
   } catch (e) {}
 }
 async function kpiWardSumLoadRange(lo, hi) {
-  if (!supabaseClient || !currentOrgOwnerId || kpiCanSee()) return null;
+  if (!supabaseClient || !currentOrgOwnerId || kpiCanSee() || lo > kpiToday()) return null;   /* .949 */
   const key = `${lo}|${hi}`;
   if (kpiWardSumCache[key]) return kpiWardSumCache[key];
   if (kpiWardSumPend.has(key)) return null;
@@ -12597,7 +12597,7 @@ function kpiCentralBar() {
 function kpiDzSelHTML() {
   const R = kpiView === 'reg' ? kpiRegR() : kpiPeriodRange(), C = kpiGvCnt(R);
   if (kpiGv !== 'all' && kpiGv !== '_ind_docs' && kpiGv !== 'pi' && !kpiIsBuiltin(kpiGv) && !kpiDzOf(kpiGv) && !kpiPlanOf(kpiGv)) kpiGv = 'all';
-  const o = (id, t, n) => `<option value="${mEsc(id)}"${kpiGv === id ? ' selected' : ''}>${mEsc(t)}${n == null ? '' : ` (${n})`}</option>`;
+  const o = (id, t, n) => `<option value="${mEsc(id)}"${kpiGv === id ? ' selected' : ''}>${mEsc(t)}${n == null || kdNA(R, n) === '–' ? '' : ` (${n})`}</option>`;
   const on = C.dz.filter(x => x[1]).sort((a, b) => b[1] - a[1]), off = C.dz.filter(x => !x[1]);
   return `<select class="kpi-in kpi-gsel kb-sel" data-k="gvs" aria-label="เลือกกลุ่มภาวะอาการหรือกลุ่มงานตัวชี้วัด">${o('all', '🧭 ภาพรวมทั้งหมด', null)}<optgroup label="🩺 กลุ่มภาวะอาการ / โรค">${o('pi', '🩹 แผลกดทับ (HAPI)', C.pi)}${o('_stroke', '🧠 Stroke HA', C.stroke)}${o('_stemi', '❤️ STEMI / ACS', C.stemi)}${o('_pc', '🕊️ Palliative Care', C.pc)}${o('_sepsis', '🩸 Sepsis', C.sepsis)}${o('_dm', '💉 เบาหวาน (DM)', C.dm)}${o('_phlebitis', '🩹 Phlebitis', C.phlebitis)}${on.map(([z, n]) => o(z.id, kpiNmS(z.name), n)).join('')}</optgroup>${off.length ? `<optgroup label="🩺 ภาวะอาการอื่น (ยังไม่มีผู้ป่วย)">${off.map(([z]) => o(z.id, kpiNmS(z.name), 0)).join('')}</optgroup>` : ''}<optgroup label="📊 กลุ่มงานตัวชี้วัดและเอกสารหน่วยงาน">${o('_ind_docs', '📂 เอกสารตัวชี้วัดหน่วยงาน', null)}</optgroup><optgroup label="⏳ กลุ่มภาวะอาการ (รอไฟล์ต้นฉบับ)">${KPI_COND_CATALOG.filter(c => c.navType === 'plan').map(c => o(c.id, c.ic + ' ' + c.title, null)).join('')}</optgroup></select>`;
 }
@@ -12615,15 +12615,15 @@ function kpiTopBentoHTML() {
   const statusCard = showStatus ? `<div class="kp1-box">
       <div class="kp1-box-h"><h3>${KPI_P1_ICO.doc} สถานะเอกสารเดือนนี้</h3><span class="kp1-chip c-purp">${mEsc(kpiDueTx(ym))}</span></div>
       <div class="kp1-sw-grid">
-        <button type="button" class="kp1-sw-tile st-wait" data-k="p1-godoc" data-v="hub">
+        <button type="button" class="kp1-sw-tile st-wait" data-k="p1-godoc" data-v="hub" data-f="${ds.wait ? 'waiting' : ''}">
           <span class="kp1-sw-l"><span class="kp1-sw-ic">${KPI_P1_ICO.clock}</span><span class="kp1-sw-txt"><span class="kp1-sw-lbl">รอตรวจ</span><span class="kp1-sw-sub">หัวหน้าตรวจ</span></span></span>
           <span class="kp1-sw-r"><span class="kp1-sw-val">${ds.wait}</span><span>›</span></span>
         </button>
-        <button type="button" class="kp1-sw-tile st-rej" data-k="p1-godoc" data-v="hub">
+        <button type="button" class="kp1-sw-tile st-rej" data-k="p1-godoc" data-v="hub" data-f="${ds.rej ? 'rejected' : ''}">
           <span class="kp1-sw-l"><span class="kp1-sw-ic">${KPI_P1_ICO.undo}</span><span class="kp1-sw-txt"><span class="kp1-sw-lbl">ตีกลับแก้</span><span class="kp1-sw-sub">ต้องแก้ไข</span></span></span>
           <span class="kp1-sw-r"><span class="kp1-sw-val">${ds.rej}</span><span>›</span></span>
         </button>
-        <button type="button" class="kp1-sw-tile st-chg" data-k="p1-godoc" data-v="hub">
+        <button type="button" class="kp1-sw-tile st-chg" data-k="p1-godoc" data-v="hub" data-f="${ds.chg ? 'chg' : ''}">
           <span class="kp1-sw-l"><span class="kp1-sw-ic">${KPI_P1_ICO.alert}</span><span class="kp1-sw-txt"><span class="kp1-sw-lbl">ข้อมูลเปลี่ยน</span><span class="kp1-sw-sub">หลังอนุมัติ</span></span></span>
           <span class="kp1-sw-r"><span class="kp1-sw-val">${ds.chg}</span><span>›</span></span>
         </button>
@@ -12644,13 +12644,13 @@ function kpiTopBentoHTML() {
         ${kpiDzSelHTML()}
       </div>
       <div class="kp1-wm">
-        <div class="kp1-wm-tile"><span class="kp1-wm-num">${actLen}</span><span class="kp1-wm-lbl">ผู้ป่วยช่วงนี้</span></div>
-        <div class="kp1-wm-tile"><span class="kp1-wm-num">${adm}</span><span class="kp1-wm-lbl">รับใหม่</span></div>
-        <div class="kp1-wm-tile"><span class="kp1-wm-num">${dc}</span><span class="kp1-wm-lbl">จำหน่าย</span></div>
+        <div class="kp1-wm-tile"><span class="kp1-wm-num">${kdNA(R, actLen)}</span><span class="kp1-wm-lbl">ผู้ป่วยช่วงนี้</span></div>
+        <div class="kp1-wm-tile"><span class="kp1-wm-num">${kdNA(R, adm)}</span><span class="kp1-wm-lbl">รับใหม่</span></div>
+        <div class="kp1-wm-tile"><span class="kp1-wm-num">${kdNA(R, dc)}</span><span class="kp1-wm-lbl">จำหน่าย</span></div>
         <div class="kp1-wm-tile"><span class="kp1-wm-num">${MD.need ? `${MD.done}/${MD.need}` : '–'}</span><span class="kp1-wm-lbl">ประเมินเดือนนี้</span></div>
-        <div class="kp1-wm-tile${noMon ? ' warn' : ''}"><span class="kp1-wm-num">${noMon}</span><span class="kp1-wm-lbl">${noMon ? '⚠️ ค้าง (รวมจำหน่าย)' : MD.need ? '✓ ครบแล้ว' : 'ค้างประเมิน'}</span></div>
+        <div class="kp1-wm-tile${noMon ? ' warn' : ''}"><span class="kp1-wm-num">${kdNA(R, noMon)}</span><span class="kp1-wm-lbl">${noMon ? '⚠️ ค้าง (รวมจำหน่าย)' : MD.need ? '✓ ครบแล้ว' : 'ค้างประเมิน'}</span></div>
       </div>
-      <small class="kp1-note946 kp1-wmn">ผู้ป่วยช่วงนี้ = ทุกคนที่นอนในหอช่วงนี้ รวมรับใหม่และจำหน่ายแล้ว</small>
+      ${kdFut(R) ? '<small class="kp1-note946 kny" role="status" style="display:block;text-align:center;font-weight:700">📅 ช่วงที่เลือกยังไม่ถึงเดือน ตัวเลขจึงยังไม่ใช่ผลจริง</small>' : ''}<small class="kp1-note946 kp1-wmn">ผู้ป่วยช่วงนี้ = ทุกคนที่นอนในหอช่วงนี้ รวมรับใหม่และจำหน่ายแล้ว</small>
       ${(kpiGv === 'all' || kpiGv === '_ind_docs') ? '' : kpiDzBackBar()}
     </div>
     ${statusCard}
@@ -13036,6 +13036,7 @@ function kpiB4SumHTML(gid, ym) {
 }
 /* ทะเบียนมีมากกว่าแบบฟอร์ม = ยังไม่ได้ดึงเข้า */
 function kpiRegGap(gv, ym) { const d = KPI_P1_DOCS.find(x => x.gv === gv), n = d && typeof kpiDocAutoNew === 'function' ? kpiDocAutoNew(d.key, ym, kpiDocStore()) : 0; return n ? `ทะเบียนเดือนนี้มี ${kpiRegN(gv, ym).length} ราย · ยังไม่ได้ดึงเข้าแบบฟอร์ม ${n} ราย` : ''; }
+const KPI_RK_NOTE = 'หมายเหตุ: จำนวนผู้ป่วยที่มีความเสี่ยงในตารางนี้ นับทั้งหอตลอดเดือน ไม่รวมผู้ที่เข้าเกณฑ์คัดออก (เช่น มีแผลกดทับมาจากบ้าน) จึงอาจไม่เท่ากับหน้าสรุปรายเดือน ซึ่งนับกลุ่มเสี่ยงที่รับใหม่ทุกราย';   /* .949 */
 function kpiDzBuildSumPdfPages(gid) {
   gid = gid || (kpiGv !== 'all' ? kpiGv : 'pi');
   const info = kpiDzDocInfo(gid), ym = kpiYm || kpiNowYm(), fy = kpiFyOf(ym), R = kpiPeriodRange();
@@ -13050,7 +13051,7 @@ function kpiDzBuildSumPdfPages(gid) {
       </tbody></table>
       <div class="kp-sec-t">ข้อมูลพื้นฐานเดือนนี้</div>
       <table class="kp-tbl" style="width:58%"><thead><tr><th>รายการ</th><th style="width:90px">จำนวน</th><th style="width:80px">หน่วย</th></tr></thead><tbody>
-        ${[['ผู้ป่วยรับใหม่', c.N, 'ราย'], ['กลุ่มเสี่ยง ' + kpiRkTx(), c.risk, 'ราย'], ['เกิดแผลใหม่ในหอ', c.newIn, 'ราย'], ['เกิดแผลใหม่ Stage 2 ขึ้นไป', c.severe, 'ราย'], ['วันนอนรวม', c.pdays || '–', 'วัน'], ['ยังติดตามอยู่', c.follow, 'ราย']].map(a => `<tr><td class="l">${mEsc(a[0])}</td><td><b>${a[1]}</b></td><td>${a[2]}</td></tr>`).join('')}
+        ${[['ผู้ป่วยรับใหม่', c.N, 'ราย'], ['กลุ่มเสี่ยง ' + kpiRkTx() + ' (รับใหม่ทุกราย)', c.risk, 'ราย'], ['เกิดแผลใหม่ในหอ', c.newIn, 'ราย'], ['เกิดแผลใหม่ Stage 2 ขึ้นไป', c.severe, 'ราย'], ['วันนอนรวม', c.pdays || '–', 'วัน'], ['ยังติดตามอยู่', c.follow, 'ราย']].map(a => `<tr><td class="l">${mEsc(a[0])}</td><td><b>${a[1]}</b></td><td>${a[2]}</td></tr>`).join('')}
       </tbody></table>
       <div class="kp-note">หมายเหตุ: นับรอบ แผลเดิมตามเดือนรับเข้า · แผลใหม่ตามเดือนที่เกิด · ผลเฝ้าระวังนับเฉพาะกลุ่มที่สิ้นสุดติดตามในเดือนนั้น · ตัวหารเป็น 0 แสดง N/A</div>
     </div>`;
@@ -13064,6 +13065,7 @@ function kpiDzBuildSumPdfPages(gid) {
         ${F.map(x => `<tr><td class="l">${mEsc(THAI_MONTHS[x.m - 1] + ' ' + x.yBE)}</td>${x.fut ? '<td></td>'.repeat(12) : `<td>${x.el ?? ''}</td><td>${x.rk ?? ''}</td><td>${x.rd ?? ''}</td>${KPI_STAGES.map(t => `<td>${x.st[t]}</td>`).join('')}<td>${x.s24}</td><td>${x.pct == null ? '' : x.pct}</td>`}</tr>`).join('')}
         <tr class="kp-tot"><td class="l">รวม</td><td>${e24}</td><td>${sm(x => x.rk)}</td><td>${sm(x => x.rd)}</td>${KPI_STAGES.map(t => `<td>${sm(x => x.st[t])}</td>`).join('')}<td>${n24}</td><td>${kpiHapiPct(F) ?? ''}</td></tr>
       </tbody></table>
+      <div class="kp-note">${KPI_RK_NOTE}</div>
       <div class="kp-sec-t">สำรวจรายไตรมาส (HAPI ณ วันสำรวจ)</div>
       <table class="kp-tbl sm" style="width:60%"><thead><tr><th>ไตรมาส</th><th>วันสำรวจ</th><th>แผลระดับ 2 ขึ้นไป</th><th>ผู้ป่วยที่สำรวจ</th><th>HAPI (%)</th></tr></thead><tbody>
         ${KC().svy.map((d, i) => { const h = d && d <= kpiToday() && !(kpiFsCut && d > kpiRange(kpiFsCut).hi) ? kpiHapiAt(d) : null; return `<tr><td>${i + 1}</td><td>${d ? kpiTd(d) : ''}</td><td>${h ? h.n : ''}</td><td>${h ? h.den ?? '' : ''}</td><td>${h && h.pct != null ? h.pct : (h ? 'ยังไม่ลงยอด' : d ? 'รอสำรวจ' : '')}</td></tr>`; }).join('')}
@@ -13077,10 +13079,10 @@ function kpiDzBuildSumPdfPages(gid) {
       if (row[0] === 'H') return `<tr class="kp-cat"><td colspan="17">${mEsc(row[1])}</td></tr>`;
       const [no, title, goal, fn, pct, dec, chk, ref] = row;
       const yv = fn(Y), cls = yv == null || !chk ? '' : chk(yv) ? 'ok' : 'bad';
-      return `<tr><td>${mEsc(no)}</td><td class="l">${mEsc(title)}</td><td>${mEsc(goal)}</td>${months.map(x => `<td>${mEsc(String(fv(fn(x.c), pct, dec)))}</td>`).join('')}<td class="${cls}"><b>${mEsc(String(fv(yv, pct, dec)))}</b></td><td class="l">${mEsc(ref)}</td></tr>`;
+      return `<tr><td>${mEsc(no)}</td><td class="l">${mEsc(title)}</td><td>${mEsc(goal)}</td>${months.map((x, i) => `<td>${mEsc(String(fv(kpiNoVal(i, fy) ? null : fn(x.c), pct, dec)))}</td>`).join('')}<td class="${cls}"><b>${mEsc(String(fv(yv, pct, dec)))}</b></td><td class="l">${mEsc(ref)}</td></tr>`;
     }).join('');
     return [`<div class="kdoc-pdfprev">
-      <div class="kp-hd"><h3>สรุปตัวชี้วัดคุณภาพการดูแลผู้ป่วยโรคหลอดเลือดสมอง ${mEsc(ward)} ปีงบประมาณ ${fy}</h3><div>${mEsc(hosp)} · เชื่อมโยงเกณฑ์ประเมิน สรพ. (HA Standard III-1 ถึง III-5) / Service Plan สธ.</div></div>
+      <div class="kp-hd"><h3>สรุปตัวชี้วัดคุณภาพการดูแลผู้ป่วยโรคหลอดเลือดสมอง ${mEsc(ward)} ปีงบประมาณ ${fy}</h3><div>${mEsc(hosp)} · เชื่อมโยงเกณฑ์ประเมิน สรพ. (HA Standard III-1 ถึง III-5) / Service Plan สธ.${kpiNyEm(months, fy)}</div></div>
       <table class="kp-tbl sm"><thead><tr><th style="width:36px">ลำดับ</th><th>ตัวชี้วัดคุณภาพ / ประเด็นสำคัญทางคลินิก</th><th style="width:74px">เกณฑ์เป้าหมาย</th>${months.map(x => `<th>${mEsc(x.lbl)}</th>`).join('')}<th>รวม/เฉลี่ยทั้งปี</th><th>เกณฑ์มาตรฐานอ้างอิง</th></tr></thead><tbody>${body}</tbody></table>
     </div>`];
   }
@@ -13409,13 +13411,13 @@ function kpiStrokeSumHTML() {
   const trs = ROWS.map(row => {
     if (row[0] === 'H') return `<tr style="background:rgba(37,99,235,.08)"><td colspan="17" class="l"><b>${mEsc(row[1])}</b></td></tr>`;
     const [no, title, goal, fn, pct, dec, chk] = row;
-    const pv = fn(P), yv = fn(Y), pCls = pv == null || !chk ? '' : chk(pv) ? 'ok' : 'bad', yCls = yv == null || !chk ? '' : chk(yv) ? 'ok' : 'bad';
+    const pv = kdFut(R) ? null : fn(P), yv = kdFut(fyR) ? null : fn(Y), pCls = pv == null || !chk ? '' : chk(pv) ? 'ok' : 'bad', yCls = yv == null || !chk ? '' : chk(yv) ? 'ok' : 'bad';
     return `<tr><td>${no}</td><td class="l">${mEsc(title)}</td><td><small>${mEsc(goal)}</small></td>
       <td class="${pCls}"><b>${fv(pv, pct, dec)}</b></td>
-      ${months.map(x => { const mv = fn(x.c); return `<td>${fv(mv, pct, dec)}</td>`; }).join('')}
+      ${months.map((x, i) => { const mv = kpiNoVal(i, fy) ? null : fn(x.c); return `<td>${fv(mv, pct, dec)}</td>`; }).join('')}
       <td class="${yCls}"><b>${fv(yv, pct, dec)}</b></td></tr>`;
   }).join('');
-  return `<section class="ksc"><div class="ksc-h"><b>🧠 สรุปตัวชี้วัด Stroke HA (5 หมวด 34 ข้อ) · ปีงบประมาณ ${fy}</b><small>ช่วงที่เลือก: ${mEsc(R.label)} (${P.n} ราย)</small></div>
+  return `<section class="ksc"><div class="ksc-h"><b>🧠 สรุปตัวชี้วัด Stroke HA (5 หมวด 34 ข้อ) · ปีงบประมาณ ${fy}</b><small>ช่วงที่เลือก: ${mEsc(R.label)} (${kdFut(R) ? 'ยังไม่ถึงเดือน' : P.n + ' ราย'})${kpiNyEm(months, fy)}</small></div>
     <div class="hp-w"><table class="schedule kpi-xt hp-t"><thead><tr><th>ข้อ</th><th>ตัวชี้วัดคุณภาพ (HA III-1 ถึง III-5)</th><th>เป้า</th><th class="kx-gh">ช่วงที่เลือก</th>${months.map(x => `<th>${x.lbl}</th>`).join('')}<th class="kx-gh dk">รวมปีงบ ${fy}</th></tr></thead><tbody>${trs}</tbody></table></div></section>`;
 }
 
@@ -13492,9 +13494,9 @@ function kpiStemiSumHTML() {
     ['17', 'Unstable angina ที่ส่งต่อ COC และได้รับการเยี่ยมบ้าน (ราย)', c => c.visUa, false, false]
   ];
   const trs = ROWS.map(([no, title, fn, pct, dec]) => `<tr><td>${no}</td><td class="l">${mEsc(title)}</td>
-    <td><b>${fv(fn(P), pct, dec)}</b></td>${months.map(x => `<td>${fv(fn(x.c), pct, dec)}</td>`).join('')}
-    <td><b>${fv(fn(Y), pct, dec)}</b></td></tr>`).join('');
-  return `<section class="ksc"><div class="ksc-h"><b>❤️ สรุปตัวชี้วัด Service Plan STEMI / NSTEMI / UA (17 ข้อ) · ปีงบประมาณ ${fy}</b><small>ช่วงที่เลือก: ${mEsc(R.label)} (${P.n} ราย · STEMI ${P.stemi} / NSTEMI ${P.nstemi} / UA ${P.ua})</small></div>
+    <td><b>${fv(kdFut(R) ? null : fn(P), pct, dec)}</b></td>${months.map((x, i) => `<td>${fv(kpiNoVal(i, fy) ? null : fn(x.c), pct, dec)}</td>`).join('')}
+    <td><b>${fv(kdFut(fyR) ? null : fn(Y), pct, dec)}</b></td></tr>`).join('');
+  return `<section class="ksc"><div class="ksc-h"><b>❤️ สรุปตัวชี้วัด Service Plan STEMI / NSTEMI / UA (17 ข้อ) · ปีงบประมาณ ${fy}</b><small>ช่วงที่เลือก: ${mEsc(R.label)} (${kdFut(R) ? 'ยังไม่ถึงเดือน' : `${P.n} ราย · STEMI ${P.stemi} / NSTEMI ${P.nstemi} / UA ${P.ua}`})${kpiNyEm(months, fy)}</small></div>
     <div class="hp-w"><table class="schedule kpi-xt hp-t"><thead><tr><th>ข้อ</th><th>รายการตัวชี้วัด Fast Track STEMI / ACS</th><th class="kx-gh">ช่วงที่เลือก</th>${months.map(x => `<th>${x.lbl}</th>`).join('')}<th class="kx-gh dk">รวมปีงบ ${fy}</th></tr></thead><tbody>${trs}</tbody></table></div></section>`;
 }
 
@@ -13787,7 +13789,7 @@ const kpiRange = ym => { const y = ym.yBE - 543, last = new Date(y, ym.m, 0).get
 const kpiTd = iso => { if (!iso) return '–'; const [y, m, d] = String(iso).split('-').map(Number); return `${d}/${m}/${y + 543}`; };
 const kpiToday = () => { const t = new Date(); return kpiIso(t.getFullYear(), t.getMonth() + 1, t.getDate()); };
 const kpiIn = (iso, R) => !!iso && iso >= R.lo && iso <= R.hi;
-const kpiActive = (r, R) => r.admit_date <= R.hi && (!r.discharge_date || r.discharge_date >= R.lo);
+const kpiActive = (r, R) => r.admit_date <= R.hi && (!r.discharge_date || r.discharge_date >= R.lo) && (r.admit_date >= R.lo || R.lo <= kpiToday());   /* .949 */
 const kpiNurse = id => (state.nurses || []).find(n => n && n.id === id);
 const kpiNurseLbl = id => { const n = kpiNurse(id); return n ? (n.staffCode ? n.staffCode + ' · ' : '') + String(n.name || '').split(/\s+/).slice(0, 2).join(' ') : '–'; };
 /* .726: ⚙️ ตั้งค่าเกณฑ์ KPI (เก็บใน orgInfo.kpiCfg ของหน่วยงาน) */
@@ -14693,6 +14695,7 @@ async function kpiP1PromptMyDriveEmail(reason) {
     input: 'email',
     inputValue: cur,
     inputPlaceholder: 'yourname@gmail.com',
+    didOpen: el => { const i = Swal.getInput(), w = document.createElement('small'); w.className = 'kdo-w'; w.style.cssText = 'display:block;text-align:center;margin:6px 1em 0'; w.setAttribute('role', 'status'); i.after(w); const f = () => { w.textContent = kpiEmWarn(i.value); }; i.addEventListener('input', f); f(); },
     showCancelButton: true,
     confirmButtonText: '💾 บันทึกอีเมล Google Drive',
     cancelButtonText: 'ยกเลิก',
@@ -14716,7 +14719,7 @@ async function kpiP1PromptMyDriveEmail(reason) {
   const me = typeof kpiMe === 'function' ? kpiMe() : null;
   kpiP1State.myDriveEmail = email;
   if (me) kpiP1State.ownerEmails[String(me)] = email;
-  showSuccess('บันทึกอีเมล Google Drive แล้ว', `${mEsc(email)}<br>ถ้าเพิ่งเปลี่ยนอีเมล ไฟล์ใน Drive จะเปิดได้หลังเครื่องหัวหน้าหรือแอดมินเปิดโปรแกรมครั้งถัดไป`);
+  showSuccess('บันทึกอีเมล Google Drive แล้ว', `${mEsc(email)}<br>${kpiEmWarn(email) ? `<b style="color:#b45309">${mEsc(kpiEmWarn(email))}</b><br>` : ''}ถ้าเพิ่งเปลี่ยนอีเมล ไฟล์ใน Drive จะเปิดได้หลังเครื่องหัวหน้าหรือแอดมินเปิดโปรแกรมครั้งถัดไป`);
   if (typeof renderKpi === 'function') renderKpi();
   return true;
 }
@@ -14751,7 +14754,7 @@ function kpiP1DocStats(pk) {
     total: KPI_P1_DOCS.length
   };
 }
-function kpiP1SvgDiverging(rows) {
+function kpiP1SvgDiverging(rows, nt = 'ไม่มีข้อมูล') {
   const items = rows.slice(0, 5);
   const rh = 34, H = items.length * rh + 12, mid = 180, maxW = 116;
   return `<svg viewBox="0 0 360 ${H}" aria-hidden="true">
@@ -14765,13 +14768,13 @@ function kpiP1SvgDiverging(rows) {
         <text x="${mid - lw - 4}" y="${y + 15}" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--kp-mut)">${Math.round(it.tg || 0)}%</text>
         <rect x="${mid - lw}" y="${y + 5}" width="${lw.toFixed(1)}" height="12" rx="6" fill="var(--kp-ch-target)" opacity="0.72"/>
         ${rw ? `<rect x="${mid}" y="${y + 5}" width="${rw.toFixed(1)}" height="12" rx="6" fill="${col}"/>` : ''}
-        <text x="${mid + rw + 5}" y="${y + 15}" text-anchor="start" font-size="9.5" font-weight="800" fill="${col}">${it.act == null ? 'ไม่มีข้อมูล' : Math.round(it.act) + '%'}</text>
+        <text x="${mid + rw + 5}" y="${y + 15}" text-anchor="start" font-size="9.5" font-weight="800" fill="${col}">${it.act == null ? nt : Math.round(it.act) + '%'}</text>
         <text x="${mid}" y="${y + 28}" text-anchor="middle" font-size="9" font-weight="700" fill="var(--kp-txt)">${mEsc(it.name)}</text>
       </g>`;
     }).join('')}
   </svg>`;
 }
-function kpiP1SvgDonut(slices) {
+function kpiP1SvgDonut(slices, nil = 0) {
   const tot = slices.reduce((a, s) => a + (s.n || 0), 0);
   const R = 44, C = 2 * Math.PI * R;
   let off = 0;
@@ -14784,7 +14787,7 @@ function kpiP1SvgDonut(slices) {
   return `<svg width="120" height="120" viewBox="0 0 120 120" style="flex-shrink:0;margin:0 auto" aria-hidden="true">
     <circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--kp-track)" stroke-width="14"/>
     <g transform="rotate(-90 60 60)">${arcs}</g>
-    <text x="60" y="57" text-anchor="middle" font-size="18" font-weight="900" fill="var(--kp-txt)">${tot}</text>
+    <text x="60" y="57" text-anchor="middle" font-size="18" font-weight="900" fill="var(--kp-txt)">${tot || nil}</text>
     <text x="60" y="72" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--kp-mut)">รวมทุกกลุ่ม</text>
   </svg>`;
 }
@@ -15027,9 +15030,9 @@ function kpiP1DocsHubHTML() {
   if (sub === 'reset' && kpiIsAdmin()) return { bar, body: kpiRstHTML() };   /* .923 */
   if (sub === 'forms') return { bar, body: null };
   if (sub === 'hub') {
-    const stOf = d => (kpiP1SubFor(d.key, pk) || {}).status || 'draft', hit = d => !hf || (hf === 'mine' && kpiP1IsMyDoc(d.key)) || stOf(d) === hf || (hf === 'approved' && stOf(d) === 'sent');
+    const stOf = d => (kpiP1SubFor(d.key, pk) || {}).status || 'draft', hit = d => !hf || (hf === 'mine' && kpiP1IsMyDoc(d.key)) || stOf(d) === hf || (hf === 'approved' && stOf(d) === 'sent') || (hf === 'chg' && !!(kpiP1SubFor(d.key, pk) || {}).data_changed_after_approve);
     const rk = d => isHead ? (stOf(d) === 'waiting' ? 0 : 1) : kpiP1IsMyDoc(d.key) ? ({ rejected: 0, draft: 1, approved: 2, waiting: 3, sent: 4 }[stOf(d)] || 0) : 9, by = g => KPI_P1_DOCS.filter(d => d.grp === g && hit(d)).sort((a, b) => rk(a) - rk(b));   /* .942: งานที่ต้องทำขึ้นก่อน */
-    const dz = by('dz'), dept = by('dept'), hn = { waiting: 'รอตรวจ', rejected: 'ตีกลับแก้', approved: 'อนุมัติแล้ว', sent: 'ส่งส่วนกลาง' }[hf];
+    const dz = by('dz'), dept = by('dept'), hn = { waiting: 'รอตรวจ', rejected: 'ตีกลับแก้', approved: 'อนุมัติแล้ว', sent: 'ส่งส่วนกลาง', chg: 'ข้อมูลเปลี่ยนหลังอนุมัติ' }[hf];
     const pick = !isHead && myN ? `<div class="kp1-pick946"><button type="button" class="kp1-subtab${hf === 'mine' ? ' on' : ''}" data-k="hub-f" data-v="mine">⭐ ของฉัน ${myN}</button><button type="button" class="kp1-subtab${hf ? '' : ' on'}" data-k="hub-f" data-v="">ทั้งหมด ${KPI_P1_DOCS.length}</button></div>` : '';
     if (hf === 'mine') { const L = dz.concat(dept).sort((a, b) => rk(a) - rk(b)); return { bar, body: `${pick}${kpiHubNote946(L, isHead)}<div class="kp1-doc-grid">${L.map(d => kpiP1DocCardHTML(d, pk, isHead)).join('')}</div>` }; }
     if (hf) return { bar, body: `${pick}<div class="kp1-sec-ttl"><span>🔎 เฉพาะ${hn} (${dz.length + dept.length} ชุด)</span><button type="button" class="kp1-btn" data-k="hub-f" data-v="${hf}">✕ ดูทั้งหมด</button></div>${dz.length + dept.length ? `<div class="kp1-doc-grid">${dz.concat(dept).map(d => kpiP1DocCardHTML(d, pk, isHead)).join('')}</div>` : `<div class="kpi-empty">เดือนนี้ไม่มีเอกสาร${hn}</div>`}` };
@@ -15048,7 +15051,7 @@ function kpiP1DocsHubHTML() {
       const owners = typeof kpiDocOwnerNames === 'function' ? kpiDocOwnerNames(d.key) : [];
       return `<div class="kp1-rcard">
         <div>
-          <div style="font-weight:800;font-size:.84rem">${d.ic} ${mEsc(d.name)} ${kpiP1StatusBadge(s ? s.status : 'draft')}</div>
+          <div style="font-weight:800;font-size:.84rem">${d.ic} ${mEsc(d.name)} ${kpiP1StatusBadge(s ? s.status : 'draft')}${s && s.data_changed_after_approve ? ' <span class="kp1-chip c-warn">⚠️ ข้อมูลเปลี่ยนหลังอนุมัติ</span>' : ''}</div>
           <div style="font-size:.72rem;color:var(--kp-mut);margin-top:2px">ผู้รับผิดชอบ: ${mEsc(owners.join(', ') || 'รอหัวหน้าหอมอบหมาย')} · ${s && s.first_submitted_at ? 'ส่งครั้งแรก ' + mEsc(kpiAtTx(s.first_submitted_at)) : 'ยังไม่ส่งตรวจ'}${s && s.drive_url ? ' · Drive ✓' : ''}</div>
         </div>
         ${s && s.drive_url ? `<a class="kp1-btn pri" href="${mEsc(s.drive_url)}" target="_blank" rel="noopener">เปิด Drive</a>` : ''}
@@ -15414,7 +15417,7 @@ async function kpiP1HandleAction(k, el) {
     kpiCfgDraft = null; kpiCfgDirty = false; kpiGv = '_ind_docs'; kpiView = 'docs'; kpiP1State.docSub = 'reset'; await renderKpi(); return true;
   }
   if (k === 'p1-docsub') { kpiP1State.docSub = el.dataset.v || 'hub'; renderKpi(); return true; }
-  if (k === 'p1-godoc') { kpiView = 'docs'; kpiP1State.docSub = el.dataset.v || 'hub'; renderKpi(); try { window.scrollTo(0, 0); } catch (e) {} return true; }
+  if (k === 'p1-godoc') { if (el.dataset.f != null) kpiP1State.hubF = el.dataset.f || null; kpiView = 'docs'; kpiP1State.docSub = el.dataset.v || 'hub'; renderKpi(); try { window.scrollTo(0, 0); } catch (e) {} return true; }
   if (k === 'p1-set-my-email') { await kpiP1PromptMyDriveEmail(''); return true; }
   if (k === 'p1-openform') { kpiView = 'docs'; kpiP1State.docSub = 'forms'; if (el.dataset.tab) kpiDocTab = el.dataset.tab; await renderKpi(); const fb = document.querySelector('#kpiWrap .kp1-fbar'); if (fb) fb.scrollIntoView({ block: 'start' }); return true; }   /* .946 */
   if (k === 'p1-sumfold') { kpiP1State.sumOpen = !kpiP1State.sumOpen; renderKpi(); return true; }
@@ -15878,6 +15881,8 @@ function kpiFitDash() {
   el.classList.add('fit'); el.classList.toggle('tight', h < 640); el.style.height = h + 'px';
   kdChartFit();
 }
+let kpiUseAt = 0;   /* .949: มีคนใช้หน้าจออยู่ = ไม่เลื่อนกลุ่มเอง จนกว่าจะไม่มีใครแตะ 2 นาที */
+['pointerdown', 'pointermove', 'touchmove', 'wheel', 'keydown', 'change'].forEach(t => window.addEventListener(t, () => { kpiUseAt = Date.now(); }, { passive: true, capture: true }));
 let kpiDashAuto = true, kpiDashAutoT = 0, kpiDashSlideIn = false, kpiDashAnimT = 0;
 function kpiDashAutoSchedule() {
   clearTimeout(kpiDashAutoT); clearTimeout(kpiDashAnimT); kpiDashAutoT = 0; kpiDashAnimT = 0;
@@ -15886,7 +15891,7 @@ function kpiDashAutoSchedule() {
   kpiDashAutoT = setTimeout(() => {
     if (kpiView !== 'dash' || kpiGv === 'all' || !kpiDashAuto || (typeof curTabName !== 'undefined' && curTabName !== 'kpi')) return;
     const stage = document.querySelector('#kpiWrap .kd-stage');
-    if (!stage || kpiBusyUI() || stage.matches(':hover') || !!document.querySelector('#kpiWrap .kb-flt:hover')) {
+    if (!stage || Date.now() - kpiUseAt < 12e4 || document.getElementById('kpiXmmPop') || kpiBusyUI() || stage.matches(':hover') || !!document.querySelector('#kpiWrap .kb-flt:hover')) {
       kpiDashAutoSchedule(); return;
     }
     stage.classList.remove('kd-in-l');
@@ -16267,11 +16272,11 @@ function kpiSumPiHTML() {
   const c = kpiCalc(kpiYm), T = kpiTable(c), hasP = c.active > 0 || c.newIn > 0;   /* .940 */
   const H = kdHist6(kpiYm), p = H[4].c, sp = k => H.map(x => x.c[k]);   /* .726: การ์ดสีแบบหน้าภาพรวม */
   return `<div class="kd-cards ks5">${[
-    kdCard('#3a86ff', 'users', 'ผู้ป่วยรับใหม่', c.N, 'ราย', `นอนในเดือน ${c.active} ราย`, kdDelta(c.N, p.N), sp('N')),
-    kdCard('#8338ec', 'alert', 'กลุ่มเสี่ยง ' + kpiRkTx(), c.risk, 'ราย', c.N ? `${kpiPctTx(kpiPct(c.risk, c.N))} ของผู้ป่วยรับใหม่` : 'ยังไม่มีผู้ป่วยรับใหม่', kdDelta(c.risk, p.risk), sp('risk')),
-    kdCard(c.newIn ? '#ff006e' : hasP ? '#2ec4b6' : '#94a3b8', 'wound', 'เกิดแผลใหม่ในหอ', hasP ? c.newIn : '–', hasP ? 'ราย' : '', hasP ? `เป้า 0 · ${c.newIn ? 'เกินเป้า' : 'ตามเป้า'}` : 'ไม่มีข้อมูล', kdDelta(c.newIn, p.newIn, true), sp('newIn')),
-    kdCard(c.severe ? '#ff9f1c' : hasP ? '#2ec4b6' : '#94a3b8', 'alert', 'Stage 2 ขึ้นไป', hasP ? c.severe : '–', hasP ? 'ราย' : '', hasP ? `เป้า 0 · ${c.severe ? 'เกินเป้า' : 'ตามเป้า'}` : 'ไม่มีข้อมูล', kdDelta(c.severe, p.severe, true), sp('severe')),
-    kdCard('#06b6d4', 'bed', 'วันนอนรวม', c.pdays || '–', 'วัน', `อัตราเกิดแผลใหม่ ${c.rate == null ? 'N/A' : c.rate} ต่อ 1,000 วันนอน`, kdDelta(c.pdays || null, p.pdays || null), sp('pdays'))
+    kdCardM(kpiYm)('#3a86ff', 'users', 'ผู้ป่วยรับใหม่', c.N, 'ราย', `นอนในเดือน ${c.active} ราย`, kdDelta(c.N, p.N), sp('N')),
+    kdCardM(kpiYm)('#8338ec', 'alert', 'กลุ่มเสี่ยง ' + kpiRkTx(), c.risk, 'ราย', c.N ? `${kpiPctTx(kpiPct(c.risk, c.N))} ของผู้ป่วยรับใหม่` : 'ยังไม่มีผู้ป่วยรับใหม่', kdDelta(c.risk, p.risk), sp('risk')),
+    kdCardM(kpiYm)(c.newIn ? '#ff006e' : hasP ? '#2ec4b6' : '#94a3b8', 'wound', 'เกิดแผลใหม่ในหอ', hasP ? c.newIn : '–', hasP ? 'ราย' : '', hasP ? `เป้า 0 · ${c.newIn ? 'เกินเป้า' : 'ตามเป้า'}` : 'ไม่มีข้อมูล', kdDelta(c.newIn, p.newIn, true), sp('newIn')),
+    kdCardM(kpiYm)(c.severe ? '#ff9f1c' : hasP ? '#2ec4b6' : '#94a3b8', 'alert', 'Stage 2 ขึ้นไป', hasP ? c.severe : '–', hasP ? 'ราย' : '', hasP ? `เป้า 0 · ${c.severe ? 'เกินเป้า' : 'ตามเป้า'}` : 'ไม่มีข้อมูล', kdDelta(c.severe, p.severe, true), sp('severe')),
+    kdCardM(kpiYm)('#06b6d4', 'bed', 'วันนอนรวม', c.pdays || '–', 'วัน', `อัตราเกิดแผลใหม่ ${c.rate == null ? 'N/A' : c.rate} ต่อ 1,000 วันนอน`, kdDelta(c.pdays || null, p.pdays || null), sp('pdays'))
   ].join('')}</div>
     ${kpiVChart(T, `📊 ตัวชี้วัดเทียบเป้าหมาย · ${kpiMonthLbl(kpiYm)}`, kpiNpFoot(T))}${kpiHapiHTML(kpiYm)}`;   /* .729: เอาตารางผลออก (ดูสูตรใน ⚙️ ตั้งค่า) */
 }
@@ -16302,14 +16307,20 @@ function kdChart(H, cw, ch) {   // คอลัมน์สี = ผู้ป่
   const grid = [0, .25, .5, .75, 1].map(f => `<line x1="${pl}" x2="${cw - pr}" y1="${(pt + ih * (1 - f)).toFixed(1)}" y2="${(pt + ih * (1 - f)).toFixed(1)}"/><text class="yl" x="${pl - 6}" y="${(pt + ih * (1 - f) + 4).toFixed(1)}">${Math.round(nMax * f)}</text><text class="yr" x="${cw - pr + 6}" y="${(pt + ih * (1 - f) + 4).toFixed(1)}">${Math.round(wMax * f * 10) / 10}</text>`).join('');
   const bars = H.map((x, i) => { const bwd = Math.min(42, bw * .5), cx = pl + i * bw + bw / 2, bx = cx - bwd / 2, y = ny(x.c.N), bh = pt + ih - y;
     return `<rect x="${bx.toFixed(1)}" y="${y.toFixed(1)}" width="${bwd.toFixed(1)}" height="${Math.max(0, bh).toFixed(1)}" rx="3" fill="${KD_PAL[i % KD_PAL.length]}"${i === N - 1 ? '' : ' opacity=".75"'}/>${x.c.N ? `<text class="bv" x="${cx.toFixed(1)}" y="${(y - 5).toFixed(1)}">${x.c.N}</text>` : ''}<text class="xl" x="${cx.toFixed(1)}" y="${ch - 6}">${THAI_MONTHS_SHORT_DOT[x.ym.m - 1]}</text>`; }).join('');
-  const lp = H.map((x, i) => [pl + i * bw + bw / 2, wy(x.c.newIn)]), line = lp.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
-  const area = `${line} L ${lp[N - 1][0].toFixed(1)} ${pt + ih} L ${lp[0][0].toFixed(1)} ${pt + ih} Z`;
-  return `<svg class="kd-ch2" width="${cw}" height="${ch}" viewBox="0 0 ${cw} ${ch}" aria-hidden="true"><g class="g">${grid}</g><g>${bars}</g><path class="ar" d="${area}"/><path class="ln" d="${line}"/>${lp.map((q, i) => `<circle class="dot${H[i].c.newIn ? ' b' : ''}" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="4.5"/>`).join('')}</svg>`;
+  const lp = H.map((x, i) => kdFut(kpiRange(x.ym)) && !x.c.newIn ? null : [pl + i * bw + bw / 2, wy(x.c.newIn), x.c.newIn]).filter(Boolean), line = lp.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
+  const area = lp.length ? `${line} L ${lp[lp.length - 1][0].toFixed(1)} ${pt + ih} L ${lp[0][0].toFixed(1)} ${pt + ih} Z` : '';
+  return `<svg class="kd-ch2" width="${cw}" height="${ch}" viewBox="0 0 ${cw} ${ch}" aria-hidden="true"><g class="g">${grid}</g><g>${bars}</g><path class="ar" d="${area}"/><path class="ln" d="${line}"/>${lp.map(q => `<circle class="dot${q[2] ? ' b' : ''}" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="4.5"/>`).join('')}</svg>`;
 }
+const kdRgNy = (p, frac) => p == null && /\b0\b/.test(frac) && kdFut(kpiRange(kpiYm));   /* .949 */
 function kdRing(p, lbl, frac) {   // วงแหวนความคืบหน้า (เป้า 100%)
   const v = p == null ? 0 : Math.max(0, Math.min(100, p)), R = 40, C = 2 * Math.PI * R, col = p == null ? '#94a3b8' : p >= KC().goal ? '#2ec4b6' : p >= 80 ? '#ff9f1c' : '#ff006e';
-  return `<div class="kd-ring"><div class="kd-rg"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" class="bg"/><circle cx="50" cy="50" r="${R}" stroke="${col}" stroke-dasharray="${(v / 100 * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/></svg><b style="color:${col}">${kpiPctTx(p)}</b></div><span>${lbl}</span><small>${frac} · เป้า ${KC().goal}%</small></div>`;
+  return `<div class="kd-ring"><div class="kd-rg"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" class="bg"/><circle cx="50" cy="50" r="${R}" stroke="${col}" stroke-dasharray="${(v / 100 * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/></svg><b style="color:${col}">${kdRgNy(p, frac) ? '–' : kpiPctTx(p)}</b></div><span>${lbl}</span><small>${kdRgNy(p, frac) ? 'ยังไม่ถึงเดือน' : frac} · เป้า ${KC().goal}%</small></div>`;
 }
+const kdFut = R => R.lo > kpiToday();   /* .949: ช่วงที่เลือกยังไม่ถึง = ขีด ไม่ใช่ 0 */
+const kdTl = t => kdFut(kpiRange(kpiYm)) && !/ณ วันนี้/.test(t[4]) && ['N/A', '–', 0].includes(t[3]) ? [t[0], t[1], t[2], '–', 'ยังไม่ถึงเดือน', ''] : t;
+const kdNA = (R, n) => kdFut(R) && !n ? '–' : n, kdNT = R => kdFut(R) ? 'ยังไม่ถึงเดือน' : 'ไม่มีข้อมูล';
+const kdNowTx = ym => { const R = kpiRange(ym), t = kpiToday(); return R.lo <= t && t <= R.hi ? '' : ' · ณ วันนี้'; };   // จำนวนที่นอนอยู่ตอนนี้ ไม่ใช่ของเดือนที่เลือก
+const kdCardM = ym => kdFut(kpiRange(ym)) ? (col, ic, lbl) => kdCard('#94a3b8', ic, lbl, '–', '', '<span class="kny">ยังไม่ถึงเดือน</span>', '', []) : kdCard;
 const kdCard = (col, ic, lbl, val, unit, sub, delta, sp) => `<div class="kd-card" style="--kc:${col}"><div class="kd-ch"><span class="kd-lb">${lbl}</span><span class="kd-ic">${kdI(ic)}</span></div>
       <div class="kd-v"><b>${val}</b><span>${unit}</span></div><div class="kd-sub">${sub}</div><div class="kd-cf">${delta}${kdSpark(sp)}</div></div>`;
 function kdHist6(ym) { const H = []; for (let i = 5; i >= 0; i--) { let y = ym.yBE, m = ym.m - i; while (m < 1) { m += 12; y--; } H.push({ ym: { yBE: y, m }, c: kpiCalc({ yBE: y, m }) }); } return H; }
@@ -16317,14 +16328,14 @@ function kdRingG(p, lbl, frac, goal) {
   const g = goal == null ? KC().goal : goal;
   const v = p == null ? 0 : Math.max(0, Math.min(100, p)), R = 40, C = 2 * Math.PI * R;
   const col = p == null ? '#94a3b8' : p >= g ? '#2ec4b6' : p >= Math.max(60, g - 20) ? '#ff9f1c' : '#ff006e';
-  return `<div class="kd-ring"><div class="kd-rg"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" class="bg"/><circle cx="50" cy="50" r="${R}" stroke="${col}" stroke-dasharray="${(v / 100 * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/></svg><b style="color:${col}">${kpiPctTx(p)}</b></div><span>${mEsc(lbl)}</span><small>${mEsc(frac)}${g != null ? ` · เป้า ${g}%` : ''}</small></div>`;
+  return `<div class="kd-ring"><div class="kd-rg"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" class="bg"/><circle cx="50" cy="50" r="${R}" stroke="${col}" stroke-dasharray="${(v / 100 * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/></svg><b style="color:${col}">${kdRgNy(p, frac) ? '–' : kpiPctTx(p)}</b></div><span>${mEsc(lbl)}</span><small>${kdRgNy(p, frac) ? 'ยังไม่ถึงเดือน' : mEsc(frac)}${g != null ? ` · เป้า ${g}%` : ''}</small></div>`;
 }
 function kdDonutHTML(items, unit) {
   const tot = items.reduce((a, s) => a + (s[1] || 0), 0), R = 50, C = 2 * Math.PI * R;
   let off = 0;
   const arcs = tot ? items.filter(s => s[1] > 0).map(s => { const len = s[1] / tot * C, a = `<circle cx="70" cy="70" r="${R}" stroke="${s[2]}" stroke-dasharray="${len.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>`; off += len; return a; }).join('') : '';
-  return `<div class="kd-don"><svg viewBox="0 0 140 140" aria-hidden="true"><circle class="bg" cx="70" cy="70" r="${R}"/><g transform="rotate(-90 70 70)">${arcs}</g></svg><div class="kd-dc"><b>${tot}</b><span>${mEsc(unit || 'ราย')}</span></div></div>
-    <div class="kd-leg">${items.map(s => `<div style="--kc:${s[2]}"><i></i><span>${mEsc(s[0])}</span><b>${s[1]}</b><em>${tot ? Math.round(s[1] / tot * 100) + '%' : '–'}</em></div>`).join('')}</div>`;
+  return `<div class="kd-don"><svg viewBox="0 0 140 140" aria-hidden="true"><circle class="bg" cx="70" cy="70" r="${R}"/><g transform="rotate(-90 70 70)">${arcs}</g></svg><div class="kd-dc"><b>${kdNA(kpiRange(kpiYm), tot)}</b><span>${mEsc(unit || 'ราย')}</span></div></div>
+    <div class="kd-leg">${items.map(s => `<div style="--kc:${s[2]}"><i></i><span>${mEsc(s[0])}</span><b>${kdNA(kpiRange(kpiYm), s[1])}</b><em>${tot ? Math.round(s[1] / tot * 100) + '%' : '–'}</em></div>`).join('')}</div>`;
 }
 function kdTrendSVG(H, cw, ch) {   // H: [{ ym, b (bar val), l (line % or count), lMax? }]
   const N = H.length || 1, pl = 28, pr = 34, pt = 18, pb = 24, iw = cw - pl - pr, ih = Math.max(40, ch - pt - pb);
@@ -16339,7 +16350,7 @@ function kdTrendSVG(H, cw, ch) {   // H: [{ ym, b (bar val), l (line % or count)
   return `<svg class="kd-ch2" width="${cw}" height="${ch}" viewBox="0 0 ${cw} ${ch}" aria-hidden="true"><g class="g">${grid}</g><g>${bars}</g>${area ? `<path class="ar" d="${area}"/>` : ''}${line ? `<path class="ln" d="${line}"/>` : ''}${lp.map(q => `<circle class="dot${q[2] < 80 ? ' b' : ''}" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="4.5"/>`).join('')}</svg>`;
 }
 function kpiDashDiseaseUI(o) {
-  const tiles = (o.tiles || []).map(t => `<div class="kd-tile" style="--kc:${t[0]}"><span class="kd-ti">${kdI(t[1])}</span><div><small>${mEsc(t[2])}</small><b class="${t[5] || ''}">${mEsc(String(t[3]))}</b><span>${mEsc(t[4] || '')}</span></div></div>`).join('');
+  const tiles = (o.tiles || []).map(kdTl).map(t => `<div class="kd-tile" style="--kc:${t[0]}"><span class="kd-ti">${kdI(t[1])}</span><div><small>${mEsc(t[2])}</small><b class="${t[5] || ''}">${mEsc(String(t[3]))}</b><span>${mEsc(t[4] || '')}</span></div></div>`).join('');
   return `<div class="kd">
     <div class="kd-cards">${o.cards}</div>
     <div class="kd-row a">
@@ -16360,6 +16371,7 @@ function kpiStrkBase(R, c) {   /* .946: ร้อยละคิดจากร�
   return { sw: f('swal', v => v !== 'ไม่ได้คัดกรอง'), pt: f('pt', v => v === 'ได้รับกายภาพบำบัด ภายใน 72 ชม.หลังรับไว้', 'มีข้อห้ามทางการแพทย์') };
 }
 function kpiStrkKeyHTML(R) {   /* .946 */
+  if (R.lo > kpiToday()) return '<small class="kp1-note946 kny">📅 ช่วงที่เลือกยังไม่ถึงเดือน จึงยังไม่มียอดรับใหม่</small>';   /* .949 */
   const c = kpiStrokeCalcRange(R), b = kpiStrkBase(R, c), n1 = v => v == null ? '–' : String(Math.round(v * 10) / 10), t = (l, v, s) => `<div><small>${l}</small><b>${mEsc(v)}</b><small>${mEsc(s)}</small></div>`;
   return `<div class="kdoc-key">${t('รับใหม่ในช่วง', c.n + ' ราย', `Ischemic ${c.isch} · Hemorrhagic ${c.hem}`)}${t('ได้รับ rt-PA', c.rtpa + ' ราย', 'DTN ≤ 60 นาที ' + (c.dtn60Pct == null ? '–' : Math.round(c.dtn60Pct) + '%'))}${t('คัดกรองกลืน', c.swalPct == null ? '–' : Math.round(c.swalPct) + '%', b.sw)}${t('วันนอนเฉลี่ย (ALOS)', n1(c.alos) + (c.alos == null ? '' : ' วัน'), 'คิดจากรายที่จำหน่ายแล้ว')}</div>`;
 }
@@ -16370,16 +16382,16 @@ function kpiDashStrokeHTML() {
   const cmp4 = x => { if (!x.n) return null; const L = [x.pneu, x.cauti, x.fall, x.pi2].filter(v => v != null); return L.length ? L.reduce((a, b) => a + b, 0) : null; }, comp = cmp4(c), compP = cmp4(p);
   const active = (kpiRows || []).filter(r => kpiHasDz(r, '_stroke') && !r.discharge_date), bs = kpiStrkBase(kpiRange(ym), c);
   const cards = [
-    kdCard('#3a86ff', 'users', 'ผู้ป่วย Stroke', c.n, 'ราย', `Ischemic ${c.isch} · Hemorrhagic ${c.hem}${c.miss ? ` · ⚠️ ค้างลงข้อมูล ${c.miss} ราย` : ''}`, kdDelta(c.n, p.n), H.map(x => x.c.n)),
-    kdCard(s.pp == null ? '#94a3b8' : s.pp >= 80 ? '#2ec4b6' : '#ff9f1c', 'shield', 'ผ่านเป้าตัวชี้วัด', s.pp == null ? 'N/A' : Math.round(s.pp), s.pp == null ? '' : '%', `${s.pass}/${s.judged} ข้อ · ไม่ผ่าน ${s.fail}`, kdDelta(s.pp, sp.pp, false, '%'), H.map(x => x.s.pp || 0)),
-    kdCard('#8338ec', 'bed', 'คัดกรองกลืน 100%', c.swalPct == null ? 'N/A' : Math.round(c.swalPct), c.swalPct == null ? '' : '%', `${c.n ? bs.sw + ' · ' : ''}กายภาพ ≤72ชม. ${c.ptPct == null ? 'N/A' : Math.round(c.ptPct) + '%'}`, kdDelta(c.swalPct, p.swalPct, false, '%'), H.map(x => x.c.swalPct || 0)),
-    kdCard(comp ? '#ff006e' : comp == null ? '#94a3b8' : '#2ec4b6', 'alert', 'ภาวะแทรกซ้อนในหอ', comp ?? 'N/A', comp == null ? '' : 'ราย', c.n ? `PNA ${c.pneu ?? '–'} · CAUTI ${c.cauti ?? '–'} · Fall ${c.fall ?? '–'}` : 'ไม่มีข้อมูล', kdDelta(comp, compP, true), H.map(x => cmp4(x.c) || 0))
+    kdCardM(kpiYm)('#3a86ff', 'users', 'ผู้ป่วย Stroke', c.n, 'ราย', `Ischemic ${c.isch} · Hemorrhagic ${c.hem}${c.miss ? ` · ⚠️ ค้างลงข้อมูล ${c.miss} ราย` : ''}`, kdDelta(c.n, p.n), H.map(x => x.c.n)),
+    kdCardM(kpiYm)(s.pp == null ? '#94a3b8' : s.pp >= 80 ? '#2ec4b6' : '#ff9f1c', 'shield', 'ผ่านเป้าตัวชี้วัด', s.pp == null ? 'N/A' : Math.round(s.pp), s.pp == null ? '' : '%', `${s.pass}/${s.judged} ข้อ · ไม่ผ่าน ${s.fail}`, kdDelta(s.pp, sp.pp, false, '%'), H.map(x => x.s.pp || 0)),
+    kdCardM(kpiYm)('#8338ec', 'bed', 'คัดกรองกลืน 100%', c.swalPct == null ? 'N/A' : Math.round(c.swalPct), c.swalPct == null ? '' : '%', `${c.n ? bs.sw + ' · ' : ''}กายภาพ ≤72ชม. ${c.ptPct == null ? 'N/A' : Math.round(c.ptPct) + '%'}`, kdDelta(c.swalPct, p.swalPct, false, '%'), H.map(x => x.c.swalPct || 0)),
+    kdCardM(kpiYm)(comp ? '#ff006e' : comp == null ? '#94a3b8' : '#2ec4b6', 'alert', 'ภาวะแทรกซ้อนในหอ', comp ?? 'N/A', comp == null ? '' : 'ราย', c.n ? `PNA ${c.pneu ?? '–'} · CAUTI ${c.cauti ?? '–'} · Fall ${c.fall ?? '–'}` : 'ไม่มีข้อมูล', kdDelta(comp, compP, true), H.map(x => cmp4(x.c) || 0))
   ].join('');
   const rings = kdRingG(c.swalPct, 'คัดกรองกลืน', bs.sw, sc.swalPct) + kdRingG(c.ptPct, 'กายภาพ ≤ 72 ชม.', bs.pt, sc.ptPct) + kdRingG(c.cocPct, 'ส่งต่อ COC', `ส่งต่อ ${c.cocSent} ราย`, sc.cocPct);
   const tiles = [
-    ['#8338ec', 'shield', 'ได้รับยา rt-PA', c.rtpa, `ราย · DTN≤60น. ${c.dtn60Pct == null ? 'N/A' : Math.round(c.dtn60Pct) + '%'}`, ''],
+    ['#8338ec', 'shield', 'ได้รับยา rt-PA', kdFut(kpiRange(ym)) ? '–' : c.rtpa, `ราย · DTN≤60น. ${c.dtn60Pct == null ? 'N/A' : Math.round(c.dtn60Pct) + '%'}`, ''],
     ['#ff9f1c', 'bed', 'วันนอนเฉลี่ย (ALOS)', c.alos == null ? 'N/A' : Math.round(c.alos * 10) / 10, `วัน · เป้า ≤ ${sc.alos} วัน`, c.alos != null && c.alos > sc.alos ? 'b' : 'g'],
-    ['#3a86ff', 'users', 'กำลังนอนในหอ', (!kpiCanSee() && c.active != null) ? c.active : active.length, 'ราย · Stroke HA', '']
+    ['#3a86ff', 'users', 'กำลังนอนในหอ', (!kpiCanSee() && c.active != null) ? c.active : active.length, 'ราย · Stroke HA' + kdNowTx(ym), '']
   ];
   const unspec = Math.max(0, c.n - c.isch - c.hem);
   const donutItems = [['Ischemic Stroke', c.isch, '#3a86ff'], ['Hemorrhagic Stroke', c.hem, '#ff006e'], ['Step-down ฟื้นฟู', c.step, '#8338ec'], ['ยังไม่ระบุประเภท', unspec, '#94a3b8']];
@@ -16388,7 +16400,7 @@ function kpiDashStrokeHTML() {
     const st = kpiStrk(r), d = Math.max(1, Math.round((today - Date.parse(r.admit_date)) / 864e5) + 1);
     return `<button type="button" class="kd-wr" data-k="daily" data-id="${mEsc(r.id)}"><span class="kd-bi"><small>NIH</small>${mEsc(st.nih0 ?? '–')}</span><span class="kd-wt"><b>${mEsc(r.pt_name || r.an)}</b><small>${mEsc(st.type || 'รอระบุประเภท')} · ${mEsc(kpiNurseLbl(r.nurse_id))}</small></span><span class="kd-wm">วันที่ ${d}</span></button>`;
   }).join('') : '<div class="kd-none">ไม่มีผู้ป่วย Stroke ที่กำลังนอนอยู่ในหอ</div>';
-  return kpiDashDiseaseUI({ cards, rings, tiles, donutTitle: 'สัดส่วนประเภท Stroke', donutSub: 'จำแนกตามชนิดโรค', donutItems, trendBarLbl: 'ผู้ป่วย Stroke', trendLineLbl: 'ตัวชี้วัดผ่านเป้า (%)', trendSvg: kdTrendSVG(H, 560, 200), watchTitle: 'ผู้ป่วย Stroke ที่กำลังติดตาม', watchSub: `${active.length} ราย`, watchHtml: wl });
+  return kpiDashDiseaseUI({ cards, rings, tiles, donutTitle: 'สัดส่วนประเภท Stroke', donutSub: 'จำแนกตามชนิดโรค', donutItems, trendBarLbl: 'ผู้ป่วย Stroke', trendLineLbl: 'ตัวชี้วัดผ่านเป้า (%)', trendSvg: kdTrendSVG(H, 560, 200), watchTitle: 'ผู้ป่วย Stroke ที่กำลังติดตาม', watchSub: `${active.length} ราย${kdNowTx(ym)}`, watchHtml: wl });
 }
 function kpiDashStemiHTML() {
   const ym = kpiYm, N = kpiRng || 6, Y = kdYmN(ym, N), smCfg = KC().stemi;
@@ -16398,16 +16410,16 @@ function kpiDashStemiHTML() {
   const ekgPctP = kpiPct(p.ekg10, p.ekgD ?? p.stemi);
   const active = (kpiRows || []).filter(r => kpiHasDz(r, '_stemi') && !r.discharge_date);
   const cards = [
-    kdCard('#dc2626', 'users', 'ผู้ป่วย STEMI / ACS', c.n, 'ราย', `STEMI ${c.stemi} · NSTEMI ${c.nstemi} · UA ${c.ua}`, kdDelta(c.n, p.n), H.map(x => x.c.n)),
-    kdCard(s.pp == null ? '#94a3b8' : s.pp >= 80 ? '#2ec4b6' : '#ff9f1c', 'shield', 'ผ่านเป้าตัวชี้วัด', s.pp == null ? 'N/A' : Math.round(s.pp), s.pp == null ? '' : '%', `${s.pass}/${s.judged} ข้อ · ไม่ผ่าน ${s.fail}`, kdDelta(s.pp, sp.pp, false, '%'), H.map(x => x.s.pp || 0)),
-    kdCard('#3a86ff', 'bed', 'EKG ≤ 10 นาที', ekgPct == null ? 'N/A' : Math.round(ekgPct), ekgPct == null ? '' : '%', `${c.ekg10}/${c.ekgD ?? c.stemi} ราย · เป้า ≥ ${smCfg.ekgPct}%`, kdDelta(ekgPct, ekgPctP, false, '%'), H.map(x => kpiPct(x.c.ekg10, x.c.ekgD ?? x.c.stemi) || 0)),
-    kdCard(c.dead ? '#ff006e' : c.stemi ? '#2ec4b6' : '#94a3b8', 'alert', 'เสียชีวิตใน รพ.', c.stemi ? c.dead : 'N/A', c.stemi ? 'ราย' : '', `อัตราเสียชีวิต ${c.deadPct == null ? 'N/A' : Math.round(c.deadPct) + '%'} · เป้า < ${smCfg.deadPct}%`, kdDelta(c.dead, p.dead, true), H.map(x => x.c.dead))
+    kdCardM(kpiYm)('#dc2626', 'users', 'ผู้ป่วย STEMI / ACS', c.n, 'ราย', `STEMI ${c.stemi} · NSTEMI ${c.nstemi} · UA ${c.ua}`, kdDelta(c.n, p.n), H.map(x => x.c.n)),
+    kdCardM(kpiYm)(s.pp == null ? '#94a3b8' : s.pp >= 80 ? '#2ec4b6' : '#ff9f1c', 'shield', 'ผ่านเป้าตัวชี้วัด', s.pp == null ? 'N/A' : Math.round(s.pp), s.pp == null ? '' : '%', `${s.pass}/${s.judged} ข้อ · ไม่ผ่าน ${s.fail}`, kdDelta(s.pp, sp.pp, false, '%'), H.map(x => x.s.pp || 0)),
+    kdCardM(kpiYm)('#3a86ff', 'bed', 'EKG ≤ 10 นาที', ekgPct == null ? 'N/A' : Math.round(ekgPct), ekgPct == null ? '' : '%', `${c.ekg10}/${c.ekgD ?? c.stemi} ราย · เป้า ≥ ${smCfg.ekgPct}%`, kdDelta(ekgPct, ekgPctP, false, '%'), H.map(x => kpiPct(x.c.ekg10, x.c.ekgD ?? x.c.stemi) || 0)),
+    kdCardM(kpiYm)(c.dead ? '#ff006e' : c.stemi ? '#2ec4b6' : '#94a3b8', 'alert', 'เสียชีวิตใน รพ.', c.stemi ? c.dead : 'N/A', c.stemi ? 'ราย' : '', `อัตราเสียชีวิต ${c.deadPct == null ? 'N/A' : Math.round(c.deadPct) + '%'} · เป้า < ${smCfg.deadPct}%`, kdDelta(c.dead, p.dead, true), H.map(x => x.c.dead))
   ].join('');
   const rings = kdRingG(ekgPct, 'EKG ≤ 10 นาที', `${c.ekg10}/${c.ekgD ?? c.stemi} ที่ลงผลแล้ว`, smCfg.ekgPct) + kdRingG(dx20Pct, 'Door to Dx ≤ 20 น.', `${c.dx20}/${c.dxD ?? c.stemi} ที่ลงผลแล้ว`, smCfg.dxPct) + kdRingG(cocPct, 'ส่งต่อ COC', `${c.cocSn}/${c.cocD ?? c.stemi + c.nstemi} ราย`, smCfg.cocPct);
   const tiles = [
     ['#ff9f1c', 'alert', 'DTN เฉลี่ย (ให้ยา SK)', c.dtnAvg == null ? 'N/A' : Math.round(c.dtnAvg), `นาที · เป้า ≤ ${smCfg.dtnAvg} น.`, c.dtnAvg != null && c.dtnAvg > smCfg.dtnAvg ? 'b' : 'g'],
     ['#8338ec', 'bed', 'DTB เฉลี่ย (Primary PCI)', c.dtbAvg == null ? 'N/A' : Math.round(c.dtbAvg), `นาที · เป้า ≤ ${smCfg.dtbAvg} น.`, c.dtbAvg != null && c.dtbAvg > smCfg.dtbAvg ? 'b' : 'g'],
-    ['#3a86ff', 'users', 'กำลังนอนในหอ', (!kpiCanSee() && c.active != null) ? c.active : active.length, 'ราย · STEMI / ACS', '']
+    ['#3a86ff', 'users', 'กำลังนอนในหอ', (!kpiCanSee() && c.active != null) ? c.active : active.length, 'ราย · STEMI / ACS' + kdNowTx(ym), '']
   ];
   const unspec = Math.max(0, c.n - c.stemi - c.nstemi - c.ua);
   const donutItems = [['STEMI', c.stemi, '#dc2626'], ['NSTEMI', c.nstemi, '#ff9f1c'], ['Unstable Angina (UA)', c.ua, '#8338ec'], ['ยังไม่ระบุกลุ่ม', unspec, '#94a3b8']];
@@ -16416,7 +16428,7 @@ function kpiDashStemiHTML() {
     const sm = kpiStm(r), d = Math.max(1, Math.round((today - Date.parse(r.admit_date)) / 864e5) + 1);
     return `<button type="button" class="kd-wr" data-k="daily" data-id="${mEsc(r.id)}"><span class="kd-bi ${sm.grp === 'STEMI' ? 'b' : ''}"><small>ACS</small>${mEsc(sm.grp ? sm.grp.slice(0, 4) : '–')}</span><span class="kd-wt"><b>${mEsc(r.pt_name || r.an)}</b><small>${mEsc(sm.grp || 'รอระบุกลุ่มโรค')} · ${mEsc(kpiNurseLbl(r.nurse_id))}</small></span><span class="kd-wm">วันที่ ${d}</span></button>`;
   }).join('') : '<div class="kd-none">ไม่มีผู้ป่วย STEMI / ACS ที่กำลังนอนอยู่ในหอ</div>';
-  return kpiDashDiseaseUI({ cards, rings, tiles, donutTitle: 'สัดส่วนกลุ่มโรค ACS', donutSub: 'STEMI · NSTEMI · UA', donutItems, trendBarLbl: 'ผู้ป่วย ACS', trendLineLbl: 'ตัวชี้วัดผ่านเป้า (%)', trendSvg: kdTrendSVG(H, 560, 200), watchTitle: 'ผู้ป่วย STEMI / ACS ที่กำลังติดตาม', watchSub: `${active.length} ราย`, watchHtml: wl });
+  return kpiDashDiseaseUI({ cards, rings, tiles, donutTitle: 'สัดส่วนกลุ่มโรค ACS', donutSub: 'STEMI · NSTEMI · UA', donutItems, trendBarLbl: 'ผู้ป่วย ACS', trendLineLbl: 'ตัวชี้วัดผ่านเป้า (%)', trendSvg: kdTrendSVG(H, 560, 200), watchTitle: 'ผู้ป่วย STEMI / ACS ที่กำลังติดตาม', watchSub: `${active.length} ราย${kdNowTx(ym)}`, watchHtml: wl });
 }
 function kpiDashHTML() {   /* .749: แดชบอร์ดกราฟมาตรฐานเดียวกันทุกโรค (PI · Stroke · STEMI · โรคที่เพิ่มใหม่ในอนาคต) */
   const bar = (kpiGv === 'all' ? kpiP1MyTodoHTML(!kpiCanSee()) : '') + kpiTopBentoHTML();   /* .921 */
@@ -16430,21 +16442,22 @@ function kpiDashHTML() {   /* .749: แดชบอร์ดกราฟมา�
 function kpiDashPiHTML() {
   const ym = kpiYm, N = kpiRng || 6, H = kdYmN(ym, N).map(y => ({ ym: y, c: kpiCalc(y) }));
   const c = H[N - 1].c, p = H[N - 2].c, w = kpiPct(c.watched, c.risk), wp = kpiPct(p.watched, p.risk), pv = kpiPct(c.prevent, c.risk), ok = kpiPct(c.endedOk, c.endedN), riskPct = kpiPct(c.risk, c.N), hasP = c.active > 0 || c.newIn > 0;   /* .940 */
-  const card = kdCard;
+  const card = kdCardM(ym);
   const cards = [
     card('#3a86ff', 'users', 'ผู้ป่วยรับใหม่', c.N, 'ราย', `นอนในเดือน ${c.active} ราย · วันนอนหอ ${c.pdays || 'ยังไม่ลง'}`, kdDelta(c.N, p.N), H.map(x => x.c.N)),
     card('#8338ec', 'alert', 'กลุ่มเสี่ยง ' + kpiRkTx(), c.risk, 'ราย', riskPct == null ? 'ยังไม่มีผู้ป่วยรับใหม่' : `${kpiPctTx(riskPct)} ของผู้ป่วยรับใหม่`, kdDelta(c.risk, p.risk), H.map(x => x.c.risk)),
     card(w == null ? '#94a3b8' : w >= 100 ? '#2ec4b6' : '#ff9f1c', 'shield', 'ได้รับการเฝ้าระวัง', w == null ? 'N/A' : kpiPctTx(w).replace('%', ''), w == null ? '' : '%', `${c.watched}/${c.risk} ราย · ${w == null ? 'ไม่มีข้อมูล' : w >= 100 ? 'ตามเป้า' : 'ต่ำกว่าเป้า'}`, kdDelta(w, wp, false, '%'), H.map(x => kpiPct(x.c.watched, x.c.risk) || 0)),
     card(c.newIn ? '#ff006e' : hasP ? '#2ec4b6' : '#94a3b8', 'wound', 'เกิดแผลใหม่ในหอ', hasP ? c.newIn : '–', hasP ? 'ราย' : '', hasP ? `Stage 2 ขึ้นไป ${c.severe} ราย · ${c.newIn ? 'เกินเป้า 0' : 'ตามเป้า'}` : 'ไม่มีข้อมูล', kdDelta(c.newIn, p.newIn, true), H.map(x => x.c.newIn))
   ].join('');
-  const tiles = [['#ff006e', 'wound', 'แผลใหม่ Stage 2 ขึ้นไป', hasP ? c.severe : '–', hasP ? 'ราย · เป้า 0' : 'ไม่มีข้อมูล', c.severe ? 'b' : hasP ? 'g' : ''], ['#ff9f1c', 'bed', 'อัตราเกิดแผลใหม่', c.rate == null ? 'N/A' : c.rate, 'ต่อ 1,000 วันนอน', ''], ['#3a86ff', 'users', 'กำลังติดตาม', c.follow, 'ราย', '']]
+  const all = (kpiRows || []).filter(r => r.new_status === 'ติดตามอยู่' && !r.discharge_date);
+  const tiles = [['#ff006e', 'wound', 'แผลใหม่ Stage 2 ขึ้นไป', hasP ? c.severe : '–', hasP ? 'ราย · เป้า 0' : 'ไม่มีข้อมูล', c.severe ? 'b' : hasP ? 'g' : ''], ['#ff9f1c', 'bed', 'อัตราเกิดแผลใหม่', c.rate == null ? 'N/A' : c.rate, 'ต่อ 1,000 วันนอน', ''], ['#3a86ff', 'users', 'กำลังติดตาม', kdNowTx(ym) ? all.length : c.follow, 'ราย' + kdNowTx(ym), '']].map(kdTl)
     .map(t => `<div class="kd-tile" style="--kc:${t[0]}"><span class="kd-ti">${kdI(t[1])}</span><div><small>${t[2]}</small><b class="${t[5]}">${t[3]}</b><span>${t[4]}</span></div></div>`).join('');
   const S = [['บ้าน', c.home, '#3a86ff'], ['รพ.อื่น', c.other, '#8338ec'], ['หน่วยงานอื่นใน รพ.', c.unit, '#ff9f1c'], ['เกิดใหม่ในหอ', c.newIn, '#ff006e']], tot = S.reduce((a, s) => a + s[1], 0), R = 50, C = 2 * Math.PI * R;
   let off = 0; const arcs = tot ? S.filter(s => s[1]).map(s => { const len = s[1] / tot * C, a = `<circle cx="70" cy="70" r="${R}" stroke="${s[2]}" stroke-dasharray="${len.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>`; off += len; return a; }).join('') : '';
-  const donut = `<div class="kd-don"><svg viewBox="0 0 140 140" aria-hidden="true"><circle class="bg" cx="70" cy="70" r="${R}"/><g transform="rotate(-90 70 70)">${arcs}</g></svg><div class="kd-dc"><b>${tot}</b><span>ราย</span></div></div>
-    <div class="kd-leg">${S.map(s => `<div style="--kc:${s[2]}"><i></i><span>${s[0]}</span><b>${s[1]}</b><em>${tot ? Math.round(s[1] / tot * 100) + '%' : '–'}</em></div>`).join('')}</div>`;
+  const donut = `<div class="kd-don"><svg viewBox="0 0 140 140" aria-hidden="true"><circle class="bg" cx="70" cy="70" r="${R}"/><g transform="rotate(-90 70 70)">${arcs}</g></svg><div class="kd-dc"><b>${kdNA(kpiRange(ym), tot)}</b><span>ราย</span></div></div>
+    <div class="kd-leg">${S.map(s => `<div style="--kc:${s[2]}"><i></i><span>${s[0]}</span><b>${kdNA(kpiRange(ym), s[1])}</b><em>${tot ? Math.round(s[1] / tot * 100) + '%' : '–'}</em></div>`).join('')}</div>`;
   kdHist = H; const chart = kdChart(H, 560, 200);
-  const today = Date.parse(kpiToday()), all = (kpiRows || []).filter(r => r.new_status === 'ติดตามอยู่' && !r.discharge_date), watch = all.slice().sort((a, b) => (kpiRisk(b) - kpiRisk(a)) || (a.bi ?? 99) - (b.bi ?? 99)).slice(0, 8);
+  const today = Date.parse(kpiToday()), watch = all.slice().sort((a, b) => (kpiRisk(b) - kpiRisk(a)) || (a.bi ?? 99) - (b.bi ?? 99)).slice(0, 8);
   const wl = watch.length ? watch.map(r => { const d = Math.max(1, Math.round((today - Date.parse(r.admit_date)) / 864e5) + 1); return `<button type="button" class="kd-wr" data-k="edit" data-id="${mEsc(r.id)}"><span class="kd-bi ${kpiRisk(r) ? 'b' : ''}"><small>BI</small>${r.bi ?? '–'}</span><span class="kd-wt"><b>${mEsc(r.pt_name || r.an)}</b><small>${mEsc(r.hn || r.an)} · ${mEsc(kpiNurseLbl(r.nurse_id))}</small></span><span class="kd-wm">วันที่ ${d}</span></button>`; }).join('')
     : '<div class="kd-none">ไม่มีผู้ป่วยที่กำลังติดตาม</div>';
   return `<div class="kd">
@@ -16457,7 +16470,7 @@ function kpiDashPiHTML() {
     </div>
     <div class="kd-row b">
       <section class="kd-pn"><header><h4>แนวโน้ม</h4><span class="kd-lg"><i class="bar"></i>ผู้ป่วยรับใหม่ <i class="ln"></i>เกิดแผลใหม่ในหอ</span>${kpiRngSel()}</header><div class="kd-chw">${chart}</div></section>
-      <section class="kd-pn"><header><h4>ผู้ป่วยที่กำลังติดตาม</h4><span class="kd-hs">${all.length} ราย</span></header><div class="kd-wl">${wl}</div></section>
+      <section class="kd-pn"><header><h4>ผู้ป่วยที่กำลังติดตาม</h4><span class="kd-hs">${all.length} ราย${kdNowTx(ym)}</span></header><div class="kd-wl">${wl}</div></section>
     </div></div>`;
 }
 /* .723: ผลประเมินรายบุคคล 4 ระดับ — คะแนนเคส = ข้อที่ผ่าน ÷ ข้อที่เกี่ยวข้อง × 100 · KPI รายบุคคล = ค่าเฉลี่ยคะแนนทุกเคสที่ดูแลในเดือน */
@@ -16972,22 +16985,25 @@ async function kpiTransferCase(r) {
   renderKpi();
 }
 function kpiXmenuClose() { const p = document.getElementById('kpiXmmPop'); if (p) p.remove(); }
+const kpiTopPdfG = () => kpiGv !== 'pi' && (kpiDzOf(kpiGv) || KPI_P1_DOCS.some(d => d.gv === kpiGv)) ? kpiGv : '';   /* .949: กลุ่มที่เลือกอยู่ · ไม่ได้เลือก = แผลกดทับเหมือนเดิม */
+const kpiTopPdf = g => g ? kpiDzPreviewPdf(g) : kpiExportPdf();
 function kpiXmenuToggle(btn) {
   const old = document.getElementById('kpiXmmPop');
   if (old) { old.remove(); return; }
   const r = btn.getBoundingClientRect(), p = document.createElement('div');
   p.id = 'kpiXmmPop'; p.className = 'kpi-xmm';
   p.style.cssText = `display:flex;position:fixed;top:${Math.round(r.bottom + 8)}px;right:${Math.max(8, Math.round(window.innerWidth - r.right))}px;z-index:99999;min-width:150px;flex-direction:column`;
-  p.innerHTML = '<button type="button" data-k="xls">🟩 Excel</button><button type="button" data-k="pdf">📄 PDF</button>';
+  const g = kpiTopPdfG();
+  p.innerHTML = `<button type="button" data-k="xls">🟩 Excel</button><button type="button" data-k="pdf">📄 PDF · ${mEsc(String(kpiGrpNm(g || 'pi')).replace(/^[^\p{L}]+/u, ''))}</button>`;
   p.addEventListener('click', ev => {
     const b = ev.target.closest('[data-k]'); if (!b) return;
     const ak = b.dataset.k; kpiXmenuClose();
     if (ak === 'xls' && kpiCanSee()) kpiXlsChoose();
-    else if (ak === 'pdf' && kpiCanSee()) kpiExportPdf();
+    else if (ak === 'pdf' && kpiCanSee()) kpiTopPdf(g);
   });
   document.body.appendChild(p);
   setTimeout(() => {
-    const off = ev => { if (!p.contains(ev.target) && !btn.contains(ev.target)) { kpiXmenuClose(); document.removeEventListener('click', off, true); window.removeEventListener('scroll', off, true); } };
+    const off = ev => { if (ev.type === 'scroll' && ev.target !== document && !ev.target.contains(btn)) return; if (!p.contains(ev.target) && !btn.contains(ev.target)) { kpiXmenuClose(); document.removeEventListener('click', off, true); window.removeEventListener('scroll', off, true); } };
     document.addEventListener('click', off, true);
     window.addEventListener('scroll', off, true);
   }, 0);
@@ -17121,7 +17137,7 @@ function kpiOnClick(e) {
   else if (k === 'mview-close') { kpiSheetOpen = false; renderKpi(); }
   else if (k === 'edit') kpiEdit((kpiRows || []).find(r => r.id === el.dataset.id));
   else if (k === 'xls') { if (!kpiCanSee()) return; kpiXlsChoose(); }
-  else if (k === 'pdf') { if (!kpiCanSee()) return; kpiExportPdf(); }
+  else if (k === 'pdf') { if (!kpiCanSee()) return; kpiTopPdf(kpiTopPdfG()); }
   else if (k === 'corcopy') { if (!kpiCanSee()) return; kpiCopyCorr(); }
   else if (k === 'pd-m') { kpiPeriod.mode = el.dataset.v; renderKpi(); }
   else if (k === 'xfer') { const _xr = (kpiRows || []).find(r => r.id === el.dataset.id); if (!kpiCanTransferCase(_xr)) return; kpiTransferCase(_xr); }
@@ -17364,7 +17380,7 @@ function kpiIndRow(d, c, cnt) {
   const ok = g.op === 'info' || !Number.isFinite(gx) || tv == null ? null : g.op === 'ge' ? tv >= gx : tv <= gx;
   const nm = k => ((cnt || []).find(x => x[0] === k) || [k, '?'])[1];
   return { k: d.id, num: d.num, t: kpiIndT(d.t), u: d.u || '', v: a, d: b, val, pct, p: pct ? val : null, rate: pct ? null : val, ok, goal: kpiGoalTx(g, pct),
-    f: hasD ? `${a} ÷ ${b}${d.den === 'pdays' ? ' วันนอน' : ''} × ${mul.toLocaleString()}` : `${a}`, fx: hasD ? `${nm(d.num)} ÷ ${nm(d.den)} × ${mul.toLocaleString()}` : nm(d.num) };
+    f: hasD ? `${a} ÷ ${d.den === 'pdays' ? (b ? b + ' วันนอน' : 'ยังไม่ลงวันนอน') : b} × ${mul.toLocaleString()}` : `${a}`, fx: hasD ? `${nm(d.num)} ÷ ${nm(d.den)} × ${mul.toLocaleString()}` : nm(d.num) };
 }
 const kpiNumTx = (v, k) => { const q = /^s[tm]_/.test(k || '') ? 10 : 100; return typeof v === 'number' && Number.isFinite(v) ? String(Math.round(v * q) / q) : String(v); };   /* .946 */
 const kpiValTx = x => x.pct ? kpiPctTx(x.val) : x.val == null ? 'N/A' : kpiNumTx(x.val, x.k);
@@ -17451,7 +17467,7 @@ function kpiSheetHTML() { return ''; }
 function kpiGvSel() {
   const R = kpiView === 'reg' ? kpiRegR() : kpiRange(kpiYm), C = kpiGvCnt(R);
   if (kpiGv !== 'all' && kpiGv !== '_ind_docs' && kpiGv !== 'pi' && !kpiIsBuiltin(kpiGv) && !kpiDzOf(kpiGv) && !kpiPlanOf(kpiGv)) kpiGv = 'all';
-  const o = (id, t, n) => `<option value="${mEsc(id)}"${kpiGv === id ? ' selected' : ''}>${mEsc(t)}${n == null ? '' : ` (${n})`}</option>`;
+  const o = (id, t, n) => `<option value="${mEsc(id)}"${kpiGv === id ? ' selected' : ''}>${mEsc(t)}${n == null || kdNA(R, n) === '–' ? '' : ` (${n})`}</option>`;
   const on = C.dz.filter(x => x[1]).sort((a, b) => b[1] - a[1]), off = C.dz.filter(x => !x[1]);
   return `<select class="kpi-in kpi-gsel" data-k="gvs" aria-label="เลือกภาวะอาการหรือเอกสารตัวชี้วัด">${o('all', '🧭 ภาวะอาการ', null)}${o('_ind_docs', '📂 เอกสารตัวชี้วัด', null)}${o('pi', '🩹 แผลกดทับ (HAPI)', C.pi)}${o('_stroke', '🧠 Stroke HA', C.stroke)}${o('_stemi', '❤️ STEMI / ACS', C.stemi)}${on.map(([z, n]) => o(z.id, kpiNmS(z.name), n)).join('')}${off.length ? `<optgroup label="ไม่มีผู้ป่วย">${off.map(([z]) => o(z.id, kpiNmS(z.name), 0)).join('')}</optgroup>` : ''}<optgroup label="⏳ รอไฟล์ต้นฉบับ (ร่างหัวข้อ)">${KPI_COND_CATALOG.filter(c => c.navType === 'plan').map(c => o(c.id, c.ic + ' ' + c.title, null)).join('')}</optgroup></select>`;
 }
@@ -17792,7 +17808,7 @@ function kpiDashAllHTML() {
     const pass = S.reduce((a, s) => a + s.pass, 0), jd = S.reduce((a, s) => a + s.judged, 0);
     return { ym: y, S, M, pass, jd, pp: kpiPct(pass, jd), cmp: M.pct, onTime: M.dcPct };
   });
-  const c = HS[3], M = c.M, D = kpiWardDocStats(ym), R = kpiRange(ym), wsM = !kpiCanSee() ? kpiWardSumGet(R.lo, R.hi) : null;
+  const c = HS[3], M = c.M, D = kpiWardDocStats(ym), R = kpiRange(ym), fu = kdFut(R), NT = kdNT(R), wsM = !kpiCanSee() ? kpiWardSumGet(R.lo, R.hi) : null;
   const pi = c.S[0].c, pct = v => v == null ? '–' : Math.round(v) + '%';
   const fails = c.S.flatMap(s => s.rows.filter(x => x.ok === false).map(x => ({ s, x })));
 
@@ -17818,12 +17834,12 @@ function kpiDashAllHTML() {
   const own = g => !kpiCanSee() && !kpiSeeAll && !['pi', '_stroke', '_stemi'].includes(g) ? ' · เฉพาะเคสของฉัน' : '';
   const clin = [
     ...c.S.map(s => ({ nav: `data-k="gv" data-v="${mEsc(s.g)}"`, ic: s.g === 'pi' ? '🩹' : s.g === '_stroke' ? '🧠' : s.g === '_stemi' ? '❤️' : '🩺', nm: String(kpiGrpNm(s.g)).replace(/^[^\p{L}]+/u, ''),
-      sub: `${s.g === '_stroke' || s.g === '_stemi' ? `รับใหม่ ${s.n} · ในหอเดือนนี้ ${regN(s.g)} ราย` : s.g === 'pi' && s.n >= regN('pi') ? `${regN('pi')} ราย${s.n > regN('pi') ? ` · ยังไม่ประเมิน ${s.n - regN('pi')}` : ''}` : `${s.n} ราย`} · ${s.judged ? `ผ่าน ${s.pass}/${s.judged} ข้อ` : 'ไม่มีข้อมูล'}${own(s.g)}`, pct: s.pp, col: s.fail ? '#dc2626' : '#16a34a' })),
+      sub: fu && !s.judged && !s.n && !regN(s.g) ? NT : `${s.g === '_stroke' || s.g === '_stemi' ? `รับใหม่ ${s.n} · ในหอเดือนนี้ ${regN(s.g)} ราย` : s.g === 'pi' && s.n >= regN('pi') ? `${regN('pi')} ราย${s.n > regN('pi') ? ` · ยังไม่ประเมิน ${s.n - regN('pi')}` : ''}` : `${s.n} ราย`} · ${s.judged ? `ผ่าน ${s.pass}/${s.judged} ข้อ` : NT}${own(s.g)}`, pct: s.pp, col: s.fail ? '#dc2626' : '#16a34a' })),
     ...[['sepsis', '🩸', 'Sepsis', '_sepsis', D.sepsis.tot, 'เดือนนี้', D.sepsis.bundlePct, `ครบ Bundle ${D.sepsis.bundle}/${D.sepsis.tot}${(n => n ? ` · ยังลงไม่ครบ ${n}` : '')(kpiSepGap(ym))}`, v => v >= KPI_GOAL.bundle],
       ['pc', '🕊️', 'Palliative Care', '_pc', D.pc.all, 'ปีงบ', D.pc.acpPct, `มี ACP ${D.pc.acp}/${D.pc.all}`, v => v >= KPI_GOAL.acp],
       ['dm', '💉', 'เบาหวาน (DM)', '_dm', D.dm.admit, 'ปีงบ', D.dm.rePct, `Re-admit Hypo/Hyper ${D.dm.reHH}/${D.dm.admit}`, () => !dmBad],
       ['phlebitis', '💧', 'Phlebitis', '_phlebitis', D.ph.tot, 'ปีงบ', D.ph.tot ? D.ph.high / D.ph.tot * 100 : null, `ระดับ 3–5 ${D.ph.high}/${D.ph.tot}`, () => !D.ph.high]]
-      .map(([tab, ic, nm, g, n, per, v, tx, okf]) => ({ nav: `data-k="cat-open-doc" data-tab="${tab}"`, ic, nm, sub: `ทะเบียนเดือนนี้ ${regN(g)} ราย · ${n ? `เอกสาร${per} ${n} · ${tx}` : 'เอกสารยังไม่ลง'}`, pct: n ? v : null, col: okf(v) ? '#16a34a' : '#dc2626' }))
+      .map(([tab, ic, nm, g, n, per, v, tx, okf]) => ({ nav: `data-k="cat-open-doc" data-tab="${tab}"`, ic, nm, sub: fu && !regN(g) ? NT + (n ? ` · เอกสาร${per} ${n} · ${tx}` : '') : `ทะเบียนเดือนนี้ ${regN(g)} ราย · ${n ? `เอกสาร${per} ${n} · ${tx}` : 'เอกสารยังไม่ลง'}`, pct: n ? v : null, col: okf(v) ? '#16a34a' : '#dc2626' }))
   ].map(r => `<button type="button" class="kov-crow" ${r.nav}><span class="kov-cic">${r.ic}</span><span class="kov-cnm"><b>${mEsc(r.nm)}</b><small>${mEsc(r.sub)}</small></span>
     <span class="kov-cbar"><i style="width:${r.pct == null ? 0 : Math.min(100, r.pct)}%;background:${r.col}"></i></span><b class="kov-cpct" style="color:${r.pct == null ? '#94a3b8' : r.col}">${pct(r.pct)}</b></button>`).join('');
 
@@ -17841,7 +17857,7 @@ function kpiDashAllHTML() {
     ...(D.ph.high ? [doc('phlebitis', '#be185d', 'Phlebitis Grade ≥ 3', `ปีงบประมาณ ${D.fy}`, `${D.ph.high} ราย`)] : [])
   ];
   const alertHtml = alerts.length ? alerts.map(a => `<button type="button" class="kg-fr" ${a.nav} style="--kc:${a.col}"><i></i><span><b>${mEsc(a.ttl)}</b><small>${mEsc(a.sub)}</small></span><em>${mEsc(a.val)}</em></button>`).join('')
-    : `<div class="kd-none">${c.jd || srcOn.length ? 'ไม่พบรายการไม่ผ่านเป้าจากข้อมูลที่ลงแล้ว' : 'ไม่มีข้อมูล'}</div>`;
+    : `<div class="kd-none">${c.jd || srcOn.length ? 'ไม่พบรายการไม่ผ่านเป้าจากข้อมูลที่ลงแล้ว' : NT}</div>`;
 
   const pill = (n, val, lbl, sub, ic) => `<div class="kp1-spill sp-${n}"><div><div class="kp1-sp-val">${mEsc(val)}</div><div class="kp1-sp-lbl">${lbl}</div><div class="kp1-sp-sub">${mEsc(sub)}</div></div>
         <svg class="kp1-sp-ic" width="28" height="28" viewBox="0 0 32 32" fill="none">${ic}</svg></div>`;
@@ -17849,24 +17865,24 @@ function kpiDashAllHTML() {
   const wq = kpiGv !== 'all' && kpiCanSee() && !kpiIsAdmin() ? kpiTodoList().filter(x => x.g === 'wait') : [];   /* .946 */
   return `${wq.length ? `<div class="kp1-todo kp1-wq"><div class="kp1-td-h"><b>📌 งานรอหัวหน้าวันนี้</b><span class="kp1-dot">${wq.length}</span></div>${(H => H.slice(0, 3).join('') + (H.length > 3 ? `<details class="kp1-td-m"><summary>อีก ${H.length - 3} รายการ</summary>${H.slice(3).join('')}</details>` : ''))(kpiTodoRows(wq))}</div>` : ''}
     <div class="kp1-stat-pills">
-      ${pill(1, pi.rate == null ? '–' : String(pi.rate), 'แผลใหม่ / 1,000 วันนอน', pi.active ? `${pi.rate == null ? 'รอลงยอดวันนอน · ' : ''}เกิดใหม่ ${pi.newIn} ราย · เป้า ≤ ${KPI_GOAL.hapi}` : 'ไม่มีข้อมูล', '<rect x="4" y="16" width="5" height="12" rx="2.5" fill="white" opacity=".7"/><rect x="13" y="10" width="5" height="18" rx="2.5" fill="white" opacity=".9"/><rect x="22" y="5" width="5" height="23" rx="2.5" fill="white"/>')}
-      ${pill(2, pct(c.pp), 'ผ่านเป้าตัวชี้วัดรวม', c.jd ? `${c.pass}/${c.jd} ข้อ · ผู้ป่วยทั้งเดือน ${pi.active} ราย` : 'ไม่มีข้อมูล', '<circle cx="16" cy="10" r="5" stroke="white" stroke-width="2.4"/><path d="M7 26c0-4.8 4-8 9-8s9 3.2 9 8" stroke="white" stroke-width="2.4" stroke-linecap="round"/>')}
-      ${pill(3, pct(M.pct), 'ประเมินประจำเดือน', M.need ? `${M.done}/${M.need} ราย` : 'ไม่มีข้อมูล', '<path d="M16 5l9 4v7c0 6-4 10-9 12-5-2-9-6-9-12V9l9-4z" stroke="white" stroke-width="2.2" stroke-linejoin="round"/><path d="M12.5 16l2.5 2.5 5-5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>')}
-      ${pill(4, srcOn.length ? safetyEv + ' ครั้ง' : '–', 'เหตุการณ์ความปลอดภัย', srcOn.length ? evTx + (srcOff.length ? ` · ยังไม่ลง ${srcOff.join(', ')}` : '') : 'ไม่มีข้อมูล', '<path d="M4 16s4.5-7 12-7 12 7 12 7-4.5 7-12 7-12-7-12-7z" stroke="white" stroke-width="2.2"/><circle cx="16" cy="16" r="3.5" fill="white"/>')}
+      ${pill(1, pi.rate == null ? '–' : String(pi.rate), 'แผลใหม่ / 1,000 วันนอน', pi.active ? `${pi.rate == null ? 'รอลงยอดวันนอน · ' : ''}เกิดใหม่ ${pi.newIn} ราย · เป้า ≤ ${KPI_GOAL.hapi}` : NT, '<rect x="4" y="16" width="5" height="12" rx="2.5" fill="white" opacity=".7"/><rect x="13" y="10" width="5" height="18" rx="2.5" fill="white" opacity=".9"/><rect x="22" y="5" width="5" height="23" rx="2.5" fill="white"/>')}
+      ${pill(2, pct(c.pp), 'ผ่านเป้าตัวชี้วัดรวม', c.jd ? `${c.pass}/${c.jd} ข้อ · ผู้ป่วยทั้งเดือน ${pi.active} ราย` : NT, '<circle cx="16" cy="10" r="5" stroke="white" stroke-width="2.4"/><path d="M7 26c0-4.8 4-8 9-8s9 3.2 9 8" stroke="white" stroke-width="2.4" stroke-linecap="round"/>')}
+      ${pill(3, pct(M.pct), 'ประเมินประจำเดือน', M.need ? `${M.done}/${M.need} ราย` : NT, '<path d="M16 5l9 4v7c0 6-4 10-9 12-5-2-9-6-9-12V9l9-4z" stroke="white" stroke-width="2.2" stroke-linejoin="round"/><path d="M12.5 16l2.5 2.5 5-5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>')}
+      ${pill(4, srcOn.length ? safetyEv + ' ครั้ง' : '–', 'เหตุการณ์ความปลอดภัย', srcOn.length ? evTx + (srcOff.length ? ` · ยังไม่ลง ${srcOff.join(', ')}` : '') : NT, '<path d="M4 16s4.5-7 12-7 12 7 12 7-4.5 7-12 7-12-7-12-7z" stroke="white" stroke-width="2.2"/><circle cx="16" cy="16" r="3.5" fill="white"/>')}
     </div>
 
     <div class="kp1-grid-2">
       <div class="kp1-box">
-        <div class="kp1-box-h"><h3>🎯 เป้าหมาย vs ผลเดือนนี้</h3><span class="kp1-chip c-teal">${divOn.length ? `${divOn.filter(x => x.ok).length}/${divOn.length} ผ่านเป้า` : 'ไม่มีข้อมูล'}</span></div>
+        <div class="kp1-box-h"><h3>🎯 เป้าหมาย vs ผลเดือนนี้</h3><span class="kp1-chip c-teal">${divOn.length ? `${divOn.filter(x => x.ok).length}/${divOn.length} ผ่านเป้า` : NT}</span></div>
         <div class="kp1-leg"><span><i style="background:var(--kp-ch-target)"></i> เป้าหมาย (ซ้าย)</span><span><i style="background:var(--kp-ch-pass)"></i> ผ่านเป้า (ขวา)</span><span><i style="background:var(--kp-ch-warn)"></i> ไม่ผ่านเป้า (ขวา)</span></div>
-        <div class="kp1-svg-wrap">${kpiP1SvgDiverging(divRows)}</div>
+        <div class="kp1-svg-wrap">${kpiP1SvgDiverging(divRows, NT)}</div>
       </div>
       <div class="kp1-box">
         <div class="kp1-box-h"><h3>🍩 สัดส่วนเคสแยกตามกลุ่มโรค</h3><span class="kp1-chip c-blue">${mEsc(kpiMonthLbl(ym))}</span></div>
         <small class="kp1-note946">นับทุกคนที่นอนในหอเดือนนี้ · ผู้ป่วย 1 คนที่มีหลายโรคนับในทุกกลุ่ม ผลรวมจึงมากกว่าจำนวนคน</small>
         <div class="kp1-donut-flex">
-          <div class="kp1-dleg">${dzSlices.map(s => `<div class="kp1-dleg-row"><span class="kp1-dleg-l"><i class="kp1-dleg-dot" style="background:${s.col}"></i>${mEsc(s.nm)}</span><b>${s.n}</b></div>`).join('')}</div>
-          ${kpiP1SvgDonut(dzSlices)}
+          <div class="kp1-dleg">${dzSlices.map(s => `<div class="kp1-dleg-row"><span class="kp1-dleg-l"><i class="kp1-dleg-dot" style="background:${s.col}"></i>${mEsc(s.nm)}</span><b>${kdNA(R, s.n)}</b></div>`).join('')}</div>
+          ${kpiP1SvgDonut(dzSlices, kdNA(R, 0))}
         </div>
       </div>
     </div>
@@ -17886,8 +17902,8 @@ function kpiDashAllHTML() {
       <div class="kp1-box">
         <div class="kp1-box-h"><h3>⚡ ดัชนีวินัยการบันทึก</h3></div>
         <div class="kp1-gauges">
-          ${gauge(M.pct, 'var(--kp-ch-cyan)', 'ประเมินรายเดือน', M.need ? `${M.done}/${M.need} ราย` : 'ไม่มีข้อมูล')}
-          ${gauge(M.dcPct, 'var(--kp-ch-pass)', `จำหน่ายทัน &lt;${M.ld} วัน`, M.dc ? `${M.on}/${M.dc} ราย` : 'ไม่มีข้อมูล')}
+          ${gauge(M.pct, 'var(--kp-ch-cyan)', 'ประเมินรายเดือน', M.need ? `${M.done}/${M.need} ราย` : NT)}
+          ${gauge(M.dcPct, 'var(--kp-ch-pass)', `จำหน่ายทัน &lt;${M.ld} วัน`, M.dc ? `${M.on}/${M.dc} ราย` : NT)}
         </div>
         <div style="margin-top:10px">${kpiHBarHTML([{ lbl: 'ครองเตียง', v: D.stat.curHas ? D.stat.curBor : null, txt: D.stat.curHas ? D.stat.curBor + '%' : '–' }])}${kpiHBarHTML([{ lbl: 'พึงพอใจ/ปี', v: D.no.sat, txt: D.no.sat == null ? '–' : D.no.sat + '%' }], 85)}</div>
       </div>
@@ -17895,12 +17911,12 @@ function kpiDashAllHTML() {
 
     <div class="kp1-grid-2">
       <div class="kp1-box"><div class="kp1-box-h"><h3>🩺 กลุ่มโรค / ภาวะ</h3></div><div class="kov-clist kp1-clist">${clin}</div></div>
-      <div class="kp1-box"><div class="kp1-box-h"><h3>🚨 รายการไม่ผ่านเป้า</h3><span class="kp1-chip ${alerts.length ? 'c-bad' : 'c-teal'}">${alerts.length} รายการ</span></div>${alerts.length > fails.length && fails.length ? `<small class="kp1-note946">จากตัวชี้วัดรายโรค ${fails.length} ข้อ · จากเอกสารอื่น ${alerts.length - fails.length} ข้อ</small>` : ''}<div class="kg-fl" style="max-height:none">${alertHtml}</div></div>
+      <div class="kp1-box"><div class="kp1-box-h"><h3>🚨 รายการไม่ผ่านเป้า</h3><span class="kp1-chip ${alerts.length ? 'c-bad' : 'c-teal'}">${fu && !alerts.length ? '–' : alerts.length + ' รายการ'}</span></div>${alerts.length > fails.length && fails.length ? `<small class="kp1-note946">จากตัวชี้วัดรายโรค ${fails.length} ข้อ · จากเอกสารอื่น ${alerts.length - fails.length} ข้อ</small>` : ''}<div class="kg-fl" style="max-height:none">${alertHtml}</div></div>
     </div>
 
     ${kpiCanSee() || kpiSeeAll ? `<div class="kp1-box">
       <div class="kp1-fold-h" data-k="p1-fold"><h3 style="margin:0;font-size:.88rem;font-weight:800">🛏️ ผู้ป่วยในทะเบียนรายวัน</h3><span class="kp1-chip c-teal">${kpiP1State.foldOpen ? '▲ ซ่อน' : '▼ ขยาย'}</span></div>
-      ${kpiP1State.foldOpen ? days.length ? `<div class="kp1-leg" style="margin-top:6px"><span><i style="background:var(--kp-ch-cyan)"></i> จำนวนผู้ป่วย (ราย)</span><span><i style="background:var(--kp-ch-warn)"></i> สูงกว่าเฉลี่ยเดือน ≥ 25%</span></div><div class="kp1-svg-wrap">${kpiP1SvgSpectrum(days)}</div>` : '<div class="kd-none">ไม่มีข้อมูล</div>' : ''}
+      ${kpiP1State.foldOpen ? days.length ? `<div class="kp1-leg" style="margin-top:6px"><span><i style="background:var(--kp-ch-cyan)"></i> จำนวนผู้ป่วย (ราย)</span><span><i style="background:var(--kp-ch-warn)"></i> สูงกว่าเฉลี่ยเดือน ≥ 25%</span></div><div class="kp1-svg-wrap">${kpiP1SvgSpectrum(days)}</div>` : `<div class="kd-none">${NT}</div>` : ''}
     </div>` : ''}
     ${kpiSumFoldHTML(kpiSumAllHTML)}`;
 }
@@ -17919,18 +17935,18 @@ function kpiDashDzHTML(z) {
   const N = kpiRng || 6, Y = kdYmN(kpiYm, N), H = Y.map(y => { const s = kpiGrpStat(z.id, y); return { ym: y, s, c: s.c, cmp: s.cmp, tp: kpiPct(s.c.tp, s.c.tf), pp: s.pp, b: s.c.n, l: s.pp != null ? s.pp : s.cmp }; });
   const c = H[N - 1].c, p = H[N - 2].c, s = H[N - 1].s, tp = H[N - 1].tp, W = kpiDzWatch(z);
   const cards = [
-    kdCard(kpiGrpCol(z.id), 'users', 'ผู้ป่วย ' + mEsc(z.name), c.n, 'ราย', `วันที่ต้องประเมิน ${c.need} วัน`, kdDelta(c.n, p.n), H.map(h => h.c.n)),
-    kdCard(s.pp == null ? '#94a3b8' : s.pp >= 80 ? '#2ec4b6' : '#ff9f1c', 'shield', 'ผ่านเป้าตัวชี้วัด', s.pp == null ? 'N/A' : Math.round(s.pp), s.pp == null ? '' : '%', `${s.pass}/${s.judged} ข้อ · ไม่ผ่าน ${s.fail}`, kdDelta(s.pp, H[N - 2].pp, false, '%'), H.map(h => h.pp || 0)),
-    kdCard('#8338ec', 'bed', 'ประเมินครบตามกำหนด', s.cmp == null ? 'N/A' : Math.round(s.cmp), s.cmp == null ? '' : '%', `${c.done}/${c.need} วัน`, kdDelta(s.cmp, H[N - 2].cmp, false, '%'), H.map(h => h.cmp || 0)),
-    kdCard(c.tf - c.tp ? '#ff006e' : '#2ec4b6', 'alert', 'ค่าไม่ผ่านเป้า', c.tf - c.tp, 'ค่า', tp == null ? 'ยังไม่มีค่าที่มีเป้า' : `ผ่านเป้า ${Math.round(tp)}% (${c.tp}/${c.tf})`, kdDelta(c.tf - c.tp, p.tf - p.tp, true), H.map(h => h.c.tf - h.c.tp))
+    kdCardM(kpiYm)(kpiGrpCol(z.id), 'users', 'ผู้ป่วย ' + mEsc(z.name), c.n, 'ราย', `วันที่ต้องประเมิน ${c.need} วัน`, kdDelta(c.n, p.n), H.map(h => h.c.n)),
+    kdCardM(kpiYm)(s.pp == null ? '#94a3b8' : s.pp >= 80 ? '#2ec4b6' : '#ff9f1c', 'shield', 'ผ่านเป้าตัวชี้วัด', s.pp == null ? 'N/A' : Math.round(s.pp), s.pp == null ? '' : '%', `${s.pass}/${s.judged} ข้อ · ไม่ผ่าน ${s.fail}`, kdDelta(s.pp, H[N - 2].pp, false, '%'), H.map(h => h.pp || 0)),
+    kdCardM(kpiYm)('#8338ec', 'bed', 'ประเมินครบตามกำหนด', s.cmp == null ? 'N/A' : Math.round(s.cmp), s.cmp == null ? '' : '%', `${c.done}/${c.need} วัน`, kdDelta(s.cmp, H[N - 2].cmp, false, '%'), H.map(h => h.cmp || 0)),
+    kdCardM(kpiYm)(c.tf - c.tp ? '#ff006e' : '#2ec4b6', 'alert', 'ค่าไม่ผ่านเป้า', c.tf - c.tp, 'ค่า', tp == null ? 'ยังไม่มีค่าที่มีเป้า' : `ผ่านเป้า ${Math.round(tp)}% (${c.tp}/${c.tf})`, kdDelta(c.tf - c.tp, p.tf - p.tp, true), H.map(h => h.c.tf - h.c.tp))
   ].join('');
   const pctRows = s.rows.filter(x => x.pct).slice(0, 3);
   const rings = pctRows.length >= 2
     ? pctRows.map(x => kdRingG(x.val, kpiTS(x.t), `${x.v}${x.d != null ? '/' + x.d : ''}`, (x.goal.match(/(\d+)/) || [])[1] ? +x.goal.match(/(\d+)/)[1] : KC().goal)).join('')
     : kdRingG(s.cmp, 'ประเมินครบตามกำหนด', `${c.done}/${c.need} วัน`, KC().goal) + kdRingG(tp, 'ค่าที่บันทึกผ่านเป้า', `${c.tp}/${c.tf} ค่า`, 80) + kdRingG(c.score, 'คะแนนเฉลี่ย', `${s.pass}/${s.judged} ข้อ`, 80);
   const tiles = [
-    ['#3a86ff', 'users', 'กำลังนอนในหอ', W.length, 'ราย', ''],
-    ['#ff006e', 'alert', 'ตัวชี้วัดไม่ผ่านเป้า', s.fail, `ข้อ · จาก ${s.judged} ข้อ`, s.fail ? 'b' : 'g'],
+    ['#3a86ff', 'users', 'กำลังนอนในหอ', W.length, 'ราย' + kdNowTx(kpiYm), ''],
+    ['#ff006e', 'alert', 'ตัวชี้วัดไม่ผ่านเป้า', kdFut(kpiRange(kpiYm)) ? '–' : s.fail, `ข้อ · จาก ${s.judged} ข้อ`, s.fail ? 'b' : 'g'],
     ['#8338ec', 'bed', 'หัวข้อประเมิน', (z.items || []).length, 'หัวข้อในแบบฟอร์ม', '']
   ];
   const stCnt = { improving: 0, stable: 0, guarded: 0, bad: 0, none: 0 };
@@ -17939,7 +17955,7 @@ function kpiDashDzHTML(z) {
   const wl = W.length ? W.slice(0, 8).map(w => `<button type="button" class="kd-wr" data-k="daily" data-id="${mEsc(w.r.id)}"><span class="kd-bi ${w.bad.length ? 'b' : ''}"><small>ไม่ผ่าน</small>${w.bad.length}</span><span class="kd-wt"><b>${mEsc(w.r.pt_name || w.r.an)}</b><small>${w.bad.length ? mEsc(w.bad.slice(0, 2).map(i => i.label).join(' · ')) : mEsc(w.r.hn || w.r.an)}</small></span><span class="kd-wm ${w.today ? 'ok' : 'wt'}">${w.today ? 'ประเมินแล้ววันนี้' : w.L ? 'ล่าสุด ' + kpiTs(w.L.d) : 'ยังไม่ประเมิน'}</span></button>`).join('') : '<div class="kd-none">ไม่มีผู้ป่วยที่กำลังนอนอยู่</div>';
   const itemsTbl = (z.items || []).length ? `<section class="kd-pn"><header><h4>หัวข้อประเมิน · ${mEsc(z.name)} (${mEsc(kpiMonthLbl(kpiYm))})</h4></header><div class="kpi-tw kg-it"><table class="kpi-t"><thead><tr><th class="l">หัวข้อประเมิน</th><th>บันทึก</th><th>ค่าเฉลี่ย</th><th>ผ่านเป้า</th><th>เป้าหมาย</th></tr></thead><tbody>${z.items.map(it => { const f = c['f.' + it.id], ps = c['p.' + it.id], xs = c['x.' + it.id], pr = kpiPct(ps, ps + xs), nm = it.type === 'num' || it.type === 'scale';
       return `<tr><td class="l"><b>${mEsc(it.label)}</b>${it.unit ? ` <small class="kx-z">${mEsc(it.unit)}</small>` : ''}</td><td>${f}</td><td>${nm && f ? Math.round(c['s.' + it.id] / f * 10) / 10 : it.type === 'yn' && f ? `ใช่ ${c['y.' + it.id]}` : '<span class="kx-z">–</span>'}</td><td class="${pr == null ? '' : pr >= 80 ? 'ok' : 'bad'}"><b>${pr == null ? '<span class="kx-z">–</span>' : kpiPctTx(pr)}</b></td><td class="goal">${mEsc(kpiTgTx(it) || '–')}</td></tr>`; }).join('')}</tbody></table></div></section>` : '';
-  return kpiDashDiseaseUI({ cards, rings, tiles, donutTitle: 'สัดส่วนระดับอาการผู้ป่วย', donutSub: z.name, donutItems, trendBarLbl: 'ผู้ป่วย ' + z.name, trendLineLbl: 'ผ่านเป้า / ประเมินครบ (%)', trendSvg: kdTrendSVG(H, 560, 200), watchTitle: 'ผู้ป่วยที่ควรติดตาม', watchSub: `${W.length} ราย`, watchHtml: wl, extraHtml: itemsTbl });
+  return kpiDashDiseaseUI({ cards, rings, tiles, donutTitle: 'สัดส่วนระดับอาการผู้ป่วย', donutSub: z.name, donutItems, trendBarLbl: 'ผู้ป่วย ' + z.name, trendLineLbl: 'ผ่านเป้า / ประเมินครบ (%)', trendSvg: kdTrendSVG(H, 560, 200), watchTitle: 'ผู้ป่วยที่ควรติดตาม', watchSub: `${W.length} ราย${kdNowTx(kpiYm)}`, watchHtml: wl, extraHtml: itemsTbl });
 }
 /* สรุปรายเดือน: กราฟแท่งแนวตั้ง (ทั่วไป) + ตารางผล (สูตรอยู่ในหน้า ⚙️) */
 function kpiVChart(T, ttl, foot) {
@@ -18179,10 +18195,10 @@ function kpiSumAllHTML() {
 function kpiSumDzHTML(z) {
   const s = kpiGrpStat(z.id, kpiYm), sp = kpiGrpStat(z.id, kdYm6(kpiYm)[4]), c = s.c, tp = kpiPct(c.tp, c.tf), H = kdYm6(kpiYm).map(y => kpiGrpStat(z.id, y));
   return `<div class="kd-cards">${[
-    kdCard(kpiGrpCol(z.id), 'users', 'ผู้ป่วย', c.n, 'ราย', `วันที่ต้องประเมิน ${c.need} วัน`, kdDelta(c.n, sp.c.n), H.map(h => h.c.n)),
-    kdCard('#8338ec', 'bed', 'ประเมินครบ', s.cmp == null ? 'N/A' : Math.round(s.cmp), s.cmp == null ? '' : '%', `${c.done}/${c.need} วัน`, kdDelta(s.cmp, sp.cmp, false, '%'), H.map(h => h.cmp || 0)),
-    kdCard('#3a86ff', 'shield', 'ค่าผ่านเป้า', tp == null ? 'N/A' : Math.round(tp), tp == null ? '' : '%', tp == null ? 'ยังไม่มีค่าที่มีเป้า' : `${c.tp}/${c.tf} ค่า`, kdDelta(tp, kpiPct(sp.c.tp, sp.c.tf), false, '%'), H.map(h => kpiPct(h.c.tp, h.c.tf) || 0)),
-    kdCard(s.fail ? '#ff006e' : s.judged ? '#2ec4b6' : '#94a3b8', 'alert', 'ตัวชี้วัดผ่านเป้า', s.judged ? s.pass : 'N/A', s.judged ? `/ ${s.judged}` : '', s.fail ? `ไม่ผ่าน ${s.fail} ตัวชี้วัด` : s.judged ? 'ผ่านทุกตัวชี้วัด' : 'ไม่มีข้อมูล', kdDelta(s.pass, sp.pass), H.map(h => h.pass))].join('')}</div>
+    kdCardM(kpiYm)(kpiGrpCol(z.id), 'users', 'ผู้ป่วย', c.n, 'ราย', `วันที่ต้องประเมิน ${c.need} วัน`, kdDelta(c.n, sp.c.n), H.map(h => h.c.n)),
+    kdCardM(kpiYm)('#8338ec', 'bed', 'ประเมินครบ', s.cmp == null ? 'N/A' : Math.round(s.cmp), s.cmp == null ? '' : '%', `${c.done}/${c.need} วัน`, kdDelta(s.cmp, sp.cmp, false, '%'), H.map(h => h.cmp || 0)),
+    kdCardM(kpiYm)('#3a86ff', 'shield', 'ค่าผ่านเป้า', tp == null ? 'N/A' : Math.round(tp), tp == null ? '' : '%', tp == null ? 'ยังไม่มีค่าที่มีเป้า' : `${c.tp}/${c.tf} ค่า`, kdDelta(tp, kpiPct(sp.c.tp, sp.c.tf), false, '%'), H.map(h => kpiPct(h.c.tp, h.c.tf) || 0)),
+    kdCardM(kpiYm)(s.fail ? '#ff006e' : s.judged ? '#2ec4b6' : '#94a3b8', 'alert', 'ตัวชี้วัดผ่านเป้า', s.judged ? s.pass : 'N/A', s.judged ? `/ ${s.judged}` : '', s.fail ? `ไม่ผ่าน ${s.fail} ตัวชี้วัด` : s.judged ? 'ผ่านทุกตัวชี้วัด' : 'ไม่มีข้อมูล', kdDelta(s.pass, sp.pass), H.map(h => h.pass))].join('')}</div>
     ${kpiVChart(s.rows, `📊 ${mEsc(z.name)} · ตัวชี้วัดเทียบเป้าหมาย · ${kpiMonthLbl(kpiYm)}`, kpiNpFoot(s.rows))}`;
 }
 
@@ -18816,6 +18832,11 @@ let kpiFsCut = null;   // ข้อมูลถึงเดือนนี้ (�
 const kpiCut = (o, fy) => !kpiFsCut || +fy !== kpiFyOf(kpiFsCut) ? o : Object.fromEntries(Object.entries(o).filter(([k]) => !(+k >= 1 && +k <= 12) || (+k + 2) % 12 <= (kpiFsCut.m + 2) % 12));
 const kpiCutR = R => { if (!kpiFsCut || !R || !R.lo) return R; const h = kpiRange(kpiFsCut).hi; return R.hi > h ? Object.assign({}, R, { hi: h }) : R; };
 const kpiCutI = (i, fy) => !kpiFsCut || +fy !== kpiFyOf(kpiFsCut) || i <= (kpiFsCut.m + 2) % 12;   // ลำดับเดือนในปีงบ (ต.ค. = 0)
+const kpiNotYet = (i, fy) => { const n = kpiNowYm(), f = kpiFyOf(n); return +fy > f || (+fy === f && i > (n.m + 2) % 12); };   /* .949: เดือนที่ยังไม่ถึง */
+const kpiNoVal = (i, fy) => !kpiCutI(i, fy) || kpiNotYet(i, fy);   // ช่องเดือนนั้นยังไม่มียอด = ขีด ไม่ใช่ 0
+const kpiNyTx = (L, fy) => { const N = L.filter((x, i) => kpiNoVal(i, fy)); return N.length ? `${N[0].lbl}${N.length > 1 ? ' ถึง ' + N[N.length - 1].lbl : ''} ยังไม่ถึงเดือน` : ''; };   // คำอธิบายช่องขีด
+const kpiNyEm = (L, fy) => { const t = kpiNyTx(L, fy); return t ? ` · <span class="kny">${mEsc(t)}</span>` : ''; };
+const KPI_STEMI_NIL = ['– ไม่มีผู้ป่วย ACS ในเดือนนี้', '– ยังไม่ถึงเดือน'];   // เดือนหลังงวดของเอกสารใช้คำเดียวกัน ข้อความจึงไม่เปลี่ยนตามวันที่เปิดดู
 const KPI_SEND = {
   pi: { n: 'HAPI', per: 'month', p: [['ตัวชี้วัด + ทะเบียนผู้ป่วย', () => kpiDzPreviewPdf('pi')], ['สรุปรายเดือน', () => kpiExportPdf()]] },
   _stroke: { n: 'Stroke', per: 'month', p: [['ตัวชี้วัด + ทะเบียนผู้ป่วย', () => kpiDzPreviewPdf('_stroke')]] },
@@ -18939,29 +18960,39 @@ function kpiShareMem(m) {
 }
 const kpiShareSig = (key, em) => { const L = kpiDocOwners(key).map(id => em[String(id)] || '').filter(Boolean).sort(); return L.length ? kpiFsHash(L.join('|')) : ''; };
 async function kpiShareSync(keys, em) {
-  const o = { files: 0, added: 0, removed: 0, skip: 0, err: '' };
+  const o = { files: 0, added: 0, removed: 0, skip: 0, err: '', bad: [] };
   for (const key of keys) {
     const sig = kpiShareSig(key, em);
     try {
       const r = await gdCallBridge({ action: 'kpi_share_sync', permKey: key }); if (!r || !r.ok) throw new Error((r && r.error) || 'Google Drive ไม่ตอบกลับ');
       ['files', 'added', 'removed'].forEach(k => { o[k] += +r[k] || 0; }); if (r.skippedRemove) o.skip++;
-      else { const m = kpiShareMem(); m.k[key] = sig; kpiShareMem(m); }
+      else {
+        const m = kpiShareMem(), n = +r.failed || 0; m.k[key] = sig; m.f = m.f || {};   /* .949: แชร์ไม่สำเร็จ = จำไว้บอกบนเว็บ และลองใหม่วันละครั้ง */
+        if (n) { m.f[key] = [n, kpiToday()]; o.bad.push([key, n]); } else delete m.f[key]; kpiShareMem(m);
+      }
     } catch (e) { o.err = String((e && e.message) || e); break; }
   }
   return o;
 }
+const kpiShareBadTx = L => L.map(([k, n]) => `${kpiDocNm(k)} (${n} คน)`).join(', ');
+const kpiShareBad = () => Object.entries(kpiShareMem().f || {}).map(([k, v]) => [k, v[0]]);
 async function kpiShareRun(same, force) {   // เครื่องหัวหน้า/แอดมิน: อีเมลหรือผู้รับผิดชอบเปลี่ยนจากที่ไหนก็ตาม → ตั้งสิทธิ์ไฟล์ให้ตรง
   if (!kpiFsHead() || (!force && Date.now() - kpiShareAt < 600000)) return; kpiShareAt = Date.now();
   const r = await supabaseClient.from('kpi_doc_editor_emails').select('nurse_id,email').eq('org_owner_id', currentOrgOwnerId); if (r.error || !Array.isArray(r.data)) return;
   const em = {}; r.data.forEach(x => { if (x && x.nurse_id && x.email) em[String(x.nurse_id)] = String(x.email).trim().toLowerCase(); }); if (!Object.keys(em).length && !Object.keys(kpiShareMem().k).length) return;
   if (!kpiDocOwnersMap) await kpiDocOwnersLoad(); if (!kpiDocOwnersMap) return;
-  for (const key of KPI_P1_DOCS.map(d => d.key)) { if (kpiShareSig(key, em) === (kpiShareMem().k[key] || '')) continue; await kpiFsIdle(); same(); const o = await kpiShareSync([key], em); if (o.err) { console.warn('[FILE KPI] share', key, o.err); return; } }
+  for (const key of KPI_P1_DOCS.map(d => d.key)) { const m = kpiShareMem(), f = m.f && m.f[key]; if (kpiShareSig(key, em) === (m.k[key] || '') && !(f && (force || f[1] !== kpiToday()))) continue; await kpiFsIdle(); same(); const o = await kpiShareSync([key], em); if (o.err) { console.warn('[FILE KPI] share', key, o.err); return; } }
 }
 /* .947: จับอีเมลที่พิมพ์ gmail.com ผิด (เช่น gmaip.com) ซึ่งเปิดไฟล์ไม่ได้ */
 function kpiEmTypo(e) {
   const a = String(e || '').trim().toLowerCase().split('@')[1] || '', b = 'gmail.com'; if (a === b || a[0] !== 'g') return false;
   let p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; }
   return p[b.length] <= 2;
+}
+/* .949: เตือนอย่างเดียว ไม่ห้ามบันทึก */
+function kpiEmWarn(e) {
+  const a = String(e || '').trim().toLowerCase(), d = a.split('@')[1] || ''; if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a) || d === 'gmail.com' || d === 'googlemail.com') return '';
+  return /^hotmail\.[a-z]{2,}(\.[a-z]{2,})?$/.test(d) ? 'ℹ️ Hotmail เปิดไฟล์ได้เมื่อใช้อีเมลนี้สมัครบัญชี Google แล้ว' : '⚠️ ไม่ใช่ Gmail หรือ Hotmail · อาจเปิดไฟล์ใน Google Drive ไม่ได้ (ยังบันทึกได้)';
 }
 async function kpiFsRun(force) {
   if (kpiFs.busy || !kpiFsCan()) return;
@@ -19082,7 +19113,8 @@ async function kpiFsTidy(cat, rows, out, same) {
 function kpiFsBarIn() {
   const L = kpiFs.list, n = L.filter(x => x.url && !x.err).length, all = L.filter(x => !x.none).length;
   const st = !gdReady() ? '⚠️ ยังไม่ได้ผูก Google Drive' : kpiFs.busy && kpiFs.total ? `⏳ กำลังซิงก์ ${kpiFs.done}/${kpiFs.total}` : kpiFs.err ? '⚠️ ' + kpiFs.err : L.length ? `✅ ${n}/${all} ไฟล์ · ${gdFmtDate(new Date(kpiFs.at).toISOString())}` : '⏳ รอดึงรายชื่อไฟล์จาก Google Drive';
-  return `<b>📁 ${mEsc(kpiFsFolder(kpiFyOf(kpiNowYm())))}</b><span class="${kpiFs.err ? 'bad' : ''}">${mEsc(st)}</span><i></i><button type="button" class="kpi-b" data-k="fs-list"${L.length ? '' : ' disabled'}>รายการไฟล์</button><button type="button" class="kpi-b" data-k="fs-run"${kpiFs.busy || !gdReady() ? ' disabled' : ''}>🔄 ซิงก์ตอนนี้</button>`;
+  const bs = kpiFsHead() ? kpiShareBad() : [];   /* .949 */
+  return `<b>📁 ${mEsc(kpiFsFolder(kpiFyOf(kpiNowYm())))}</b><span class="${kpiFs.err ? 'bad' : ''}">${mEsc(st)}</span>${bs.length ? `<span class="bad" style="order:9;flex:1 1 100%" title="ตรวจอีเมลที่ปุ่ม 👥 ผู้รับผิดชอบ แล้วกด 🔄 ซิงก์ตอนนี้">⚠️ แชร์ไม่สำเร็จ: ${mEsc(kpiShareBadTx(bs))} · ตรวจอีเมลที่ 👥 ผู้รับผิดชอบ</span>` : ''}<i></i><button type="button" class="kpi-b" data-k="fs-list"${L.length ? '' : ' disabled'}>รายการไฟล์</button><button type="button" class="kpi-b" data-k="fs-run"${kpiFs.busy || !gdReady() ? ' disabled' : ''}>🔄 ซิงก์ตอนนี้</button>`;
 }
 function kpiFsPaint() { const b = document.getElementById('kfsBar'); if (b) b.innerHTML = kpiFsBarIn(); }
 function kpiFsList() {
@@ -19270,7 +19302,8 @@ function kpiFsCardHTML(key) {
   if (!kpiCanAccessDzDoc(key)) return '';
   const C = kpiSendCur(key), s = C.sub, st = s ? s.status : 'draft', chg = !!(s && s.data_changed_after_approve), fin = st === 'approved' || st === 'sent', v = (s && s.version_no) || 1, S = KPI_SEND[key];
   const box = (c, t, f, more) => { const h = `<span class="ks-t">${t}</span>${f ? `<b>${mEsc(f.filename)}</b>` : ''}${more}`; return f ? `<a class="ks ${c}" href="${mEsc(f.drive_url)}" target="_blank" rel="noopener">${h}</a>` : `<div class="ks ${c}">${h}</div>`; };
-  const nm = `<small>ยอดในไฟล์: ${kpiSendNums(key, C.ym).map(([t, x]) => `${t} <b>${x === '' || x == null ? 'ยังไม่ลง' : mEsc(typeof x === 'number' ? x.toLocaleString('en-US') : String(x))}</b>`).join(' · ')}</small>${S.p.length > 1 ? `<small>ในไฟล์มี ${S.p.length} ใบ: ${S.p.map(x => x[0]).join(' · ')}</small>` : ''}`;
+  const nx = kpiSendNums(key, C.ym), qi = (C.ym.m + 2) % 12, ny = kpiNotYet(key === 'mr' ? qi - qi % 3 : qi, kpiFyOf(C.ym)) && nx.every(x => !+x[1] && !/[^0\s]/.test(String(x[1] ?? '')));   /* .949: มียอดที่ลงไว้แล้วยังแสดงตามจริง */
+  const nm = `<small>ยอดในไฟล์: ${ny ? '<b class="kny">ยังไม่ถึงเดือน</b>' : nx.map(([t, x]) => `${t} <b>${x === '' || x == null ? 'ยังไม่ลง' : mEsc(typeof x === 'number' ? x.toLocaleString('en-US') : String(x))}</b>`).join(' · ')}</small>${S.p.length > 1 ? `<small>ในไฟล์มี ${S.p.length} ใบ: ${S.p.map(x => x[0]).join(' · ')}</small>` : ''}`;
   const nw = (st === 'waiting' || !fin) && (st === 'waiting' || !kpiP1Doer(key)) ? kpiDocAutoNew(key, C.ym) : 0;   /* .946 */
   const nwH = nw ? `<div class="ks-n">⚡ ทะเบียนมีข้อมูลที่ยังไม่เข้าเอกสารนี้${KPI_AUTO_ROW.includes(key) ? ` ${nw} ราย` : ''} · ${st === 'waiting' ? 'ก่อนอนุมัติ ให้ตีกลับเพื่อดึงข้อมูลใหม่' : 'ระบบดึงให้เมื่อผู้รับผิดชอบเปิดหน้าเอกสาร'}</div>` : '';
   const main = C.ok ? box('ok', `✅ ${kpiP1IsCentral(key) ? 'ส่ง' : 'ใช้'}ไฟล์นี้ · ฉบับที่ ${v}${C.old.length ? ' (หลังแก้ไข)' : ''}`, C.file, `${nm}<small>🔒 ล็อกเมื่อ ${mEsc(gdFmtDate(kpiLockPdfOf(s).at))}</small>`)
@@ -19736,7 +19769,7 @@ async function kpiExportXlsx(mode) {
       { h: 12, c: [] },
       { h: 26, c: [cell('', null), cell('ข้อมูลพื้นฐานเดือนนี้', { b: 1, sz: 15, h: 'left', col: '#0B4F8A' })] },
       { h: 28, c: [cell('', null), cell('รายการ', H), cell('จำนวน', H), cell('หน่วย', H)] },
-      ...[['ผู้ป่วยรับใหม่', c.N, 'ราย'], ['กลุ่มเสี่ยง ' + kpiRkTx(), c.risk, 'ราย'], ['เกิดแผลใหม่ในหอ', c.newIn, 'ราย'], ['เกิดแผลใหม่ Stage 2 ขึ้นไป', c.severe, 'ราย'], ['วันนอนรวม', c.pdays || '–', 'วัน'], ['ยังติดตามอยู่', c.follow, 'ราย']].map((a, i) => {
+      ...[['ผู้ป่วยรับใหม่', c.N, 'ราย'], ['กลุ่มเสี่ยง ' + kpiRkTx() + ' (รับใหม่ทุกราย)', c.risk, 'ราย'], ['เกิดแผลใหม่ในหอ', c.newIn, 'ราย'], ['เกิดแผลใหม่ Stage 2 ขึ้นไป', c.severe, 'ราย'], ['วันนอนรวม', c.pdays || '–', 'วัน'], ['ยังติดตามอยู่', c.follow, 'ราย']].map((a, i) => {
         const z = i % 2 === 1 ? '#F8FAFC' : '';
         return { h: 24, c: [cell('', null), cell(a[0], Object.assign({ bd: 1, h: 'left' }, z ? { fill: z } : {})), cell(a[1], Object.assign({ bd: 1, b: 1 }, z ? { fill: z } : {})), cell(a[2], Object.assign({ bd: 1 }, z ? { fill: z } : {}))] };
       }),
@@ -19781,8 +19814,10 @@ async function kpiExportXlsx(mode) {
       { h: 26, c: ['รวม', e24, sm(x => x.rk), sm(x => x.rd), ...KPI_STAGES.map(t => sm(x => x.st[t])), n24, kpiHapiPct(F) ?? ''].map((v, ci) => cell(v, Object.assign({ bd: 1, b: 1, fill: '#E2E8F0' }, ci ? {} : { h: 'left' }))) },
       { h: 12, c: [] }, { h: 26, c: [cell('สำรวจรายไตรมาส (HAPI ณ วันสำรวจ)', { b: 1, sz: 15, h: 'left', col: '#0B4F8A' })] },
       { h: 28, c: ['ไตรมาส', 'วันสำรวจ', 'แผลระดับ 2 ขึ้นไป', 'ผู้ป่วยที่สำรวจ', 'HAPI (%)'].map(v => cell(v, H)) },
-      ...KC().svy.map((d, i) => { const h = d && d <= kpiToday() && !(kpiFsCut && d > kpiRange(kpiFsCut).hi) ? kpiHapiAt(d) : null; return { h: 24, c: [i + 1, d ? kpiTd(d) : '', h ? h.n : '', h ? h.den ?? '' : '', h && h.pct != null ? h.pct : (h ? 'ยังไม่ลงยอด' : d ? 'รอสำรวจ' : '')].map(v => cell(v, Object.assign({ bd: 1 }, i % 2 ? { fill: '#F8FAFC' } : {}))) }; })
+      ...KC().svy.map((d, i) => { const h = d && d <= kpiToday() && !(kpiFsCut && d > kpiRange(kpiFsCut).hi) ? kpiHapiAt(d) : null; return { h: 24, c: [i + 1, d ? kpiTd(d) : '', h ? h.n : '', h ? h.den ?? '' : '', h && h.pct != null ? h.pct : (h ? 'ยังไม่ลงยอด' : d ? 'รอสำรวจ' : '')].map(v => cell(v, Object.assign({ bd: 1 }, i % 2 ? { fill: '#F8FAFC' } : {}))) }; }),
+      { h: 10, c: [] }, { h: 24, c: [cell(KPI_RK_NOTE, { h: 'left', col: '#475569', sz: 12 })] }
     ] };
+  s4.merges.push(`A${s4.rows.length}:M${s4.rows.length}`);
   try { const blob = await kpiXlsxBook([s1, s2, s3, s4]), _fn = `KPI_แผลกดทับ_${THAI_MONTHS[ym.m - 1]}_${ym.yBE}.xlsx`; if (typeof kpiDeliverDoc === 'function') await kpiDeliverDoc(blob, _fn, 'KPI', '<small>4 แท็บ · TH Sarabun New · ตรงตามรูปแบบ PDF</small>', mode || 'local', 'dz_pi', 'pi'); else { saveAs(blob, _fn); showSuccess('ส่งออก Excel เรียบร้อย', '<small>4 แท็บ · TH Sarabun New · ตรงตามรูปแบบ PDF</small>'); } }
   catch (e) { if (mode === 'cap') throw e; showError('ส่งออกไม่สำเร็จ', mEsc(String(e.message || e))); }
 }
@@ -19800,7 +19835,7 @@ async function kpiExportStrokeXlsx(mode) {
   const { months, Y, fv, IND } = kpiDzStrokeRows(fy);
   const s1Rows = [
     { h: 30, c: [cell(`สรุปตัวชี้วัดคุณภาพการดูแลผู้ป่วยโรคหลอดเลือดสมอง ${O.ward || 'หอผู้ป่วย'} ปีงบประมาณ ${fy}`, TT)] },
-    { h: 22, c: [cell(`${head} · เชื่อมโยงเกณฑ์ประเมิน สรพ. (HA Standard III-1 ถึง III-5) / Service Plan สธ.`, SUB)] },
+    { h: 22, c: [cell(`${head} · เชื่อมโยงเกณฑ์ประเมิน สรพ. (HA Standard III-1 ถึง III-5) / Service Plan สธ.${kpiNyTx(months, fy) ? ' · ' + kpiNyTx(months, fy) : ''}`, SUB)] },
     { h: 34, c: ['ลำดับ', 'ตัวชี้วัดคุณภาพ / ประเด็นสำคัญทางคลินิก', 'เกณฑ์เป้าหมาย', ...months.map(x => x.lbl), 'รวม/เฉลี่ยทั้งปี', 'เกณฑ์มาตรฐานอ้างอิง'].map(t => cell(t, H)) }
   ];
   const s1Merges = ['A1:Q1', 'A2:Q2'];
@@ -19813,7 +19848,7 @@ async function kpiExportStrokeXlsx(mode) {
       const [no, title, goal, fn, pct, dec, chk, ref] = row;
       const z = (rIdx++ % 2 === 1) ? '#F8FAFC' : '', bz = Object.assign({ bd: 1 }, z ? { fill: z } : {}), blz = Object.assign({ bd: 1, h: 'left' }, z ? { fill: z } : {});
       const yv = fn(Y), ySt = yv == null || !chk ? Object.assign({ b: 1 }, bz) : chk(yv) ? ok : bad;
-      s1Rows.push({ h: 24, c: [cell(no, bz), cell(title, blz), cell(goal, bz), ...months.map(x => cell(fv(fn(x.c), pct, dec), bz)), cell(fv(yv, pct, dec), ySt), cell(ref, blz)] });
+      s1Rows.push({ h: 24, c: [cell(no, bz), cell(title, blz), cell(goal, bz), ...months.map((x, i) => cell(fv(kpiNoVal(i, fy) ? null : fn(x.c), pct, dec), bz)), cell(fv(yv, pct, dec), ySt), cell(ref, blz)] });
     }
   });
   const s1 = { name: 'Dashboard_สรุปตัวชี้วัด_HA', cols: [8, 46, 13, ...Array(12).fill(9), 14, 28], merges: s1Merges, orient: 'landscape', freeze: 3, rows: s1Rows };
@@ -19848,7 +19883,7 @@ function kpiStemiOfficialData(fy) {
     if (hasOth) lines.push(fAvg(c.dtbOth));
     return lines.join('\n');
   };
-  const mk = (no, title, fn) => ({ no, title, vals: months.map(x => fn(x.c)), tot: fn(Y) });
+  const mk = (no, title, fn) => ({ no, title, vals: months.map((x, i) => kpiNoVal(i, fy) ? '-' : fn(x.c)), tot: fn(Y) });
   const rows = [
     mk('1', 'จำนวนผู้ป่วย STEMI ที่เข้ารับการรักษาทั้งหมด', c => fNum(c.stemi)),
     mk('2', 'จำนวนผู้ป่วย STEMI ที่มีอาการ warning sign เข้ารับการรักษาในช่วงเวลา Golden period', c => fNum(c.gold)),
@@ -19880,9 +19915,10 @@ function kpiStemiOfficialData(fy) {
     '2. มีการวางแผนจำหน่ายเมื่อผู้ป่วยกลับบ้านจะได้รับใบคำแนะนำเรื่องการรับประทานยาอมใต้ลิ้น',
     '3. เมื่อผู้ป่วยจำหน่ายมีการส่ง COC ทุกรายและมีการติดตามการเยี่ยมบ้านทุกราย'
   ];
-  const monthNotes = months.map(x => {
+  const monthNotes = months.map((x, i) => {
+    if (kpiNoVal(i, fy)) return { mName: x.mName, hasData: false, text: KPI_STEMI_NIL[1] };
     const cs = x.c.cases || [];
-    if (!cs.length) return { mName: x.mName, hasData: false, text: '– ไม่มีผู้ป่วย ACS ในเดือนนี้' };
+    if (!cs.length) return { mName: x.mName, hasData: false, text: KPI_STEMI_NIL[0] };
     const parts = [];
     cs.forEach(pt => {
       const seg = [];
@@ -19913,13 +19949,13 @@ function kpiStemiOfficialData(fy) {
   const mOv = (saved && saved.mNotes && typeof saved.mNotes === 'object') ? saved.mNotes : {};
   const mergedMonthNotes = monthNotes.map((mn, i) => {
     const custom = kpiCutI(i, fy) ? mOv[String(i)] : '';
-    if (typeof custom === 'string' && custom.trim()) return { mName: mn.mName, hasData: true, text: custom.trim() };
+    if (typeof custom === 'string' && custom.trim() && !KPI_STEMI_NIL.includes(custom.trim())) return { mName: mn.mName, hasData: true, text: custom.trim() };
     return mn;
   });
   const O = state.orgInfo || {};
   const defaultTitle = `แบบรายงานข้อมูลการให้บริการระบบ Fast track STEMI  ${O.ward || 'หอผู้ป่วย'}  ${O.hospital || 'โรงพยาบาล'}`;
   const headerTitle = (saved && typeof saved.headerTitle === 'string' && saved.headerTitle.trim()) ? saved.headerTitle.trim() : defaultTitle;
-  return { months, Y, rows: mergedRows, rawRows: rows, noteLines: finalNoteLines, linkLine: finalLinkLine, monthNotes: mergedMonthNotes, headerTitle, saved };
+  return { months, Y, rows: mergedRows, rawRows: rows, noteLines: finalNoteLines, linkLine: finalLinkLine, monthNotes: mergedMonthNotes, rawMonthNotes: monthNotes, headerTitle, saved };
 }
 const KPI_STEMI_DOCX_DEF = { fs: 12, fh: 12, ff: 11, scale: 100, size: 'A4', orient: 'landscape', clr: 'color', fit: 'page', mt: 5, mb: 5, ml: 5, mr: 5 };
 function kpiStemiDocxCfgLoad() {
@@ -20039,7 +20075,7 @@ async function kpiAssignDocOwnersModal(gid, onDone) {
     const code = n.staffCode ? `<small style="opacity:.7">${mEsc(n.staffCode)}</small> ` : '';
     const pos = n.position ? ` <small style="opacity:.65">(${mEsc(n.position)})</small>` : '';
     const emVal = origEmails[nid] || '';
-    return `<div class="kdo-row"><label class="kdo-lbl"><input type="checkbox" class="kdo-chk" value="${mEsc(nid)}"${chk}><span>${code}<b>${mEsc(n.name || '-')}</b>${pos}</span></label><input type="email" class="kdo-em" data-nid="${mEsc(nid)}" value="${mEsc(emVal)}" autocomplete="off" spellcheck="false" placeholder="อีเมล Google (ใส่ทีหลังได้)" aria-label="อีเมล Google ของ ${mEsc(n.name || '-')}"></div>`;
+    return `<div class="kdo-row"><label class="kdo-lbl"><input type="checkbox" class="kdo-chk" value="${mEsc(nid)}"${chk}><span>${code}<b>${mEsc(n.name || '-')}</b>${pos}</span></label><input type="email" class="kdo-em" data-nid="${mEsc(nid)}" value="${mEsc(emVal)}" autocomplete="off" spellcheck="false" placeholder="อีเมล Google (ใส่ทีหลังได้)" aria-label="อีเมล Google ของ ${mEsc(n.name || '-')}"><small class="kdo-w" role="status">${mEsc(kpiEmWarn(emVal))}</small></div>`;
   }).join('');
   const res = await Swal.fire({
     title: `👥 มอบหมายผู้รับผิดชอบเอกสาร · ${mEsc(gid === 'mr' ? 'รายงานการตรวจสอบเวชระเบียนผู้ป่วยใน' : gid === 'ic' ? 'ลงยอดติดเชื้อ IC/HAI' : gid === 'no' ? 'คุณภาพทางการพยาบาล (Nursing Outcome)' : gid === 'stat' ? 'สถิติหอผู้ป่วยประจำปี (Excel)' : gid === 'pc' ? 'รายงาน Palliative Care (Excel)' : gid === 'risk' ? 'สรุปงานบริหารความเสี่ยง (Word)' : gid === 'sepsis' ? 'แบบฟอร์มเก็บข้อมูลผู้ป่วย Sepsis (Word)' : gid === 'dm' ? 'สรุปรายงานผู้ป่วยเบาหวาน (Excel)' : gid === 'phlebitis' ? 'แบบบันทึกข้อมูล Phlebitis (Excel)' : kpiGrpNm(gid))}`,
@@ -20048,6 +20084,7 @@ async function kpiAssignDocOwnersModal(gid, onDone) {
     showCancelButton: true,
     confirmButtonText: '💾 บันทึกผู้รับผิดชอบ',
     cancelButtonText: 'ยกเลิก',
+    didOpen: el => el.querySelector('.kdo-list').addEventListener('input', e => { if (e.target.matches('.kdo-em')) e.target.parentElement.querySelector('.kdo-w').textContent = kpiEmWarn(e.target.value); }),
     preConfirm: () => {
       const ids = [...document.querySelectorAll('.kdo-chk:checked')].map(el => el.value);
       const emails = {};
@@ -20099,18 +20136,20 @@ async function kpiAssignDocOwnersModal(gid, onDone) {
       if (sr.err) syncLine = `<div style="margin-top:6px;font-size:.82rem;color:#b45309">⚠️ บันทึกแล้ว แต่ยังตั้งสิทธิ์ไฟล์ใน Drive ไม่ครบ ระบบจะลองใหม่เองเมื่อเครื่องหัวหน้าหรือแอดมินเปิดโปรแกรมอยู่ (${mEsc(sr.err)})</div>`;
       else {
         const skipMsg = sr.skip ? '<div style="margin-top:4px;font-size:.8rem;color:#b45309">⚠️ ยังไม่ถอนสิทธิ์ เพราะเชื่อม Supabase ไม่ได้</div>' : '';
-        syncLine = `<div style="margin-top:6px;font-size:.82rem;color:#0f766e">☁️ ตั้งสิทธิ์ Drive แล้ว ${keys.length} เอกสาร (${sr.files} ไฟล์): เพิ่ม ${sr.added} · ถอน ${sr.removed}</div>${skipMsg}`;
+        syncLine = `<div style="margin-top:6px;font-size:.82rem;color:#0f766e">☁️ ตั้งสิทธิ์ Drive แล้ว ${keys.length} เอกสาร (${sr.files} ไฟล์): เพิ่ม ${sr.added} · ถอน ${sr.removed}</div>${skipMsg}${sr.bad.length ? `<div style="margin-top:4px;font-size:.82rem;color:#b45309">⚠️ แชร์ไม่สำเร็จ: <b>${mEsc(kpiShareBadTx(sr.bad))}</b><br>ตรวจว่าอีเมลพิมพ์ถูกและมีบัญชี Google แล้ว</div>` : ''}`;
       }
     } catch (syncErr) {
       syncLine = `<div style="margin-top:6px;font-size:.82rem;color:#b45309">⚠️ บันทึกแล้ว แต่ซิงก์สิทธิ์ Drive ไม่สำเร็จ: ${mEsc(syncErr && syncErr.message || String(syncErr))}</div>`;
     }
   }
+  const oddNames = ids.filter(id => /^⚠️/.test(kpiEmWarn(nextEmails[id]))).map(id => kpiNm(id));   /* .949 */
+  const oddLine = oddNames.length ? `<div style="margin-top:6px;font-size:.82rem;color:#b45309">⚠️ อีเมลไม่ใช่ Gmail หรือ Hotmail อาจเปิดไฟล์ไม่ได้: <b>${mEsc(oddNames.join(', '))}</b></div>` : '';
   const warnLine = missingEmailNames.length
     ? `<div style="margin-top:6px;font-size:.82rem;color:#b45309">⚠️ ยังไม่ได้กรอกอีเมล Google จึงยังไม่ได้สิทธิ์ไฟล์บน Drive: <b>${mEsc(missingEmailNames.join(', '))}</b></div>`
     : '';
   const names = kpiDocOwnerNames(gid);
   const baseMsg = names.length ? `ผู้รับผิดชอบ: ${mEsc(names.join(', '))}` : 'ยังไม่ได้มอบหมายพยาบาลเพิ่มเติม (เข้าถึงได้เฉพาะหัวหน้าหอ)';
-  showSuccess('บันทึกผู้รับผิดชอบแล้ว', `${baseMsg}${syncLine}${warnLine}`);
+  showSuccess('บันทึกผู้รับผิดชอบแล้ว', `${baseMsg}${syncLine}${warnLine}${oddLine}`);
   renderKpi();
   if (typeof onDone === 'function') setTimeout(onDone, 120);
 }
@@ -20185,7 +20224,7 @@ async function kpiOpenStemiDocxModal(fyOpt) {
       if (String(rw.tot).trim() !== String(origTot)) { cells[rw.no] = cells[rw.no] || {}; cells[rw.no].tot = String(rw.tot).trim(); }
     });
     const mNotes = {};
-    draft.monthNotes.forEach((mn, i) => { if (String(mn.text).trim()) mNotes[String(i)] = String(mn.text).trim(); });
+    draft.monthNotes.forEach((mn, i) => { if (String(mn.text).trim() && String(mn.text).trim() !== data.rawMonthNotes[i].text) mNotes[String(i)] = String(mn.text).trim(); });
     return {
       headerTitle: String(draft.headerTitle || '').trim(),
       notes: String(draft.notes || '').trim(),
@@ -20457,7 +20496,7 @@ async function kpiExportStemiXlsx(mode) {
       { h: 34, c: ['ลำดับ', 'จำนวนผู้รับบริการ / ตัวชี้วัด', ...months.map(x => x.lbl), 'รวมทั้งปี'].map(t => cell(t, H)) },
       ...ROWS.map(([no, title, fn, pct, dec], i) => {
         const z = i % 2 === 1 ? '#F8FAFC' : '', bz = Object.assign({ bd: 1 }, z ? { fill: z } : {}), blz = Object.assign({ bd: 1, h: 'left' }, z ? { fill: z } : {});
-        return { h: 24, c: [cell(no, bz), cell(title, blz), ...months.map(x => cell(fv(fn(x.c), pct, dec), bz)), cell(fv(fn(Y), pct, dec), Object.assign({ b: 1 }, bz))] };
+        return { h: 24, c: [cell(no, bz), cell(title, blz), ...months.map((x, i) => cell(fv(kpiNoVal(i, fy) ? null : fn(x.c), pct, dec), bz)), cell(fv(fn(Y), pct, dec), Object.assign({ b: 1 }, bz))] };
       })
     ] };
   const s2 = kpiXlsxRegSheet('_stemi', 'ทะเบียนรายเคส_ACS', list, R.label);
@@ -20491,7 +20530,7 @@ async function kpiPdfCanvas(k, cf, ym0) {
     <div class="kd-t"><b>สรุปตัวชี้วัดรายเดือน</b><span>ประจำเดือน <b>${mEsc(kpiMonthLbl(ym))}</b></span></div>
     <table><thead><tr><th>ลำดับ</th><th>ตัวชี้วัด</th><th>หน่วย</th><th>จำนวน</th><th>ร้อยละ</th><th>เป้าหมาย</th><th>วิธีคำนวณ</th></tr></thead><tbody>
     ${T.map((x, i) => `<tr><td>${i + 1}</td><td class="l">${mEsc(x.t)}</td><td>${mEsc(x.u)}</td><td><b>${x.v}</b></td><td class="${cls(x)}"><b>${kpiValTx(x)}</b></td><td class="g">${mEsc(x.goal)}</td><td class="l f">${mEsc(x.f)}</td></tr>`).join('')}</tbody></table>
-    <div class="kd-b"><div class="kd-bl">ข้อมูลพื้นฐานเดือนนี้</div><div><small>ผู้ป่วยทั้งหมด</small><b>${c.N} ราย</b></div><div><small>กลุ่ม ${kpiRkTx()}</small><b>${c.risk} ราย</b></div><div><small>เกิดแผลใหม่ในตึก</small><b>${c.newIn} ราย</b></div><div><small>เกิดแผลใหม่ Stage 2 ขึ้นไป</small><b>${c.severe} ราย</b></div><div><small>วันนอนรวม</small><b>${c.pdays} วัน</b></div></div>
+    <div class="kd-b"><div class="kd-bl">ข้อมูลพื้นฐานเดือนนี้</div><div><small>ผู้ป่วยทั้งหมด</small><b>${c.N} ราย</b></div><div><small>กลุ่ม ${kpiRkTx()} (รับใหม่ทุกราย)</small><b>${c.risk} ราย</b></div><div><small>เกิดแผลใหม่ในตึก</small><b>${c.newIn} ราย</b></div><div><small>เกิดแผลใหม่ Stage 2 ขึ้นไป</small><b>${c.severe} ราย</b></div><div><small>วันนอนรวม</small><b>${c.pdays ? c.pdays + ' วัน' : 'ยังไม่ลง'}</b></div></div>
     <div class="kd-n">หมายเหตุ: BI = Barthel Index (กิจวัตรประจำวัน) · กลุ่มเสี่ยง = ผู้ป่วยที่ ${kpiRkTx()} · ผลเฝ้าระวังนับเฉพาะกลุ่มที่สิ้นสุดติดตามในเดือนนี้ · ตัวหารเป็น 0 แสดง N/A · Stage 2 ขึ้นไป รวม Unstageable / DTPI</div>`;
   if (cf && cf.__probe) { cf.__probe.push(el.innerHTML); return { width: 0 }; }
   document.body.appendChild(el);
@@ -20506,7 +20545,7 @@ async function kpiExportPdf() {
   if (!kpiCanSee()) return;
   if (typeof html2canvas === 'undefined') return showError('สร้าง PDF ไม่ได้', 'ไลบรารียังโหลดไม่เสร็จ — ลองใหม่อีกครั้ง');
   const ym0 = kpiYm;
-  return pdsDialog({ title: '📄 สรุปตัวชี้วัดรายเดือน · PDF', key: 'kpi723', def: { fs: 14, scale: 100, size: 'A4', orient: 'landscape', mt: 8, mb: 8, ml: 8, mr: 8, fit: 'page' },
+  return pdsDialog({ title: '📄 แผลกดทับ (HAPI) · สรุปตัวชี้วัดรายเดือน · PDF', key: 'kpi723', def: { fs: 14, scale: 100, size: 'A4', orient: 'landscape', mt: 8, mb: 8, ml: 8, mr: 8, fit: 'page' },
     build: async cf => [await kpiPdfCanvas(cf.fs / 14, cf, ym0)], name: () => `KPI_แผลกดทับ_${THAI_MONTHS[ym0.m - 1]}_${ym0.yBE}.pdf` });
 }
 
@@ -22153,7 +22192,7 @@ function kpiDocLinksHTML() {
   return `<section class="kd-pn kdoc-sec">
     <header>
       <div><h4>🔗 คลังเอกสาร & ลิงก์ตัวชี้วัดอื่นๆ ของแผนก</h4><small>รวบรวมลิงก์ Google Sheets / Google Forms / ไฟล์ Excel ที่พยาบาลต้องเข้าไปกรอกข้อมูลเป็นประจำ</small></div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" class="kpi-b" data-k="open-vault" title="เปิดคลังจัดเก็บไฟล์ทั้งหมด">🗄️ คลังไฟล์ทั้งหมด (Drive ⇄ Supabase)</button><button type="button" class="kpi-b pri" data-k="doc-add-link">＋ เพิ่มเอกสาร / ลิงก์</button></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" class="kpi-b" data-k="open-vault" title="เปิดคลังจัดเก็บไฟล์ทั้งหมด">🗄️ คลังไฟล์ทั้งหมด (Drive ⇄ Supabase)</button>${kpiLnkCan() ? '<button type="button" class="kpi-b pri" data-k="doc-add-link">＋ เพิ่มเอกสาร / ลิงก์</button>' : ''}</div>
     </header>
     ${list.length ? `<div class="kdoc-lgrid">${list.map(x => `<div class="kdoc-lcard">
       <div class="kdoc-lch"><b>${mEsc(x.name)}</b><span class="kpi-chip">${mEsc(x.freq || 'รายเดือน')}</span></div>
@@ -22161,13 +22200,15 @@ function kpiDocLinksHTML() {
       ${x.note ? `<div class="kdoc-lnote">${mEsc(x.note)}</div>` : ''}
       <div class="kdoc-lacts">
         ${x.url ? `<a class="kpi-b pri" href="${mEsc(x.url)}" target="_blank" rel="noopener noreferrer">🌐 เปิดลิงก์ ↗</a>` : ''}
-        <button type="button" class="kpi-b" data-k="doc-mark-link" data-id="${mEsc(x.id)}">✓ บันทึกว่าส่งแล้ว</button>
+        ${kpiLnkCan() ? `<button type="button" class="kpi-b" data-k="doc-mark-link" data-id="${mEsc(x.id)}">✓ บันทึกว่าส่งแล้ว</button>` : ''}
         ${kpiCanSee() ? `<button type="button" class="kpi-b" data-k="doc-del-link" data-id="${mEsc(x.id)}">🗑</button>` : ''}
       </div>
-    </div>`).join('')}</div>` : '<div class="kd-none">ยังไม่มีรายการเพิ่มเติม — กดปุ่ม "＋ เพิ่มเอกสาร / ลิงก์" เพื่อเพิ่มไฟล์หรือลิงก์ตัวชี้วัดของแผนก</div>'}
+    </div>`).join('')}</div>` : `<div class="kd-none">${kpiLnkCan() ? 'ยังไม่มีรายการเพิ่มเติม — กดปุ่ม "＋ เพิ่มเอกสาร / ลิงก์" เพื่อเพิ่มไฟล์หรือลิงก์ตัวชี้วัดของแผนก' : 'ยังไม่มีรายการเพิ่มเติม · หัวหน้าหอหรือแอดมินเป็นผู้เพิ่มลิงก์'}</div>`}
   </section>`;
 }
+const kpiLnkCan = () => kpiCanSee() || hasEditAccess();   /* .949 */
 async function kpiDocAddLink() {
+  if (!kpiLnkCan()) return showError('เพิ่มไม่ได้', 'หัวหน้าหอหรือแอดมินเป็นผู้เพิ่มลิงก์');
   const res = await Swal.fire({
     title: '＋ เพิ่มเอกสาร / ลิงก์ตัวชี้วัดแผนก',
     html: `<div style="text-align:left;display:grid;gap:8px;font-size:.84rem">
@@ -22200,6 +22241,7 @@ async function kpiDocAddLink() {
   renderKpi();
 }
 async function kpiDocMarkLink(id) {
+  if (!kpiLnkCan()) return;
   const store = kpiDocStore(), it = store.links.find(x => x.id === id); if (!it) return;
   it.lastAt = new Date().toISOString(); it.lastBy = (currentLocalUser && currentLocalUser.name) || 'พยาบาล';
   await kpiDocPersist(store);
@@ -41475,7 +41517,7 @@ html{scrollbar-gutter:stable}
 .kpi-moreb{width:34px;height:34px;border:1px solid var(--k-bd,#cbd5e1);border-radius:9px;background:var(--k-bg,#fff);color:#475569;font-weight:900;font-size:1rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,border-color .15s}
 .kpi-moreb:hover{background:#f0f9ff;border-color:#0e7490;color:#0e7490}
 :root.dk .kpi-moreb{background:#1e293b;border-color:#334155;color:#cbd5e1}
-.kdo-list{display:grid;gap:6px;max-height:330px;overflow-y:auto;overflow-x:hidden;padding-right:2px}.kdo-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:7px 9px;border:1px solid var(--k-bd,#cbd5e1);border-radius:8px;box-sizing:border-box;width:100%}.kdo-lbl{display:flex;align-items:center;gap:7px;flex:1 1 170px;min-width:0;cursor:pointer}.kdo-lbl span{overflow-wrap:anywhere}.kdo-em{flex:1 1 180px;min-width:0;width:100%;max-width:100%;box-sizing:border-box;padding:5px 8px;border:1px solid var(--k-bd,#cbd5e1);border-radius:6px;font-size:.82rem;background:var(--k-bg,#fff);color:inherit}.kdo-hdr{display:flex;justify-content:space-between;gap:8px;font-size:.75rem;opacity:.7;padding:0 4px 4px}@media(max-width:460px){.kdo-hdr{display:none}.kdo-lbl,.kdo-em{flex:1 1 100%}}
+.kdo-list{display:grid;gap:6px;max-height:330px;overflow-y:auto;overflow-x:hidden;padding-right:2px}.kdo-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:7px 9px;border:1px solid var(--k-bd,#cbd5e1);border-radius:8px;box-sizing:border-box;width:100%}.kdo-lbl{display:flex;align-items:center;gap:7px;flex:1 1 170px;min-width:0;cursor:pointer}.kdo-lbl span{overflow-wrap:anywhere}.kdo-em{flex:1 1 180px;min-width:0;width:100%;max-width:100%;box-sizing:border-box;padding:5px 8px;border:1px solid var(--k-bd,#cbd5e1);border-radius:6px;font-size:.82rem;background:var(--k-bg,#fff);color:inherit}.kdo-w{flex:1 1 100%;font-size:.75rem;line-height:1.4;color:#92400e;text-align:right}@media(max-width:480px){.kfs>i{flex:1 1 100%}}.kdo-w:empty{display:none!important}:root.dk .kdo-w{color:#fcd34d}.kdo-hdr{display:flex;justify-content:space-between;gap:8px;font-size:.75rem;opacity:.7;padding:0 4px 4px}@media(max-width:460px){.kdo-hdr{display:none}.kdo-lbl,.kdo-em{flex:1 1 100%}}
 .kpi-qmenu{display:flex;flex-direction:column;gap:8px}
 .kpi-qmenu .kpi-b{width:100%;justify-content:center;min-height:42px;font-size:.9rem}
 .kpi-cc{align-self:flex-end;font-size:.68rem;font-weight:700;color:#64748b;margin-top:2px;font-variant-numeric:tabular-nums}
