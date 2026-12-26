@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-nJ8HrFhTEywubG2YOftDkVnUNaAbr41OtUJWpVijbsg=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-5dZQ9CPVfuKtOvoaQN/Lo46h6I+C1kF31NUPxxPHVks=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-nJ8HrFhTEywubG2YOftDkVnUNaAbr41OtUJWpVijbsg=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-0pKsU5oXMEiYllMLB0wOOnImMUTOCgd9b1UMIeGWpPI=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -13189,7 +13189,7 @@ function kpiOpenDzDoc(gid) {
         ${gid === 'pi' ? `<a class="kpi-b" href="${mEsc(kpiPiFormUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">📝 ฟอร์มประเมิน HAPI (ทุกคน) ↗</a>` : ''}
         ${gid === 'pi' && kpiCanAccessDzDoc('pi') ? `<a class="kpi-b" href="${mEsc(kpiPiSheetUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">📊 เปิด Google Sheets HAPI ↗</a>` : ''}
         ${gid === 'pi' && isHead ? '<button type="button" class="kpi-b" id="kdocPiUrl" title="แก้ไขลิงก์ Google Form / Sheets แผลกดทับ">⚙️ ตั้งลิงก์ Form/Sheet</button>' : ''}
-        ${gid === '_stemi' && kpiCanAccessDzDoc('_stemi') && !kpiStrictHideExport() ? '<button type="button" class="kpi-b" id="kdocDocx">📘 เปิด / แก้ไข Word (.docx)</button>' : ''}
+        ${gid === '_stemi' && kpiCanAccessDzDoc('_stemi') && !kpiStrictHideExport() ? `<button type="button" class="kpi-b" id="kdocDocx">${kpiCanEditDoc('_stemi') ? '📘 เปิด / แก้ไข Word (.docx)' : '📘 เปิดดู Word (.docx)'}</button>` : ''}
         ${isHead ? '<button type="button" class="kpi-b" id="kdocOwners" title="มอบหมายพยาบาลผู้รับผิดชอบงานเอกสารนี้">👥 มอบหมายผู้รับผิดชอบ</button>' : ''}
         ${gid === '_stroke' && kpiCanAccessDzDoc('_stroke') ? `<a class="kpi-b" href="${mEsc(kpiStrokeSheetUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">📊 เปิด Google Sheets Stroke HA ↗</a>` : ''}
         ${gid === '_stroke' && isHead ? '<button type="button" class="kpi-b" id="kdocStUrl" title="แก้ไขลิงก์ Google Sheets Stroke HA">⚙️ ตั้งลิงก์ Sheet</button>' : ''}
@@ -17275,7 +17275,7 @@ function kpiOnInput(e) {
   if (el.id === 'smPci' && e.type === 'change') { const w = document.getElementById('smPciOtherWrap'), inp = document.getElementById('smPciOther'), on = el.value === 'รพ.อื่น'; if (w) w.style.display = on ? '' : 'none'; if (inp && on) setTimeout(() => inp.focus(), 30); return; }
   if (el.dataset.k === 'q' && e.type === 'input') { kpiQ = el.value; clearTimeout(kpiQT); kpiQT = setTimeout(() => { const pos = el.selectionStart; renderKpi().then(() => { const n = document.querySelector('#kpiWrap [data-k="q"]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } }); }, 250); }
   if (el.dataset.k === 'flt' && e.type === 'change') { kpiFlt = el.value; renderKpi(); }
-  if (el.dataset.k === 'gvs' && e.type === 'change') { kpiGv = el.value; kpiUiSet('gv', kpiGv); if (kpiGv === '_ind_docs' && kpiView !== 'reg') kpiView = 'docs'; else if (kpiGv !== 'all' && (kpiView === 'sum' || kpiView === 'dash')) kpiView = 'dash'; renderKpi(); }
+  if (el.dataset.k === 'gvs' && e.type === 'change') { kpiGv = el.value; kpiUiSet('gv', kpiGv); if (kpiGv === '_ind_docs') kpiView = 'docs'; else if (kpiGv !== 'all' && (kpiView === 'sum' || kpiView === 'dash')) kpiView = 'dash'; renderKpi(); }
   if (el.dataset.k === 'rall-sw' && e.type === 'change') { kpiRegAll = el.checked; renderKpi(kpiRegAll); }
   if (el.dataset.k === 'st-srt' && e.type === 'change') { kpiStSort = el.value; kpiUiSet('srt', kpiStSort); renderKpi(); }
   if (el.dataset.k === 'rng' && e.type === 'change') { kpiRng = +el.value || 6; kpiUiSet('rng', kpiRng); renderKpi(); }
@@ -18446,11 +18446,12 @@ function kpiDailyHTML() {
   const dzs = KC().dz.filter(z => (r.diseases || []).includes(z.id)), dzv = (cur && cur.dz) || {};
   const hist = [...a].reverse().slice(0, 14), nm = id => { const n = kpiNm(id); return n === '–' ? '' : n; }, day = kpiDays(r.admit_date, d) + 1;
   const sec = (t, col, body) => `<section class="dyp-s" style="--kc:${col}"><h4>${t}</h4><div class="kpi-f dy">${body}</div></section>`;
+  const ro = canEd ? ['', ''] : ['<fieldset class="dyp-main" style="border:0;padding:0;margin:0;min-width:0" disabled>', '</fieldset>'];   /* .950: ดูอย่างเดียว = ล็อกช่องกรอก แต่ปุ่มสลับโรคยังกดได้ */
   return `<div class="dyp" id="dyBox">${!canEd ? `<div style="background:var(--k-wtb,#fef3c7);color:var(--k-wt,#92400e);border:1px solid var(--k-wt,#fcd34d);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:.82rem">👁️ <b>โหมดดูอย่างเดียว</b> — เคสนี้รับผิดชอบโดย <b>${mEsc(kpiNm(r.nurse_id))}</b> (เฉพาะพยาบาลผู้ลงทะเบียนหรือหัวหน้าหอเท่านั้นที่บันทึก/แก้ไข/จำหน่ายได้)</div>` : ''}
     ${canEd ? kpiDyTopHTML(r) : ''}<div class="dyp-top"><div class="dyp-pt"><b>${mEsc(r.pt_name || '–')}</b><span>${mEsc(r.hn || '–')} · ${mEsc(r.an)} · Admit ${kpiTs(r.admit_date)} · วันที่ ${day}${r.discharge_date ? ' · จำหน่าย ' + kpiTs(r.discharge_date) : ''}</span>${kpiDzTags(r)}</div>
       <div class="dyp-d"><label>วันที่<input id="dyD" type="date" value="${d}" min="${r.admit_date}" max="${hi}">${be946('dyD', d)}</label><label>เวลา<input id="dyT" type="time" value="${kpiNowTime()}"></label>${canEd && !r.discharge_date ? `<button type="button" class="kpi-b add-dz" data-k="mid-dz" data-id="${mEsc(r.id)}">➕ เพิ่มโรค/อาการ</button>` : ''}
         <div class="dy-st">${cur ? `<span class="kpi-chip ok">✓ มีบันทึกแล้ว · แก้ไขได้</span><small>บันทึก ${new Date(cur.at).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' })}${nm(cur.nurse_id) ? ' · ' + mEsc(nm(cur.nurse_id)) : ''}</small>` : '<span class="kpi-chip wait">ยังไม่มีบันทึกวันนี้</span>'}</div>${cur && kpiIsHead() ? '<button type="button" class="kpi-b dyp-del" data-k="dy-del">🗑 ลบวันนี้</button>' : ''}</div></div>
-    <div class="dyp-g"><fieldset class="dyp-main" style="border:0;padding:0;margin:0;min-width:0"${canEd ? '' : ' disabled'}>
+    <div class="dyp-g"><fieldset class="dyp-main" style="border:0;padding:0;margin:0;min-width:0">${ro[0]}
       ${sec('📊 ระดับอาการ · Clinical status <i class="dy-rq" title="ต้องเลือกทุกครั้ง">*</i>', '#0891b2', `<div class="w2 dy-cs" role="radiogroup" aria-label="ระดับอาการ">${KPI_CS.map(c => `<label class="dy-cso" style="--lc:${c[3]}"><input type="radio" name="dyCs" value="${c[0]}"${((cur && cur.dz && cur.dz._lv) || '') === c[0] ? ' checked' : ''}><b>${c[1]}</b><small>${c[2]}</small></label>`).join('')}</div>`)}
       ${(() => {
         const tabs = [];
@@ -18474,7 +18475,7 @@ function kpiDailyHTML() {
         <label>ผลการประเมินแผล<select id="dyEv">${op('', g('wound_eval', ''), '–')}${KPI_EVALS.map(x => op(x, g('wound_eval', ''))).join('')}</select></label>
         <label>การป้องกัน<select id="dyPv">${['', 'ครบ', 'ไม่ครบ', 'ไม่ใช่กลุ่มเสี่ยง'].map(x => op(x, g('prevent', ''), x || '–')).join('')}</select></label>
         <div class="w2" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:9px;background:var(--k-soft,#f8fafc);border:1px dashed var(--k-bd,#cbd5e1);font-size:.8rem">
-          <span>📋 บันทึกข้อมูลลงฐานหอผู้ป่วยด้วยปุ่ม <b>บันทึกการประเมิน</b> ด้านล่าง และกรอกส่งแบบฟอร์ม HAPI กลางได้ทันที</span>
+          <span>${canEd ? '📋 บันทึกข้อมูลลงฐานหอผู้ป่วยด้วยปุ่ม <b>บันทึกการประเมิน</b> ด้านล่าง และกรอกส่งแบบฟอร์ม HAPI กลางได้ทันที' : '📋 แบบฟอร์ม HAPI ของส่วนกลาง'}</span>
           <span style="display:flex;flex-wrap:wrap;gap:6px"><a class="kpi-b pri" href="${mEsc(kpiPiFormUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">📝 เปิด Google Form HAPI ↗</a>${kpiCanAccessDzDoc('pi') ? `<a class="kpi-b" href="${mEsc(kpiPiSheetUrl())}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">📊 เปิด Sheet HAPI ↗</a>` : ''}</span>
         </div>`);
         const stSec = kpiHasDz(r, '_stroke') ? kpiStrokeFormHTML(r) : '';
@@ -18484,11 +18485,11 @@ function kpiDailyHTML() {
         const dmSec = kpiHasDz(r, '_dm') ? kpiDmFormHTML(r) : '';
         const phSec = kpiHasDz(r, '_phlebitis') ? kpiPhlebitisFormHTML(r) : '';
         const dzSec = dzs.map(z => tb(z.id, sec(`${mEsc(kpiDzCode(z))}${kpiDzCode(z) !== z.name ? ` <small>${mEsc(z.name)}</small>` : ''}`, kpiGrpCol(z.id), z.items.map(it => kpiDzField(z, it, (dzv[z.id] || {})[it.id])).join('')))).join('');
-        return tabBar + tb('pi', piSec) + tb('_stroke', stSec) + tb('_stemi', smSec) + tb('_pc', pcSec) + tb('_sepsis', sepSec) + tb('_dm', dmSec) + tb('_phlebitis', phSec) + dzSec;
+        return ro[1] + tabBar + ro[0] + tb('pi', piSec) + tb('_stroke', stSec) + tb('_stemi', smSec) + tb('_pc', pcSec) + tb('_sepsis', sepSec) + tb('_dm', dmSec) + tb('_phlebitis', phSec) + dzSec;
       })()}
       ${sec('📝 หมายเหตุ', '#64748b', `<label class="w2">หมายเหตุ<input id="dyN" maxlength="200" value="${mEsc((cur && cur.note) || '')}"></label>`)}
       ${canEd ? `<div class="dyp-savebar"><button type="button" class="kpi-b pri dyp-savebtn" data-k="dy-save">💾 บันทึกการประเมิน</button>${kpiDyNext(r).length ? `<button type="button" class="kpi-b dyp-savebtn" data-k="dy-next">💾 บันทึก แล้วไปรายถัดไป (เหลือ ${kpiDyNext(r).length})</button>` : ''}</div>` : ''}
-      <div class="kpi-err" id="dyErr"></div></fieldset>
+      ${ro[1]}<div class="kpi-err" id="dyErr"></div></fieldset>
     <aside class="dyp-h"><h4>ประวัติการประเมิน <small>${a.length} ครั้ง</small></h4>${hist.length ? `<div class="dy-h"><table><thead><tr><th>วันที่</th><th>BI</th><th>Braden</th><th>แผล</th><th>ผู้ประเมิน</th></tr></thead><tbody>${hist.map(x => `<tr data-k="dyd" data-v="${x.d}"${x.d === d ? ' class="on"' : ''}><td>${kpiTs(x.d)}${(L => L.length > 1 || L.some(t => t !== 'pi') ? `<div class="dy-ht">${L.map(t => `<i>${mEsc(t === 'pi' ? '🩹 HAPI' : (KPI_BUILTIN_DZ.find(z => z.id === t) || {}).short || kpiDzCode(kpiDzOf(t) || { id: t, name: t }))}</i>`).join('')}</div>` : '')([...new Set(((x.dz && x.dz._logs) || []).map(l => l && l.tab).filter(Boolean))])}</td><td>${x.bi ?? '–'}</td><td>${x.braden ?? '–'}</td><td>${mEsc([x.wound, x.stage ? kpiStg(x.stage) : ''].filter(Boolean).join(' · ') || '–')}</td><td>${mEsc(nm(x.nurse_id) || '–')}</td></tr>`).join('')}</tbody></table></div>` : '<div class="kd-none">ยังไม่มีประวัติ</div>'}</aside></div>
   </div>`;
 }
@@ -20907,10 +20908,11 @@ function kpiDocsHTML() {
     : kpiDocLinksHTML();
   const _p1Hub = kpiP1DocsHubHTML(); kpiDocAutoRun();   /* .923 */
   const _emBan = kpiP1DriveEmailBannerHTML();
+  const docRo = kpiDocTab !== 'links' && kpiCanAccessDzDoc(kpiDocTab) && !kpiCanEditDoc(kpiDocTab);   /* .950 */
   if (_p1Hub.body !== null) return `<div class="kdoc-page">${_emBan}${_p1Hub.bar}${_p1Hub.body}</div>`;
   return `<div class="kdoc-page is-forms">${_emBan}${_p1Hub.bar}
     <div class="kdoc-top">
-      <div class="kdoc-top-info"><h3>📝 กรอกแบบฟอร์มเอกสาร</h3><small>เลือกเอกสาร → กรอก → บันทึก → ส่งหัวหน้าตรวจ</small></div>
+      <div class="kdoc-top-info"><h3>${docRo ? '👁️ ดูแบบฟอร์มเอกสาร' : '📝 กรอกแบบฟอร์มเอกสาร'}</h3><small>${docRo ? 'เลือกเอกสาร → เลือกเดือนหรือไตรมาสที่ต้องการดู' : 'เลือกเอกสาร → กรอก → บันทึก → ส่งหัวหน้าตรวจ'}</small></div>
       <div class="kdoc-tsel-wrap">
         <label class="kdoc-tsel-lbl" for="kdocTabSel">📑 เลือกเอกสาร</label>
         <select id="kdocTabSel" class="kpi-in kdoc-tsel" data-k="doc-tab" aria-label="เลือกเอกสารตัวชี้วัดหน่วยงาน">
@@ -20932,7 +20934,7 @@ function kpiDocsHTML() {
       </div>
     </div>
     ${kpiP1FormApproveBarHTML(kpiDocTab)}
-    ${kpiDocTab !== 'links' && kpiCanAccessDzDoc(kpiDocTab) && !kpiCanEditDoc(kpiDocTab) ? kpiDocRo(body) : body}
+    ${docRo ? kpiDocRo(body) : body}
   </div>`;
 }
 /* .950: หน้าเอกสารแบบดูอย่างเดียวของแอดมิน (ช่องกรอกกดไม่ได้ ปุ่มเพิ่ม แก้ ลบ บันทึก ไม่แสดง) */
@@ -21044,7 +21046,7 @@ function kpiDocMrHTML() {
       }).join('')}</div>
       <div class="kdoc-savebar">
         <button type="button" class="kpi-b pri" data-k="doc-mr-save">💾 บันทึกไตรมาส ${kpiDocMrQ}/${kpiDocMrFy}</button>
-        <small id="mrAutoSt" class="${rec.savedAt && !kpiDocMrPend[`${kpiDocMrFy}-Q${kpiDocMrQ}`] ? 'ok' : ''}">${kpiDocMrPend[`${kpiDocMrFy}-Q${kpiDocMrQ}`] ? (kpiDocMrJob ? '⏳ กำลังบันทึกอัตโนมัติ...' : '⚠️ ยังไม่ได้บันทึก — ค่าที่กรอกยังอยู่ กดปุ่มบันทึกเพื่อลองใหม่') : rec.savedAt ? `✓ บันทึกล่าสุด ${new Date(rec.savedAt).toLocaleTimeString('th-TH')}` : 'ระบบบันทึกให้อัตโนมัติเมื่อเลือกหรือพิมพ์ข้อมูล'}</small>
+        <small id="mrAutoSt" class="${rec.savedAt && !kpiDocMrPend[`${kpiDocMrFy}-Q${kpiDocMrQ}`] ? 'ok' : ''}">${kpiDocMrPend[`${kpiDocMrFy}-Q${kpiDocMrQ}`] ? (kpiDocMrJob ? '⏳ กำลังบันทึกอัตโนมัติ...' : '⚠️ ยังไม่ได้บันทึก — ค่าที่กรอกยังอยู่ กดปุ่มบันทึกเพื่อลองใหม่') : rec.savedAt ? `✓ บันทึกล่าสุด ${new Date(rec.savedAt).toLocaleTimeString('th-TH')}` : kpiCanEditDoc('mr') ? 'ระบบบันทึกให้อัตโนมัติเมื่อเลือกหรือพิมพ์ข้อมูล' : 'ยังไม่มีการบันทึกในไตรมาสนี้'}</small>
       </div>
     </div>
   </section>`;
@@ -21522,7 +21524,7 @@ async function kpiDocIcSave() {
       : ms.isPast
         ? `<div style="color:#b45309;font-weight:700;margin-bottom:6px">⏪ คุณกำลังบันทึกข้อมูล "เดือนย้อนหลัง" (เดือนปัจจุบันคือ ${THAI_MONTHS[ms.now.m - 1]} ${ms.now.yBE})</div>`
         : '';
-    const owLine = hasOld ? `<div style="color:#475569;margin-bottom:6px">📝 เดือนนี้มีข้อมูลเดิมอยู่แล้ว (จำหน่าย ${existing.dc ?? '–'} · วันนอน ${existing.days ?? '–'} · HAI ${existing.hai ?? '–'}) จะบันทึกทับ</div>` : '';
+    const owLine = hasOld ? `<div style="color:#475569;margin-bottom:6px">📝 เดือนนี้มีข้อมูลเดิมอยู่แล้ว (${[['จำหน่าย', existing.dc], ['วันนอน', existing.days], ['HAI', existing.hai]].map(([t, v]) => t + ' ' + (v == null || v === '' ? '–' : v)).join(' · ')}) จะบันทึกทับ</div>` : '';
     const cf = await Swal.fire({
       icon: ms.isFuture ? 'warning' : 'question',
       title: `ยืนยันบันทึกเดือน ${THAI_MONTHS[kpiDocIcM - 1]} ${ms.calY}?`,
@@ -40515,7 +40517,7 @@ async function pdsDialog(o) {
   const _hideExp = typeof kpiStrictHideExport === 'function' && kpiStrictHideExport();
   const _pk = isKpiPdf && typeof kpiPermKeyFromPdfKey === 'function' ? kpiPermKeyFromPdfKey(o.key) : '';   // AF-02 / R-07 (.891): โหมด Strict ซ่อนปุ่มพิมพ์ของพยาบาลทั่วไป · หัวหน้า/แอดมิน และพยาบาลผู้รับผิดชอบเอกสารนั้นยังพิมพ์ได้
   const _canPrint = !_hideExp || !!(_pk && typeof kpiMe === 'function' && kpiMe() && kpiDocOwners(_pk).includes(kpiMe()));
-  const r = await Swal.fire({ title: o.title, width: MOB ? '96vw' : 'min(1400px, 97vw)', showConfirmButton: (!MOB || MX) && _canPrint, showCancelButton: true, showDenyButton: !_hideExp, confirmButtonText: '🖨 พิมพ์', denyButtonText: o.denyText || ((typeof gdCfg === 'function' && gdCfg().strict) ? '☁️ จัดเก็บขึ้น Google Drive' : '⬇️ ดาวน์โหลด PDF'), denyButtonColor: '#16a34a', cancelButtonText: MOB && !MX ? 'ปิด' : 'ยกเลิก', confirmButtonColor: '#0891b2', customClass: { container: 'prn-top', popup: MOB ? 'pds-mob pds-top' + (MX ? ' pds-mx' : '') : 'pds-top' },
+  const r = await Swal.fire({ title: o.title, width: MOB ? '96vw' : 'min(1400px, 97vw)', showConfirmButton: (!MOB || MX) && _canPrint, showCancelButton: true, showDenyButton: !_hideExp, confirmButtonText: '🖨 พิมพ์', denyButtonText: o.denyText || ((typeof gdCfg === 'function' && gdCfg().strict) ? '☁️ จัดเก็บขึ้น Google Drive' : '⬇️ ดาวน์โหลด PDF'), denyButtonColor: '#16a34a', cancelButtonText: 'ปิด', confirmButtonColor: '#0891b2', customClass: { container: 'prn-top', popup: MOB ? 'pds-mob pds-top' + (MX ? ' pds-mx' : '') : 'pds-top' },
     html: `<div class="swp"><div class="swp-l">
       ${def.fh != null ? `<div class="swp-f pds-full pds-fz">ขนาดตัวอักษร (pt)<span class="pds-fz3">${num('pdsFs', c0.fs, 'ตาราง', 8, 24)}${num('pdsFh', c0.fh != null ? c0.fh : def.fh, 'หัวเรื่อง', 8, 28)}${num('pdsFf', c0.ff != null ? c0.ff : def.ff, 'ท้ายเอกสาร', 8, 28)}</span></div>${num('pdsSc', c0.scale, 'ขนาดตาราง (%)', 40, 100)}` : num('pdsFs', c0.fs, 'ขนาดตัวอักษร (pt)', 8, 24) + num('pdsSc', c0.scale, 'ขนาดตาราง (%)', 40, 100)}   <!-- .688: กลุ่มขนาดตัวอักษร 3 ช่อง -->
       <label class="swp-f">ขนาดกระดาษ<select id="pdsSz">${Object.keys(PDS_SZ).map(k => op(k, c0.size, k)).join('')}</select></label>
