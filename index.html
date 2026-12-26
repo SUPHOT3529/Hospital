@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-nJ8HrFhTEywubG2YOftDkVnUNaAbr41OtUJWpVijbsg=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-FD13h2XOGhY/2KVWKFCvT/cLczdKT+lPCU5xYC1KDdA=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-nJ8HrFhTEywubG2YOftDkVnUNaAbr41OtUJWpVijbsg=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-BDqtTV7iEPXBttJr8VC3okalQ3yltp8mYofEJV3ExFg=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -3177,7 +3177,7 @@ table.schedule .cell.v-cmp{font-size:.56rem;font-weight:800;letter-spacing:-.3px
   .m-nav-btn{position:relative}
   /* ตาราง: ซ่อนคอลัมน์ตำแหน่ง/ย่อคอลัมน์ชื่อ ให้เห็นช่องเวรได้มากขึ้น */
   .schedule-wrapper{max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px);border-radius:10px;-webkit-overflow-scrolling:touch}
-  table.schedule .sticky-col.pos{display:none}
+  table.schedule .sticky-col.pos,#tglPos{display:none}   /* .952: มือถือไม่มีคอลัมน์ตำแหน่ง → ไม่แสดงปุ่มที่กดแล้วไม่เกิดอะไร */
   table.schedule .sticky-col.no{min-width:26px;padding:4px 2px}
   table.schedule .sticky-col.name{left:26px;min-width:0;width:96px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 6px;font-size:.72rem}
   .cell{width:34px;height:34px}
@@ -8948,7 +8948,7 @@ body.m-drawer-open .m-topbar{z-index:60!important}
   backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
 }
 #kpiWrap .kp1-chip { max-width:100%; white-space:normal; }   /* .922 */
-#kpiWrap .kp1-dcard-top > .kp1-chip { flex:none; white-space:nowrap; min-width:7.2rem; box-sizing:border-box; justify-content:center; } #kpiWrap .kp1-dcard-top > div { flex:1 1 0; min-width:0; overflow-wrap:break-word; } #kpiWrap .kp1-dcard-meta .kp1-own946 { margin:3px 0; } #kpiWrap .kp1-exp946 .kp1-fbtn { white-space:nowrap; }   /* .952: ป้ายสถานะ/ปุ่มส่งออกอยู่บรรทัดเดียว */
+#kpiWrap .kst952 { display:flex; flex-wrap:wrap; align-items:center; gap:6px; } #kpiWrap .kst952 > .kp1-stb { margin-left:auto; order:1; } #kpiWrap .kp1-rcard > div:has(> .kst952) { flex:1 1 0; min-width:0; } #kpiWrap .kp1-rcard .kp1-stb { white-space:nowrap; min-width:7.2rem; box-sizing:border-box; justify-content:center; } :root.dk button.swal2-styled[style*="64748b"] { color:#fff !important; } #kpiWrap .kp1-dcard-top > .kp1-chip { flex:none; white-space:nowrap; min-width:7.2rem; box-sizing:border-box; justify-content:center; } #kpiWrap .kp1-dcard-top > div { flex:1 1 0; min-width:0; overflow-wrap:break-word; } #kpiWrap .kp1-dcard-meta .kp1-own946 { margin:3px 0; } #kpiWrap .kp1-exp946 .kp1-fbtn { white-space:nowrap; }   /* .952: ป้ายสถานะ/ปุ่มส่งออกอยู่บรรทัดเดียว */
 .kpi-xt.reg .kx-s3w .kx-nm { white-space:normal; overflow-wrap:anywhere; }
 @media (max-width:1279px) { .kpi-dyw .kpi-dy { min-height:34px; justify-content:center; } #kpiWrap .kdoc-nabtn { min-height:32px; } }
 .kd-card[style*="#ff9f1c"] { --kc:#b45309 !important; } .kd-card[style*="#2ec4b6"] { --kc:#0f766e !important; }
@@ -14509,14 +14509,25 @@ function kpiP1Snapshot(key, ym) {   /* .910: สำเนาตอนส่ง =
   }
   const D = kpiWardDocStats(ym), dk = { phlebitis: 'ph' }[key] || key, x = D[dk];   /* .915: ตัวเลขจากแบบฟอร์มเอกสาร (ไม่มีชื่อผู้ป่วย) */
   if (x && typeof x === 'object') { snap.doc = {}; Object.keys(x).forEach(k => { if (typeof x[k] === 'number' || x[k] === null) snap.doc[k] = x[k]; }); }
-  snap.nums = kpiP1Nums(key, snap.period);
+  snap.nums = kpiP1Nums(key, snap.period); snap.cells = kpiP1Cells(key, snap.period);
   return snap;
 }
-const kpiP1Nums = (key, pk) => { try { return kpiSendNums(key, { yBE: +pk.slice(0, 4), m: +pk.slice(5) }).filter(x => !/หมายเหตุ/.test(x[0])).map(([t, v]) => [t, v == null ? '' : String(v)]); } catch (e) { return null; } };   /* .952 */
+const kpiP1Ym = pk => ({ yBE: +pk.slice(0, 4), m: +pk.slice(5) });
+const kpiP1Nums = (key, pk) => { try { const ym = kpiP1Ym(pk), el = key === 'pi' ? [['ผู้ป่วยเข้าเกณฑ์ทั้งหอ', (kpiHapiFY(kpiFyOf(ym)).find(r => r.m === ym.m) || {}).el]] : []; return el.concat(kpiSendNums(key, ym)).filter(x => !/หมายเหตุ/.test(x[0])).map(([t, v]) => [t, v == null ? '' : String(v)]); } catch (e) { return null; } };   /* .952 */
+function kpiP1Cells(key, pk) {   /* .952: ตัวเลขทุกช่องที่กรอกในแบบฟอร์มของเดือนนั้น (เฉพาะตัวเลข ไม่มีชื่อหรือข้อความ) */
+  try {
+    const ym = kpiP1Ym(pk), st = kpiDocStore(), F = String(kpiFyOf(ym)), k = String(ym.m), o = {};
+    const src = { pi: () => kpiPiTot(+F, ym.m), stat: () => kpiDocStatFyObj(st, F).months[k], dm: () => kpiDocDmFyObj(st, F)[k], pc: () => kpiDocPcFyObj(st, F).months[k], risk: () => kpiDocRiskFyObj(st, F).matrix[k], ic: () => kpiDocIcFyData(st, kpiDocIcWard(st), F)[k], no: () => kpiDocNoFyData(st, F)[k] }[key]; if (!src) return null;
+    const walk = (x, p) => { if (x && typeof x === 'object') Object.keys(x).forEach(n => { if (!/^(at|by|v|ts)$|_(at|by)$/.test(n)) walk(x[n], p ? p + '.' + n : n); }); else if (/^\d{1,7}(\.\d+)?$/.test(String(x ?? ''))) o[p] = String(+x); };
+    walk(src() || {}, ''); return o;
+  } catch (e) { return null; }
+}
 function kpiP1NumCh(key, s) {   /* .952: เลขที่ต่างจากตอนส่งตรวจ (เฉพาะที่ยังรอตรวจ) */
   const A = s && s.status === 'waiting' && (s.snapshot_json || {}).nums, B = Array.isArray(A) && kpiDocOn() ? kpiP1Nums(key, s.period_key) : null; if (!B) return '';
   const f = v => v === '' || v == null ? 'ว่าง' : isNaN(v) ? v : (+v).toLocaleString('en-US'), M = new Map(B);
-  return A.filter(([t, v]) => M.has(t) && M.get(t) !== v).map(([t, v]) => `${mEsc(t)} <b>${mEsc(f(v))} → ${mEsc(f(M.get(t)))}</b>`).join(' · ');
+  const C = (s.snapshot_json || {}).cells, D = C ? kpiP1Cells(key, s.period_key) : null, n = D ? [...new Set([...Object.keys(C), ...Object.keys(D)])].filter(x => (C[x] || '0') !== (D[x] || '0')).length : 0;
+  const L = A.filter(([t, v]) => M.has(t) && M.get(t) !== v).map(([t, v]) => `${mEsc(t)} <b>${mEsc(f(v))} → ${mEsc(f(M.get(t)))}</b>`);
+  return L.concat(n > L.length ? [L.length ? `รวมที่เปลี่ยน <b>${n} ช่อง</b>` : `ตัวเลขในแบบฟอร์ม <b>${n} ช่อง</b>`] : []).join(' · ');
 }
 function kpiP1ErrTx(e) {
   const m = String((e && e.message) || e || '');
@@ -14744,12 +14755,12 @@ async function kpiP1EnsureDriveEmail(actionLabel) {
   return await kpiP1PromptMyDriveEmail(`ต้องกรอกอีเมล Google Drive ก่อน${actionLabel || 'เปิดหรือดาวน์โหลดเอกสาร'}`);
 }
 function kpiP1StatusBadge(st, chg) {
-  if (chg && (st === 'approved' || st === 'sent')) return '<span class="kp1-chip c-warn">⚠️ ต้องส่งใหม่</span>';   /* .952 */
-  if (st === 'waiting') return '<span class="kp1-chip c-blue">⏳ รอตรวจ</span>';
-  if (st === 'approved') return '<span class="kp1-chip c-ok">✅ อนุมัติแล้ว</span>';
-  if (st === 'rejected') return '<span class="kp1-chip c-bad">↩️ ตีกลับแก้</span>';
-  if (st === 'sent') return '<span class="kp1-chip c-teal">🌐 ส่งส่วนกลาง</span>';
-  return '<span class="kp1-chip c-purp">📝 ร่าง</span>';
+  if (chg && (st === 'approved' || st === 'sent')) return '<span class="kp1-chip kp1-stb c-warn">⚠️ ต้องส่งใหม่</span>';   /* .952 */
+  if (st === 'waiting') return '<span class="kp1-chip kp1-stb c-blue">⏳ รอตรวจ</span>';
+  if (st === 'approved') return '<span class="kp1-chip kp1-stb c-ok">✅ อนุมัติแล้ว</span>';
+  if (st === 'rejected') return '<span class="kp1-chip kp1-stb c-bad">↩️ ตีกลับแก้</span>';
+  if (st === 'sent') return '<span class="kp1-chip kp1-stb c-teal">🌐 ส่งส่วนกลาง</span>';
+  return '<span class="kp1-chip kp1-stb c-purp">📝 ร่าง</span>';
 }
 const kpiP1Pk = (key, p) => { if (key !== 'mr') return p; const [y, m] = String(p).split('-').map(Number); return `${y}-${String(m >= 10 ? 12 : Math.ceil(m / 3) * 3).padStart(2, '0')}`; };   /* .923: เวชระเบียนส่งไตรมาสละครั้ง = งวดเดือนสุดท้ายของไตรมาส */
 const kpiP1PkTx = (key, p) => { if (key !== 'mr') return kpiPkTx(p); const [y, m] = kpiP1Pk(key, p).split('-').map(Number); return `ไตรมาส ${m === 12 ? 1 : m / 3 + 1}/${m === 12 ? y + 1 : y}`; };
@@ -14766,7 +14777,7 @@ function kpiP1DocStats(pk) {
     chg: list.filter(s => s.data_changed_after_approve).length,
     sent: list.filter(s => s.status === 'sent' && kpiP1IsCentral(s.perm_key)).length,
     cen: KPI_P1_DOCS.filter(d => kpiP1IsCentral(d.key)).length,
-    appr: list.filter(s => s.status === 'approved' || s.status === 'sent').length,
+    appr: list.filter(s => (s.status === 'approved' || s.status === 'sent') && !s.data_changed_after_approve).length,   /* .952: ไม่นับที่ต้องส่งใหม่ */
     submitted: list.filter(s => s.status !== 'draft').length,
     total: KPI_P1_DOCS.length
   };
@@ -15049,7 +15060,7 @@ function kpiP1DocsHubHTML() {
   if (sub === 'reset' && kpiIsAdmin()) return { bar, body: kpiRstHTML() };   /* .923 */
   if (sub === 'forms') return { bar, body: null };
   if (sub === 'hub') {
-    const stOf = d => (kpiP1SubFor(d.key, pk) || {}).status || 'draft', hit = d => !hf || (hf === 'mine' && kpiP1IsMyDoc(d.key)) || stOf(d) === hf || (hf === 'approved' && stOf(d) === 'sent') || (hf === 'chg' && !!(kpiP1SubFor(d.key, pk) || {}).data_changed_after_approve);
+    const stOf = d => (kpiP1SubFor(d.key, pk) || {}).status || 'draft', hit = d => !hf || (hf === 'mine' && kpiP1IsMyDoc(d.key)) || (hf === 'approved' ? ['approved', 'sent'].includes(stOf(d)) && !(kpiP1SubFor(d.key, pk) || {}).data_changed_after_approve : stOf(d) === hf) || (hf === 'chg' && !!(kpiP1SubFor(d.key, pk) || {}).data_changed_after_approve);
     const rk = d => isHead ? (stOf(d) === 'waiting' ? 0 : 1) : kpiP1IsMyDoc(d.key) ? ({ rejected: 0, draft: 1, approved: 2, waiting: 3, sent: 4 }[stOf(d)] || 0) : 9, by = g => KPI_P1_DOCS.filter(d => d.grp === g && hit(d)).sort((a, b) => rk(a) - rk(b));   /* .942: งานที่ต้องทำขึ้นก่อน */
     const dz = by('dz'), dept = by('dept'), hn = { waiting: 'รอตรวจ', rejected: 'ตีกลับแก้', approved: 'อนุมัติแล้ว', sent: 'ส่งส่วนกลาง', chg: 'ข้อมูลเปลี่ยนหลังอนุมัติ' }[hf];
     const pick = !isHead && myN ? `<div class="kp1-pick946"><button type="button" class="kp1-subtab${hf === 'mine' ? ' on' : ''}" data-k="hub-f" data-v="mine">⭐ ของฉัน ${myN}</button><button type="button" class="kp1-subtab${hf ? '' : ' on'}" data-k="hub-f" data-v="">ทั้งหมด ${KPI_P1_DOCS.length}</button></div>` : '';
@@ -15070,7 +15081,7 @@ function kpiP1DocsHubHTML() {
       const owners = typeof kpiDocOwnerNames === 'function' ? kpiDocOwnerNames(d.key) : [];
       return `<div class="kp1-rcard">
         <div>
-          <div style="font-weight:800;font-size:.84rem">${d.ic} ${mEsc(d.name)} ${kpiP1StatusBadge(s ? s.status : 'draft', s && s.data_changed_after_approve)}${s && s.data_changed_after_approve ? ' <span class="kp1-chip c-warn">⚠️ ข้อมูลเปลี่ยนหลังอนุมัติ</span>' : ''}</div>
+          <div class="kst952" style="font-weight:800;font-size:.84rem">${d.ic} ${mEsc(d.name)} ${kpiP1StatusBadge(s ? s.status : 'draft', s && s.data_changed_after_approve)}${s && s.data_changed_after_approve ? ' <span class="kp1-chip c-warn">⚠️ ข้อมูลเปลี่ยนหลังอนุมัติ</span>' : ''}</div>
           <div style="font-size:.72rem;color:var(--kp-mut);margin-top:2px">ผู้รับผิดชอบ: ${mEsc(owners.join(', ') || 'รอหัวหน้าหอมอบหมาย')} · ${s && s.first_submitted_at ? 'ส่งครั้งแรก ' + mEsc(kpiAtTx(s.first_submitted_at)) : 'ยังไม่ส่งตรวจ'}${s && s.drive_url ? ' · Drive ✓' : ''}</div>
         </div>
         ${s && s.drive_url ? `<a class="kp1-btn pri" href="${mEsc(s.drive_url)}" target="_blank" rel="noopener">เปิด Drive</a>` : ''}
@@ -27110,6 +27121,8 @@ const swToDateA = r => r.__toDate ? r.__toDate : ((r.kind === 'swap' && r.rcv_da
 const swToDateB = r => r.__toDate ? r.__toDate : r.kind === 'head' || /⟦full⟧/.test(String(r.note || '')) ? (r.rcv_date || r.req_date) : r.req_date;   // build .273: บันทึกเปลี่ยนเวรของหัวหน้า ฝั่งผู้รับเปลี่ยนในวันของผู้รับ
 // build .269: สลับเวรของตัวเอง — แบบบันทึกลงชื่อเฉพาะฝั่งผู้ขอ (จากเวรเดิม วันทำงาน → เป็นเวรที่ขึ้น วันหยุดเดิม) · ฝั่งผู้รับเว้นว่าง
 const swIsBatch = r => /⟦batch⟧/.test(String((r && r.note) || ''));   // build .283: ชุดแลกเวร (หลายวัน/หลายรายการในคำขอเดียว)
+const swRcvOnly = r => !!r && r.kind === 'swap' && !r.__second && !swIsSelf(r) && !swIsBatch(r) && !r.req_from && !!r.rcv_from && !!r.rcv_date && r.rcv_date !== r.req_date;   /* .952: รับเวรอย่างเดียวคนละวัน = เวรของผู้ขอวันเดิมไม่เปลี่ยน → ไม่แสดงวันที่นั้น */
+const swFdA = r => swRcvOnly(r) && !swAF(r) ? '' : r.req_date, swTdB = r => swRcvOnly(r) && !swRcvTo(r) ? '' : swToDateB(r);
 const swIsSelf = r => !!r && r.kind === 'swap' && r.req_nid && r.req_nid === r.rcv_nid && !swIsBatch(r);
 const swSetCode = (r, nid, iso) => { const m = new RegExp('⟦set:([^⟧]*)⟧').exec(String((r && r.reason) || '')); if (!m) return undefined; const hit = m[1].split(',').map(x => /^(.+)@(\d{4}-\d{2}-\d{2})=(.*)$/.exec(x)).find(mm => mm && mm[1] === nid && mm[2] === iso); return hit ? hit[3] : undefined; };   // build .277: เวรสุดท้ายที่หัวหน้าหอปรับ
 const swDocTag = r => { const m = /⟦doc:([^|⟧]*)\|([^|⟧]*)\|([^|⟧]*)\|([^⟧]*)⟧/.exec(String((r && r.note) || '')); return m ? { aF: m[1], aT: m[2], bF: m[3], bT: m[4] } : null; };   // build .282
@@ -27146,8 +27159,8 @@ async function renderSwaps(doFetch) {
     const monthRows = swRows.filter(r => r.req_date.slice(0, 7) === mIso0 && r.status === 'approved' && (head || r.req_nid === me || r.rcv_nid === me)).sort((a, b) => a.req_date < b.req_date ? -1 : a.req_date > b.req_date ? 1 : a.id - b.id);
     const pending = [];   // build .376: หัวหน้าไม่ต้องเห็นคำขอที่ยังรอผู้รับตอบ — แจ้งเมื่อผู้รับตกลงแล้ว (wait_head) เท่านั้น
     // build 10.3.7: แบบบันทึกแลกเวร แยก พยาบาล / ผู้ช่วยพยาบาล-อื่น ๆ
-    const recOf = g => swDocLines(monthRows.filter(r => swGrpOf(r) === g)).map((r, i) => `<tr data-ev-click="h140" data-ev-click-0="${r.id}"><td>${i + 1}</td><td class="l">${mEsc(r.req_name || '')}</td><td>${swWord(swAF(r))}</td><td>${swFmtDate(r.req_date)}</td><td>${swWord(swReqTo(r))}</td><td>${swFmtDate(swToDateA(r))}</td>
-      <td class="l">${swRcvOn(r) ? mEsc(r.rcv_name || '') : ''}</td><td>${swRcvOn(r) ? swWord(swBF(r)) : ''}</td><td>${swRcvOn(r) ? swFmtDate(r.rcv_date) : ''}</td><td>${swRcvOn(r) ? swWord(swRcvTo(r)) : ''}</td><td>${swRcvOn(r) ? swFmtDate(swToDateB(r)) : ''}</td>
+    const recOf = g => swDocLines(monthRows.filter(r => swGrpOf(r) === g)).map((r, i) => `<tr data-ev-click="h140" data-ev-click-0="${r.id}"><td>${i + 1}</td><td class="l">${mEsc(r.req_name || '')}</td><td>${swWord(swAF(r))}</td><td>${swFdA(r) ? swFmtDate(r.req_date) : ''}</td><td>${swWord(swReqTo(r))}</td><td>${swFmtDate(swToDateA(r))}</td>
+      <td class="l">${swRcvOn(r) ? mEsc(r.rcv_name || '') : ''}</td><td>${swRcvOn(r) ? swWord(swBF(r)) : ''}</td><td>${swRcvOn(r) ? swFmtDate(r.rcv_date) : ''}</td><td>${swRcvOn(r) ? swWord(swRcvTo(r)) : ''}</td><td>${swRcvOn(r) && swTdB(r) ? swFmtDate(swTdB(r)) : ''}</td>
       <td class="l">${mEsc([swNoteTxt(r.note || ''), r.status === 'approved' ? swStripTag(r.reason || '') : ''].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join(' · ') || swStripTag(r.reason || ''))}</td></tr>`).join('');   // build .557: + หมายเหตุหัวหน้าหอ   // build .333: ไม่แสดงช่องลงชื่อบนหน้าจอ
     const myG = me ? drGrpOfNid(me) : null, recG = head ? (swRecG === 'nong' ? 'nong' : 'jad') : (myG || 'jad'), recGroups = [{ g: recG, html: recOf(recG) }];   // build 10.3.8: สวิตช์สลับ พยาบาล / ผู้ช่วยฯ (หัวหน้า)
     // v.188: หน้าแลกเวร — หัว: ชื่อเมนู · เดือน · 📨 กล่องข้อความ (สวิตช์ · ไอคอนแดงกระพริบบอกจำนวน) ทางขวา
@@ -32400,7 +32413,7 @@ async function sessKick(row, revoked) {
   const pw = document.getElementById('authPassword'); if (pw) pw.value = '';
   document.getElementById('authGate').classList.remove('hidden');
   const t = row && row.updated_at ? new Date(row.updated_at) : null;
-  const when = t && !isNaN(t) ? ` เมื่อ ${t.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })} น.` : '';
+  const when = t && !isNaN(t) ? ` เมื่อ ${t.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' })} น.` : '';
   const dev = row && row.device ? ` (<b>${String(row.device).replace(/</g, '&lt;')}</b>)` : '';
   try {
     await Swal.fire({ icon: 'warning', title: 'ออกจากระบบแล้ว', confirmButtonText: 'ตกลง', confirmButtonColor: '#0891b2',
@@ -35466,6 +35479,10 @@ function swWarns(yBE, m, nidA, nidB, d, dB, modeKey) {
   const x = swAfter(yBE, m, nidA, nidB, d, dB, modeKey); if (x.err) return [];
   return swStreakWarn(yBE, m, nidA, x.A, nm(A) + '(ผู้ขอ) ').concat(swStreakWarn(yBE, m, nidB, x.B, nm(B) + '(ผู้รับ) '));
 }
+function swWarnsPick(yBE, m, a, b, d, x) {   /* .952: เตือนเฉพาะเมื่อทุกแบบที่เลือกได้ติดกฎ (เดิมคิดจากแบบแรกแม้แบบนั้นแลกไม่ได้) */
+  if (a === b) return swWarns(yBE, m, a, b, d, x);
+  const W = swOkModes(yBE, m, a, b, d, x).map(o => swWarns(yBE, m, a, b, d, x, swModeKey(o))); return W.length && W.every(w => w.length) ? W[0] : [];
+}
 function swRowWarns(r) {   // คำเตือนของคำขอที่ยังไม่ลงตาราง
   if (!r || r.kind !== 'swap' || r.applied || !['wait_rcv', 'wait_head'].includes(r.status)) return [];
   if (swIsBatch(r)) { try {   /* .714: ชุดแลกเวร — ตรวจกฎจากผลรวมทุกช่อง (เดิมใช้สูตรแลกช่องเดียว → เตือนผิด) */
@@ -36102,9 +36119,9 @@ function swPartnerHTML() {   // build .529: ปฏิทินแลกเวร
   const { yBE, m, d } = V, self = me === V.rcv, days = daysInMonth(yBE, m), first = new Date(yBE - 543, m - 1, 1).getDay(), mine = swCode(yBE, m, me, d);
   if (!V.mt) V.mt = Date.now();   // build .532: เปิดปฏิทิน = วันของผู้ขอแลกกระพริบ 5 ครั้งแล้วหยุด
   const t = drBkkToday(), todayIso = drIso(t.y, t.m, t.d), blink = !!V.bt,   /* build .537: ฝั่งผู้รับกระพริบต่อเนื่องจนส่งคำขอสำเร็จ */ blinkMe = Date.now() - V.mt < 3000;
-  let cells = '', nOk = 0; for (let i = 0; i < first; i++) cells += '<div></div>';
+  let cells = '', nOk = 0, wnX = []; for (let i = 0; i < first; i++) cells += '<div></div>';
   for (let x = 1; x <= days; x++) {
-    const c = swCode(yBE, m, V.rcv, x), my = swCode(yBE, m, me, x), why = swCheck(yBE, m, me, V.rcv, d, x), wn = why ? [] : swWarns(yBE, m, me, V.rcv, d, x); if (!why) nOk++;
+    const c = swCode(yBE, m, V.rcv, x), my = swCode(yBE, m, me, x), why = swCheck(yBE, m, me, V.rcv, d, x), wn = why ? [] : swWarnsPick(yBE, m, me, V.rcv, d, x); if (V.x === x) wnX = wn; if (!why) nOk++;
     const tip = why ? 'แลกไม่ได้: ' + why : `แตะเพื่อเลือกว่าจะแลกอะไร${wn.length ? ' · ⚠️ ' + wn.join(' · ') : ''}`, isMe = x === d, isSel = V.x === x;
     cells += `<button type="button" class="swx-d${why && !isMe ? ' off' : why ? '' : ' ok'}${isMe ? ' me' + (blinkMe ? ' swx-bkme' : '') : ''}${isSel ? ' sel' : ''}${isRestDay(yBE, m, x) ? ' rest' : ''}${swIsoOf(yBE, m, x) === todayIso ? ' today' : ''}" ${why ? `aria-disabled="true" data-ev-click="h9463" data-ev-click-0="${mEsc(why)}"` : `data-ev-click="h292" data-ev-click-0="${x}"`} title="${mEsc(tip)}"><span class="swx-n">${x}</span>`
       + (self ? `<span class="swx-lr one"><b class="swx-a${isSel && blink ? ' swx-bk' : ''}">${mEsc(my || '-')}</b></span>`
@@ -36112,9 +36129,10 @@ function swPartnerHTML() {   // build .529: ปฏิทินแลกเวร
       + `${wn.length ? '<i class="sw-wmark">!</i>' : ''}</button>`;
   }
   const mo = THAI_MONTHS_SHORT_DOT[m - 1], bx = V.x ? swCode(yBE, m, V.rcv, V.x) : '';
+  const okM = V.x && !self ? swOkModes(yBE, m, me, V.rcv, d, V.x) : [], gA = okM.some(o => o.full || o.sA), gB = okM.some(o => o.full || o.sB);   /* .952 */
   const sum = V.x ? `<div class="swx-sum"><div class="swx-st">สรุปการแลก</div>
-      <div class="swx-sl a">${mEsc(mShortName(A.name))} · ${d} ${mo} ${mEsc(mine || '-')}${self ? ` ⇄ ${V.x} ${mo} ${mEsc(bx || '-')}` : ` → ${mEsc(mShortName(B.name))}`}</div>
-      ${self ? '' : `<div class="swx-sl b">${mEsc(mShortName(B.name))} · ${V.x} ${mo} ${mEsc(bx || '-')} → ${mEsc(mShortName(A.name))}</div>`}
+      <div class="swx-sl a">${mEsc(mShortName(A.name))} · ${d} ${mo} ${mEsc(mine || '-')}${self ? ` ⇄ ${V.x} ${mo} ${mEsc(bx || '-')}` : gA ? ` → ${mEsc(mShortName(B.name))}` : ' · คงเดิม ไม่ได้ยกให้'}</div>
+      ${self ? '' : `<div class="swx-sl b">${mEsc(mShortName(B.name))} · ${V.x} ${mo} ${mEsc(bx || '-')}${gB ? ` → ${mEsc(mShortName(A.name))}` : ' · คงเดิม ไม่ได้รับมา'}</div>`}${swWarnBox(wnX, 'ส่งได้ แต่ต้องได้รับความยินยอมจากผู้รับเวรและหัวหน้าหอ')}
       <button type="button" class="swx-go" data-ev-click="h292" data-ev-click-0="${V.x}">ส่งคำขอแลกเวร</button></div>` : '';
   return `<div class="card sw-pv swx"><div class="swx-top"><button type="button" class="btn-white swx-back" data-ev-click="h293"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>กลับ</button><span class="swx-cnt">แลกได้ <b>${nOk}</b> วัน</span></div>
     <div class="swx-pair${self ? ' one' : ''}"><div class="swx-pc a"><small>${self ? 'สลับเวรของตัวเอง' : 'ผู้แลก'}</small><b>${mEsc(mShortName(A.name))}</b><small>${d} ${mo} · ${mEsc(mine || '-')}</small></div>
@@ -36172,7 +36190,7 @@ function swTableHTML(yBE, m, d) {
         body += `<td><div class="cell ${cls} ${whyS ? 'sw-dim' : 'sw-ok sw-self'}" title="${whyS ? 'สลับเวรของตัวเองไม่ได้: ' + mEsc(whyS) : mEsc(`${wnS.length ? '⚠️ ' + wnS.join(' · ') + ' (ต้องให้หัวหน้าหออนุมัติ) — ' : ''}ขอขึ้นเวรชดเชย — วันที่ ${sp.wDay} (${swWord(sp.w)}) → หยุด · วันที่ ${sp.oDay} (หยุด) → ขึ้นเวร · ${sp.gaps.length ? swGapText(sp.gaps) : 'อัตรากำลังครบแล้ว → อัตรากำลังเกิน'}${swStaffText(sp.eff) ? ' · หมายเหตุ: ' + swStaffText(sp.eff) : ''} · หัวหน้าหอกำหนดเวร`)}"${whyS ? '' : ` data-ev-click="h295" data-ev-click-0="${yBE}" data-ev-click-1="${m}" data-ev-click-2="${d}" data-ev-click-3="${mEsc(me)}" data-ev-click-4="${x}"`}>${whyS ? c : `<span>${c}</span>${sp.gaps.length ? `<i class="sw-gap">${sp.gaps.map(g => g.t + g.gap).join(' ')}</i>` : '<i class="sw-gap sw-over">เกิน</i>'}`}</div></td>`; continue; }
       const why = swCheck(yBE, m, me, n.id, d, x);   // v.192: แลกได้ทุกวัน · build .260: ช่องเวรควบ = เลือกรับได้ 1 เวร
       if (!why) nOk++;
-      const wn = why ? [] : swWarns(yBE, m, me, n.id, d, x);   // build .266
+      const wn = why ? [] : swWarnsPick(yBE, m, me, n.id, d, x);   // build .266
       const okModes = why ? [] : swOkModes(yBE, m, me, n.id, d, x), okParts = [...new Set(okModes.map(o => o.full ? '⇆' : (shiftParts(a).length > 1 && shiftParts(c).length === 1 ? o.sA : o.sB)))];
       body += `<td><div class="cell ${cls} ${why ? 'sw-no' : 'sw-ok'}${x === d ? ' sw-sameday' : ''}${wn.length ? ' sw-warnc' : ''}" title="${why ? 'ติดเงื่อนไข: ' + mEsc(why) : `แลกได้${wn.length ? ' ⚠️ ' + mEsc(wn.join(' · ')) + ' (ต้องยินยอมทั้งผู้รับและหัวหน้าหอ)' : ''} — ${mEsc(mShortName(n.name))} ${swWord(c)} วันที่ ${x} · ${okModes.map(o => o.full ? 'แลกทั้งช่อง (หัวหน้าหอปรับเวรได้)' : 'ให้ ' + swWord(o.sA) + ' รับ ' + swWord(o.sB)).join(' / ')} · แตะเพื่อเลือก`}"${why ? '' : ` data-ev-click="h295" data-ev-click-0="${yBE}" data-ev-click-1="${m}" data-ev-click-2="${d}" data-ev-click-3="${mEsc(n.id)}" data-ev-click-4="${x}"`}>${c}${!why && (shiftParts(c).length > 1 || shiftParts(a).length > 1 || okParts.includes('⇆')) ? `<i class="sw-part">${okParts.join('/')}</i>` : ''}${wn.length ? '<i class="sw-wmark">!</i>' : ''}</div></td>`;
     }
@@ -36296,8 +36314,8 @@ function swFormTable(r) {
     return `<table class="sw-form sw-form1"><colgroup><col class="c-d"><col><col class="c-s"><col class="c-s"></colgroup><thead><tr><th>ว/ด/ป</th><th>ชื่อ-สกุล</th><th>จากเวร</th><th>เป็นเวร</th></tr></thead><tbody>${ca.map(c => { const n = state.nurses.find(x => x.id === c.nid), full = (n ? n.name : (c.nid === r.req_nid ? r.req_name : r.rcv_name)) || ''; return `<tr class="${c.nid === r.req_nid ? 'a' : 'b'}"><td>${swFmtDate(c.iso)}</td><td class="l" title="${mEsc(full)}">${mEsc(mShortName(full))}</td><td>${swWord(c.from || 'X')}</td><td><b>${swWord(c.to || 'X')}</b></td></tr>`; }).join('')}</tbody></table>`; }   /* .711: 1 รายการ = 1 บรรทัด */
   const row = (lbl, name, pos, from, fd, to, td) => `<tr><th>${lbl}</th><td class="l">${mEsc(name || '')}<small>${mEsc(pos || '')}</small></td><td>${swWord(from)}</td><td>${fd ? swFmtDate(fd) : ''}</td><td>${to ? swWord(to) : ''}</td><td>${td ? swFmtDate(td) : ''}</td></tr>`;
   return `<table class="sw-form"><thead><tr><th></th><th>ชื่อ-สกุล / ตำแหน่ง</th><th>จากเวร</th><th>ว/ด/ป</th><th>เป็นเวร</th><th>ว/ด/ป</th></tr></thead><tbody>
-    ${row(r.kind === 'head' ? 'ผู้ถูกเปลี่ยนเวร' : swIsSelf(r) ? 'ผู้ขอ (สลับเวรของตัวเอง)' : 'ผู้ขอแลกเวร', r.req_name, r.req_pos, swAF(r), r.req_date, swReqTo(r), swToDateA(r))}
-    ${swRcvOn(r) ? row('ผู้รับแลกเวร', r.rcv_name, r.rcv_pos, swBF(r), r.rcv_date, swRcvTo(r), swToDateB(r)) : ''}</tbody></table>`;
+    ${row(r.kind === 'head' ? 'ผู้ถูกเปลี่ยนเวร' : swIsSelf(r) ? 'ผู้ขอ (สลับเวรของตัวเอง)' : 'ผู้ขอแลกเวร', r.req_name, r.req_pos, swAF(r), swFdA(r), swReqTo(r), swToDateA(r))}
+    ${swRcvOn(r) ? row('ผู้รับแลกเวร', r.rcv_name, r.rcv_pos, swBF(r), r.rcv_date, swRcvTo(r), swTdB(r)) : ''}</tbody></table>`;
 }
 const SWX946 = '<div class="swx946">X / off = วันนั้นไม่ขึ้นเวร (วันหยุด หรือช่องที่เป็น “-” ในปฏิทิน)</div>', swX946 = h => />\s*(X|off)\s*</.test(h) ? h + SWX946 : h;
 async function swConfirmRequest(yBE, m, d, rcvNid, dB, part) {
@@ -36814,8 +36832,8 @@ function swMonthRows() { const M = swMonth || { yBE: state.year, m: state.month 
 function swPrintCfg() { try { return Object.assign({ fs: 14, scale: 100, size: 'A4', orient: 'landscape', mt: 10, mb: 10, ml: 8, mr: 8 }, JSON.parse(localStorage.getItem('smnc_swprint') || '{}')); } catch (e) { return { fs: 14, scale: 100, size: 'A4', orient: 'landscape', mt: 10, mb: 10, ml: 8, mr: 8 }; } }
 function swDocCells(g) {   // build .508: ไม่เติมแถวว่าง (PDF + Excel)
   const lines = swDocLines(swMonthRows().filter(r => swGrpOf(r) === g)), s = v => v == null ? '' : String(v);
-  const rows = lines.map((r, i) => [String(i + 1), s(r.req_name), s(r.req_pos), s(swWordDoc(swAF(r))), s(swFmtDate(r.req_date)), s(swWordDoc(swReqTo(r))), s(swFmtDate(swToDateA(r)))]
-    .concat(swRcvOn(r) ? [s(r.rcv_name), s(r.rcv_pos), s(swWordDoc(swBF(r))), s(swFmtDate(r.rcv_date)), s(swWordDoc(swRcvTo(r))), s(swFmtDate(swToDateB(r)))] : ['', '', '', '', '', ''], ['', '', '', s(swNoteShort(r))]));
+  const rows = lines.map((r, i) => [String(i + 1), s(r.req_name), s(r.req_pos), s(swWordDoc(swAF(r))), s(swFdA(r) ? swFmtDate(r.req_date) : ''), s(swWordDoc(swReqTo(r))), s(swFmtDate(swToDateA(r)))]
+    .concat(swRcvOn(r) ? [s(r.rcv_name), s(r.rcv_pos), s(swWordDoc(swBF(r))), s(swFmtDate(r.rcv_date)), s(swWordDoc(swRcvTo(r))), s(swTdB(r) ? swFmtDate(swTdB(r)) : '')] : ['', '', '', '', '', ''], ['', '', '', s(swNoteShort(r))]));
   if (!rows.length) rows.push(['1'].concat(Array(16).fill('')));   // build .508: PDF + Excel ไม่เติมแถวว่าง · ว่างทั้งเดือน → แสดง 1 แถว
   return rows;
 }
@@ -42012,7 +42030,7 @@ html{scrollbar-gutter:stable}
 .gdp-r{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #e2e8f0}.gdp-r>i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:#dcfce7;color:#15803d}.gdp-r.no>i{background:#fef3c7;color:#b45309}.gdp-r b{display:block;font-size:.9rem}.gdp-r small,.gdp-n{font-size:.78rem;color:#64748b;line-height:1.45;overflow-wrap:anywhere}.gdp-n{margin:8px 0}
 .gdp-sum{cursor:pointer;font-weight:800;padding:4px 0;min-height:32px}.gdp-sum small{font-weight:500;color:#64748b}:root.dk .gdp-r{border-color:#25324a}:root.dk .gdp-r small,:root.dk .gdp-n,:root.dk .gdp-sum small{color:#94a3b8}
 .kp1-subtab.dng{margin-left:14px}
-.nw{white-space:nowrap}.ktm-folder .ktm-fpos{white-space:normal;overflow:visible;text-overflow:clip}@media (max-width:760px){#kpiWrap .kpi-act .btn-white{min-width:36px;justify-content:center}}.kf-hint{font-weight:500;font-size:.74rem;white-space:nowrap}#kfErr:not(:empty){position:sticky;bottom:-2px;z-index:3;background:var(--k-badb,#fee2e2);background:color-mix(in srgb,#dc2626 14%,var(--k-bg,#fff));color:var(--k-bad,#b91c1c);border:1px solid color-mix(in srgb,#dc2626 45%,transparent);border-radius:10px;padding:8px 10px;font-weight:600}@media (min-width:761px){.dyp-d>.add-dz{align-self:flex-start;margin-top:21px;min-height:40px}}.sw-sheet:has(.kp-w1)>.swal2-actions{flex-wrap:wrap}.sw-sheet:has(.kp-w1)>.swal2-actions .swal2-confirm{flex:1 0 100%}.pds-nav{flex-wrap:wrap;justify-content:center}.pds-zb button,.kdoc-acts .kpi-b{white-space:nowrap}.hub-jmp{white-space:nowrap;display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:.84rem;font-weight:700}.hub-jmp select{flex:0 1 320px;min-width:0;height:40px;border:1px solid #94a3b8;border-radius:10px;padding:0 10px;font:inherit;background:#fff;color:#0f172a}:root.dk .hub-jmp select{background:#0f172a;color:#e2e8f0;border-color:#334155}
+.nw{white-space:nowrap}.ktm-folder .ktm-fpos{white-space:normal;overflow:visible;text-overflow:clip}@media (max-width:760px){#kpiWrap .kpi-act .btn-white{min-width:36px;justify-content:center}}.kf-hint{font-weight:500;font-size:.74rem;white-space:nowrap}#kfErr:not(:empty){position:sticky;bottom:-2px;z-index:3;background:var(--k-badb,#fee2e2);background:color-mix(in srgb,#dc2626 14%,var(--k-bg,#fff));color:var(--k-bad,#b91c1c);border:1px solid color-mix(in srgb,#dc2626 45%,transparent);border-radius:10px;padding:8px 10px;font-weight:600}@media (min-width:761px){.dyp-d>.add-dz{align-self:flex-start;margin-top:21px;min-height:40px}}.sw-sheet:has(.kp-w1)>.swal2-actions{flex-wrap:wrap}.sw-sheet:has(.kp-w1)>.swal2-actions .swal2-confirm{flex:1 0 100%}.pds-nav{flex-wrap:wrap;justify-content:center}.pds-zb button{white-space:nowrap}@media (max-width:760px){.kdoc-acts{display:flex!important;flex-wrap:wrap}.kdoc-acts .kpi-b{flex:1 1 calc(50% - 4px);width:auto;min-width:fit-content;max-width:100%;white-space:normal;text-wrap:balance}}.hub-jmp{white-space:nowrap;display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:.84rem;font-weight:700}.hub-jmp select{flex:0 1 320px;min-width:0;height:40px;border:1px solid #94a3b8;border-radius:10px;padding:0 10px;font:inherit;background:#fff;color:#0f172a}:root.dk .hub-jmp select{background:#0f172a;color:#e2e8f0;border-color:#334155}
 .kdo-q{width:100%;box-sizing:border-box;height:40px;border:1px solid #94a3b8;border-radius:10px;padding:0 10px;font:inherit;font-size:16px;margin:0 0 8px;background:transparent;color:inherit}
 @media (max-width:900px){#accDetail{padding-bottom:calc(150px + env(safe-area-inset-bottom))}}
 @media (max-width:1100px){.cfg946{display:none}}
