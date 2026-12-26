@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-nJ8HrFhTEywubG2YOftDkVnUNaAbr41OtUJWpVijbsg=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-zuG1JPnfqhEmxvF0kEb4jEu4I7c7Qr4IcLFbFzIYfPs=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-nJ8HrFhTEywubG2YOftDkVnUNaAbr41OtUJWpVijbsg=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-AtAQQVfCFtCp3uC1WzEzQ0ubzHfRYwV9Cp9A74CwsBs=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -15100,7 +15100,7 @@ function kpiP1DocsHubHTML() {
     const evs = (kpiP1State.events || []).slice(0, 15);
     const items = [
       ...lateRows.map(r => `<div class="kp1-rcard"><div><span class="kp1-chip c-bad">จำหน่ายช้า ${kpiP1LateDcDays(r)} วัน</span> <b>${mEsc(r.pt_name || r.an)}</b><div style="font-size:.72rem;color:var(--kp-mut);margin-top:2px">AN ${mEsc(r.an)} · จำหน่าย ${kpiTs(r.discharge_date)} · ผู้ดูแล ${mEsc(kpiNm(r.nurse_id))}</div></div></div>`),
-      ...retSubs.map(s => `<div class="kp1-rcard"><div><span class="kp1-chip c-warn">ถูกตีกลับ</span> <b>${mEsc(kpiDocNm(s.perm_key))}</b> · ${mEsc(kpiPkTx(s.period_key))}<div style="font-size:.72rem;color:var(--kp-mut);margin-top:2px">${mEsc(s.reject_reason || 'แก้ไขข้อมูลให้ครบถ้วน')}</div></div></div>`),
+      ...retSubs.map(s => `<div class="kp1-rcard"><div><span class="kp1-chip c-warn">ถูกตีกลับ</span> <b>${mEsc(kpiDocNm(s.perm_key))}</b> · ${mEsc(kpiP1PkTx(s.perm_key, s.period_key))}<div style="font-size:.72rem;color:var(--kp-mut);margin-top:2px">${mEsc(s.reject_reason || 'แก้ไขข้อมูลให้ครบถ้วน')}</div></div></div>`),
       ...evs.map(ev => { const j = ev.detail_json && typeof ev.detail_json === 'object' ? ev.detail_json : {}, by = kpiNm(ev.actor_nurse); return `<div class="kp1-rcard"><div><span class="kp1-chip c-purp">${mEsc(KPI_EV_TX[ev.event_type] || ev.event_type)}</span> <b>${mEsc(kpiDocNm(ev.perm_key))}</b> · ${mEsc(kpiP1PkTx(ev.perm_key, ev.period_key))}${j.version_no ? ' · v' + mEsc(j.version_no) : ''}<div style="font-size:.72rem;color:var(--kp-mut);margin-top:2px">${mEsc([kpiAtTx(ev.created_at), by === '–' ? '' : by, j.reason || j.filename || j.note].filter(Boolean).join(' · '))}</div></div></div>`; })
     ];
     return { bar, body: kpiPfHTML() + kpiAlHTML() + `<div class="kp1-box"><div class="kp1-box-h"><h3>⚠️ รายงานผิดพลาด ล่าช้า &amp; Audit Log</h3><span class="kp1-chip c-bad">เฉพาะหัวหน้า/แอดมิน</span></div><div class="kp1-rcards">${items.length ? items.join('') : '<div class="kpi-empty">ยังไม่พบรายการล่าช้าหรือผิดพลาดในระบบ</div>'}</div></div>` };
@@ -15434,10 +15434,14 @@ function kpiP1FormApproveBarHTML(tabId) {
     </div>${(isHead || kpiP1IsMyDoc(doc.key)) && st === 'rejected' && sub.reject_reason ? `<div class="kp1-dcard-note" style="margin-top:8px">↩️ เหตุผลตีกลับ: ${mEsc(sub.reject_reason)}</div>` : ''}${sub && sub.data_changed_after_approve ? `<div class="kp1-warn946" style="margin:8px 0 0">⚠️ ข้อมูลเปลี่ยนหลังอนุมัติ v${sub.version_no || 1}${kpiP1Doer(doc.key) ? ` · กด 📤 ส่งใหม่ v${(sub.version_no || 1) + 1} ให้หัวหน้าตรวจอีกครั้ง` : ''}</div>` : ''}${kpiP1Doer(doc.key) && st === 'waiting' ? '<div class="kp1-warn946" style="margin:8px 0 0">⏳ ส่งหัวหน้าตรวจแล้ว · ถ้าแก้ตอนนี้ หัวหน้าจะเห็นค่าใหม่ทันที</div>' : ''}${(x => x ? `<div class="kp1-warn946" style="margin:8px 0 0">⚠️ เลขเปลี่ยนหลังส่งตรวจ: ${x}</div>` : '')(kpiP1NumCh(doc.key, sub))}
   </div>`;
 }
+function kpiP1CaseGaps(d) {   /* .952: เคสของเอกสารที่ยังลงไม่ครบ (ใช้ตอนอนุมัติ เกณฑ์เดียวกับตอนส่งตรวจ) */
+  if (!d || !d.gv) return []; const R = kpiRange(kpiYm || kpiNowYm());
+  return (kpiRows || []).filter(r => kpiActive(r, R) && (d.key === 'pi' ? kpiPiOn(r) : kpiHasDz(r, d.gv))).map(r => [r, kpiMissZ(r, d.gv)]).filter(x => x[1].length);
+}
 async function kpiP1ApproveAsk(el) {   /* .942: ถามก่อนอนุมัติ 1 ครั้ง เพราะไฟล์ส่งถูกล็อกทันที */
   const pk = el.dataset.pk || '', p = kpiP1Pk(pk, kpiP1PeriodKey()), d = KPI_P1_DOCS.find(x => x.key === pk), s = kpiP1SubFor(pk, p), e = document.createElement('i'); e.dataset.pk = pk;
-  const cl = kpiP1IsCentral(pk) && !(s && s.is_zero_case) ? kpiCentralMiss(kpiCentralPlan(pk, p)) : [], cm = cl.length, cn = cl.slice(0, 6).map(x => mEsc(x)).join('<br>• ') + (cm > 6 ? `<br>และอีก ${cm - 6} ช่อง` : ''), mg = pk === 'mr' ? kpiMrGaps().length : 0, od = pk === 'mr' ? kpiMrOdd() : [], nc = kpiP1NumCh(pk, s);   /* .946 */
-  const c = await confirmAct('อนุมัติเอกสารนี้?', `${nc ? `<div class="kp1-warn946">⚠️ เลขเปลี่ยนหลังส่งตรวจ: ${nc} · ระบบจะล็อกเลขล่าสุด</div>` : ''}${cm ? `<div class="kp1-warn946">⚠️ ยอดส่งส่วนกลางยังว่าง ${cm} ช่อง · อนุมัติแล้วจะยังส่งส่วนกลางไม่ได้ ควรตีกลับให้กรอก<br>• ${cn}</div>` : ''}${mg ? `<div class="kp1-warn946">⚠️ ยังไม่มีคะแนน ${mg} จาก ${KPI_MR_CONTENTS.length} หมวด</div>` : ''}${od.length ? `<div class="kp1-warn946">⚠️ Nurse's Note ข้อ ${od.join(', ')} ได้คะแนนไม่เต็ม แต่ข้อค้นพบเขียนว่า "ไม่พบปัญหา"</div>` : ''}<b>${mEsc((d && d.name) || pk)}</b> · ${mEsc(kpiP1PkTx(pk, p))} · ฉบับที่ ${(s && s.version_no) || 1}<br><small>ระบบจะล็อก PDF ฉบับนี้เป็นไฟล์ส่ง · ถ้าข้อมูลเปลี่ยนภายหลัง ต้องส่งตรวจใหม่เป็นฉบับถัดไป</small>${kpiDocAutoNew(pk, kpiYm || kpiNowYm()) ? '<br><b>⚡ ทะเบียนมีข้อมูลที่ยังไม่เข้าเอกสารนี้ · ควรตีกลับเพื่อดึงข้อมูลใหม่</b>' : ''}`, '✅ อนุมัติ');
+  const cl = kpiP1IsCentral(pk) && !(s && s.is_zero_case) ? kpiCentralMiss(kpiCentralPlan(pk, p)) : [], cm = cl.length, cn = cl.slice(0, 6).map(x => mEsc(x)).join('<br>• ') + (cm > 6 ? `<br>และอีก ${cm - 6} ช่อง` : ''), mg = pk === 'mr' ? kpiMrGaps().length : 0, od = pk === 'mr' ? kpiMrOdd() : [], nc = kpiP1NumCh(pk, s), GP = s && s.is_zero_case ? [] : kpiP1CaseGaps(d), nw = pk === 'pi' && !(s && s.is_zero_case) && kpiWardDays(kpiYm || kpiNowYm()) === null;   /* .946 */
+  const c = await confirmAct('อนุมัติเอกสารนี้?', `${nc ? `<div class="kp1-warn946">⚠️ เลขเปลี่ยนหลังส่งตรวจ: ${nc} · ระบบจะล็อกเลขล่าสุด</div>` : ''}${cm ? `<div class="kp1-warn946">⚠️ ยอดส่งส่วนกลางยังว่าง ${cm} ช่อง · อนุมัติแล้วจะยังส่งส่วนกลางไม่ได้ ควรตีกลับให้กรอก<br>• ${cn}</div>` : ''}${GP.length ? `<div class="kp1-warn946">⚠️ ยังลงไม่ครบ ${GP.length} ราย<br>${GP.slice(0, 4).map(([r, m]) => `<b>${mEsc(r.pt_name || r.an || '–')}</b> · ${mEsc(m.join(' · '))}`).join('<br>')}${GP.length > 4 ? `<br>และอีก ${GP.length - 4} ราย` : ''}</div>` : ''}${nw ? '<div class="kp1-warn946">⚠️ ยังไม่มีวันนอนรวมของหอเดือนนี้ · อัตราแผลกดทับต่อ 1,000 วันนอนในไฟล์จะขึ้น N/A</div>' : ''}${mg ? `<div class="kp1-warn946">⚠️ ยังไม่มีคะแนน ${mg} จาก ${KPI_MR_CONTENTS.length} หมวด</div>` : ''}${od.length ? `<div class="kp1-warn946">⚠️ Nurse's Note ข้อ ${od.join(', ')} ได้คะแนนไม่เต็ม แต่ข้อค้นพบเขียนว่า "ไม่พบปัญหา"</div>` : ''}<b>${mEsc((d && d.name) || pk)}</b> · ${mEsc(kpiP1PkTx(pk, p))} · ฉบับที่ ${(s && s.version_no) || 1}<br><small>ระบบจะล็อก PDF ฉบับนี้เป็นไฟล์ส่ง · ถ้าข้อมูลเปลี่ยนภายหลัง ต้องส่งตรวจใหม่เป็นฉบับถัดไป</small>${kpiDocAutoNew(pk, kpiYm || kpiNowYm()) ? '<br><b>⚡ ทะเบียนมีข้อมูลที่ยังไม่เข้าเอกสารนี้ · ควรตีกลับเพื่อดึงข้อมูลใหม่</b>' : ''}`, '✅ อนุมัติ');
   if (c.isConfirmed) return kpiP1HandleAction('p1-approve', e);
 }
 async function kpiP1HandleAction(k, el) {
@@ -24995,6 +24999,7 @@ function applyVerBoxes() {
     if (!snap) { b.classList.toggle('active', v === '1'); b.disabled = v !== '1'; b.classList.toggle('draft', v === '1'); }
     else { b.classList.toggle('active', schedVer === v); b.disabled = false; b.classList.remove('draft'); } });
   const b1 = document.getElementById('verBtn1'); if (b1) b1.title = snap ? `ตารางเวรหลัก 1 (ฉบับประกาศ ${new Date(snap.at).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' })}) — ดูอย่างเดียว` : 'ตารางเวรหลัก 1 (ร่าง) — กำลังจัดเวร · ยังไม่ส่งให้คนอื่นเห็น';
+  if (b1) b1.setAttribute('aria-label', b1.title); document.body.classList.toggle('ver-ro952', showV1);   /* .952 */
   const b2 = document.getElementById('verBtn2'); if (b2) b2.title = snap ? 'ตารางเวรหลัก 2 — ฉบับใช้จริง (แก้ไข/แลกเวร · คิด OT)' : 'ตาราง 2 จะเกิดหลังกด ✅ ยืนยันออกตารางเวร';
   const db = document.getElementById('draftBar');
   if (db) { db.style.display = reg && !showV1 ? '' : 'none';
@@ -27233,7 +27238,10 @@ var swView = (() => { try { return localStorage.getItem('smnc_sw_view') || 'all'
 // build .338: ภาพรวมแลกเวร (หัวหน้า) แบบเดียวกับ Request Day — ซ้าย = ปฏิทิน (วันที่ + จำนวน) · ชี้ = ป๊อปอัปรายการ · แตะ = แผงขวา (รายการวันนั้น · ดูทั้งเดือนได้)
 var swoSel = null, swoAll = false;
 const SWO_ICON = { self: '🔄', other: '⇄', head: '📝' };
-const swoTitle = r => { const k = swoKind(r); return `${mShortName(r.req_name || '')}${k === 'other' ? ' ⇄ ' + mShortName(r.rcv_name || '') : k === 'self' ? ' (สลับเวรของตัวเอง)' : ''}`; };
+const swHeadB = r => !!r && r.kind === 'head' && !!r.rcv_nid && !(r.rcv_nid === r.req_nid && (r.rcv_date || r.req_date) === r.req_date), swHeadTwo = r => swHeadB(r) && r.rcv_nid !== r.req_nid;   /* .952: บันทึกของหัวหน้ามีช่องที่สอง (คนที่สอง หรือวันที่สองของคนเดิม) */
+const swHeadBack = r => [[r.req_name, r.req_date, r.req_from]].concat(swHeadB(r) ? [[r.rcv_name || r.req_name, r.rcv_date || r.req_date, r.rcv_from]] : []).map(([n, iso, c]) => `${mEsc(mShortName(n || ''))} ${swFmtDate(iso)}: คืนเป็น <b>${c ? swWord(c) : 'ว่าง'}</b>`).join('<br>') + ' ในตาราง 2';
+const swoTitleH = r => mEsc(swoTitle(r)).split(' ⇄ ').map(x => `<span class="nb">${x}</span>`).join(' ⇄ ');
+const swoTitle = r => { const k = swoKind(r); return `${mShortName(r.req_name || '')}${k === 'other' || swHeadTwo(r) ? ' ⇄ ' + mShortName(r.rcv_name || '') : k === 'self' ? ' (สลับเวรของตัวเอง)' : ''}`; };
 window.addEventListener('resize', () => { document.querySelectorAll('.drc2 .drc-grid').forEach(g => g.style.gridAutoRows = ''); drcFit(); });
 (() => { const fixX = () => { const d = document.getElementById('accDetail'); if (d && d.scrollLeft) d.scrollLeft = 0; };   // build 10.2.8
   document.addEventListener('focusin', () => setTimeout(fixX, 50), true); document.addEventListener('scroll', e => { if (e.target && e.target.id === 'accDetail' && e.target.scrollLeft) e.target.scrollLeft = 0; }, true); })();
@@ -35589,7 +35597,7 @@ function swDocLines(rows) { const out = []; rows = swDocChain(rows); rows.forEac
 function swStatusChip(r) { if (swExpired(r)) return `<span class="sw-chip" style="color:#64748b;background:#f1f5f9">⌛ หมดอายุ</span>`; const s = SW_ST[r.status] || [r.status, '#334155', '#f1f5f9']; return `<span class="sw-chip" style="color:${s[1]};background:${s[2]}">${r.kind === 'head' ? '📝 หัวหน้าเปลี่ยนเวร' : s[0]}</span>`; }
 function swItemHTML(r, act) {
   const me = swMine(), mineReq = r.req_nid === me, mineRcv = r.rcv_nid === me;
-  const who = r.kind === 'head' ? `${mEsc(mShortName(r.req_name))}: ${swWord(swAF(r))} → ${swWord(swReqTo(r))}`
+  const who = r.kind === 'head' ? [[r.req_name, r.req_date, swAF(r), swReqTo(r)]].concat(swHeadB(r) ? [[r.rcv_name || r.req_name, r.rcv_date || r.req_date, swBF(r), swRcvTo(r)]] : []).map(([n, iso, f, t], i, L) => `${mEsc(mShortName(n))}: ${swWord(f)} → ${swWord(t)}${L.length > 1 ? ` (${drParse(iso).d})` : ''}`).join(' ⇄ ')
     : swShow(r) ? [r.req_nid, r.rcv_nid].map(id => `${mEsc(mShortName(id === r.req_nid ? r.req_name : r.rcv_name))}${id === me ? ' (ฉัน)' : ''} ${swShowOf(r, id).map(c => `${swWord(c.from)} → <b>${swWord(c.to)}</b> (${drParse(c.iso).d})`).join(', ')}`).join(' ⇄ ')   /* .952 */
     : `${mEsc(mShortName(r.req_name))}${mineReq ? ' (ฉัน)' : ''} <b>${swWord(swAF(r))}</b>${r.rcv_date && r.rcv_date !== r.req_date ? ` (${drParse(r.req_date).d})` : ''} ⇄ <b>${swWord(swBF(r))}</b>${r.rcv_date && r.rcv_date !== r.req_date ? ` (${drParse(r.rcv_date).d})` : ''} ${mEsc(mShortName(r.rcv_name))}${mineRcv ? ' (ฉัน)' : ''}`;
   return `<button type="button" class="sw-item${act ? ' act' : ''}" data-ev-click="h140" data-ev-click-0="${r.id}"><div class="sw-l1"><span>${swLongDate(swHdIso(r))} <small class="sw-code">${swCodeOf(r)}</small></span>${swStatusChip(r)}</div><div class="sw-l2">${who}</div>${act ? `<div class="sw-l3">👉 ${swActText(r)}</div>` : ''}</button>`;
@@ -35602,7 +35610,7 @@ function swCardHTML(r, act) {
   try {
     if (swIsBatch(r)) swCellsAfter(r).cells.forEach(c => add(c.nid, c.nid === r.req_nid ? r.req_name : r.rcv_name, c.iso, c.from, c.to));
     else if (swShow(r)) swShow(r).forEach(c => add(c.nid, c.nid === r.req_nid ? r.req_name : r.rcv_name, c.iso, c.from, c.to));
-    else { add(r.req_nid, r.req_name, r.kind === 'head' ? r.req_date : r.req_date, swAF(r), swReqTo(r)); if (swIsSelf(r) && r.rcv_date) add(r.req_nid, r.req_name, r.rcv_date, swBF(r), swRcvTo(r));
+    else { add(r.req_nid, r.req_name, r.kind === 'head' ? r.req_date : r.req_date, swAF(r), swReqTo(r)); if ((swIsSelf(r) && r.rcv_date) || (swHeadB(r) && !swHeadTwo(r))) add(r.req_nid, r.req_name, r.rcv_date, swBF(r), swRcvTo(r));
       else if (r.rcv_nid && r.rcv_nid !== r.req_nid && swRcvOn(r)) add(r.rcv_nid, r.rcv_name, r.rcv_date || r.req_date, swBF(r), swRcvTo(r)); }
   } catch (e) {}
   const days = [...new Set([].concat(...Object.values(by).map(o => o.L.map(x => x.iso))).concat(Object.keys(by).length ? [] : [r.req_date]))].sort();
@@ -35707,7 +35715,7 @@ function swoDayRows(yBE, m) {
   return { rows, by };
 }
 function swoItemHTML(r) { const k = swoKind(r), st = SW_ST[r.status] || [r.status, '#334155', '#f1f5f9'];
-  return `<button type="button" class="swo-it" data-ev-click="h140" data-ev-click-0="${r.id}"><span class="swo-ic ${k}">${SWO_ICON[k]}</span><span class="swo-tx"><b>${mEsc(swoTitle(r))}${swIsBatch(r) && !/^\[สลับเวรของตัวเอง\]/.test(r.note || '') ? ` · 📋 รายการแลกเวร ${(swTagMap(r, 'set') || []).length} ช่อง` : ''}</b><small>${swShow(r) ? [r.req_nid, r.rcv_nid].map(id => [id, swShowOf(r, id)]).filter(x => x[1].length).map(([id, L]) => `${mEsc(mShortName((id === r.req_nid ? r.req_name : r.rcv_name) || ''))} ${L.map(c => `${swFmtDate(c.iso)} ${swWord(c.from)} → ${swWord(c.to)}`).join(', ')}`).join(' · ') : `${swFmtDate(r.req_date)} ${swWord(swAF(r))} → ${swWord(swReqTo(r))}${k !== 'head' ? ` · ${swFmtDate(r.rcv_date)} ${swWord(swBF(r))} → ${swWord(swRcvTo(r))}` : ''}`}</small></span><span class="sw-chip" style="color:${st[1]};background:${st[2]}">${st[0]}</span></button>`; }
+  return `<button type="button" class="swo-it" data-ev-click="h140" data-ev-click-0="${r.id}"><span class="swo-ic ${k}">${SWO_ICON[k]}</span><span class="swo-tx"><b>${swoTitleH(r)}${swIsBatch(r) && !/^\[สลับเวรของตัวเอง\]/.test(r.note || '') ? ` · 📋 รายการแลกเวร ${(swTagMap(r, 'set') || []).length} ช่อง` : ''}</b><small>${swShow(r) ? [r.req_nid, r.rcv_nid].map(id => [id, swShowOf(r, id)]).filter(x => x[1].length).map(([id, L]) => `${mEsc(mShortName((id === r.req_nid ? r.req_name : r.rcv_name) || ''))} ${L.map(c => `${swFmtDate(c.iso)} ${swWord(c.from)} → ${swWord(c.to)}`).join(', ')}`).join(' · ') : [[r.req_name, r.req_date, swAF(r), swReqTo(r)]].concat(k !== 'head' || swHeadB(r) ? [[r.rcv_name, r.rcv_date || r.req_date, swBF(r), swRcvTo(r)]] : []).map(([n, iso, f, t]) => `<span class="nb">${k === 'other' || swHeadTwo(r) ? mEsc(mShortName(n || '')) + ' ' : ''}${swFmtDate(iso)} ${swWord(f)} → ${swWord(t)}</span>`).join('<i class="nbs"> · </i>')}</small></span><span class="sw-chip" style="color:${st[1]};background:${st[2]}">${st[0]}</span></button>`; }
 /* .673: วันแรกที่มีรายการรอดำเนินการ (หัวหน้า: รออนุมัติก่อน) */
 function swoPendDay(by) { const ds = Object.keys(by || {}).map(Number).sort((a, b) => a - b), canH = (() => { try { return drCanManage(); } catch (e) { return false; } })();
   return (canH && ds.find(d => by[d].some(r => r.status === 'wait_head'))) || ds.find(d => by[d].some(r => r.status === 'wait_head' || r.status === 'wait_rcv')) || 0; }
@@ -35895,16 +35903,16 @@ function swxHeadView(r, adj) {   // adj: { cells, err } = หัวหน้า�
   const lbl = String(s[0]).replace(/^[^฀-๿a-zA-Z]+/, '');
   const dt = r.created_at ? (() => { const t = new Date(r.created_at), z = n => String(n).padStart(2, '0'); return `${t.getDate()}/${t.getMonth() + 1}/${String(t.getFullYear() + 543).slice(-2)} ${z(t.getHours())}:${z(t.getMinutes())} น.`; })() : '';
   const sub = [r.note && swNoteTxt(r.note) ? `หมายเหตุ: ${mEsc(swNoteTxt(r.note))}` : '', swStaffNote(r) ? `อัตรากำลัง: <b>${mEsc(swStaffNote(r))}</b>` : '', r.reason && swStripTag(r.reason) ? `<b class="swh-rs">${mEsc(swStripTag(r.reason))}</b>` : ''].filter(Boolean);
-  const self = r.kind === 'head' || swIsSelf(r) || !r.rcv_nid || r.rcv_nid === r.req_nid;
+  const self = swIsSelf(r) || !r.rcv_nid || r.rcv_nid === r.req_nid;
   const card = (k, la, id, pos) => `<div class="swx-pc ${k}"><small>${la}</small><b class="swh-fit">${mEsc(nmOf(id))}</b>${pos ? `<small class="swh-fit">${mEsc(pos)}</small>` : ''}</div>`;
-  const pair = `<div class="swx-pair${self ? ' one' : ''}">${card('a', r.kind === 'head' ? 'ผู้ถูกเปลี่ยนเวร' : self ? 'ผู้ขอ (สลับเวรของตัวเอง)' : 'ผู้ขอแลกเวร', r.req_nid, r.req_pos)}${self ? '' : `<span class="swx-ex">⇄</span>${card('b', 'ผู้รับแลกเวร', r.rcv_nid, r.rcv_pos)}`}</div>`;
+  const pair = `<div class="swx-pair${self ? ' one' : ''}">${card('a', r.kind === 'head' ? 'ผู้ถูกเปลี่ยนเวร' : self ? 'ผู้ขอ (สลับเวรของตัวเอง)' : 'ผู้ขอแลกเวร', r.req_nid, r.req_pos)}${self ? '' : `<span class="swx-ex">⇄</span>${card('b', r.kind === 'head' ? 'ร่วมเปลี่ยน' : 'ผู้รับแลกเวร', r.rcv_nid, r.rcv_pos)}`}</div>`;
   let cells = [];
   try {
     if (swIsBatch(r)) cells = swCellsAfter(r).cells;
     else if (swShow(r)) cells = swShow(r).filter(c => c.from !== c.to);
     else { cells.push({ nid: r.req_nid, iso: r.req_date, from: swAF(r), to: swReqTo(r) });
       if (swIsSelf(r) && r.rcv_date) cells.push({ nid: r.req_nid, iso: r.rcv_date, from: swBF(r), to: swRcvTo(r) });
-      else if (r.kind !== 'head' && swRcvOn(r)) cells.push({ nid: r.rcv_nid, iso: r.rcv_date || r.req_date, from: swBF(r), to: swRcvTo(r) }); }
+      else if (r.kind === 'head' ? swHeadB(r) : swRcvOn(r)) cells.push({ nid: r.rcv_nid, iso: r.rcv_date || r.req_date, from: swBF(r), to: swRcvTo(r) }); }
   } catch (e) {}
   cells = cells.filter(c => c && c.iso).sort((a, b) => a.iso.localeCompare(b.iso) || (a.nid === r.req_nid ? -1 : 1));
   if (adj) cells = adj.cells.map((c, i) => Object.assign({ i }, c)).sort((a, b) => a.iso.localeCompare(b.iso) || (a.nid === r.req_nid ? -1 : 1));
@@ -36520,7 +36528,7 @@ async function swOpen(id) {
     const res = await Swal.fire({ width: 'min(600px, 96vw)', customClass: { popup: 'swx-pop swh-pop' }, didOpen: swhFit, html: base,
       showDenyButton: true, showCancelButton: true, confirmButtonText: swhBtn('แก้ไข', 'คืนเวรเดิม แล้วบันทึกใหม่'), denyButtonText: swhBtn('ยกเลิกรายการ', 'คืนเวรเดิมในตาราง 2'), cancelButtonText: 'ปิด', confirmButtonColor: '#4f46e5', denyButtonColor: '#dc2626' });
     if (res.isConfirmed) return swHeadLog({ row: r });
-    if (res.isDenied) { const c = await confirmAct('ยกเลิกบันทึกเปลี่ยนเวรนี้?', `${mEsc(mShortName(r.req_name || ''))} ${swFmtDate(r.req_date)}: คืนเป็น ${mEsc(swWord(r.req_from))} ในตาราง 2`, 'ยกเลิกรายการ'); if (c.isConfirmed) return swCancelHeadRow(r, false); }
+    if (res.isDenied) { const c = await confirmAct('ยกเลิกบันทึกเปลี่ยนเวรนี้?', swHeadBack(r), 'ยกเลิกรายการ'); if (c.isConfirmed) return swCancelHeadRow(r, false); }
     return;
   }
   if (head && r.status === 'approved' && r.applied && r.kind === 'swap') {   // build .254: แก้ไขภายหลัง
@@ -36753,13 +36761,13 @@ async function swCancelHeadRow(r, quiet) {
   if (!quiet && !(await swPastGuard([r.req_date, r.rcv_date], 'การยกเลิกบันทึกเปลี่ยนเวร'))) return false;   // build .501
   const [y, m, d] = swYM(r.req_date), cur = swCode(y, m, r.req_nid, d);
   const curR = r.rcv_nid && r.rcv_date ? (([yR, mR, dR]) => swCode(yR, mR, r.rcv_nid, dR))(swYM(r.rcv_date)) : null;
-  if (cur !== (r.req_to || '') || (curR !== null && curR !== (r.rcv_to || ''))) { const c = await confirmAct('เวรในตาราง 2 ถูกแก้ไขไปแล้ว', `ตอนนี้: ${mEsc(swWord(cur))} (บันทึกไว้ ${mEsc(swWord(r.req_to))})<br><small>ยังคืนเป็นเวรเดิม ${mEsc(swWord(r.req_from))} หรือไม่?</small>`, 'คืนเวรเดิม'); if (!c.isConfirmed) return false; }
+  if (cur !== (r.req_to || '') || (curR !== null && curR !== (r.rcv_to || ''))) { const c = await confirmAct('เวรในตาราง 2 ถูกแก้ไขไปแล้ว', `${[[r.req_name, r.req_date, cur, r.req_to]].concat(curR !== null ? [[r.rcv_name, r.rcv_date, curR, r.rcv_to]] : []).filter(x => (x[2] || '') !== (x[3] || '')).map(([n, iso, c, t]) => `${mEsc(mShortName(n || ''))} ${swFmtDate(iso)} ตอนนี้: ${c ? swWord(c) : 'ว่าง'} (บันทึกไว้ ${t ? swWord(t) : 'ว่าง'})`).join('<br>')}<br><br>ถ้าคืนเวรเดิม<br>${swHeadBack(r)}`, 'คืนเวรเดิม'); if (!c.isConfirmed) return false; }
   try { const { error } = await supabaseClient.rpc('swap_head_reopen', { p_id: r.id, p_cancel: true, p_reason: quiet ? 'หัวหน้าหอแก้ไขรายการ (แทนด้วยรายการใหม่)' : 'หัวหน้าหอยกเลิกรายการ' }); if (error) throw error; }
   catch (e) { showError('ทำรายการไม่สำเร็จ', /42883|pgrst202|does not exist|could not find/i.test(String((e && (e.message || e.code)) || e)) ? 'ฐานข้อมูลยังไม่มีฟังก์ชันถอนการอนุมัติ — ผู้ดูแลระบบต้องรัน supabase_patch_254.sql' : swErrText(e)); return false; }
   drWithMonth(y, m, () => setShift(r.req_nid, d, r.req_from && r.req_from !== '' ? r.req_from : null));
   if (r.rcv_nid && r.rcv_date) { const [yR, mR, dR] = swYM(r.rcv_date); drWithMonth(yR, mR, () => setShift(r.rcv_nid, dR, r.rcv_from && r.rcv_from !== '' ? r.rcv_from : null)); }   // build .273
   state.dirty = true; try { refreshAllViews(); } catch (e) {}
-  if (!quiet) { await swLoad(); renderSwaps(false); showSuccess('ยกเลิกรายการแล้ว', `${mEsc(mShortName(r.req_name || ''))} ${d}/${m}: คืนเป็น ${mEsc(swWord(r.req_from))} ในตาราง 2`); }
+  if (!quiet) { await swLoad(); renderSwaps(false); showSuccess('ยกเลิกรายการแล้ว', swHeadBack(r)); }
   return true;
 }
 // build .560: บันทึก/แก้ไขบันทึกเปลี่ยนเวร = หน้าเต็มในแท็บแลกเวร-รับเวร (ไม่ใช่ป๊อปอัป) · ปุ่ม ‹ กลับ ปุ่มเดียว
@@ -36830,11 +36838,11 @@ function swHlHTML() {
       <div class="hl3-st"><span class="hl3-stl">ผลในตาราง 2</span>${line(H.nid, H.iso, fA, H.code, 'a')}${H.rn ? line(H.rn, H.rIso, fB, H.rCode, 'b') : '<div class="hl3-si none">ไม่มีผู้รับแลก</div>'}<small class="hl3-ot">OT คำนวณใหม่อัตโนมัติ</small></div>
       <div class="hl2-g">${blk('a')}<div class="hl2-mid"><button type="button" class="hl2-sw" data-ev-click="h310" title="สลับเวรของทั้งคู่">⇄<small>สลับเวรกัน</small></button></div>${blk('b')}</div>
       ${swHeadNoteHTML(H.note)}
-      <div class="hl2-btns"><button type="button" class="hl2-b save" data-ev-click="h311"${swHlSame946() ? ' disabled' : ''}>บันทึก<small>${swHlSame946() ? (old ? 'เวรใหม่ยังเหมือนเวรเดิม · ถ้าจะคืนเวรเดิม กด "ยกเลิกรายการ"' : 'เลือกเวรใหม่ให้ต่างจากเวรเดิมก่อน') : 'เปลี่ยนตาราง 2 ทันที'}</small></button>${old ? `<button type="button" class="hl2-b cancel" data-ev-click="h312">ยกเลิกรายการ<small>คืนเวรเดิม (${mEsc(old.req_from || 'ว่าง')})</small></button>` : ''}</div>
+      <div class="hl2-btns"><button type="button" class="hl2-b save" data-ev-click="h311"${swHlSame946() ? ' disabled' : ''}>บันทึก<small>${swHlSame946() ? (old ? 'เวรใหม่ยังเหมือนเวรเดิม · ถ้าจะคืนเวรเดิม กด "ยกเลิกรายการ"' : 'เลือกเวรใหม่ให้ต่างจากเวรเดิมก่อน') : 'เปลี่ยนตาราง 2 ทันที'}</small></button>${old ? `<button type="button" class="hl2-b cancel" data-ev-click="h312">ยกเลิกรายการ<small>คืนเวรเดิม${swHeadB(old) ? (swHeadTwo(old) ? 'ทั้ง 2 คน' : 'ทั้ง 2 วัน') : ` (${mEsc(old.req_from || 'ว่าง')})`}</small></button>` : ''}</div>
     </div></div>`;
 }
 async function swHlCancel() { const H = swHl; if (!H || !H.old) return; const r = H.old;
-  const c = await confirmAct('ยกเลิกบันทึกเปลี่ยนเวรนี้?', `${mEsc(mShortName(r.req_name || ''))} ${swFmtDate(r.req_date)}: คืนเป็น ${mEsc(swWord(r.req_from))} ในตาราง 2`, 'ยกเลิกรายการ'); if (!c.isConfirmed) return;
+  const c = await confirmAct('ยกเลิกบันทึกเปลี่ยนเวรนี้?', swHeadBack(r), 'ยกเลิกรายการ'); if (!c.isConfirmed) return;
   const ok = await swCancelHeadRow(r, false); if (ok) { swHl = null; renderSwaps(false); } }
 async function swHlSave() {
   const H = swHl; if (!H) return; const old = H.old, hn = (currentLocalUser && (currentLocalUser.displayName || currentLocalUser.username)) || '';
@@ -42112,6 +42120,9 @@ input[type=password]::-ms-reveal{display:none}
 .kp1-wmn{text-align:center;margin:6px 0 0}
 :root:not(.x-) :is(#verSeg,.sched-group-switch):not(#_n):not(#_p)>button:not(#_m){position:relative;width:auto;min-width:54px!important;height:42px!important;padding:2px 8px 15px!important;border-radius:13px!important}:root:not(.x-) #verSeg:not(#_n)>button:not(#_m)::after{top:auto;width:auto;height:auto;background:none;box-shadow:none;border-radius:0;animation:none}.sched-menu-tgl.ovf-has::after{display:none!important}:root:not(.x-) :is(#verSeg,.sched-group-switch):not(#_n)>button:not(#_m)::after{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:.64rem;line-height:1.1;font-weight:700;white-space:nowrap}
 :root:not(.x-) #verSeg:not(#_n):not(#_p) #verBtn1:not(#_m)::after{content:'ประกาศ'}:root:not(.x-) #verSeg:not(#_n):not(#_p) #verBtn2:not(#_m)::after{content:'ใช้จริง'}:root:not(.x-) #verSeg:not(#_n):not(#_p) #verBtnC:not(#_m)::after{content:'เทียบ'}:is(#grpBtnJad,#otGrpJad)::after{content:'พยาบาล'}:is(#grpBtnNong,#otGrpNong)::after{content:'ผู้ช่วยฯ'}:is(#grpBtnExt,#otGrpExt)::after{content:'นอกหอ'}:is(#grpBtnAll,#otGrpAll)::after{content:'ทั้งหมด'}
+/* .952 */ .st-more .sched-mode-bar.st-float{flex-wrap:nowrap}.st-more .sched-mode-bar.st-float>*{flex:none}
+.swo-tx .nb{display:inline-block;max-width:100%}.swo-tx .nbs{font-style:normal}@media (max-width:760px){.swo-tx small .nb{display:block}.swo-tx .nbs{display:none}}@media (max-width:480px){#swoDayBox .drd-hero{gap:9px}#swoDayBox .drd-dn{padding-left:8px;padding-right:8px;min-width:0;font-size:1.9rem}#swoDayBox .drd-dt{min-width:0}#swoDayBox .drd-dt b{font-size:1rem}#swoDayBox .drd-tot{gap:4px}#swoDayBox .drd-tot>div{padding:6px 6px;min-width:42px}}@media (max-width:380px){#swoDayBox .drd-hero{gap:6px;padding-left:12px;padding-right:12px}#swoDayBox .drd-dn{font-size:1.5rem;padding-left:6px;padding-right:6px}#swoDayBox .drd-dt b{font-size:.9rem}#swoDayBox .drd-tot>div{padding:6px 4px;min-width:38px}}.ver-ro952 :is(#shiftPalette .auto-btn,.sched-dz946,#btnClearAll){display:none!important}
+:root:not(.x-) #verSeg:not(#_n):not(#_p)>button.draft:not(#_m)::after{top:auto;right:0;width:auto;height:auto;background:none;box-shadow:none;border-radius:0;animation:none}
 </style>
 </body>
 </html>
