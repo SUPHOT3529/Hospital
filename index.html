@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-FC08EURRDVnYXGsnfw7ZBuJTtIxGmOfO6BMwU9mXzSc=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-h+yczL43xBrhvum2TLaXLxinzunFFOfnQh994sMNw7E=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-FC08EURRDVnYXGsnfw7ZBuJTtIxGmOfO6BMwU9mXzSc=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-aUC80KJpBYN8/4Hg6f55arB18WaaVk1k6KeDXib2aD4=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -1829,7 +1829,7 @@ table.schedule.kpi-xt .kx-s{box-sizing:border-box}
 :root.dk .kdz-blk.ward{background:rgba(30,41,59,.72);border-color:rgba(148,163,184,.28)}:root.dk .kdz-blkh{color:#cbd5e1;border-right-color:rgba(148,163,184,.25)}
 :root.dk .kb-cendoc{background:rgba(14,116,144,.18);border-color:rgba(56,189,248,.4)}:root.dk .kb-cdh{color:#7dd3fc}
 :root.dk .kdz-blk .kdz-doc,:root.dk .kb-cendoc .kdz-doc{background:rgba(15,23,42,.8);border-color:rgba(148,163,184,.3);color:#e2e8f0}
-.kc-wrap{display:grid;gap:14px;padding-bottom:16px}.kc-dzblk{border:1px solid var(--k-bd,#e2e8f0);border-top:3px solid var(--kdz,#0e7490);border-radius:14px;background:var(--k-bg,#fff);padding:12px 14px;display:grid;gap:10px}.kc-dzhead{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.kc-dzhead>span{font-size:1rem;font-weight:800}.kc-dzhead>small{font-size:.76rem;color:var(--k-mu,#64748b);font-weight:500}.kc-dzhead>.kpi-b:first-of-type{margin-left:auto}.kc-f{display:grid;gap:4px}.kc-f .kc-row{font-size:.86rem}
+.kc-wrap{display:grid;gap:14px;padding-bottom:16px}.kc-fs{display:grid;gap:14px;min-width:0;margin:0;padding:0;border:0}.kc-ro .kc-fs button{display:none}.kc-ro .kc-fs :is(input,select){opacity:1;cursor:default;-webkit-text-fill-color:currentColor}.kc-ronote{margin:0;padding:8px 12px;border-radius:10px;background:#f1f5f9;color:#334155;font-weight:700}.kc-dzblk{border:1px solid var(--k-bd,#e2e8f0);border-top:3px solid var(--kdz,#0e7490);border-radius:14px;background:var(--k-bg,#fff);padding:12px 14px;display:grid;gap:10px}.kc-dzhead{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.kc-dzhead>span{font-size:1rem;font-weight:800}.kc-dzhead>small{font-size:.76rem;color:var(--k-mu,#64748b);font-weight:500}.kc-dzhead>.kpi-b:first-of-type{margin-left:auto}.kc-f{display:grid;gap:4px}.kc-f .kc-row{font-size:.86rem}
 .kc-h{display:flex;align-items:center;gap:10px;margin:4px 0 0;font-size:1rem}.kc-h small{font-size:.76rem;color:var(--k-mu);font-weight:500}.kc-h .kpi-b{margin-left:auto}
 .kc.kc-page{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .kz-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -10664,7 +10664,7 @@ async function syncToCloud(payload) {
         return false;
       }
       const remoteChanged = cur && cur.data && !sameTs(cur.updated_at, attempt === 0 ? tsAtStart : lastKnownCloudUpdatedAt);
-      const toWrite = remoteChanged ? mergePayload(attempt === 0 ? baseAtStart : cloudBase, payload, cur.data) : payload;
+      const toWrite = kpiCfgPin(remoteChanged ? mergePayload(attempt === 0 ? baseAtStart : cloudBase, payload, cur.data) : payload, cur && (cur.data || cloudBase));   /* .954 */
       if (remoteChanged) console.log('[Cloud sync] มีผู้ใช้อื่นบันทึกไว้ก่อน → รวมการแก้ไขของเครื่องนี้เข้ากับข้อมูลล่าสุด');
       const nowIso = new Date().toISOString();
       let wrote = false;
@@ -16038,7 +16038,7 @@ function kpiShell(body) {   /* .898: KPI Phase 1 — Role Pill + 5 Tabs with Not
     <div class="kpi">${body}</div>`;
   }
   if (kpiView === 'cfg') return `<div class="ot-head kpi-head"><span class="sh-ttl">⚙️ ตั้งค่า KPI หน่วยงาน</span><button type="button" class="kpi-back" data-k="cfgback" title="กลับไปหน้าเดิม">‹ กลับ</button>
-      <span class="hb-pill kpi-act"><button type="button" class="btn-white" style="background:#0e7490;color:#fff" data-k="cf-save" title="บันทึกการตั้งค่า">💾<span class="kl">บันทึก</span></button></span></div>
+      <span class="hb-pill kpi-act">${kpiIsHead() ? '<button type="button" class="btn-white" style="background:#0e7490;color:#fff" data-k="cf-save" title="บันทึกการตั้งค่า">💾<span class="kl">บันทึก</span></button>' : '<span class="kpi-chip" style="background:#f1f5f9;color:#475569">👁️ ดูอย่างเดียว</span>'}</span></div>
     <div class="kpi">${body}</div>`;
   return `<div class="ot-head kpi-head"><span class="kp1-head-l"><span class="sh-ttl">📈 KPI หน่วยงาน</span>${rolePill ? '<span class="kp1-role-pill">' + rolePill + '</span>' : ''}</span>
       ${T.length > 1 ? `<div class="st-seg kpi-seg" role="tablist">${T.map(t => tab(t, '')).join('')}</div>` : ''}
@@ -18881,17 +18881,28 @@ function kpiCfgHTML() {
       <div class="kz-items"><div class="kz-ih"><span>หัวข้อประเมิน</span><span>ชนิดคำตอบ</span><span>หน่วย / ตัวเลือก</span><span>เป้าหมาย</span><span></span></div>${z.items.map((it, ii) => `<div class="kz-it"><input data-cfz="label" data-z="${zi}" data-i="${ii}" value="${mEsc(it.label)}" placeholder="หัวข้อ"><span>${tsel(zi, ii, it.type)}</span><span>${extra(zi, ii, it)}</span><span>${tgt(zi, ii, it)}</span><button type="button" class="kz-x" data-k="cf-idel" data-z="${zi}" data-i="${ii}" title="ลบหัวข้อ">✕</button></div>`).join('')}</div>
       <button type="button" class="kz-add" data-k="cf-iadd" data-z="${zi}">＋ เพิ่มหัวข้อ</button></section>`).join('');
   const names = new Set(c.dz.map(z => z.name.trim().toLowerCase())), pre = KPI_DZ_PRESET.filter(p => !names.has(p.name.toLowerCase()));
-  return `<div class="kc-wrap">
+  const ro = !kpiIsHead();   /* .954: แอดมินดูอย่างเดียว */
+  return `<div class="kc-wrap${ro ? ' kc-ro' : ''}">${ro ? '<p class="kc-ronote">👁️ ดูอย่างเดียว · แก้ไขได้เฉพาะหัวหน้าหอ</p>' : ''}<fieldset class="kc-fs"${ro ? ' disabled' : ''}>
     <section class="kc-dzblk" style="--kdz:#0e7490"><div class="kc-dzhead"><span>📅 กำหนดส่งและการบันทึก</span><small>ใช้กับทุกเอกสารและทุกเคส</small></div><div class="kc kc-page">${p1Card}</div></section>
     <section class="kc-dzblk" style="--kdz:#ff006e"><div class="kc-dzhead"><span>🩹 แผลกดทับ (HAPI)</span><small>ค่าเริ่มต้นตามเอกสาร HAPI</small><button type="button" class="kpi-b" data-k="cf-reset-pi" title="คืนค่าเฉพาะหมวด HAPI · หมวดอื่นไม่เปลี่ยน">↺ ค่าเริ่มต้นเฉพาะ HAPI</button></div>${piCrit}</section>
     <section class="kc-dzblk" style="--kdz:#2563eb"><div class="kc-dzhead"><span>🧠 Stroke HA</span><small>ค่าเริ่มต้นตามไฟล์ MED ช.xlsx (5 หมวด 34 ข้อ)</small><button type="button" class="kpi-b" data-k="cf-reset-stroke" title="คืนค่าเฉพาะหมวด Stroke · หมวดอื่นไม่เปลี่ยน">↺ ค่าเริ่มต้นเฉพาะ Stroke</button></div>${strokeCrit}</section>
     <section class="kc-dzblk" style="--kdz:#dc2626"><div class="kc-dzhead"><span>❤️ STEMI / ACS</span><small>ค่าเริ่มต้นตามเอกสาร Service Plan STEMI (17 ข้อ)</small><button type="button" class="kpi-b" data-k="cf-reset-stemi" title="คืนค่าเฉพาะหมวด STEMI · หมวดอื่นไม่เปลี่ยน">↺ ค่าเริ่มต้นเฉพาะ STEMI</button></div>${stemiCrit}</section>
     <section class="kc-dzblk" style="--kdz:#7c3aed"><div class="kc-dzhead kz-1"><span><span class="kz-f">➕ โรคเพิ่มเติมจากเอกสารใหม่</span><span class="kz-s">➕ โรคเพิ่มเติม</span></span><small>${c.dz.length} รายการ<span class="kz-f"> (นอกจาก 3 โรคหลัก)</span></small>${pre.length ? `<button type="button" class="kpi-b pri" data-k="cf-lib">📚 คลังโรค<span class="kz-cnt">${pre.length}</span></button>` : ''}<button type="button" class="kpi-b" data-k="cf-zadd" title="เพิ่มโรคจากเอกสารใหม่"><span class="kz-f">＋ เพิ่มโรคจากเอกสารใหม่</span><span class="kz-s">＋ เพิ่ม</span></button></div>
-      <div class="kz-list">${dz || '<div class="kpi-empty">ยังไม่มีโรคเพิ่มเติม · ใช้เฉพาะ 3 โรคหลักตามเอกสารส่วนกลาง</div>'}</div></section>
+      <div class="kz-list">${dz || '<div class="kpi-empty">ยังไม่มีโรคเพิ่มเติม · ใช้เฉพาะ 3 โรคหลักตามเอกสารส่วนกลาง</div>'}</div></section></fieldset>
     ${kpiIsAdmin() ? '<section class="kc-dzblk" style="--kdz:#64748b"><div class="kc-dzhead"><span>🧹 ล้างข้อมูลตัวชี้วัด</span><small>ใช้เมื่อกดผิดหรือกรอกผิดงวด · เฉพาะแอดมิน</small><button type="button" class="kpi-b" data-k="p1-rst">เปิดหน้าล้างข้อมูล ›</button></div></section>' : ''}
   </div>`;
 }
+const kpiCfgNo = () => !kpiIsHead() && (showError('บันทึกการตั้งค่าไม่ได้', 'แอดมินหอดูได้อย่างเดียว · แก้เกณฑ์ KPI ได้เฉพาะหัวหน้าหอ'), true);   /* .954 */
+/* .954: แอดมินบันทึกตารางเวรได้ตามเดิม แต่เกณฑ์ KPI ในก้อนเดียวกันใช้ค่าบนคลาวด์เสมอ (ฐานข้อมูล p12 ปฏิเสธถ้าต่างกัน) */
+function kpiCfgPin(d, remote) {
+  if (!kpiIsAdmin() || !d || !remote) return d;
+  const a = remote.orgInfo && remote.orgInfo.kpiCfg, b = d.orgInfo && d.orgInfo.kpiCfg; if (jsonEq(a, b) && jsonEq(remote.kpiCfg, d.kpiCfg)) return d;
+  const put = (o, v) => { o = Object.assign({}, o || {}); if (v === undefined) delete o.kpiCfg; else o.kpiCfg = JSON.parse(JSON.stringify(v)); return o; };
+  const out = put(d, remote.kpiCfg); if (out.orgInfo || a !== undefined) out.orgInfo = put(out.orgInfo, a);
+  if (state.orgInfo || a !== undefined) state.orgInfo = put(state.orgInfo, a); kpiCfgDraft = null; kpiCfgDirty = false; return out;
+}
 function kpiCfgInput(el) {   // แก้ค่าใน draft (ไม่วาดใหม่ ยกเว้นเปลี่ยนชนิด/ช่วงที่ต้องคำนวณ)
+  if (!kpiIsHead()) return;   /* .954 */
   const c = kpiCfgD(); kpiCfgDirty = true;
   if (el.dataset.req) {   /* .925 */
     const [id, k] = el.dataset.req.split('|'), f = KPI_REQ.find(z => z[0] === id)[3].find(x => x[0] === k), q = c.req = Object.assign({}, c.req), m = q[id] = Object.assign({}, q[id]); kpiReqOpen = true;
@@ -18917,6 +18928,7 @@ function kpiCfgInput(el) {   // แก้ค่าใน draft (ไม่วา�
 let kpiCfgT = 0;
 function kpiCfgRedrawSoon() { clearTimeout(kpiCfgT); kpiCfgT = setTimeout(() => { const a = document.activeElement, k = a && a.dataset && a.dataset.cf; if (!k) return; renderKpi().then(() => { const n = document.querySelector(`#kpiWrap [data-cf="${k}"]`); if (n) { n.focus(); try { n.select(); } catch (e) {} } }); }, 700); }
 async function kpiCfgAct(k, el) {
+  if (kpiCfgNo()) return;   /* .954 */
   const c = kpiCfgD(), zi = +el.dataset.z, ii = +el.dataset.i;
   if (k === 'cf-save') return kpiCfgSave();
   if (k === 'cf-reset' || k === 'cf-reset-pi') { Object.assign(c, JSON.parse(JSON.stringify(KC_DEF))); }
@@ -18932,6 +18944,7 @@ async function kpiCfgAct(k, el) {
   kpiCfgDirty = true; renderKpi();
 }
 async function kpiLibDlg() {   /* .729: เลือกหลายรายการจากคลัง */
+  if (kpiCfgNo()) return;   /* .954 */
   const c = kpiCfgD(), has = new Set(c.dz.map(z => z.name.trim().toLowerCase())), cats = [...new Set(KPI_DZ_LIB.map(z => z.cat))];
   const html = `<div class="kl"><input class="kl-q" id="klQ" placeholder="ค้นหาอาการ / โรค / หัวข้อ" autocomplete="off">
     ${cats.map(ct => `<div class="kl-cat" data-cat><b>${mEsc(ct)}</b>${KPI_DZ_LIB.filter(z => z.cat === ct).map(z => { const on = has.has(z.name.toLowerCase());
@@ -18945,7 +18958,7 @@ async function kpiLibDlg() {   /* .729: เลือกหลายรายก�
   kpiCfgDirty = true; renderKpi(); showSuccess(`เพิ่ม ${r.value.length} รายการ`, '<small>ตรวจหัวข้อ / เป้าหมาย แล้วกด 💾 บันทึก</small>');
 }
 async function kpiCfgSave() {
-  if (!kpiCanSee() || (typeof hasEditAccess === 'function' && !hasEditAccess())) return;
+  if (kpiCfgNo() || (typeof hasEditAccess === 'function' && !hasEditAccess())) return;   /* .954 */
   const c = kpiCfgD(), e = t => { const x = document.getElementById('kcErr'); if (x) x.textContent = t; showError('ยังบันทึกไม่ได้', mEsc(t)); return false; };
   if (![c.brk, ...c.br, c.acute, c.heal, c.every, c.goal].every(Number.isFinite)) return e('กรอกตัวเลขเกณฑ์ให้ครบทุกช่อง');
   if (c.brk < 6 || c.brk > 23) return e('Braden กลุ่มเสี่ยงต้องอยู่ระหว่าง 6–23');
@@ -19713,7 +19726,7 @@ function kpiDzPick(sel, can, piOn) {   /* .739: 3 โรคหลักตาม
   const onBi = KPI_BUILTIN_DZ.filter(z => sel.includes(z.id));
   const oBi = `<option value="pi:1"${piOn ? ' hidden disabled' : ''}>🩹 แผลกดทับ (HAPI)</option>` + KPI_BUILTIN_DZ.filter(z => !sel.includes(z.id)).map(z => `<option value="id:${z.id}">${mEsc(z.short)}</option>`).join('');
   const o1 = dz.filter(z => !sel.includes(z.id)).map(z => `<option value="id:${mEsc(z.id)}">${mEsc(z.name)}</option>`).join('');
-  const o2 = can ? cats.map(ct => { const L = KPI_DZ_LIB.filter(z => z.cat === ct && !has.has(z.name.toLowerCase())); return L.length ? `<optgroup label="📚 โรคเพิ่มเติม (${mEsc(ct)})">${L.map(z => `<option value="lib:${mEsc(z.name)}">${mEsc(z.name)}</option>`).join('')}</optgroup>` : ''; }).join('') : '';
+  const o2 = can && !kpiIsAdmin() ? cats.map(ct => { const L = KPI_DZ_LIB.filter(z => z.cat === ct && !has.has(z.name.toLowerCase())); return L.length ? `<optgroup label="📚 โรคเพิ่มเติม (${mEsc(ct)})">${L.map(z => `<option value="lib:${mEsc(z.name)}">${mEsc(z.name)}</option>`).join('')}</optgroup>` : ''; }).join('') : '';
   return `<div class="w2 kf-dzp"><select id="kfDzS"><option value="">＋ เลือกโรค / แบบฟอร์มที่ติดตาม</option><optgroup label="📋 7 ภาวะอาการหลักตามเอกสาร KPI">${oBi}</optgroup>${o1 ? `<optgroup label="โรคเพิ่มเติมของหอผู้ป่วย">${o1}</optgroup>` : ''}${o2}</select>
     <div class="kf-dz" id="kfDzL">${piOn ? kpiDzChip('pi:1', '🩹 แผลกดทับ (HAPI)') : ''}${onBi.map(z => kpiDzChip('id:' + z.id, z.short)).join('')}${on.map(z => kpiDzChip('id:' + z.id, z.name)).join('')}</div></div>`;
 }
@@ -19729,6 +19742,7 @@ async function kpiDzFromLib(names) {
   const raw = Object.assign({}, (state.orgInfo && state.orgInfo.kpiCfg) || {}), dz = Array.isArray(raw.dz) ? raw.dz.slice() : [], ids = [];
   names.forEach(n => { const p = KPI_DZ_LIB.find(x => x.name === n); if (!p) return; const ex = dz.find(z => z.name.trim().toLowerCase() === n.toLowerCase());
     if (ex) return ids.push(ex.id); const id = kpiUid('z'); dz.push({ id, name: p.name, code: KPI_DZ_CODE[p.name] || '', items: p.items.map(i => Object.assign({ id: kpiUid('i') }, JSON.parse(JSON.stringify(i)))) }); ids.push(id); });
+  if (kpiIsAdmin() && dz.length !== (Array.isArray(raw.dz) ? raw.dz.length : 0)) { kpiCfgNo(); return null; }   /* .954 */
   raw.dz = dz; const prev = state.orgInfo; state.orgInfo = Object.assign({}, state.orgInfo || {}, { kpiCfg: raw }); state.dirty = true;
   try { await persistAll(); if (kpiCfgDraft) kpiCfgDraft = null; return ids; } catch (x) { state.orgInfo = prev; showError('เพิ่มโรค / ภาวะไม่สำเร็จ', mEsc(x.message || String(x))); return null; }
 }
