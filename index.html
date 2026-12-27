@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-FC08EURRDVnYXGsnfw7ZBuJTtIxGmOfO6BMwU9mXzSc=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-JsZuC0R62qitLt7EijcbOw6IPH9RG4+5p+vOv4zYRso=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-FC08EURRDVnYXGsnfw7ZBuJTtIxGmOfO6BMwU9mXzSc=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-Hvgr+4QCCCpYjuRUM3hETmuqpWR6rDcsy/JtiyoIEiQ=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -10018,7 +10018,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.26.952';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.27.953';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -13125,6 +13125,7 @@ function kpiDzBuildSumPdfPages(gid) {
 }
 async function kpiDzPreviewPdf(gid) {
   gid = gid || (kpiGv !== 'all' ? kpiGv : 'pi');
+  if (!kpiCanAccessDzDoc(gid)) { if (!kpiFsWin) showError('เปิดเอกสารนี้ไม่ได้', 'เอกสารนี้มีรายชื่อผู้ป่วย เปิดได้เฉพาะพยาบาลที่หัวหน้าหอมอบหมาย หัวหน้าหอ และแอดมินหอ'); return; }   /* .953 */
   const info = kpiDzDocInfo(gid), isHead = kpiCanSee();
   if (typeof html2canvas === 'undefined' || typeof pdsDialog !== 'function') {
     return showError('สร้าง PDF ไม่ได้', 'ไลบรารีสร้างตัวอย่าง PDF ยังโหลดไม่เสร็จ — ลองใหม่อีกครั้ง');
@@ -13170,6 +13171,7 @@ async function kpiDzPreviewPdf(gid) {
 function kpiOpenDzDoc(gid) {
   if (typeof Swal === 'undefined') return;
   gid = gid || (kpiGv !== 'all' ? kpiGv : 'pi');
+  if (!kpiCanAccessDzDoc(gid)) { if (!kpiFsWin) showError('เปิดเอกสารนี้ไม่ได้', 'เอกสารนี้มีรายชื่อผู้ป่วย เปิดได้เฉพาะพยาบาลที่หัวหน้าหอมอบหมาย หัวหน้าหอ และแอดมินหอ'); return; }   /* .953 */
   const isHead = kpiCanSee(), { R, list } = kpiDzDocList(gid), info = kpiDzDocInfo(gid);
   const cen = isHead && kpiP1IsCentral(gid), cenSub = cen ? kpiP1SubFor(gid) : null;
   const regData = kpiDzRegData(gid, list), gap = list.map(r => [r, kpiMissZ(r, gid)]).filter(x => x[1].length), ask = kpiCanSee() || kpiP1IsMyDoc((KPI_P1_DOCS.find(x => x.gv === gid) || {}).key);   /* .946 */
@@ -15012,7 +15014,8 @@ function kpiP1DocCardHTML(d, pk, isHead) {
   const mineD = kpiP1Doer(d.key), rj = st === 'rejected';
   // Zone A: ปุ่มเอกสารแผนก (ย้ายมาจากหน้าภาพรวม มาอยู่รวมในหน้าเอกสารให้ชัดเจน)
   const fileActs = [];
-  if (d.gv) {
+  if (d.gv && !canAcc) fileActs.push('<small class="kp1-note946">🔒 เปิดได้เฉพาะพยาบาลที่หัวหน้าหอมอบหมาย หัวหน้าหอ และแอดมินหอ</small>');   /* .953 */
+  else if (d.gv) {
     if (d.key === 'pi' && kpiP1Doer('pi')) fileActs.push('<button type="button" class="kp1-fbtn" data-k="p1-pitot">✏️ ลงยอดหอ</button>');
     fileActs.push(`<button type="button" class="kp1-fbtn" data-k="dz-doc" data-v="${mEsc(d.gv)}">📄 ${st === 'draft' || rj ? 'ดูฉบับร่าง' : 'เปิดเอกสาร'}</button>`);
     if (d.tab && canAcc) fileActs.push(`<button type="button" class="kp1-fbtn" data-k="p1-openform" data-tab="${mEsc(d.tab)}">📑 เปิดแบบฟอร์ม</button>`);   /* .952: ถูกตีกลับแล้วต้องไปแบบฟอร์มได้ */
