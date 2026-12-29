@@ -42734,6 +42734,15 @@ html:root:root.gx #kpiWrap .kpi-head:not(#_n) { background-image:linear-gradient
 @media (min-width:1000px) { :root.gx .gx-sum .ksum-card:last-child:nth-child(odd) { grid-column:1/-1; } }
 /* ป้ายครบ/ขาด/เกินหน้าแรกตอนกลางคืน: พื้นเข้มขึ้นให้ตัวหนังสือขาวอ่านชัด */
 :root.gx.dk .m-status.ok, :root.gx.dk .d-sum-st.ok { background:#1f7a37 !important; } :root.gx.dk .m-status.short, :root.gx.dk .d-sum-st.short { background:#b3391b !important; } :root.gx.dk .m-status.over, :root.gx.dk .d-sum-st.over { background:#8f5600 !important; }
+/* จอคอมแคบ 1200-1365: ป้ายบทบาทไม่ถูกแท็บทับ · จอ 1366 ขึ้นไปเหมือนเดิม */
+@media (min-width:1200px) and (max-width:1365px) {
+  :root:root.gx .kpi-head .kpi-act .btn-white .kl:not(#_n) { display:none!important; }
+  :root:root.gx .kpi-head .kpi-seg button:not(#_n) { padding:0 8px; gap:4px; }
+  :root:root.gx #kpiWrap .gx-ward .kb-psel:not(#_n) { width:124px; min-width:0; } :root:root.gx #kpiWrap .gx-ward .kb-sel:not(#_n) { width:158px; min-width:0; }
+}
+@media (min-width:1200px) and (max-width:1299px) { :root:root.gx .kpi-head .kpi-seg button .kpi-svg-ic:not(#_n) { display:none!important; } :root:root.gx #kpiWrap .gx-ward .kb-psel:not(#_n) { width:112px; } :root:root.gx #kpiWrap .gx-ward .kb-sel:not(#_n) { width:136px; } }
+/* โทรศัพท์จอเล็กมาก: ซ่อนไอคอนหน้าชื่อเอกสาร ให้ชื่ออ่านได้เต็มบรรทัดขึ้น */
+@media (max-width:359px) { :root:root.gx #kpiWrap .gx-di .kp1-dcard-top > .gx-ic:not(#_n) { display:none; } :root:root.gx #kpiWrap .gx-di .kp1-dcard-top:not(#_n) { gap:6px; } :root:root.gx #kpiWrap .gx-tools:not(#_n) { flex-wrap:wrap; } :root:root.gx #kpiWrap .gx-find:not(#_n) { flex:1 1 100%; } :root:root.gx #kpiWrap .gx-di .kp1-dcard-top > .kp1-stb:not(#_n) { width:104px; min-width:104px; padding-left:5px; padding-right:5px; } :root:root.gx .kpi-head .kp1-role-pill:not(#_n) { display:none; } }
 </style>
 <script id="gxKpi">/* dev951k: ชุดกระจกกลาง (gx) + หน้า KPI แบบใหม่ · จัดวางของเดิมใหม่เท่านั้น ปุ่ม/สิทธิ์/การบันทึกใช้โค้ดเดิมทั้งหมด (data-k เดิม) · ปิดได้ด้วย localStorage smnc_gx=0 */
 (() => {
