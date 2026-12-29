@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-FC08EURRDVnYXGsnfw7ZBuJTtIxGmOfO6BMwU9mXzSc=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-aewOFpcRuQWp7KoJdt6zueflL6FkmLG1q5CbWRkCz4I=' 'sha256-O986a2ygqOp1wiZnODrfkpg3ZhkJIgclAJ+DdY6zJwQ=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-FC08EURRDVnYXGsnfw7ZBuJTtIxGmOfO6BMwU9mXzSc=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-4QeFOvzJ/j4uB0KUhJolRt2kMZcklXgyQ4RbbnMql4M=' 'sha256-6jBUm6pY9zMCbku8bIsZzhqPyJAvCbYxIIieW2DWnLQ=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -10018,7 +10018,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.29.957';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.30.958';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -42749,6 +42749,43 @@ html:root:root.gx #kpiWrap .kpi-head:not(#_n) { background-image:linear-gradient
 :root:root.gx #kpiWrap .gx-top .hubn946 > div > b:not(#_n), :root:root.gx #kpiWrap .gx-top .hubn946 > div > small:not(#_n), :root:root.gx #kpiWrap .gx-top .hubn946 > div > button:not(#_n) { white-space:nowrap; flex:none; }
 @media (max-width:999px) { :root:root.gx #kpiWrap .gx-top .hubn946 > div:not(#_n) { padding:6px 12px; border-radius:16px; } }
 @media (min-width:761px) and (max-width:1199.98px) { :root.gx #kpiWrap .gx-dash .gx-doc .kp1-fl { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+
+/* .958: สีพื้นบล็อกเอกสารตามสถานะ · รอตรวจ=เหลือง ตีกลับ=แดง อนุมัติแล้ว=เขียว ข้อมูลเปลี่ยนหลังอนุมัติ=ส้ม (ทั้งแบบกระจกและพื้นทึบ) */
+:root.gx { --gx-yw:#fef08a; --gx-ywb:#eab308; --gx-rd:#fecdd3; --gx-rdb:#fb7185; --gx-gn:#bbf7d0; --gx-gnb:#4ade80; --gx-og:#fed7aa; --gx-ogb:#fb923c; }
+:root.gx.dk { --gx-yw:#5b4a06; --gx-ywb:#eab308; --gx-rd:#5f1428; --gx-rdb:#fb7185; --gx-gn:#0b4a34; --gx-gnb:#34d399; --gx-og:#63300b; --gx-ogb:#fb923c; }
+:root.gx #kpiWrap .gx-tile.s-wait, :root.gx #kpiWrap .gx-di .kp1-dcard.gx-on.s-wait { background:var(--gx-yw); }
+:root.gx #kpiWrap .gx-tile.s-rej, :root.gx #kpiWrap .gx-di .kp1-dcard.gx-on.s-rej { background:var(--gx-rd); }
+:root.gx #kpiWrap .gx-tile.s-ok, :root.gx #kpiWrap .gx-di .kp1-dcard.gx-on.s-ok { background:var(--gx-gn); }
+:root.gx #kpiWrap .gx-tile.s-chg, :root.gx #kpiWrap .gx-di .kp1-dcard.gx-on.s-chg { background:var(--gx-og); }
+:root.gx #kpiWrap .gx-tile.s-wait:not(.on) { border-color:var(--gx-ywb); } :root.gx #kpiWrap .gx-tile.s-rej:not(.on) { border-color:var(--gx-rdb); } :root.gx #kpiWrap .gx-tile.s-ok:not(.on) { border-color:var(--gx-gnb); } :root.gx #kpiWrap .gx-tile.s-chg:not(.on) { border-color:var(--gx-ogb); }
+:root.gx #kpiWrap .gx-tile:is(.s-wait,.s-rej,.s-ok,.s-chg):not(._), :root.gx #kpiWrap .gx-di .kp1-dcard:is(.s-wait,.s-rej,.s-ok,.s-chg) { --gx-mu:#334155; --gx-ac:#0b5268; } :root.gx.dk #kpiWrap .gx-tile:is(.s-wait,.s-rej,.s-ok,.s-chg):not(._), :root.gx.dk #kpiWrap .gx-di .kp1-dcard:is(.s-wait,.s-rej,.s-ok,.s-chg) { --gx-mu:#dbe4ef; --gx-ac:#bae6fd; }
+:root.gx #kpiWrap :is(.gx-tile,.gx-di .kp1-dcard):is(.s-wait,.s-rej,.s-ok,.s-chg) .gx-st i[class~="m-fut"] { background:rgba(71,85,105,.28); } :root.gx.dk #kpiWrap :is(.gx-tile,.gx-di .kp1-dcard):is(.s-wait,.s-rej,.s-ok,.s-chg) .gx-st i[class~="m-fut"] { background:rgba(226,232,240,.28); }
+/* สีเดียวกันในป้าย แถบเดือน และตารางทั้งปี */
+:root.gx #kpiWrap .kp1-stb.c-blue:not(#_n) { background:#fde047; border-color:#ca8a04; color:#422006; }
+:root.gx #kpiWrap .gx-st .m-wait { background:#ca8a04; } :root.gx #kpiWrap .gx-st .m-chg { background:#ea580c; }
+:root.gx:not(.dk) #kpiWrap .gx-c.m-wait { background:#fef08a; color:#713f12; } :root.gx.dk #kpiWrap .gx-c.m-wait { background:rgba(234,179,8,.3); color:#fde047; }
+:root.gx:not(.dk) #kpiWrap .gx-c.m-chg { background:#fed7aa; color:#7c2d12; } :root.gx.dk #kpiWrap .gx-c.m-chg { background:rgba(234,88,12,.32); color:#fdba74; }
+:root.gx #kpiWrap .gx-di .s-wait .gx-sp .now { border-color:#ca8a04; }
+/* ตัวหนังสือบนพื้นสี: เข้มขึ้นตอนกลางวัน สว่างขึ้นตอนกลางคืน (อย่างน้อย 4.5:1) */
+:root.gx:not(.dk) #kpiWrap .gx-tile:is(.s-wait,.s-rej,.s-ok,.s-chg):not(._), :root.gx:not(.dk) #kpiWrap .gx-di .kp1-dcard:is(.s-wait,.s-rej,.s-ok,.s-chg) { --gx-ch:#7c2d12; --gx-tx:#0f172a; }
+:root.gx:not(.dk) #kpiWrap :is(.gx-tile,.gx-di .kp1-dcard):is(.s-wait,.s-rej,.s-ok,.s-chg) .kp1-stb.c-bad:not(#_n), :root.gx:not(.dk) #kpiWrap .gx-di .kp1-dcard:is(.s-rej,.s-chg) .kp1-dcard-note:not(#_n) { background:#fff1f2; border-color:#e11d48; color:#9f1239; }
+:root.gx:not(.dk) #kpiWrap .gx-di .kp1-dcard:is(.s-wait,.s-rej,.s-ok,.s-chg) .kp1-own946:not(#_n) { background:#fff; border-color:#0b5268; color:#0b5268; }
+:root.gx:not(.dk) #kpiWrap .gx-di .kp1-dcard:is(.s-wait,.s-rej,.s-ok,.s-chg) .gx-sp span:not(#_n) { color:#1e293b; }
+:root.gx.dk #kpiWrap .gx-di .kp1-dcard:is(.s-wait,.s-rej,.s-ok,.s-chg) .kp1-dcard-meta:not(#_n) { color:#dbe4ef; }
+/* .958: จอคอมพิวเตอร์ แผงเอกสารที่เลือกแสดงครบทั้งใบ ไม่มีแถบเลื่อนในกรอบ · หัวข้อ ปุ่ม และช่องเดือนอยู่แถวเดียวกัน */
+@media (min-width:1200px) {
+  :root.gx #kpiWrap .gx-docs { grid-template-columns:minmax(0,1fr) clamp(400px,calc(100% - 600px),580px); }
+  :root.gx #kpiWrap .gx-di { top:var(--gx-st,12px); }
+  :root.gx #kpiWrap .gx-di .kp1-dcard.gx-on { display:flex; flex-direction:column; gap:7px; max-height:none; min-height:0; overflow:visible; padding:11px 13px; }
+  :root.gx #kpiWrap .gx-di .kp1-dcard.gx-on > * { min-width:0; margin:0; }
+  :root.gx #kpiWrap .gx-di .kp1-dcard.gx-on > .kp1-dcard-zone { display:flex; flex-flow:row wrap; align-items:center; gap:5px 8px; padding:5px 10px; }
+  :root.gx #kpiWrap .gx-di .kp1-dcard.gx-on > .kp1-dcard-zone > * { margin:0; min-width:0; max-width:100%; } :root.gx #kpiWrap .gx-di .kp1-dcard.gx-on > .kp1-dcard-zone > div { flex:1 1 100%; }
+  :root.gx #kpiWrap .gx-di .kp1-dcard.gx-on > .kp1-dcard-zone > .kp1-zone-lbl { flex:0 0 auto; }
+  :root.gx #kpiWrap .gx-di .kp1-dcard.gx-on > .kp1-dcard-zone > .kp1-dcard-acts:not(#_n) { flex:1 1 200px; }
+  :root.gx #kpiWrap .gx-di .kp1-dcard.gx-on > .kp1-dcard-zone.wf { position:static; margin:0 -13px -11px; padding:8px 13px 10px; }
+  :root.gx #kpiWrap .gx-di .gx-ys { margin-top:6px; padding:6px 8px; }
+  :root.gx #kpiWrap .gx-di .gx-cs > div { margin:0; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+}
 </style>
 <script id="gxKpi">/* dev951k: ชุดกระจกกลาง (gx) + หน้า KPI แบบใหม่ · จัดวางของเดิมใหม่เท่านั้น ปุ่ม/สิทธิ์/การบันทึกใช้โค้ดเดิมทั้งหมด (data-k เดิม) · ปิดได้ด้วย localStorage smnc_gx=0 */
 (() => {
@@ -42785,12 +42822,13 @@ html:root:root.gx #kpiWrap .kpi-head:not(#_n) { background-image:linear-gradient
   const cases = f => { const L = []; if (f && f.G) f.G.forEach((C, id) => C.forEach(x => L.push([x[0], x[1], id]))); return L; };
   const owners = d => { try { return kpiDocOwners(d.key).map(kpiNm).filter(n => n !== '–'); } catch (e) { return []; } };
   const doer = k => { try { return kpiP1Doer(k); } catch (e) { return true; } };
+  const tone = d => { const s = kpiP1SubFor(d.key, kpiP1Pk(d.key, kpiP1PeriodKey())), st = s ? s.status : ''; return s && s.data_changed_after_approve ? 'chg' : { waiting: 'wait', rejected: 'rej', approved: 'ok', sent: 'ok' }[st] || 'dr'; };   // .958: สีพื้นบล็อกเอกสาร รอตรวจ=เหลือง ตีกลับ=แดง อนุมัติแล้ว=เขียว ข้อมูลเปลี่ยน=ส้ม
   function tile(d, sel) {
     const s = kpiP1SubFor(d.key, kpiP1Pk(d.key, kpiP1PeriodKey())), st = s ? s.status : 'draft', f = flow(d), C = cases(f), ok = C.filter(x => x[1] === 'ok').length, w = owners(d);
     const chg = s && s.data_changed_after_approve, nx = chg ? 'ข้อมูลเปลี่ยน ตรวจซ้ำ' : st === 'waiting' ? (kpiCanSee() ? 'ตรวจเลย' : 'รอหัวหน้าตรวจ') : st === 'rejected' ? 'แก้แล้วส่งใหม่' : st === 'sent' ? 'จบขั้นตอน' : st === 'approved' ? (kpiP1CenTx(d) ? 'ส่งส่วนกลางต่อ' : 'เปิดดู') : C.length && ok < C.length ? 'รอเคสครบ' : 'กรอกแล้วส่งตรวจ', nxt = !chg && ['กรอกแล้วส่งตรวจ', 'แก้แล้วส่งใหม่'].includes(nx) && !doer(d.key) ? (kpiCanSee() ? 'รอผู้รับผิดชอบส่ง' : 'ดูอย่างเดียว') : nx;   // คนที่ทำแทนไม่ได้ ไม่เห็นคำสั่งให้กรอก
     const mid = C.length ? `<span class="gx-n${ok < C.length ? ' lo' : ''}"><b>${ok}/${C.length}</b><small>เคสลงครบ</small></span>` : '';
     const v = `<span class="gx-n">${C.length ? '' : `<b>${mEsc(kpiP1PkTx(d.key, kpiP1PeriodKey()))}</b>`}<small>${s && s.version_no ? `ส่งครั้งที่ ${mEsc(s.version_no)}` : 'ยังไม่ส่งตรวจ'}</small></span>`;
-    return `<button type="button" class="gx-tile${sel ? ' on' : ''}" data-gx="doc" data-v="${mEsc(d.key)}" data-s="${mEsc((d.name + ' ' + w.join(' ')).toLowerCase())}" aria-pressed="${!!sel}"><span class="gx-th">${dic(d.key)}<b>${mEsc(d.name)}</b>${kpiP1StatusBadge(st)}</span><span class="gx-tn">${mid}${v}</span>${strip(d)}<span class="gx-tf"><span class="gx-av">${mEsc((w[0] || '?').slice(0, 1).replace(/[เแโใไ]/, '') || (w[0] || '?').slice(1, 2))}</span><span class="gx-ow">${mEsc(w.length ? w[0] + (w.length > 1 ? ` +${w.length - 1}` : '') : 'ยังไม่มอบหมาย')}</span><em>${nxt} ›</em></span></button>`;
+    return `<button type="button" class="gx-tile s-${tone(d)}${sel ? ' on' : ''}" data-gx="doc" data-v="${mEsc(d.key)}" data-s="${mEsc((d.name + ' ' + w.join(' ')).toLowerCase())}" aria-pressed="${!!sel}"><span class="gx-th">${dic(d.key)}<b>${mEsc(d.name)}</b>${kpiP1StatusBadge(st, chg, s)}</span><span class="gx-tn">${mid}${v}</span>${strip(d)}<span class="gx-tf"><span class="gx-av">${mEsc((w[0] || '?').slice(0, 1).replace(/[เแโใไ]/, '') || (w[0] || '?').slice(1, 2))}</span><span class="gx-ow">${mEsc(w.length ? w[0] + (w.length > 1 ? ` +${w.length - 1}` : '') : 'ยังไม่มอบหมาย')}</span><em>${nxt} ›</em></span></button>`;
   }
   const kpiP1CenTx = d => { try { return kpiP1IsCentral(d.key); } catch (e) { return false; } };
   function yearTb(L) {
@@ -42832,7 +42870,7 @@ html:root:root.gx #kpiWrap .kpi-head:not(#_n) { background-image:linear-gradient
     const top = el('gx-top'); top.append(bar, chips);
     if (!isHub) { if (pd) chips.appendChild(pd); return { bar: top.outerHTML, body: r.body }; }
     const note = F.querySelector('.hubn946') || el('hubn946'); if (pd) note.prepend(pd); top.appendChild(note);
-    const cards = [...F.querySelectorAll('.kp1-dcard')], keys = cards.map(c => c.dataset.doc), Ds = keys.map(k => KPI_P1_DOCS.find(d => d.key === k)).filter(Boolean);
+    const tn = c => tone(KPI_P1_DOCS.find(d => d.key === c.dataset.doc) || {}), cards = [...F.querySelectorAll('.kp1-dcard')].sort((a, b) => (tn(a) !== 'wait') - (tn(b) !== 'wait')), keys = cards.map(c => c.dataset.doc), Ds = keys.map(k => KPI_P1_DOCS.find(d => d.key === k)).filter(Boolean);
     if (!keys.includes(gx.doc)) gx.doc = keys[0] || '';
     const L = el('gx-dl'), ttl = [...F.querySelectorAll('.kp1-sec-ttl')].find(x => /เฉพาะ/.test(x.textContent)), emp = F.querySelector('.kpi-empty'), D = el('gx-docs' + (gx.open ? ' open' : ''));
     if (ttl) L.appendChild(ttl); if (emp && !cards.length) L.appendChild(emp);
@@ -42841,7 +42879,7 @@ html:root:root.gx #kpiWrap .kpi-head:not(#_n) { background-image:linear-gradient
     D.appendChild(L);
     if (cards.length) {
       const g = el('kp1-doc-grid'), A = document.createElement('aside'); A.className = 'gx-di'; A.setAttribute('aria-label', 'รายละเอียดเอกสารที่เลือก');
-      cards.forEach((c, i) => { if (Ds[i]) { head1(c, Ds[i]); if (c.dataset.doc === gx.doc) extra(c, Ds[i]); else c.dataset.gxl = '1'; } c.classList.toggle('gx-on', c.dataset.doc === gx.doc); g.appendChild(c); });
+      cards.forEach((c, i) => { c.classList.add('s-' + tn(c)); if (Ds[i]) { head1(c, Ds[i]); if (c.dataset.doc === gx.doc) extra(c, Ds[i]); else c.dataset.gxl = '1'; } c.classList.toggle('gx-on', c.dataset.doc === gx.doc); g.appendChild(c); });
       A.innerHTML = `<button type="button" class="gx-x1" data-gx="close" aria-label="ปิดรายละเอียด"></button>`; A.firstChild.innerHTML = ico(IX.dx); A.appendChild(g); D.appendChild(el('gx-bk')); D.lastChild.dataset.gx = 'close'; D.appendChild(A);
     }
     return { bar: top.outerHTML, body: D.outerHTML };
@@ -42957,10 +42995,10 @@ html:root:root.gx #kpiWrap .kpi-head:not(#_n) { background-image:linear-gradient
   });
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('[data-gx]'); if (!b || b.tagName === 'INPUT') return; const k = b.dataset.gx, v = b.dataset.v;
-    if (k === 'doc') { pickDoc(v); if (!wide()) sheet(true); }
+    if (k === 'doc') { pickDoc(v); if (!wide()) sheet(true); else seeAll(); }
     else if (k === 'close') sheet(false);
     else if (k === 'mode') { gx.mode = v; put('smnc_gx_docs', v); renderKpi(); }
-    else if (k === 'ym') { gx.doc = v; gx.open = !wide(); const h = kpiP1State.hubF; pageMonthPick(+b.dataset.y, +b.dataset.m); if (gx.open) RT.classList.add('gx-lock'); void h; }
+    else if (k === 'ym') { gx.doc = v; gx.open = !wide(); const h = kpiP1State.hubF; pageMonthPick(+b.dataset.y, +b.dataset.m); if (gx.open) RT.classList.add('gx-lock'); void h; setTimeout(seeAll, 80); }
     else if (k === 'rf') { gx.rf = gx.rf === v ? '' : v; renderKpi(); }
     else if (k === 'ov') { put('smnc_gx_o' + b.dataset.id, v); const B = b.closest('.gx-tb'); B.querySelectorAll('[data-gx=ov]').forEach(x => { const y = x === b; x.classList.toggle('on', y); x.setAttribute('aria-selected', y); }); B.querySelectorAll(':scope > .gx-tbi').forEach((x, i) => { x.hidden = i !== +v; }); }
     else if (k === 'glass') lgSet('glass');
@@ -42973,7 +43011,12 @@ html:root:root.gx #kpiWrap .kpi-head:not(#_n) { background-image:linear-gradient
   });
   /* ใส่คลาสแทน :has() ในสไตล์ (เบากว่ามาก) */
   const kdAt = () => document.querySelectorAll('#kpiWrap .kfl').forEach(f => f.classList.toggle('gx-kd', [...f.children].some(x => x.classList.contains('kfl-dt'))));
-  const topAt = () => { const a = document.querySelector('#kpiWrap .gx-di'); if (a && wide()) a.style.setProperty('--gx-t', Math.max(12, Math.round(a.parentElement.getBoundingClientRect().top + scrollY)) + 'px'); }; addEventListener('resize', topAt);
+  /* .958 จอคอม: เลือกเอกสารแล้วแผงขวาอยู่ในจอครบทั้งใบ · สูงกว่าจอก็เลื่อนไปพร้อมหน้า ไม่มีแถบเลื่อนในกรอบ */
+  const barH = () => { let b = 0; for (const e of document.elementsFromPoint(innerWidth * .6, 4)) for (let x = e; x && x !== document.body; x = x.parentElement) if (/sticky|fixed/.test(getComputedStyle(x).position) && !x.closest('.gx-docs')) { const r = x.getBoundingClientRect(); if (r.top <= 4 && r.height < innerHeight / 3) b = Math.max(b, r.bottom); } return Math.round(b); };
+  let roA = null; const ro = new ResizeObserver(() => topAt());   // เนื้อหาในแผงมาทีหลัง (เช่น รายชื่อเคส) ก็คิดตำแหน่งใหม่
+  const topAt = () => { const a = document.querySelector('#kpiWrap .gx-di'); if (a !== roA) { ro.disconnect(); roA = a; if (a) ro.observe(a); } if (a && wide()) a.style.setProperty('--gx-st', Math.min(barH() + 10, Math.round(innerHeight - a.offsetHeight - 10)) + 'px'); };
+  function seeAll() { if (!wide()) return; topAt(); const a = document.querySelector('#kpiWrap .gx-di'); if (!a) return; const r = a.getBoundingClientRect(), m = barH() + 10, d = Math.min(r.bottom - innerHeight + 10, r.top - m); if (d > 1) scrollBy({ top: d, behavior: 'instant' }); }
+  addEventListener('resize', topAt);
   /* หน้าประเมินรายวันแบบดูอย่างเดียว: ล็อกช่องเวลา · ช่องวันที่ยังใช้เลือกวันที่จะดู */
   const dayRO = () => { const t = document.querySelector('#kpiWrap #dyT'), d = document.querySelector('#kpiWrap #dyD'); if (!on() || !t || !document.querySelector('#kpiWrap fieldset:disabled')) return; t.disabled = true; t.title = 'ดูอย่างเดียว'; const l = d && d.closest('label'); if (l && l.firstChild.nodeType === 3) l.firstChild.data = 'เลือกวันที่ดู'; };
   let yrL = 0; const yrEl = () => document.querySelector('#kpiWrap .gx-yr');
