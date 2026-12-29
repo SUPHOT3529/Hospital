@@ -42743,6 +42743,11 @@ html:root:root.gx #kpiWrap .kpi-head:not(#_n) { background-image:linear-gradient
 @media (min-width:1200px) and (max-width:1299px) { :root:root.gx .kpi-head .kpi-seg button .kpi-svg-ic:not(#_n) { display:none!important; } :root:root.gx #kpiWrap .gx-ward .kb-psel:not(#_n) { width:112px; } :root:root.gx #kpiWrap .gx-ward .kb-sel:not(#_n) { width:136px; } }
 /* โทรศัพท์จอเล็กมาก: ซ่อนไอคอนหน้าชื่อเอกสาร ให้ชื่ออ่านได้เต็มบรรทัดขึ้น */
 @media (max-width:359px) { :root:root.gx #kpiWrap .gx-di .kp1-dcard-top > .gx-ic:not(#_n) { display:none; } :root:root.gx #kpiWrap .gx-di .kp1-dcard-top:not(#_n) { gap:6px; } :root:root.gx #kpiWrap .gx-tools:not(#_n) { flex-wrap:wrap; } :root:root.gx #kpiWrap .gx-find:not(#_n) { flex:1 1 100%; } :root:root.gx #kpiWrap .gx-di .kp1-dcard-top > .kp1-stb:not(#_n) { width:104px; min-width:104px; padding-left:5px; padding-right:5px; } :root:root.gx .kpi-head .kp1-role-pill:not(#_n) { display:none; } }
+
+/* ป้ายแจ้ง "อนุมัติแล้วแต่ข้อมูลเปลี่ยน": ปุ่มและจำนวนอยู่บรรทัดเดียว ข้อความยาวตัดลงบรรทัดใหม่แทนการบีบ */
+:root:root.gx #kpiWrap .gx-top .hubn946 > div:not(#_n) { flex-wrap:wrap; }
+:root:root.gx #kpiWrap .gx-top .hubn946 > div > b:not(#_n), :root:root.gx #kpiWrap .gx-top .hubn946 > div > small:not(#_n), :root:root.gx #kpiWrap .gx-top .hubn946 > div > button:not(#_n) { white-space:nowrap; flex:none; }
+@media (max-width:999px) { :root:root.gx #kpiWrap .gx-top .hubn946 > div:not(#_n) { padding:6px 12px; border-radius:16px; } }
 </style>
 <script id="gxKpi">/* dev951k: ชุดกระจกกลาง (gx) + หน้า KPI แบบใหม่ · จัดวางของเดิมใหม่เท่านั้น ปุ่ม/สิทธิ์/การบันทึกใช้โค้ดเดิมทั้งหมด (data-k เดิม) · ปิดได้ด้วย localStorage smnc_gx=0 */
 (() => {
