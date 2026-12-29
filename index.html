@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-FC08EURRDVnYXGsnfw7ZBuJTtIxGmOfO6BMwU9mXzSc=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-UcfM/l7V/wvZjhnwOX4Zrg9spCsFERh2FSF7ckkrD+M=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-FC08EURRDVnYXGsnfw7ZBuJTtIxGmOfO6BMwU9mXzSc=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-Nr8Wp9TQVPcYSlCf2ZfgRU8k5OFahPt0fsfK6ncTHMQ=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -10018,7 +10018,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.27.954';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.29.956';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -12085,6 +12085,7 @@ async function kpiWardSumWarm(ym, n) {
   await Promise.all(ranges.map(async ([lo, hi]) => { const d = await kpiWardSumLoadRange(lo, hi); if (d) got = true; }));
   if (got) kpiRtRender();
 }
+const kpiNoAcc = () => { if (!kpiDocOwnersMap && !kpiCanSee()) { kpiDocOwnersLoad().then(() => { if (kpiDocOwnersMap) renderKpi(); }); return showError('ยังอ่านสิทธิ์เอกสารไม่สำเร็จ', 'ตรวจอินเทอร์เน็ต แล้วกดเปิดอีกครั้ง'); } showError('เปิดเอกสารนี้ไม่ได้', 'เอกสารนี้มีรายชื่อผู้ป่วย เปิดได้เฉพาะพยาบาลที่หัวหน้าหอมอบหมาย หัวหน้าหอ และแอดมินหอ · ต้องใช้งานให้แจ้งหัวหน้าหอ'); };   /* .956 */
 const kpiCanAccessDzDoc = gid => kpiCanSee() || (KPI_P1_DOCS.some(d => d.gv === gid && d.key !== gid) && kpiP1IsMyDoc(KPI_P1_DOCS.find(d => d.gv === gid).key)) || (!!kpiMe() && kpiDocOwners(gid).includes(kpiMe()));
 /* .950: แก้ตัวเลขในเอกสาร = หัวหน้าหอ + ผู้รับผิดชอบ · แอดมินบันทึกได้เฉพาะลิงก์ไฟล์ */
 const kpiCanEditDoc = gid => kpiIsHead() || (KPI_P1_DOCS.some(d => d.gv === gid && d.key !== gid) && kpiP1IsMyDoc(KPI_P1_DOCS.find(d => d.gv === gid).key)) || (!!kpiMe() && kpiDocOwners(gid).includes(kpiMe()));
@@ -13138,7 +13139,7 @@ function kpiDzBuildSumPdfPages(gid) {
 }
 async function kpiDzPreviewPdf(gid) {
   gid = gid || (kpiGv !== 'all' ? kpiGv : 'pi');
-  if (!kpiCanAccessDzDoc(gid)) { if (!kpiFsWin) showError('เปิดเอกสารนี้ไม่ได้', 'เอกสารนี้มีรายชื่อผู้ป่วย เปิดได้เฉพาะพยาบาลที่หัวหน้าหอมอบหมาย หัวหน้าหอ และแอดมินหอ · ต้องใช้งานให้แจ้งหัวหน้าหอ'); return; }   /* .953 */
+  if (!kpiCanAccessDzDoc(gid)) { if (!kpiFsWin) kpiNoAcc(); return; }   /* .953 */
   const info = kpiDzDocInfo(gid), isHead = kpiCanSee();
   if (typeof html2canvas === 'undefined' || typeof pdsDialog !== 'function') {
     return showError('สร้าง PDF ไม่ได้', 'ไลบรารีสร้างตัวอย่าง PDF ยังโหลดไม่เสร็จ — ลองใหม่อีกครั้ง');
@@ -13184,7 +13185,7 @@ async function kpiDzPreviewPdf(gid) {
 function kpiOpenDzDoc(gid) {
   if (typeof Swal === 'undefined') return;
   gid = gid || (kpiGv !== 'all' ? kpiGv : 'pi');
-  if (!kpiCanAccessDzDoc(gid)) { if (!kpiFsWin) showError('เปิดเอกสารนี้ไม่ได้', 'เอกสารนี้มีรายชื่อผู้ป่วย เปิดได้เฉพาะพยาบาลที่หัวหน้าหอมอบหมาย หัวหน้าหอ และแอดมินหอ · ต้องใช้งานให้แจ้งหัวหน้าหอ'); return; }   /* .953 */
+  if (!kpiCanAccessDzDoc(gid)) { if (!kpiFsWin) kpiNoAcc(); return; }   /* .953 */
   const isHead = kpiCanSee(), { R, list } = kpiDzDocList(gid), info = kpiDzDocInfo(gid);
   const cen = isHead && kpiP1IsCentral(gid), cenSub = cen ? kpiP1SubFor(gid) : null;
   const regData = kpiDzRegData(gid, list), gap = list.map(r => [r, kpiMissZ(r, gid)]).filter(x => x[1].length), ask = kpiCanSee() || kpiP1IsMyDoc((KPI_P1_DOCS.find(x => x.gv === gid) || {}).key);   /* .946 */
@@ -14627,7 +14628,7 @@ function kpiP1NumCh(key, s, any) {   /* .952: เลขที่ต่างจ�
 }
 function kpiP1ErrTx(e) {
   const m = String((e && e.message) || e || '');
-  const T = { open_fix_requests: 'ยังมีคำขอแจ้งแก้ที่ยังไม่ปิด — ให้เจ้าของเคสแก้และยืนยันให้ครบก่อนส่ง', forbidden_doc_has_owner: 'เอกสารนี้มีพยาบาลผู้รับผิดชอบแล้ว — ผู้รับผิดชอบเป็นผู้ส่ง', forbidden_doc_owner_only: 'เฉพาะพยาบาลผู้รับผิดชอบเอกสารหรือหัวหน้า', data_changed_resubmit: 'ข้อมูลเปลี่ยนหลังอนุมัติ — กรุณาส่งหัวหน้าตรวจใหม่', must_be_approved_before_send: 'ต้องให้หัวหน้าอนุมัติก่อนส่งส่วนกลาง', not_waiting: 'เอกสารไม่ได้อยู่ในสถานะรอตรวจ', forbidden_self_approve: 'อนุมัติเอกสารที่ตัวเองส่งไม่ได้', reject_reason_required: 'กรุณาระบุเหตุผลตีกลับ', case_not_found: 'ไม่พบเคสนี้', case_not_in_document: 'เคสนี้ไม่ได้อยู่ในเอกสารที่เลือก', case_owner_missing: 'เคสนี้ยังไม่มีพยาบาลเจ้าของเคส', fix_not_marked_fixed: 'เจ้าของเคสยังไม่ได้กดแก้ไขแล้ว', fix_request_not_found_or_forbidden: 'ไม่มีสิทธิ์ หรือคำขอนี้ถูกดำเนินการแล้ว' };
+  const T = { open_fix_requests: 'ยังมีคำขอแจ้งแก้ที่ยังไม่ปิด — ให้เจ้าของเคสแก้และยืนยันให้ครบก่อนส่ง', forbidden_doc_has_owner: 'เอกสารนี้มีผู้รับผิดชอบแล้ว · ผู้รับผิดชอบหรือหัวหน้าหอเป็นผู้ส่ง', forbidden_doc_owner_only: 'เฉพาะพยาบาลผู้รับผิดชอบเอกสารหรือหัวหน้า', data_changed_resubmit: 'ข้อมูลเปลี่ยนหลังอนุมัติ — กรุณาส่งหัวหน้าตรวจใหม่', must_be_approved_before_send: 'ต้องให้หัวหน้าอนุมัติก่อนส่งส่วนกลาง', not_waiting: 'เอกสารไม่ได้อยู่ในสถานะรอตรวจ', forbidden_self_approve: 'ฐานข้อมูลยังเป็นรุ่นเดิม · ต้องรัน SQL p13 ก่อน หัวหน้าหอจึงอนุมัติเอกสารที่ส่งเองได้', reject_reason_required: 'กรุณาระบุเหตุผลตีกลับ', case_not_found: 'ไม่พบเคสนี้', case_not_in_document: 'เคสนี้ไม่ได้อยู่ในเอกสารที่เลือก', case_owner_missing: 'เคสนี้ยังไม่มีพยาบาลเจ้าของเคส', fix_not_marked_fixed: 'เจ้าของเคสยังไม่ได้กดแก้ไขแล้ว', fix_request_not_found_or_forbidden: 'ไม่มีสิทธิ์ หรือคำขอนี้ถูกดำเนินการแล้ว' };
   const k = Object.keys(T).find(x => m.includes(x));
   return k ? T[k] : (m || 'กรุณาตรวจสอบสิทธิ์');
 }
@@ -14797,13 +14798,13 @@ function kpiP1DriveEmailBannerHTML() {
   const em = String(kpiP1State.myDriveEmail || '').trim();
   const docNames = mine.map(d => d.name).join(', ');
   if (!em) {
-    return `<div class="kp1-todo" style="border-color:var(--kp-bad-bd);background:linear-gradient(135deg,var(--kp-bad-bg),var(--kp-warn-bg))">
+    return `<div class="kp1-todo em956" style="border-color:var(--kp-warn-bd);background:var(--kp-warn-bg)">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
         <div>
-          <b style="font-size:.86rem;color:var(--kp-bad)">📧 จำเป็นต้องกรอกอีเมล Google Drive ของคุณก่อนใช้งานเอกสาร</b>
-          <div style="font-size:.73rem;color:var(--kp-txt);margin-top:2px">คุณได้รับมอบหมายดูแล: <b>${mEsc(docNames)}</b> · กรอกอีเมลเพื่อเปิดงาน ลิงก์ข้อมูล และดาวน์โหลดเอกสาร</div>
+          <b style="font-size:.86rem;color:var(--kp-warn)">📧 ยังไม่ได้ใส่อีเมล Google Drive</b>
+          <div style="font-size:.73rem;color:var(--kp-txt);margin-top:2px">คุณได้รับมอบหมายดูแล: <b>${mEsc(docNames)}</b> <br>เปิดดูและแก้เอกสารได้เลย · ${kpiCanSee() ? 'ใส่อีเมลเพื่อเปิดไฟล์' : 'ใส่อีเมลก่อนส่งตรวจ และเพื่อเปิดไฟล์'}ใน Google Drive</div>
         </div>
-        <button type="button" class="kp1-btn bad" data-k="p1-set-my-email">📧 กรอกอีเมล Google Drive</button>
+        <button type="button" class="kp1-btn pri" data-k="p1-set-my-email">📧 กรอกอีเมล Google Drive</button>
       </div>
     </div>`;
   }
@@ -14998,25 +14999,29 @@ function kpiP1DayCensus(ym) {
 /* .910: กติกาขั้นตอนเอกสาร (ข้อ 1 · 6 · 7 · 19) — ใช้ร่วมกันทั้งการ์ดและแถบในแบบฟอร์ม */
 function kpiP1HasOwner(key) { const o = typeof kpiDocOwners === 'function' ? kpiDocOwners(key) : []; return Array.isArray(o) && o.length > 0; }
 function kpiP1IsMyDoc(key) { const me = typeof kpiMe === 'function' ? kpiMe() : null; return !!me && (kpiDocOwners(key) || []).map(String).includes(String(me)); }
-function kpiP1Doer(key) { return kpiP1IsMyDoc(key) || (kpiIsHead() && !kpiP1HasOwner(key)); }
+function kpiP1Doer(key) { return kpiP1IsMyDoc(key) || kpiIsHead(); }   /* .956: หัวหน้าหอจัดการได้ทุกฉบับ */
+function kpiP1Duty(key) { return kpiP1IsMyDoc(key) || (kpiIsHead() && !kpiP1HasOwner(key)); }   /* .956: งานของตนจริง ใช้กับการเตือนและการดึงข้อมูลเอง */
 function kpiP1OpenFix(key) { return (kpiP1State.fixRequests || []).filter(f => f.perm_key === key && f.status !== 'resolved'); }
 const kpiDocCaseN = key => { const d = KPI_P1_DOCS.find(x => x.key === key) || {}, R = kpiRange(kpiYm || kpiNowYm());
   if (d.grp === 'dz' && kpiNarrow() && !kpiP1IsMyDoc(key)) { const w = kpiWardSumGet(R.lo, R.hi) || {}; return key === 'pi' ? +(w.ex || {}).piOn || 0 : +(((w.counts || {}).byDz || {})[d.gv]) || 0; }   /* .954 */
   return d.grp === 'dz' ? (kpiRows || []).filter(r => kpiActive(r, R) && (key === 'pi' ? kpiPiOn(r) : kpiHasDz(r, d.gv))).length : 0; };
-const kpiP1SelfWait = (key, sub, isHead) => !!(isHead && sub && sub.status === 'waiting' && kpiP1HasOwner(key) && String(sub.submitted_by) === String((typeof kpiMe === 'function' && kpiMe()) || ''));
-const KPI_SELF_TX = '<div class="kp1-warn946" style="margin:8px 0 0">⏳ คุณเป็นผู้ส่งเอง จึงอนุมัติเองไม่ได้ · ให้แอดมินหอหรือหัวหน้าอีกคนอนุมัติ</div>';
+const kpiP1SelfWait = (key, sub, isHead) => !!(isHead && kpiIsHead() && sub && sub.status === 'waiting' && String(sub.submitted_by) === String((typeof kpiMe === 'function' && kpiMe()) || 'head'));
+const KPI_SELF_TX = '<div class="kp1-warn946" style="margin:8px 0 0">👑 คุณเป็นผู้ส่งฉบับนี้ · กด “อนุมัติ” ได้เลย หรือ “ดึงกลับมาแก้” ถ้ายังไม่เรียบร้อย</div>';
+/* .955: แอดมินหอดูได้อย่างเดียว ผู้อนุมัติ/ตีกลับคือหัวหน้าหอ (ฐานข้อมูล p13 กันซ้ำ) */
+const kpiAdmWait = sub => kpiIsAdmin() && sub && sub.status === 'waiting' ? '<div class="kp1-warn946 adm955" style="margin:8px 0 0">⏳ รอหัวหน้าหออนุมัติหรือตีกลับ · แอดมินหอดูได้อย่างเดียว</div>' : '';
 function kpiP1WfActs(key, sub, isHead) {
   const st = sub ? sub.status : 'draft', chg = !!(sub && sub.data_changed_after_approve), v = (sub && sub.version_no) || 1;
-  const me = (typeof kpiMe === 'function' && kpiMe()) || '';
+  const hd = isHead && kpiIsHead(), duty = kpiP1Duty(key);   /* .956 */
   const B = (cls, k, t) => `<button type="button" class="kp1-btn${cls ? ' ' + cls : ''}" data-k="${k}" data-pk="${mEsc(key)}">${t}</button>`;
   const a = [];
-  if (isHead && st === 'waiting' && !(kpiP1HasOwner(key) && sub && String(sub.submitted_by) === String(me))) {
-    a.push(B('ok', 'p1-approve', '✅ อนุมัติ v' + v)); a.push(B('bad', 'p1-reject', '↩️ ตีกลับ'));
-  } else if (kpiP1SelfWait(key, sub, isHead)) a.push(B('', 'p1-reject', '↩️ ดึงกลับมาแก้'));   /* .952: ผู้ส่งอนุมัติเองไม่ได้ แต่ดึงกลับมาแก้ได้ */
+  if (hd && st === 'waiting') {   /* .956: หัวหน้าหออนุมัติได้ทุกฉบับ รวมฉบับที่ส่งเอง */
+    a.push(B('ok', 'p1-approve', '✅ อนุมัติ v' + v)); a.push(kpiP1SelfWait(key, sub, isHead) ? B('', 'p1-reject', '↩️ ดึงกลับมาแก้') : B('bad', 'p1-reject', '↩️ ตีกลับ'));
+  }
   if (kpiP1Doer(key)) {
-    if ((st === 'approved' || st === 'sent') && !chg) { a.push(kpiP1IsCentral(key) ? B('pri', 'p1-sent', '🌐 ส่งส่วนกลาง') : B('pri', 'p1-get', '⬇️ ดาวน์โหลดไฟล์')); }   /* .948 */
+    const P = duty ? 'pri' : '', by = duty ? '' : 'แทน';
+    if ((st === 'approved' || st === 'sent') && !chg) { a.push(kpiP1IsCentral(key) ? B(P, 'p1-sent', `🌐 ส่งส่วนกลาง${by}`) : B('pri', 'p1-get', '⬇️ ดาวน์โหลดไฟล์')); }   /* .948 */
     else if (st !== 'waiting') {
-      a.push(B('pri', 'p1-submit', chg ? '📤 ส่งใหม่ v' + (v + 1) : '📤 ส่งหัวหน้าตรวจ'));
+      a.push(B(P, 'p1-submit', chg ? (hd ? '📤 ส่งใหม่และอนุมัติ v' : '📤 ส่งใหม่ v') + (v + 1) : hd ? `📤 ส่ง${by}และอนุมัติ` : '📤 ส่งหัวหน้าตรวจ'));
       if (!chg && !['mr', 'ic', 'no', 'stat'].includes(key) && !kpiDocCaseN(key)) a.push(B('', 'p1-submit-zero', 'ยืนยันว่าไม่มีเคส'));   /* .946: แสดงเฉพาะเอกสารรายโรค/ความเสี่ยงที่ไม่มีผู้ป่วย */
     }
   }
@@ -15104,10 +15109,10 @@ function kpiP1DocCardHTML(d, pk, isHead) {
   const canAcc = typeof kpiCanAccessDzDoc === 'function' ? kpiCanAccessDzDoc(d.key) : isHead;
   const hideExp = typeof kpiStrictHideExport === 'function' ? kpiStrictHideExport() : false;
 
-  const mineD = kpiP1Doer(d.key), rj = st === 'rejected';
+  const mineD = kpiP1Duty(d.key), rj = st === 'rejected';
   // Zone A: ปุ่มเอกสารแผนก (ย้ายมาจากหน้าภาพรวม มาอยู่รวมในหน้าเอกสารให้ชัดเจน)
   const fileActs = [];
-  if (d.gv && !canAcc) fileActs.push('<small class="kp1-note946">🔒 เปิดได้เฉพาะพยาบาลที่หัวหน้าหอมอบหมาย หัวหน้าหอ และแอดมินหอ · ต้องใช้งานให้แจ้งหัวหน้าหอ</small>');   /* .953 */
+  if (d.gv && !canAcc) fileActs.push(!kpiDocOwnersMap ? '<small class="kp1-note946">⏳ ยังอ่านสิทธิ์เอกสารไม่สำเร็จ · กด 🔄 รีเฟรช</small>' : '<small class="kp1-note946">🔒 เปิดได้เฉพาะพยาบาลที่หัวหน้าหอมอบหมาย หัวหน้าหอ และแอดมินหอ · ต้องใช้งานให้แจ้งหัวหน้าหอ</small>');   /* .953 */
   else if (d.gv) {
     if (d.key === 'pi' && kpiP1Doer('pi')) fileActs.push('<button type="button" class="kp1-fbtn" data-k="p1-pitot">✏️ ลงยอดหอ</button>');
     fileActs.push(`<button type="button" class="kp1-fbtn" data-k="dz-doc" data-v="${mEsc(d.gv)}">📄 ${st === 'draft' || rj ? 'ดูฉบับร่าง' : 'เปิดเอกสาร'}</button>`);
@@ -15137,7 +15142,7 @@ function kpiP1DocCardHTML(d, pk, isHead) {
     ${sub && sub.data_changed_after_approve ? '<div><span class="kp1-chip c-warn">⚠️ ข้อมูลเปลี่ยนหลังอนุมัติ v' + (sub.version_no || 1) + '</span></div>' : ''}
     ${sub && sub.reject_reason ? `<div class="kp1-dcard-note">↩️ ${kpiSelfBack(sub) ? 'เหตุผลที่ดึงกลับ' : 'เหตุผลตีกลับ'}: ${mEsc(sub.reject_reason)}${chgTx ? `<br><small>${chgTx}</small>` : ''}</div>` : ''}
     ${kpiP1FixListHTML(d.key)}
-    ${kpiP1SelfWait(d.key, sub, isHead) ? KPI_SELF_TX : ''}${wfActs.length ? `<div class="kp1-dcard-zone wf">
+    ${kpiP1SelfWait(d.key, sub, isHead) ? KPI_SELF_TX : kpiAdmWait(sub)}${wfActs.length ? `<div class="kp1-dcard-zone wf">
       <span class="kp1-zone-lbl">👉 ทำต่อ</span>
       <div class="kp1-dcard-acts">${wfActs.join('')}</div>
     </div>` : ''}
@@ -15193,7 +15198,7 @@ function kpiP1DocsHubHTML() {
     if (hf === 'mine') { const L = dz.concat(dept).sort((a, b) => rk(a) - rk(b)); return { bar, body: `${pick}${kpiHubNote946(L, isHead)}<div class="kp1-doc-grid">${L.map(d => kpiP1DocCardHTML(d, pk, isHead)).join('')}</div>` }; }
     if (hf) return { bar, body: `${pick}<div class="kp1-sec-ttl"><span>🔎 เฉพาะ${hn} (${dz.length + dept.length} ชุด)</span><button type="button" class="kp1-btn" data-k="hub-f" data-v="${hf}">✕ ดูทั้งหมด</button></div>${dz.length + dept.length ? `<div class="kp1-doc-grid">${dz.concat(dept).map(d => kpiP1DocCardHTML(d, pk, isHead)).join('')}</div>` : `<div class="kpi-empty">เดือนนี้ไม่มีเอกสาร${hn}</div>`}` };
     const wq = isHead ? KPI_P1_DOCS.filter(d => stOf(d) === 'waiting') : [], rest = L => isHead ? L.filter(d => !wq.includes(d)) : L;
-    return { bar, body: `${pick}${kpiHubNote946(dz.concat(dept), isHead)}${wq.length ? `<div class="kp1-sec-ttl"><span>⏳ รอฉันตรวจ (${wq.length} ชุด)</span></div><div class="kp1-doc-grid">${wq.map(d => kpiP1DocCardHTML(d, pk, isHead)).join('')}</div>` : ''}
+    return { bar, body: `${pick}${kpiHubNote946(dz.concat(dept), isHead)}${wq.length ? `<div class="kp1-sec-ttl"><span>⏳ ${kpiIsHead() ? 'รอฉันตรวจ' : 'รอหัวหน้าหอตรวจ'} (${wq.length} ชุด)</span></div><div class="kp1-doc-grid">${wq.map(d => kpiP1DocCardHTML(d, pk, isHead)).join('')}</div>` : ''}
       <label class="hub-jmp">🔎 ไปที่เอกสาร <select id="hubJump"><option value="">เลือกเอกสาร…</option>${KPI_P1_DOCS.map(d => `<option value="${mEsc(d.key)}">${mEsc(d.name)}</option>`).join('')}</select></label>
       <div class="kp1-sec-ttl"><span>🩺 หมวด 1 · เอกสารรายโรค (${dz.length} ชุด)</span></div>
       <div class="kp1-doc-grid">${rest(dz).map(d => kpiP1DocCardHTML(d, pk, isHead)).join('')}</div>
@@ -15400,7 +15405,7 @@ function kpiTodoFor(me, head) {   /* .928: งานของคนที่ร�
   if (docsOk) kpiP1State.submissions.forEach(u => {
     const p = u.period_key, k = u.perm_key, v = u.version_no || 1, chg = !!u.data_changed_after_approve, own = doer(k);
     const add = (g, c, t, id) => L.push({ id: `${g}:${k}:${p}:${id == null ? v : id}`, g, c, t, x: D(k).name, p, k });
-    if (head && u.status === 'waiting' && !(kpiP1HasOwner(k) && String(u.submitted_by) === String(me))) add('wait', 'blue', '⏳ รอตรวจ');
+    if (head && u.status === 'waiting') add('wait', 'blue', '⏳ รอตรวจ');
     if (own && u.status === 'rejected') { const n = due(p, k, 0), rt = kpiSelfBack(u) ? '↩️ ดึงกลับมาแก้' : '↩️ ตีกลับแก้'; add('rej', 'bad', kpiBf(p) ? rt : rt + ' · ' + (n < 0 ? 'เลยกำหนดส่ง ' + -n + ' วัน' : 'เหลือ ' + n + ' วัน')); }
     if (own && chg && u.status !== 'waiting' && u.status !== 'rejected') add('chg', 'warn', '⚠️ ข้อมูลเปลี่ยนหลังอนุมัติ');
     if (own && !chg && u.status === 'approved' && kpiP1IsCentral(k)) { const n = kpiBf(p) ? 999 : due(p, k, 1); add('cen' + (n < 0 ? 'L' : n <= warn ? 'W' : ''), n < 0 ? 'bad' : 'teal', '🌐 ส่งส่วนกลาง' + (n <= warn ? ' · ' + left(n) : '')); }
@@ -15560,7 +15565,7 @@ function kpiP1FormApproveBarHTML(tabId) {
         <span class="kp1-chip c-purp">${mEsc(kpiDueTx(null, doc.key))}</span>${kpiAutoChip(doc.key)}
       </div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${acts}</div>
-    </div>${(isHead || kpiP1IsMyDoc(doc.key)) && st === 'rejected' && sub.reject_reason ? `<div class="kp1-dcard-note" style="margin-top:8px">↩️ ${kpiSelfBack(sub) ? 'เหตุผลที่ดึงกลับ' : 'เหตุผลตีกลับ'}: ${mEsc(sub.reject_reason)}</div>` : ''}${sub && sub.data_changed_after_approve ? `<div class="kp1-warn946" style="margin:8px 0 0">⚠️ ข้อมูลเปลี่ยนหลังอนุมัติ v${sub.version_no || 1}${kpiP1Doer(doc.key) ? ` · กด 📤 ส่งใหม่ v${(sub.version_no || 1) + 1} ให้หัวหน้าตรวจอีกครั้ง` : ''}</div>` : ''}${kpiP1SelfWait(doc.key, sub, isHead) ? KPI_SELF_TX : kpiP1Doer(doc.key) && st === 'waiting' ? '<div class="kp1-warn946" style="margin:8px 0 0">⏳ ส่งหัวหน้าตรวจแล้ว · ถ้าแก้ตอนนี้ หัวหน้าจะเห็นค่าใหม่ทันที</div>' : kpiP1Doer(doc.key) && (st === 'approved' || st === 'sent') && !sub.data_changed_after_approve ? '<div class="kp1-warn946" style="margin:8px 0 0">✅ อนุมัติแล้ว · ถ้าแก้ข้อมูล ต้องส่งหัวหน้าตรวจใหม่</div>' : ''}${(x => x ? `<div class="kp1-warn946" style="margin:8px 0 0">⚠️ เลขเปลี่ยนหลังส่งตรวจ: ${x}</div>` : '')(kpiP1NumCh(doc.key, sub))}
+    </div>${(isHead || kpiP1IsMyDoc(doc.key)) && st === 'rejected' && sub.reject_reason ? `<div class="kp1-dcard-note" style="margin-top:8px">↩️ ${kpiSelfBack(sub) ? 'เหตุผลที่ดึงกลับ' : 'เหตุผลตีกลับ'}: ${mEsc(sub.reject_reason)}</div>` : ''}${sub && sub.data_changed_after_approve ? `<div class="kp1-warn946" style="margin:8px 0 0">⚠️ ข้อมูลเปลี่ยนหลังอนุมัติ v${sub.version_no || 1}${kpiP1Duty(doc.key) ? kpiIsHead() ? ' · กด 📤 ส่งใหม่และอนุมัติ' : ` · กด 📤 ส่งใหม่ v${(sub.version_no || 1) + 1} ให้หัวหน้าตรวจอีกครั้ง` : ''}</div>` : ''}${kpiP1SelfWait(doc.key, sub, isHead) ? KPI_SELF_TX : kpiP1IsMyDoc(doc.key) && !isHead && st === 'waiting' ? '<div class="kp1-warn946" style="margin:8px 0 0">⏳ ส่งหัวหน้าตรวจแล้ว · ถ้าแก้ตอนนี้ หัวหน้าจะเห็นค่าใหม่ทันที</div>' : kpiP1Doer(doc.key) && (st === 'approved' || st === 'sent') && !sub.data_changed_after_approve ? '<div class="kp1-warn946" style="margin:8px 0 0">✅ อนุมัติแล้ว · ถ้าแก้ข้อมูล ' + (kpiIsHead() ? 'ต้องส่งและอนุมัติใหม่' : 'ต้องส่งหัวหน้าตรวจใหม่') + '</div>' : kpiAdmWait(sub)}${(x => x ? `<div class="kp1-warn946" style="margin:8px 0 0">⚠️ เลขเปลี่ยนหลังส่งตรวจ: ${x}</div>` : '')(kpiP1NumCh(doc.key, sub))}
   </div>`;
 }
 function kpiP1CaseGaps(d) {   /* .952: เคสของเอกสารที่ยังลงไม่ครบ (ใช้ตอนอนุมัติ เกณฑ์เดียวกับตอนส่งตรวจ) */
@@ -15601,34 +15606,37 @@ async function kpiP1HandleAction(k, el) {
       if (kpiP1OpenFix(pk).length) { kpiFixStop(pk); return true; }
     }
     if (!(await kpiP1EnsureDriveEmail('ส่งเอกสารให้หัวหน้าตรวจ'))) return true;
-    if (!isZero && await kpiDocAuto(pk)) { const d = KPI_P1_DOCS.find(x => x.key === pk); kpiP1State.docSub = 'forms'; kpiDocTab = d.tab; renderKpi(); showWarn('ดึงค่าใหม่จากทะเบียนแล้ว', 'ตรวจแล้วกดส่งอีกครั้ง'); return true; }   /* .923 */
+    if (!isZero && await kpiDocAuto(pk, true)) { const d = KPI_P1_DOCS.find(x => x.key === pk); kpiP1State.docSub = 'forms'; kpiDocTab = d.tab; renderKpi(); showWarn('ดึงค่าใหม่จากทะเบียนแล้ว', 'ตรวจแล้วกดส่งอีกครั้ง'); return true; }   /* .923 */
     { const d = KPI_P1_DOCS.find(x => x.key === pk) || {}, s = kpiP1SubFor(pk, periodKey), R = kpiRange({ yBE: +periodKey.slice(0, 4), m: +periodKey.slice(5) });   /* .946 */
       const G = !isZero && d.gv ? (kpiRows || []).filter(r => kpiActive(r, R) && (pk === 'pi' ? kpiPiOn(r) : kpiHasDz(r, d.gv))).map(r => [r, kpiMissZ(r, d.gv)]).filter(x => x[1].length) : [], same = !isZero && d.gv && s && s.status === 'rejected' && !kpiEditedSince(d, periodKey, s.reviewed_at).length && !kpiTotSince(d, periodKey, s.reviewed_at) && !kpiP1NumCh(pk, s, true);
       if (G.length || same) {
-        const c = await Swal.fire({ icon: 'warning', title: G.length ? `ยังลงไม่ครบ ${G.length} ราย` : 'ยังไม่มีการแก้หลังตีกลับ', width: 520, showDenyButton: true, showCancelButton: true, confirmButtonText: '✏️ ไปดูรายการที่ค้าง', denyButtonText: 'ส่งตรวจเลย', cancelButtonText: 'ยกเลิก', denyButtonColor: '#64748b',
+        const c = await Swal.fire({ icon: 'warning', title: G.length ? `ยังลงไม่ครบ ${G.length} ราย` : 'ยังไม่มีการแก้หลังตีกลับ', width: 520, showDenyButton: true, showCancelButton: true, confirmButtonText: '✏️ ไปดูรายการที่ค้าง', denyButtonText: kpiIsHead() ? 'ส่งเลย' : 'ส่งตรวจเลย', cancelButtonText: 'ยกเลิก', denyButtonColor: '#64748b',
           html: `<i class="kp-w1" hidden></i>${s && s.status === 'rejected' && s.reject_reason ? `<div class="kp1-warn946">↩️ เหตุผลที่ตีกลับ: ${mEsc(s.reject_reason)}${same ? ' · ยังไม่มีการแก้ข้อมูลตั้งแต่ตีกลับ' : ''}</div>` : ''}<div style="max-height:34vh;overflow:auto;text-align:left;font-size:.86rem;line-height:1.7">${G.map(([r, m]) => `<b>${mEsc(r.pt_name || r.an || '–')}</b> · ${mEsc(m.join(' · '))}`).join('<br>')}</div>` });
         if (c.isConfirmed) { kpiOpenDzDoc(d.gv); return true; } if (!c.isDenied) return true;
       } }
     const cm = kpiP1IsCentral(pk) ? kpiCentralMiss(kpiCentralPlan(pk, periodKey)) : [];
     if (cm.length) {   /* .946 */
-      const c = await Swal.fire({ icon: 'warning', title: 'ยอดส่งส่วนกลางยังไม่ครบ', width: 520, showDenyButton: true, showCancelButton: true, confirmButtonText: '✏️ ไปกรอกยอด', denyButtonText: 'ส่งตรวจเลย', cancelButtonText: 'ยกเลิก', denyButtonColor: '#64748b',
+      const c = await Swal.fire({ icon: 'warning', title: 'ยอดส่งส่วนกลางยังไม่ครบ', width: 520, showDenyButton: true, showCancelButton: true, confirmButtonText: '✏️ ไปกรอกยอด', denyButtonText: kpiIsHead() ? 'ส่งเลย' : 'ส่งตรวจเลย', cancelButtonText: 'ยกเลิก', denyButtonColor: '#64748b',
         html: `ยังว่าง ${cm.length} ช่อง · อนุมัติแล้วจะยังส่งส่วนกลางไม่ได้<div style="max-height:30vh;overflow:auto;text-align:left;font-size:.82rem;margin-top:8px">${cm.map(mEsc).join('<br>')}</div>` });
       if (c.isConfirmed) { await kpiCentralFill(pk); return true; } if (!c.isDenied) return true;
     }
     if (pk === 'stat' && !isZero) { const N = kpiSendNums(pk, { yBE: +periodKey.slice(0, 4), m: +periodKey.slice(5) }).filter(x => x[1] === '' || x[1] == null).map(x => x[0]);   /* .952 */
-      if (N.length) { const c = await confirmAct('ยอดยังไม่ครบ', `ยังไม่ลง: <b>${N.map(mEsc).join(' · ')}</b><br>กด ยกเลิก เพื่อกลับไปลงยอดก่อน`, 'ส่งตรวจเลย', { focusCancel: true }); if (!c.isConfirmed) return true; } }
+      if (N.length) { const c = await confirmAct('ยอดยังไม่ครบ', `ยังไม่ลง: <b>${N.map(mEsc).join(' · ')}</b><br>กด ยกเลิก เพื่อกลับไปลงยอดก่อน`, kpiIsHead() ? 'ส่งเลย' : 'ส่งตรวจเลย', { focusCancel: true }); if (!c.isConfirmed) return true; } }
     const mg = pk === 'mr' ? kpiMrGaps() : [];   /* .946 */
-    if (mg.length) { const c = await confirmAct('ยังมีหมวดที่ไม่มีคะแนน', `ว่าง ${mg.length} จาก ${KPI_MR_CONTENTS.length} หมวด · คะแนนเฉลี่ยคิดจากหมวดที่ลงแล้วเท่านั้น<div style="max-height:30vh;overflow:auto;text-align:left;font-size:.82rem;margin-top:8px">${mg.map(mEsc).join('<br>')}</div>`, 'ส่งตรวจเลย', { focusCancel: true }); if (!c.isConfirmed) return true; }
+    if (mg.length) { const c = await confirmAct('ยังมีหมวดที่ไม่มีคะแนน', `ว่าง ${mg.length} จาก ${KPI_MR_CONTENTS.length} หมวด · คะแนนเฉลี่ยคิดจากหมวดที่ลงแล้วเท่านั้น<div style="max-height:30vh;overflow:auto;text-align:left;font-size:.82rem;margin-top:8px">${mg.map(mEsc).join('<br>')}</div>`, kpiIsHead() ? 'ส่งเลย' : 'ส่งตรวจเลย', { focusCancel: true }); if (!c.isConfirmed) return true; }
     const od = pk === 'mr' ? kpiMrOdd() : [];   /* .952 */
-    if (od.length) { const c = await confirmAct('คะแนนกับข้อค้นพบไม่ตรงกัน', `Nurse's Note <b>ข้อ ${od.join(', ')}</b> ได้คะแนนไม่เต็ม แต่ข้อค้นพบยังว่าง หรือเขียนว่า "ไม่พบปัญหา"<br>กด ยกเลิก เพื่อกลับไปแก้ก่อน`, 'ส่งตรวจเลย', { focusCancel: true }); if (!c.isConfirmed) return true; }
+    if (od.length) { const c = await confirmAct('คะแนนกับข้อค้นพบไม่ตรงกัน', `Nurse's Note <b>ข้อ ${od.join(', ')}</b> ได้คะแนนไม่เต็ม แต่ข้อค้นพบยังว่าง หรือเขียนว่า "ไม่พบปัญหา"<br>กด ยกเลิก เพื่อกลับไปแก้ก่อน`, kpiIsHead() ? 'ส่งเลย' : 'ส่งตรวจเลย', { focusCancel: true }); if (!c.isConfirmed) return true; }
     const r = await kpiP1SubmitDoc(pk, periodKey, kpiP1Snapshot(pk), isZero);
+    if (r.ok && kpiIsHead()) {   /* .956: หัวหน้าหอส่งเอง ถามอนุมัติต่อทันที */
+      await renderKpi(); if (!(await kpiP1ApproveAsk(el))) showWarn('ส่งแล้ว ยังไม่ได้อนุมัติ', 'กด “อนุมัติ” เมื่อพร้อม หรือ “ดึงกลับมาแก้”'); return true;
+    }
     if (r.ok) { showSuccess('ส่งเอกสารให้หัวหน้าตรวจแล้ว', isZero ? 'บันทึกยืนยันยอด 0 เคสเรียบร้อย' : 'สถานะเปลี่ยนเป็น รอหัวหน้าตรวจ'); renderKpi(); }
     else showError('ส่งเอกสารไม่สำเร็จ', mEsc(kpiP1ErrTx(r.error)));
     return true;
   }
   if (k === 'p1-approve') {
     const r = await kpiP1ReviewDoc(pk, periodKey, 'approve', '');
-    if (r.ok) { showSuccess('อนุมัติเอกสารแล้ว', !kpiP1IsCentral(pk) ? 'ผู้รับผิดชอบดาวน์โหลดไฟล์ไปใช้ได้แล้ว' : kpiCentralMiss(kpiCentralPlan(pk, periodKey)).length ? 'ยอดส่งส่วนกลางยังไม่ครบ ผู้รับผิดชอบต้องกรอกให้ครบก่อนส่ง' : 'ผู้รับผิดชอบส่งส่วนกลางได้แล้ว'); renderKpi(); kpiFsKick(); }
+    if (r.ok) { showSuccess('อนุมัติเอกสารแล้ว', !kpiP1IsCentral(pk) ? 'ดาวน์โหลดไฟล์ไปใช้ได้แล้ว' : kpiCentralMiss(kpiCentralPlan(pk, periodKey)).length ? 'ยอดส่งส่วนกลางยังไม่ครบ กรอกให้ครบก่อนส่ง' : 'ส่งส่วนกลางได้แล้ว'); renderKpi(); kpiFsKick(); }
     else showError('อนุมัติไม่สำเร็จ', mEsc(kpiP1ErrTx(r.error)));
     return true;
   }
@@ -17202,8 +17210,8 @@ function kpiOnClick(e) {
   if (k && k.startsWith('p1-')) { if (el._b946) return; el._b946 = 1; Promise.resolve(kpiP1HandleAction(k, el)).finally(() => { el._b946 = 0; }); return; }   /* .946: กดซ้ำระหว่างส่งไม่ส่งซ้ำ */
   if (k === 'fs-run') { kpiFs.sig = ''; kpiFsTap = 0; kpiFsRun(true); kpiFsPaint(); return; }
   if (k === 'fs-list') { kpiFsList(); return; }
-  if (kpiP1NeedDriveEmail() && (/^(dz-(doc|docx|xls|pdf|gdocs)|kb-doc-open|cat-open-doc)$/.test(k) || /^doc-.*-(xls|pdf|drive|gdocs|official|docx)$/.test(k))) {
-    kpiP1EnsureDriveEmail('เปิด ลิงก์ หรือดาวน์โหลดเอกสาร').then(ok => { if (ok) el.click(); });
+  if (kpiP1NeedDriveEmail() && /^(dz-gdocs|doc-.*-(drive|gdocs))$/.test(k)) {
+    kpiP1EnsureDriveEmail('เปิดไฟล์ใน Google Drive').then(ok => { if (ok) el.click(); });
     return;
   }
   if (k === 'view') { kpiView = el.dataset.v; kpiAll.id = ''; kpiGv = 'all'; kpiSelPtId = null; renderKpi(); try { window.scrollTo(0, 0); } catch (x) {} }
@@ -18526,14 +18534,14 @@ const kpiFlDay = t => kpiAtTx(t).replace(/ \d\d:\d\d.*$/, '');
 function kpiFlow(d, pk0) {
   const p = kpiP1Pk(d.key, pk0), ym = { yBE: +p.slice(0, 4), m: +p.slice(5) }, R = kpiRange(ym), u = kpiP1SubFor(d.key, pk0), st = u ? u.status : 'draft', chg = !!(u && u.data_changed_after_approve && (st === 'approved' || st === 'sent')), cen = kpiP1IsCentral(d.key);
   const cs = d.grp === 'dz' ? (kpiRows || []).filter(r => kpiActive(r, R) && (d.key === 'pi' ? kpiPiOn(r) : kpiHasDz(r, d.gv))) : [], fx = kpiP1OpenFix(d.key).filter(f => f.status === 'open'), ver = kpiP1OpenFix(d.key).length - fx.length;
-  const miss = cs.filter(r => !kpiP1CheckMonthlyEval(r, ym).ok || (d.gv && kpiMissZ(r, d.gv).length)), own = kpiDocOwners(d.key).map(String), hd = kpiHeadIds().filter(x => !(st === 'waiting' && own.length && String(u.submitted_by) === x)), doer = own.length ? own : hd, fin = st === 'approved' || st === 'sent', pdf = !!(u && (u.drive_url || u.is_zero_case));
+  const miss = cs.filter(r => !kpiP1CheckMonthlyEval(r, ym).ok || (d.gv && kpiMissZ(r, d.gv).length)), own = kpiDocOwners(d.key).map(String), hd = kpiHeadIds(), doer = own.length ? own : hd, fin = st === 'approved' || st === 'sent', pdf = !!(u && (u.drive_url || u.is_zero_case));
   const left = i => Math.round((Date.UTC(ym.yBE - 543, ym.m, kpiP1DueDays(d.key)[i]) - Date.parse(kpiToday())) / 864e5), bf = kpiBf(p), dl = n => bf ? 'ไม่นับล่าช้า' : n < 0 ? `เลย ${-n} วัน` : n ? `อีก ${n} วัน` : 'ครบวันนี้';
   const cur = fin && !chg ? (cen && st !== 'sent' ? 4 : cen || pdf ? 5 : 3) : st === 'waiting' ? 2 : fx.length || (st === 'draft' && miss.length) ? 0 : 1;
   const late = !bf && (cur < 2 ? left(0) < 0 : cur === 4 && left(1) < 0), bad = late || fx.length > 0 || st === 'rejected' || chg, wd = st === 'waiting' && u.submitted_at ? Math.floor((Date.now() - Date.parse(u.submitted_at)) / 864e5) : 0;
   const N = [
     { who: [...new Set(cs.map(r => String(r.nurse_id || '')).filter(Boolean))], t: d.grp !== 'dz' ? 'ไม่ใช้เคส' : fx.length ? `แจ้งแก้ ${fx.length}` : miss.length ? `ยังไม่ครบ ${miss.length}/${cs.length} เคส` : cs.length ? `ลงครบ ${cs.length} เคส` : 'ไม่มีเคส', na: !cs.length && !fx.length, w: miss.length + fx.length > 0 },
     { who: cur > 1 && u && kpiNurse(u.submitted_by) ? [String(u.submitted_by)] : own, t: st === 'rejected' ? (kpiSelfBack(u) ? 'ดึงกลับมาแก้' : 'ตีกลับแก้') : chg ? 'ข้อมูลเปลี่ยน' : ver ? `รอยืนยัน ${ver}` : cur > 1 ? 'ส่ง ' + kpiFlDay(u.submitted_at) : 'ยังไม่ส่ง · ' + dl(left(0)), no: !own.length },
-    { who: hd, t: st === 'waiting' ? (hd.length ? '' : 'แอดมินหอ · ') + (wd ? `รอตรวจ ${wd} วัน` : 'รอตรวจ') : chg ? 'รออนุมัติใหม่' : fin ? 'อนุมัติ ' + kpiFlDay(u.reviewed_at) : st === 'rejected' ? (kpiSelfBack(u) ? 'ดึงกลับ ' : 'ตีกลับ ') + kpiFlDay(u.reviewed_at) : '–' },
+    { who: hd, t: st === 'waiting' ? (wd ? `รอตรวจ ${wd} วัน` : 'รอตรวจ') : chg ? 'รออนุมัติใหม่' : fin ? 'อนุมัติ ' + kpiFlDay(u.reviewed_at) : st === 'rejected' ? (kpiSelfBack(u) ? 'ดึงกลับ ' : 'ตีกลับ ') + kpiFlDay(u.reviewed_at) : '–' },
     { who: [], t: fin && !chg ? (u.is_zero_case ? '0 เคส' : pdf ? 'เก็บแล้ว' : 'รอเก็บ PDF') : '–', na: !!(u && u.is_zero_case && fin), url: u && fin && !chg ? u.drive_url : '' },
     { who: [], t: !cen ? 'ไม่ต้องส่ง' : st === 'sent' && !chg ? 'ส่ง ' + kpiFlDay(u.central_sent_at) : cur === 4 ? 'รอส่ง · ' + dl(left(1)) : '–', na: !cen }];
   N.forEach((n, i) => { n.s = n.na ? 'na' : i === cur ? (bad ? 'bad' : 'now') : i < cur ? (i === 3 && !pdf ? 'warn' : n.w ? 'warn' : 'ok') : 'todo'; });
@@ -18551,7 +18559,7 @@ function kpiFlBell(f, id, rec) {   // ปุ่มเตือน + ผลคร
   return `${g ? `<small class="kfl-ng">${g.seen_at ? '✓ รับทราบ ' + mEsc(kpiAtTx(g.seen_at)) : '🔔 เตือนแล้ว ' + mEsc(kpiAtTx(g.created_at))}</small>` : ''}<button type="button" class="kp1-btn" data-k="fl-bell" data-doc="${mEsc(f.d.key)}" data-id="${mEsc(id)}" data-rec="${mEsc(rec || '')}">🔔 เตือน</button>`;
 }
 function kpiFlHist(f) {   // ที่มาที่ไป: ใคร → ใคร
-  const who = a => a === 'admin' ? 'แอดมิน' : a === 'head' ? 'หัวหน้าหอ' : a && kpiNm(a) !== '–' ? kpiNm(a) : 'ระบบ', ow = f.own.map(kpiNm).join(', ') || 'หัวหน้าหอ', hd = f.hd.map(kpiNm).join(', ') || 'แอดมินหอ', SB = kpiEvSelf;
+  const who = a => a === 'admin' ? 'แอดมิน' : a === 'head' ? 'หัวหน้าหอ' : a && kpiNm(a) !== '–' ? kpiNm(a) : 'ระบบ', ow = f.own.map(kpiNm).join(', ') || 'หัวหน้าหอ', hd = f.hd.map(kpiNm).join(', ') || 'หัวหน้าหอ', SB = kpiEvSelf;
   const to = { submit: hd, approve: f.d.key && kpiP1IsCentral(f.d.key) ? ow : 'Google Drive', reject: ow, central_send: 'ส่วนกลาง', pdf_lock: 'Google Drive', data_changed: ow };
   const E = (kpiP1State.events || []).filter(e => e.perm_key === f.d.key && e.period_key === f.p).map(e => ({ at: e.created_at, a: who(e.actor_nurse), b: SB(e) ? '' : to[e.event_type], t: SB(e) ? '↩️ ดึงกลับมาแก้' : KPI_EV_TX[e.event_type] || e.event_type, c: e.event_type === 'reject' || e.event_type === 'data_changed' ? 'bad' : 'ok', x: (e.detail_json || {}).reason || '' }))
     .concat((kpiP1State.nudges || []).filter(g => g.perm_key === f.d.key && g.period_key === f.p).map(g => ({ at: g.created_at, a: g.by_nurse ? kpiNm(g.by_nurse) : 'แอดมิน', b: kpiNm(g.target_nurse), t: g.seen_at ? '🔔 เตือน · ✓ รับทราบ' : '🔔 เตือน', c: 'warn', x: g.note || '' }))).sort((a, b) => a.at < b.at ? 1 : -1);
@@ -18561,7 +18569,7 @@ function kpiFlDetail(f, i) {
   const S = KPI_FL[i], P = (id, sub, more) => `<div class="kfl-p"><span><b>${mEsc(kpiFlNm(id))}</b>${sub ? `<small>${sub}</small>` : ''}</span><span class="kfl-b">${kpiFlBell(f, id, more)}</span></div>`;
   const em = id => { if (!kpiCanSee() && String(id) !== String(kpiMe())) return ''; const e = (kpiP1State.ownerEmails || {})[id]; return '📧 ' + (e ? mEsc(e) : 'ยังไม่กรอกอีเมล Drive'); };
   const ppl = i === 0 ? [...f.G].filter(([id]) => !kpiAll.who || id === kpiAll.who).map(([id, L]) => P(id, `${L.length} เคส`, (L.find(x => x[1] !== 'ok') || L[0])[0].id) + `<div class="kfl-cs">${L.map(([r, w]) => `<button type="button" class="kp1-chip c-${w === 'ok' ? 'ok' : w === 'fix' ? 'bad' : 'warn'}" data-k="daily" data-id="${mEsc(r.id)}">${w === 'ok' ? '✓' : w === 'fix' ? '🔔 แจ้งแก้' : '⚠️ ค้าง'} ${mEsc(r.pt_name || r.an || '–')}</button>`).join('')}</div>`).join('') || '<small>ไม่มีเคสในงวดนี้</small>'
-    : i === 1 || i === 4 ? (i === 1 && !f.own.length ? '<span class="kp1-chip c-warn">รอหัวหน้าหอมอบหมาย</span>' : '') + f.doer.map(id => P(id, f.own.length ? em(id) : 'หัวหน้าหอดูแลแทน')).join('') : f.hd.map(id => P(id, 'หัวหน้าหอ')).join('') || (i === 2 ? '<small>แอดมินหอเป็นผู้ตรวจ (หัวหน้าหอเป็นผู้ส่งเอง)</small>' : '<small>เก็บให้อัตโนมัติหลังอนุมัติ</small>');
+    : i === 1 || i === 4 ? (i === 1 && !f.own.length ? '<span class="kp1-chip c-warn">รอหัวหน้าหอมอบหมาย</span>' : '') + f.doer.map(id => P(id, f.own.length ? em(id) : 'หัวหน้าหอดูแลแทน')).join('') : f.hd.map(id => P(id, 'หัวหน้าหอ')).join('') || (i === 2 ? '<small>หัวหน้าหอเป็นผู้ตรวจและอนุมัติ</small>' : '<small>เก็บให้อัตโนมัติหลังอนุมัติ</small>');
   return `<div class="kfl-dt"><div class="kfl-dh"><b>${S[1]} ${S[2]} <small>${S[3]}</small></b><span class="kp1-chip c-${{ ok: 'ok', now: 'blue', bad: 'bad', warn: 'warn' }[f.N[i].s] || 'purp'}">${mEsc(f.N[i].t)}</span><button type="button" class="kp1-btn" data-k="fl-n" data-doc="${mEsc(f.d.key)}" data-v="${i}" aria-label="ปิด">✕</button></div>
     <div class="kfl-g"><div>${ppl}</div>${kpiFlHist(f)}</div>${kpiP1DocCardHTML(f.d, kpiP1PeriodKey(), kpiCanSee())}</div>`;
 }
@@ -18578,7 +18586,7 @@ function kpiFlowHTML() {
   return `<div class="kfl" id="kflBox">${sel}<div class="kfl-top"><span class="kfl-live"><i></i>สด · <span id="kflAt">${mEsc(kpiAll.at || '')}</span></span>${chip('', `ทั้งหมด ${F.length}`, 'purp')}${chip('bad', `⚠️ ติดปัญหา ${nb}`, 'bad')}${chip('5', `✓ จบแล้ว ${n(5)}`, 'ok')}${Array.isArray(kpiP1State.nudges) && tg ? `<button type="button" class="kp1-btn pri" data-k="fl-bell" data-doc="*">🔔 เตือนทุกคนที่ค้าง</button>` : ''}</div>
     <div class="kfl-r kfl-hd"><span class="kfl-t"><b>${mEsc(kpiPkTx(pk))}</b><small>เอกสารอยู่ที่ใคร</small></span>${hub}</div>
     ${L.map(f => { const o = kpiAll.doc === f.d.key;
-      return `<div class="kfl-r${f.bad ? ' bad' : f.cur === 5 ? ' done' : ''}${o ? ' o' : ''}" data-doc="${mEsc(f.d.key)}"><button type="button" class="kfl-t" data-k="fl-n" data-doc="${mEsc(f.d.key)}" data-v="${Math.min(f.cur, 4)}"><b>${f.d.ic} ${mEsc(f.d.name)}</b><small>${f.cur === 5 ? '✓ จบขั้นตอน' : f.cur === 4 ? 'รอผู้รับผิดชอบเอกสารส่งส่วนกลาง' : `อยู่ที่ ${f.cur === 2 && !f.hd.length ? 'แอดมินหอ' : KPI_FL[f.cur][2]}`}${f.u && f.u.version_no > 1 ? ` · v${f.u.version_no}` : ''}</small></button>${f.N.map((x, i) =>
+      return `<div class="kfl-r${f.bad ? ' bad' : f.cur === 5 ? ' done' : ''}${o ? ' o' : ''}" data-doc="${mEsc(f.d.key)}"><button type="button" class="kfl-t" data-k="fl-n" data-doc="${mEsc(f.d.key)}" data-v="${Math.min(f.cur, 4)}"><b>${f.d.ic} ${mEsc(f.d.name)}</b><small>${f.cur === 5 ? '✓ จบขั้นตอน' : f.cur === 4 ? 'รอผู้รับผิดชอบเอกสารส่งส่วนกลาง' : `อยู่ที่ ${KPI_FL[f.cur][2]}`}${f.u && f.u.version_no > 1 ? ` · v${f.u.version_no}` : ''}</small></button>${f.N.map((x, i) =>
         `<button type="button" class="kfl-n s-${x.s}${i && f.back === i ? ' bk' : ''}${x.dim ? ' dim' : ''}${o && kpiAll.st === i ? ' on' : ''}" data-k="fl-n" data-doc="${mEsc(f.d.key)}" data-v="${i}" aria-label="${mEsc(f.d.name + ' · ' + KPI_FL[i][2] + ' · ' + x.t)}"><i>${x.s === 'ok' ? '✓' : x.na ? '–' : KPI_FL[i][1]}</i><b>${x.no ? 'รอมอบหมาย' : x.who.length ? av(x.who[0]) + (x.who.length > 1 ? ` +${x.who.length - 1}` : '') : ''}</b><small>${mEsc(x.t)}</small></button>`).join('')}</div>${o ? kpiFlDetail(f, kpiAll.st) : ''}`; }).join('') || '<div class="kpi-empty">ไม่มีเอกสารในขั้นนี้</div>'}</div>`;
 }
 async function kpiFlBellGo(el) {
@@ -19514,13 +19522,13 @@ function kpiFsCardHTML(key) {
   const box = (c, t, f, more) => { const h = `<span class="ks-t">${t}</span>${f ? `<b>${mEsc(f.filename)}</b>` : ''}${more}`; return f ? `<a class="ks ${c}" href="${mEsc(f.drive_url)}" target="_blank" rel="noopener">${h}</a>` : `<div class="ks ${c}">${h}</div>`; };
   const nx = kpiSendNums(key, C.ym), qi = (C.ym.m + 2) % 12, ny = kpiNotYet(key === 'mr' ? qi - qi % 3 : qi, kpiFyOf(C.ym)) && nx.every(x => !+x[1] && !/[^0\s]/.test(String(x[1] ?? '')));   /* .949: มียอดที่ลงไว้แล้วยังแสดงตามจริง */
   const nm = `<small>ยอดในไฟล์: ${ny ? '<b class="kny">ยังไม่ถึงเดือน</b>' : nx.map(([t, x]) => `${t} <b>${x === '' || x == null ? 'ยังไม่ลง' : mEsc(typeof x === 'number' ? x.toLocaleString('en-US') : String(x))}</b>`).join(' · ')}</small>${S.p.length > 1 ? `<small>ในไฟล์มี ${S.p.length} ใบ: ${S.p.map(x => x[0]).join(' · ')}</small>` : ''}`;
-  const nw = (st === 'waiting' || !fin) && (st === 'waiting' || !kpiP1Doer(key)) ? kpiDocAutoNew(key, C.ym) : 0;   /* .946 */
-  const nwH = nw ? `<div class="ks-n">⚡ ทะเบียนมีข้อมูลที่ยังไม่เข้าเอกสารนี้${KPI_AUTO_ROW.includes(key) ? ` ${nw} ราย` : ''} · ${st === 'waiting' ? kpiP1Doer(key) ? 'เปิดแบบฟอร์ม กดปุ่ม ⚡ ดึงข้อมูลใหม่ ก่อนหัวหน้าอนุมัติ' : 'ก่อนอนุมัติ ให้ตีกลับเพื่อดึงข้อมูลใหม่' : 'ระบบดึงให้เมื่อผู้รับผิดชอบเปิดหน้าเอกสาร'}</div>` : '';
+  const nw = (st === 'waiting' || !fin) && (st === 'waiting' || !kpiP1Duty(key)) ? kpiDocAutoNew(key, C.ym) : 0;   /* .946 */
+  const nwH = nw ? `<div class="ks-n">⚡ ทะเบียนมีข้อมูลที่ยังไม่เข้าเอกสารนี้${KPI_AUTO_ROW.includes(key) ? ` ${nw} ราย` : ''} · ${st === 'waiting' ? kpiP1SelfWait(key, s, kpiCanSee()) ? 'กด “ดึงกลับมาแก้” แล้วส่งใหม่ เพื่อดึงข้อมูลเข้าเอกสาร' : kpiP1IsMyDoc(key) && !kpiCanSee() ? 'เปิดแบบฟอร์ม กดปุ่ม ⚡ ดึงข้อมูลใหม่ ก่อนหัวหน้าอนุมัติ' : 'ก่อนอนุมัติ ให้ตีกลับเพื่อดึงข้อมูลใหม่' : 'ระบบดึงให้เมื่อผู้รับผิดชอบเปิดหน้าเอกสาร'}</div>` : '';
   const main = C.ok ? box('ok', `✅ ${kpiP1IsCentral(key) ? 'ส่ง' : 'ใช้'}ไฟล์นี้ · ฉบับที่ ${v}${C.old.length ? ' (หลังแก้ไข)' : ''}`, C.file, `${nm}<small>🔒 ล็อกเมื่อ ${mEsc(gdFmtDate(kpiLockPdfOf(s).at))}</small>`)
     : fin && !chg ? box('wt', !kpiP1IsCentral(key) && kpiP1Doer(key) ? `✅ อนุมัติแล้ว · ดาวน์โหลดไปใช้ได้เลย ฉบับที่ ${v}` : `⏳ อนุมัติแล้ว · รอเก็บไฟล์ส่ง ฉบับที่ ${v}`, null, `${nm}<small>${!kpiP1IsCentral(key) && kpiP1Doer(key) ? 'กด ⬇️ ดาวน์โหลดไฟล์ ได้ทันที ไม่ต้องรอ · สำเนาใน Drive: ' : ''}${kpiFsHead() && kpiFsTry('L|' + kpiLockId(s), 0) < 2 ? 'กำลังเก็บไฟล์ขึ้น Drive · ไฟล์จะขึ้นเอง ไม่ต้องโหลดหน้าใหม่' : 'ไฟล์ขึ้นเมื่อเครื่องหัวหน้าเปิดโปรแกรม'}</small>`)
     : box('dr', chg ? '📝 ฉบับร่าง · หลังแก้ไข' : st === 'waiting' ? '📝 ฉบับร่าง · รอหัวหน้าตรวจ' : st === 'rejected' ? (kpiSelfBack(s) ? '📝 ฉบับร่าง · ดึงกลับมาแก้' : '📝 ฉบับร่าง · ตีกลับให้แก้') : '📝 ฉบับร่าง · ยังแก้ได้', C.draft, `${nm}<small>${C.draft ? 'อัปเดต ' + mEsc(gdFmtDate(C.draft.updated_at)) : 'ยังไม่มีไฟล์ร่างใน Drive'}</small>${kpiP1IsCentral(key) ? '<small>⏳ ส่งส่วนกลางได้หลังอนุมัติ</small>' : ''}`)
       + (chg ? `<div class="ks-n">⚠️ ข้อมูลเปลี่ยนหลังอนุมัติ · ต้องส่งตรวจใหม่เป็นฉบับที่ ${v + 1}</div>` : '');
-  const cn = kpiP1NumCh(key, s), cnH = cn ? `<div class="ks-n">⚠️ เลขเปลี่ยนหลังส่งตรวจ: ${cn}${kpiP1Doer(key) ? ' · แจ้งหัวหน้าก่อนอนุมัติ' : ' · ตรวจเลขล่าสุดก่อนอนุมัติ'}</div>` : '';   /* .952 */
+  const cn = kpiP1NumCh(key, s), cnH = cn ? `<div class="ks-n">⚠️ เลขเปลี่ยนหลังส่งตรวจ: ${cn}${kpiP1IsMyDoc(key) && !kpiCanSee() ? ' · แจ้งหัวหน้าก่อนอนุมัติ' : ' · ตรวจเลขล่าสุดก่อนอนุมัติ'}</div>` : '';   /* .952 */
   return `<div class="kp1-dcard-zone">${kpiSendMoHTML(key, C.ym)}<span class="kp1-zone-lbl">${C.ok && !kpiP1IsCentral(key) ? '📄 ไฟล์ฉบับอนุมัติ' : '📤 ไฟล์ที่ต้องส่ง'}</span>${main}${cnH}${nwH}${C.old.map(o => box('no', `⛔ ห้ามใช้ · ฉบับที่ ${o.q[4]} (ก่อนแก้ไข)`, o.x, '')).join('')}
     ${C.work.length ? `<details class="kfs-old"><summary>🛠️ ไฟล์ทำงาน ${C.work.length} ไฟล์ · ไม่ต้องส่ง</summary><div class="kfs-fs">${C.work.map(kpiFsRow).join('')}</div></details>` : ''}</div>`;
 }
@@ -21037,7 +21045,7 @@ async function kpiFbarSync() {   /* .946: อ่านสถานะเอก�
   const { data, error } = await supabaseClient.from('kpi_doc_submissions').select('*').eq('org_owner_id', O);
   if (error || !Array.isArray(data) || O !== currentOrgOwnerId) return;
   kpiP1State.submissions = data; kpiP1State.subsOk = true; try { kpiTodoBadge(); } catch (e) {}
-  const nw = data.find(s => s.data_changed_after_approve && !was.includes(s.perm_key + '|' + s.period_key) && kpiP1Doer(s.perm_key));
+  const nw = data.find(s => s.data_changed_after_approve && !was.includes(s.perm_key + '|' + s.period_key) && kpiP1Duty(s.perm_key));
   if (nw) uiToast(`⚠️ ${kpiDocNm(nw.perm_key)}: ข้อมูลเปลี่ยนหลังอนุมัติ · กด 📤 ส่งใหม่ v${(nw.version_no || 1) + 1}`, 6000);
   const b = kpiOnTab() && kpiView === 'docs' && kpiP1State.docSub === 'forms' && document.querySelector('#kpiWrap .kp1-fbar'); if (!b) return;
   const t = document.createElement('div'); t.innerHTML = kpiP1FormApproveBarHTML(kpiDocTab); const n = t.firstElementChild;
@@ -24033,9 +24041,9 @@ function kpiDocAutoNew(pk, ym, st) {   /* .946: ทะเบียนมีค�
   if (!(old ? old.auto && !kpiDocSame(old, Object.assign({}, a, { auto: true })) : Object.values(a).some(v => v > 0))) return 0;
   M[m] = Object.assign({}, a, { auto: true }); return 1;
 }
-async function kpiDocAuto(pk) {
+async function kpiDocAuto(pk, ask) {
   const ym = kpiYm || kpiNowYm(), p = kpiP1PeriodKey(ym);
-  if (!KPI_AUTO_DOC.includes(pk) || !kpiDocOn() || !kpiRows || kpiErr || !kpiDailyOk || !kpiP1State.subsOk /* .954: รอสถานะเอกสารก่อน */ || !kpiP1Doer(pk) || p > kpiP1PeriodKey(kpiNowYm()) || kpiDocAutoBusy.has(pk)) return 0;
+  if (!KPI_AUTO_DOC.includes(pk) || !kpiDocOn() || !kpiRows || kpiErr || !kpiDailyOk || !kpiP1State.subsOk /* .954: รอสถานะเอกสารก่อน */ || !(ask ? kpiP1Doer(pk) : kpiP1Duty(pk)) || p > kpiP1PeriodKey(kpiNowYm()) || kpiDocAutoBusy.has(pk)) return 0;
   const u = kpiP1SubFor(pk, p); if (u && u.status !== 'draft' && u.status !== 'rejected' && !(u.data_changed_after_approve && u.status !== 'waiting')) return 0;
   const st = kpiDocStore(), base = kpiDocPick(kpiDocBuild(kpiDocBase(kpiDocCloud.P)), pk), n = kpiDocAutoNew(pk, ym, st);
   if (!n) return 0;
