@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-FC08EURRDVnYXGsnfw7ZBuJTtIxGmOfO6BMwU9mXzSc=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-BJqVjbVZwU++UwsmKICc/zdoloQTvc08nsA2WL0ogkM=' 'sha256-O986a2ygqOp1wiZnODrfkpg3ZhkJIgclAJ+DdY6zJwQ=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-FC08EURRDVnYXGsnfw7ZBuJTtIxGmOfO6BMwU9mXzSc=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-aewOFpcRuQWp7KoJdt6zueflL6FkmLG1q5CbWRkCz4I=' 'sha256-O986a2ygqOp1wiZnODrfkpg3ZhkJIgclAJ+DdY6zJwQ=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -31673,7 +31673,7 @@ async function handleSignOut() {
   const unsynced = (() => { try { return !!localStorage.getItem(PENDING_KEY); } catch (e) { return false; } })();
   if (unsynced && state.dirty) { Swal.close(); const c = await confirmAct('ยังบันทึกขึ้นคลาวด์ไม่สำเร็จ', 'มีการแก้ไขที่ยังไม่ขึ้นคลาวด์ (อาจออฟไลน์) — ถ้าออกตอนนี้ การแก้ไขนั้นจะยังเก็บไว้ในเครื่องนี้ และจะรวมเข้าคลาวด์เมื่อล็อกอินใหม่ด้วยบัญชีเดิม', 'ออกจากระบบ'); if (!c.isConfirmed) return; }
   sessQuiet = true; sessStop();
-  await presBye();
+  if (typeof presBye === 'function') await presBye();
   try { localStorage.removeItem(SESSION_SID_KEY); } catch (e) {}
   try { if (supabaseClient) { const res = await Promise.race([supabaseClient.auth.signOut(), new Promise(r => setTimeout(() => r({ error: { message: 'timeout' } }), 4000))]); if (res && res.error) { console.warn('signOut', res.error); try { await Promise.race([supabaseClient.auth.signOut({ scope: 'local' }), new Promise(r => setTimeout(r, 1500))]); } catch (e2) {} } } } catch (e) { console.error(e); try { await supabaseClient.auth.signOut({ scope: 'local' }); } catch (e2) {} }   // build 11.1.4: ไม่รอเน็ตนานเกิน 4 วิ
   clearTimeout(hardOut);
@@ -32374,7 +32374,7 @@ async function forcePwSignOutToLogin(prefillUsername, noticeMsg) {
   try { localStorage.removeItem(LOCAL_PROFILE_CACHE_KEY); } catch (e) {}
   try { localStorage.removeItem(SESSION_SID_KEY); } catch (e) {}
   if (typeof secWipeTraces === 'function') try { secWipeTraces(true); } catch (e) {}
-  await presBye();
+  if (typeof presBye === 'function') await presBye();
   try {
     if (supabaseClient && supabaseClient.auth) {
       const res = await Promise.race([
