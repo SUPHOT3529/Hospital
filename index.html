@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-FC08EURRDVnYXGsnfw7ZBuJTtIxGmOfO6BMwU9mXzSc=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-apaDxk7koI+RBd9ZMtC+SqItOt8lLlTYx/Y+z6o6CSA=' 'sha256-n2+esFzLlwCpeU8gVorPtz42L7Sla2cbtnc8v5361IU=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-FC08EURRDVnYXGsnfw7ZBuJTtIxGmOfO6BMwU9mXzSc=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-85rDVoXC72dQZ1EKhYnDhvLPWxJqgntTY2nbwvNKBtQ=' 'sha256-Hv4r8rvrvtD1I6nMgTCilpT5mYCCeQgdUBnfpNBhdoo=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -10020,7 +10020,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.30.961';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.30.962';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -16110,7 +16110,7 @@ function kpiDashAutoSchedule() {
   kpiDashAutoT = setTimeout(() => {
     if (kpiView !== 'dash' || kpiGv === 'all' || !kpiDashAuto || (typeof curTabName !== 'undefined' && curTabName !== 'kpi')) return;
     const stage = document.querySelector('#kpiWrap .kd-stage');
-    if (!stage || Date.now() - kpiUseAt < 12e4 || document.getElementById('kpiXmmPop') || kpiBusyUI() || stage.matches(':hover') || !!document.querySelector('#kpiWrap .kb-flt:hover')) {
+    if (!stage || document.hidden || Date.now() - kpiUseAt < 12e4 || document.getElementById('kpiXmmPop') || kpiBusyUI() || stage.matches(':hover') || !!document.querySelector('#kpiWrap .kb-flt:hover')) {
       kpiDashAutoSchedule(); return;
     }
     stage.classList.remove('kd-in-l');
@@ -42874,6 +42874,21 @@ html:root:root.gx #kpiWrap .kpi-head:not(#_n) { background-image:linear-gradient
 @media (min-width:1500px) { :root.gx #kpiWrap .gx-g > .gx-fail { grid-column:span 14; order:0; } :root.gx #kpiWrap .gx-dash .gx-g { grid-template-rows:auto auto; } }
 /* กล่องที่สูงขึ้นตามแถว: เนื้อหากระจายเต็มกล่อง ไม่กองด้านบน */
 @media (min-width:1200px) { :root.gx #kpiWrap .gx-dash .gx-g > .gx-cl, :root.gx #kpiWrap .gx-dash .gx-g > .gx-dn, :root.gx #kpiWrap .gx-dash .gx-g > .gx-tg, :root.gx #kpiWrap .gx-dash .gx-g > .gx-tb-d { display:flex; flex-direction:column; } :root.gx #kpiWrap .gx-dash .gx-g > .gx-cl .kp1-clist { flex:1 1 auto; } :root.gx #kpiWrap .gx-dash .gx-g > .gx-dn .kp1-donut-flex { flex:1 1 auto; } :root.gx #kpiWrap .gx-dash .gx-g > .gx-tg > .kp1-svg-wrap { margin:auto 0; } :root.gx #kpiWrap .gx-dash .gx-g > .gx-tb-d > .gx-seg { align-self:flex-start; flex:none; } :root.gx #kpiWrap .gx-dash .gx-g > .gx-tb-d > .gx-tbi { flex:1 1 auto; display:flex; flex-direction:column; justify-content:space-evenly; } }
+/* .962: เมนูในหัว KPI ไม่ทับป้ายบทบาทเมื่อ "เคสฉัน" มีเลขค้าง · แผงเอกสารที่ยาวเกินจอจัดให้กระชับ (ข้อมูลครบเท่าเดิม) */
+:root.gx #kpiWrap .gx-cs button { grid-template-columns:minmax(0,max-content) minmax(0,1fr) auto; gap:7px; } :root.gx #kpiWrap .gx-cs button small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:right; }
+:root:root.gx .kpi-head.gx-nt .kpi-seg button .kpi-svg-ic:not(#_n) { display:none!important; }
+@media (min-width:1300px) and (max-width:1439.98px) { :root:root.gx .kpi-head .kpi-seg button:not(#_n) { padding:0 8px!important; gap:4px; } }
+@media (min-width:1200px) and (max-width:1299.98px) { :root:root.gx .kpi-head .kpi-seg button:not(#_n) { padding:0 7px!important; } }
+@media (min-width:1200px) and (max-width:1299.98px) { :root:root.gx .kpi-head.gx-nt .kpi-seg button:not(#_n):not(#_m) { padding:0 4px!important; font-size:.78rem; } }
+@media (min-width:1200px) {
+  :root.gx #kpiWrap .gx-di.gx-tight .kp1-dcard.gx-on { gap:5px; padding-top:9px; }
+  :root.gx #kpiWrap .gx-di.gx-tight .kp1-dcard.gx-on > .kp1-dcard-zone { padding:4px 10px; gap:4px 8px; } :root.gx #kpiWrap .gx-di.gx-tight .kp1-dcard.gx-on > .kp1-dcard-zone.wf { padding:6px 13px 8px; }
+  :root.gx #kpiWrap .gx-di.gx-tight .gx-ys { margin-top:4px; padding:4px 8px; } :root.gx #kpiWrap .gx-di.gx-tight .gx-ys > small { display:none; } :root.gx #kpiWrap .gx-di.gx-tight .gx-ys > div { margin:0; }
+  :root.gx #kpiWrap .gx-di.gx-tight .kp1-rcards { order:3; } :root.gx #kpiWrap .gx-di.gx-tight .kp1-dcard.gx-on > .kp1-dcard-zone > .fx952n { order:2; flex:0 1 auto; font-size:.72rem; }
+  :root.gx #kpiWrap .gx-di.gx-tight .kp1-rcard:not(#_n) { flex-flow:row nowrap; align-items:center; gap:8px; padding:5px 10px; font-size:.8rem; line-height:1.45; } :root.gx #kpiWrap .gx-di.gx-tight .kp1-rcard > div:not(#_n) { flex:1 1 0; min-width:0; } :root.gx #kpiWrap .gx-di.gx-tight .kp1-rcard > .kp1-btn { flex:0 0 auto; }
+  :root.gx #kpiWrap .gx-di.gx-tight .ks-mo select:not(#_n) { height:34px; min-height:34px; } :root.gx #kpiWrap .gx-di.gx-tight .gx-cs button { min-height:32px; padding-top:2px; padding-bottom:2px; }
+  :root.gx #kpiWrap .gx-di.gx-tight .kp1-dcard.gx-on > .kp1-dcard-zone > a.ks { padding-top:3px; padding-bottom:3px; } :root.gx #kpiWrap .gx-di.gx-tight .kfs-old .kfs-f { min-height:38px; padding-top:1px; padding-bottom:1px; }
+}
 </style>
 <script id="gxKpi">/* dev951k: ชุดกระจกกลาง (gx) + หน้า KPI แบบใหม่ · จัดวางของเดิมใหม่เท่านั้น ปุ่ม/สิทธิ์/การบันทึกใช้โค้ดเดิมทั้งหมด (data-k เดิม) · ปิดได้ด้วย localStorage smnc_gx=0 */
 (() => {
@@ -42934,7 +42949,7 @@ html:root:root.gx #kpiWrap .kpi-head:not(#_n) { background-image:linear-gradient
       <div class="gx-ys"><small>ปีงบ ${fy()} · แตะเพื่อเปิดงวด</small><div>${units(d).map(u => { const c = cell(d, u.y, u.m); return `<button type="button" class="gx-c m-${c[0]}${isCur(d, u) ? ' cur' : ''}" style="flex:${u.sp}" data-gx="ym" data-v="${mEsc(d.key)}" data-y="${u.y}" data-m="${u.m}" aria-label="${mEsc(u.t + ' ' + c[1])}" title="${mEsc(u.t + ' · ' + c[1])}"><b>${c[2] || '·'}</b><small>${u.s}</small></button>`; }).join('')}</div></div>`);
     const top = card.querySelector('.kp1-dcard-top'); if (top) top.after(x); else card.prepend(x);
     const f = flow(d), C = cases(f).filter(y => y[1] !== 'ok');
-    if (C.length) { const z = el('kp1-dcard-zone gx-cs', `<span class="kp1-zone-lbl">🩺 เคสที่ยังลงไม่ครบ ${C.length} ราย</span><div>${C.slice(0, 12).map(([r, k, id]) => `<button type="button" data-k="daily" data-id="${mEsc(r.id)}"><b>${mEsc(r.pt_name || r.an)}</b><small>${mEsc(kpiNm(id))}</small><em class="${k === 'fix' ? 'fx' : ''}">${k === 'fix' ? 'แจ้งแก้' : 'ยังไม่ครบ'} ›</em></button>`).join('')}${C.length > 12 ? `<small>และอีก ${C.length - 12} ราย</small>` : ''}</div>`); card.appendChild(z); }
+    if (C.length) { const z = el('kp1-dcard-zone gx-cs', `<span class="kp1-zone-lbl">🩺 เคสที่ยังลงไม่ครบ ${C.length} ราย</span><div>${C.slice(0, 12).map(([r, k, id]) => `<button type="button" data-k="daily" data-id="${mEsc(r.id)}" title="${mEsc(r.pt_name || r.an)} · ${mEsc(kpiNm(id))}"><b>${mEsc(r.pt_name || r.an)}</b><small>${mEsc(kpiNm(id))}</small><em class="${k === 'fix' ? 'fx' : ''}">${k === 'fix' ? 'แจ้งแก้' : 'ยังไม่ครบ'} ›</em></button>`).join('')}${C.length > 12 ? `<small>และอีก ${C.length - 12} ราย</small>` : ''}</div>`); card.appendChild(z); }
   }
   /* ---------- เอกสาร ---------- */
   const hub0 = kpiP1DocsHubHTML;
@@ -43047,14 +43062,14 @@ html:root:root.gx #kpiWrap .kpi-head:not(#_n) { background-image:linear-gradient
   }
   /* .961: กราฟในกล่องสูงด้านขวาวาดตามขนาดกล่องจริง (ตัวเลขเดิม) · รายวัน = แท่งแนวนอนทีละวัน กล่องเตี้ยแบ่งสองแถว */
   const MO = ['', 'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'], R1 = v => v.toFixed(1), tx = (x, y, t, c, a) => `<text x="${R1(x)}" y="${R1(y)}" class="${c}" text-anchor="${a || 'middle'}">${t}</text>`;
-  function trSVG(H, w, h) {
-    const l = 36, b = h - 26, m = b - 20, g = (w - l - 4) / H.length, bw = Math.min(36, (g - 12) / 3 - 3), Y = v => b - Math.min(100, v) / 100 * m, K = [['cmp', 'cyan'], ['pp', 'pass'], ['onTime', 'blue']];
+  function trSVG(H, w, h, l = 36) {
+    const b = h - 26, m = b - 20, g = (w - l - 4) / H.length, bw = Math.min(36, (g - 12) / 3 - 3), Y = v => b - Math.min(100, v) / 100 * m, K = [['cmp', 'cyan'], ['pp', 'pass'], ['onTime', 'blue']];
     const none = H.every(q => K.every(k => q[k[0]] == null));
     return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" class="gx-w" aria-hidden="true">${(h < 230 ? [0, 50, 100] : [0, 25, 50, 75, 100]).map(v => `<line x1="${l}" x2="${w - 2}" y1="${R1(Y(v))}" y2="${R1(Y(v))}" stroke="currentColor" stroke-opacity="${v ? .1 : .25}"/>` + tx(l - 6, Y(v) + 4, v + '%', 'ax', 'end')).join('')}${H.map((q, i) => { const x0 = l + g * i + (g - 3 * bw - 6) / 2;
       return `<g>${K.map((k, j) => { const v = q[k[0]], x = x0 + j * (bw + 3); return v == null ? tx(x + bw / 2, b - 6, '–', 'ax') : `<rect x="${R1(x)}" y="${R1(Y(v))}" width="${R1(bw)}" height="${R1(b - Y(v))}" rx="4" fill="var(--kp-ch-${k[1]})"/>` + tx(x + bw / 2, Y(v) - 5, Math.round(v), 'vl'); }).join('')}${tx(l + g * i + g / 2, b + 19, MO[q.ym.m], 'mo')}</g>`; }).join('')}${none ? tx(l + (w - l) / 2, b - m * .625 + 4, 'ยังไม่มีข้อมูลใน 4 เดือนนี้', 'mo') : ''}</svg>`;
   }
-  function cenSVG(L, w, h, mo) {
-    const n = L.length, c = h >= n * 15 ? 1 : 2, rw = Math.ceil(n / c), rh = Math.min(36, h / rw), cw = (w - (c - 1) * 14) / c, mx = Math.max(1, ...L.map(q => q.v)), lb = 46, vw = 24;
+  function cenSVG(L, w, h, mo, lb = 46) {
+    const n = L.length, c = h >= n * 15 ? 1 : 2, rw = Math.ceil(n / c), rh = Math.min(36, h / rw), cw = (w - (c - 1) * 14) / c, mx = Math.max(1, ...L.map(q => q.v)), vw = 24;
     return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" class="gx-w" aria-hidden="true">${L.map((q, i) => { const x = Math.floor(i / rw) * (cw + 14), y = (i % rw) * rh, t = Math.min(18, rh - 4), W = q.v / mx * (cw - lb - vw);
       return `<g>${tx(x + lb - 7, y + rh / 2 + 4, q.d + ' ' + mo, 'ax', 'end')}<rect x="${R1(x + lb)}" y="${R1(y + (rh - t) / 2)}" width="${R1(cw - lb - vw)}" height="${R1(t)}" rx="3" fill="currentColor" opacity=".07"/>${q.v ? `<rect x="${R1(x + lb)}" y="${R1(y + (rh - t) / 2)}" width="${R1(W)}" height="${R1(t)}" rx="3" fill="var(--kp-ch-${q.hi ? 'warn' : 'cyan'})" opacity="${q.hi ? .92 : .78}"/>` : ''}${tx(x + lb + W + 5, y + rh / 2 + 4, q.v, 'vl', 'start')}</g>`; }).join('')}</svg>`;
   }
@@ -43062,7 +43077,8 @@ html:root:root.gx #kpiWrap .kpi-head:not(#_n) { background-image:linear-gradient
   kpiP1SvgGroupedBars = function (H) { ovH = ovH || H; return gb0.apply(this, arguments); }; kpiP1SvgSpectrum = function (L) { ovC = ovC || L; return sp0.apply(this, arguments); };
   const ovD = e => {
     const w = Math.floor(e.clientWidth), h = Math.floor(e.clientHeight), c = !!e.closest('.gx-cen'), L = c ? ovC : ovH; if (!L || !L.length || !ovH || w < 120 || h < 80 || e.dataset.sz === w + 'x' + h) return;
-    e.dataset.sz = w + 'x' + h; e.innerHTML = c ? cenSVG(L, w, h, MO[ovH[ovH.length - 1].ym.m]) : trSVG(L, w, h);
+    e.dataset.sz = w + 'x' + h; const D = l => { e.innerHTML = c ? cenSVG(L, w, h, MO[ovH[ovH.length - 1].ym.m], l) : trSVG(L, w, h, l); }; D();
+    const z = Math.ceil(Math.max(0, ...[...e.querySelectorAll('text[text-anchor=end]')].map(t => t.getComputedTextLength()))) + 10; if (z > (c ? 46 : 36)) D(z);   // .962: ตัวอักษรของ Safari กว้างกว่า เผื่อที่ตามความกว้างจริง ป้ายด้านซ้ายไม่ขาด
   };
   const ovRO = new ResizeObserver(() => requestAnimationFrame(() => document.querySelectorAll('#kpiWrap .gx-tt .kp1-svg-wrap').forEach(ovD)));   // วาดในเฟรมถัดไป ไม่ให้เบราว์เซอร์แจ้ง ResizeObserver loop
   const ovAt = () => { ovRO.disconnect(); ovW = wide(); document.querySelectorAll('#kpiWrap .gx-tt .kp1-svg-wrap').forEach(e => { ovD(e); ovRO.observe(e); }); };
@@ -43154,14 +43170,16 @@ html:root:root.gx #kpiWrap .kpi-head:not(#_n) { background-image:linear-gradient
   /* .958 จอคอม: เลือกเอกสารแล้วแผงขวาอยู่ในจอครบทั้งใบ · สูงกว่าจอก็เลื่อนไปพร้อมหน้า ไม่มีแถบเลื่อนในกรอบ */
   const barH = () => { let b = 0; for (const e of document.elementsFromPoint(innerWidth * .6, 4)) for (let x = e; x && x !== document.body; x = x.parentElement) if (/sticky|fixed/.test(getComputedStyle(x).position) && !x.closest('.gx-docs')) { const r = x.getBoundingClientRect(); if (r.top <= 4 && r.height < innerHeight / 3) b = Math.max(b, r.bottom); } return Math.round(b); };
   let roA = null; const ro = new ResizeObserver(() => requestAnimationFrame(() => topAt()));   // เนื้อหาในแผงมาทีหลัง (เช่น รายชื่อเคส) ก็คิดตำแหน่งใหม่
-  const topAt = () => { const a = document.querySelector('#kpiWrap .gx-di'); if (a !== roA) { ro.disconnect(); roA = a; if (a) ro.observe(a); } if (a && wide()) a.style.setProperty('--gx-st', Math.min(barH() + 10, Math.round(innerHeight - a.offsetHeight - 10)) + 'px'); };
+  const topAt = () => { const a = document.querySelector('#kpiWrap .gx-di'); if (a !== roA) { ro.disconnect(); roA = a; if (a) ro.observe(a); } if (a) { a.classList.remove('gx-tight'); if (wide() && a.offsetHeight > innerHeight - barH() - 18) a.classList.add('gx-tight'); } if (a && wide()) a.style.setProperty('--gx-st', Math.min(barH() + 10, Math.round(innerHeight - a.offsetHeight - 10)) + 'px'); };
   function seeAll() { if (!wide()) return; topAt(); const a = document.querySelector('#kpiWrap .gx-di'); if (!a) return; const r = a.getBoundingClientRect(), m = barH() + 10, d = Math.min(r.bottom - innerHeight + 10, r.top - m); if (d > 1) scrollBy({ top: d, behavior: 'instant' }); }
-  addEventListener('resize', topAt);
+  /* .962: เมนูในหัว KPI ห้ามทับป้ายบทบาทหรือปุ่มด้านขวา · ที่ไม่พอจึงซ่อนไอคอนในเมนู (ชื่อเมนูและเลขยังครบ) */
+  const hdAt = () => { const h = document.querySelector('.kpi-head'), p = h && h.querySelector('.kp1-role-pill'), a = h && h.querySelector('.kpi-act'), b = h && h.querySelector('.kpi-seg button[data-k=view]'); if (!h) return; h.classList.remove('gx-nt'); if (!wide() || !p || !a || !b) return; const n = b.parentElement.getBoundingClientRect(), l = p.getBoundingClientRect(), r = a.getBoundingClientRect(); if (l.width && n.width && Math.abs(l.top - n.top) < 30 && (n.left < l.right + 4 || (Math.abs(r.top - n.top) < 30 && n.right > r.left - 4))) h.classList.add('gx-nt'); };
+  addEventListener('resize', () => { topAt(); hdAt(); }); try { document.fonts.ready.then(hdAt); } catch (e) {}
   /* หน้าประเมินรายวันแบบดูอย่างเดียว: ล็อกช่องเวลา · ช่องวันที่ยังใช้เลือกวันที่จะดู */
   const dayRO = () => { const t = document.querySelector('#kpiWrap #dyT'), d = document.querySelector('#kpiWrap #dyD'); if (!on() || !t || !document.querySelector('#kpiWrap fieldset:disabled')) return; t.disabled = true; t.title = 'ดูอย่างเดียว'; const l = d && d.closest('label'); if (l && l.firstChild.nodeType === 3) l.firstChild.data = 'เลือกวันที่ดู'; };
   let yrL = 0; const yrEl = () => document.querySelector('#kpiWrap .gx-yr');
   const yrAt = () => { const y = yrEl(), c = y && y.querySelector('thead .cur'); if (!c || y.scrollWidth <= y.clientWidth + 4) return; const l = y.scrollLeft || yrL, a = c.offsetLeft - l, e = a + c.offsetWidth; y.scrollLeft = a >= 118 && e <= y.clientWidth ? l : Math.max(0, c.offsetLeft + c.offsetWidth - y.clientWidth + 8); };   // มือถือ: ปฏิทินทั้งปีเลื่อนมาที่เดือนที่เลือก
-  const rn0 = renderKpi; renderKpi = function () { const y0 = yrEl(); if (y0) yrL = y0.scrollLeft; const p = rn0.apply(this, arguments); topAt(); ovAt(); for (const b of document.querySelectorAll('#kpiWrap .kfl-n[aria-label]')) b.title = b.getAttribute('aria-label'); dayRO(); kdAt(); yrAt(); Promise.resolve(p).then(() => { topAt(); ovAt(); kdAt(); yrAt(); if (gx.q) find(); if (kpiView !== 'docs') RT.classList.remove('gx-lock'); }, () => {}); return p; };
+  const rn0 = renderKpi; renderKpi = function () { const y0 = yrEl(); if (y0) yrL = y0.scrollLeft; const p = rn0.apply(this, arguments); topAt(); ovAt(); hdAt(); for (const b of document.querySelectorAll('#kpiWrap .kfl-n[aria-label]')) b.title = b.getAttribute('aria-label'); dayRO(); kdAt(); yrAt(); Promise.resolve(p).then(() => { topAt(); ovAt(); hdAt(); kdAt(); yrAt(); if (gx.q) find(); if (kpiView !== 'docs') RT.classList.remove('gx-lock'); }, () => {}); return p; };
 })();
 </script>
 </body>
