@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- build .601: ไลบรารีล็อกเวอร์ชัน + SRI · CSP เชื่อมต่อเฉพาะ Supabase · ตัด unpkg/cdnjs -->
 <!-- build .505: 🔐 ความปลอดภัย — จำกัดแหล่งสคริปต์/การเชื่อมต่อ (CSP) · ไม่ส่ง URL ไปเว็บอื่น · กันการฝังหน้าในเว็บอื่น (clickjacking) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-FC08EURRDVnYXGsnfw7ZBuJTtIxGmOfO6BMwU9mXzSc=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-k01QjLJOlaDwIrQydAXR++RFTE/DTwPJHX4t3TRZWbA=' 'sha256-nveOK7NsOG3QKf54IGJxPhJuuyuRDChyjMNeoPpAS6U=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js https://cdn.jsdelivr.net/npm/lucide@1.79.0/dist/umd/lucide.min.js https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js 'sha256-k9krs0Ea8ilOhJYj1qdFxWnTIHUcvEyYJpUj6jluhUM=' 'sha256-4107PfGY4j3Fl8SRNsZ7GlmLeNJ2+gp6pazMEQC2WKg=' 'sha256-lsb+wCi35Z4B+L0icvneko78dFf6Lo5TUHyqUuZpGk4=' 'sha256-+ubkwvMJedxtzyG7NJRCB6yTXEkHYQ12Ndbe4kJgWq0=' 'sha256-eyxG3NWTd3+gLpA8++kIU49AGJ8by6pYKh2rkcVFZzI=' 'sha256-sR/YynaboiBqxWP6BFzhmI4dyRi/IfwX6Ibapy3i/NA=' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>(function(){try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display='none';}})();</script>
@@ -598,6 +598,8 @@ h288:function(event,__el){swBatchOff()
 },
 h289:function(event,__el){swBatchAddRow()
 },
+hSwNx:function(event,__el){const t=drBkkToday(),n=drAddMonth(t.y,t.m,1);swGoMonth(n.y+543,n.m)
+},
 h290:function(event,__el){swBatchSend()
 },
 h291:function(event,__el){Swal.close();swBatchStart(__v(__el.getAttribute('data-ev-click-0')),__v(__el.getAttribute('data-ev-click-1')),__v(__el.getAttribute('data-ev-click-2')),'')
@@ -787,6 +789,8 @@ h369:function(event,__el){gdTestConn()
 h370:function(event,__el){gdShowSetupCode()
 },
 h371:function(event,__el){gdGenToken()
+},
+h372:function(event,__el){swoGo(__v(__el.getAttribute('data-ev-click-0')),__v(__el.getAttribute('data-ev-click-1')),__v(__el.getAttribute('data-ev-click-2')))
 }};
 function __j(v){return mEsc(JSON.stringify(v));}
 var __DYN_OK={onOTCellClick:1,switchTab:1,openRequirementsModal:1,openHolidayManager:1,openOTSettingsModal:1,drRingPick:1,drHeadGo:1};
@@ -10020,7 +10024,7 @@ const SUPABASE_ANON_KEY = UNIT_ACTIVE.key;
 // เวอร์ชันของโปรแกรม (รูปแบบ ปปปป.ดด.วว.ครั้งที่ — เรียงตามตัวอักษรได้) ใช้ 2 อย่าง:
 // 1) เตือนให้รีโหลดเมื่อมีไฟล์ใหม่บนเว็บ (มือถือ/เบราว์เซอร์มักจำไฟล์เก่าไว้นาน)
 // 2) กันเครื่องที่ยังเปิดเวอร์ชันเก่าค้างอยู่ ไม่ให้บันทึกทับข้อมูลที่เวอร์ชันใหม่บันทึกไว้
-const APP_VERSION = '2026.12.31.965';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
+const APP_VERSION = '2026.12.31.966';   // เลขรุ่นภายใน (ใช้ตรวจซิงก์/อัปเดต) — เปลี่ยนทุกครั้งที่แก้โค้ด
 const APP_DISPLAY_VERSION = 'V 1.0';   // เวอร์ชันที่แสดงคงที่ 1.0 · APP_VERSION (เลข build) ยังเพิ่มทุกครั้งเพื่อให้เครื่องผู้ใช้รู้ว่ามีอัปเดต   // v.205: เวอร์ชันที่แสดงให้ผู้ใช้เห็น (คงที่)
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 let supabaseClient = null;
@@ -11794,7 +11798,7 @@ function tbShowYm() {   /* แสดงเดือน/ปีของเมน�
 }
 function pageMonthPick(yBE, m) {   /* เลือกเดือนจากแถบบนขณะอยู่ในแลกเวร / Request Day → เปลี่ยนเฉพาะเมนูนั้น */
   if (curTabName === 'kpi') { if (kpiYm && (kpiYm.yBE !== yBE || kpiYm.m !== m) && kpiP1State.hubF !== 'mine') kpiP1State.hubF = null; kpiYm = { yBE, m }; renderKpi(true); }   /* .723 · .950 */
-  else if (curTabName === 'swaps') { swMonth = swClampMonth({ yBE, m }); swSelDay = null; renderSwaps(true); }
+  else if (curTabName === 'swaps') { swGoMonth(yBE, m); return true; }
   else if (curTabName === 'requests') { if (drCanManage()) drHeadGo(yBE - 543, m); else drNurseGo(yBE - 543, m); }
   else return false;
   tbShowYm(); return true;
@@ -14827,7 +14831,7 @@ function kpiP1DriveEmailBannerHTML() {
       </div>
     </div>`;
   }
-  return `<details class="kp1-em946"><summary>✓ Google Drive พร้อมใช้งาน</summary><div><b>${mEsc(em)}</b> · ${mine.length} เอกสารที่รับผิดชอบ <button type="button" class="kp1-btn" data-k="p1-set-my-email">✏️ แก้ไขอีเมล</button></div></details>`;
+  return `<details class="kp1-em946${kpiEmWarn(em) ? ' wn' : ''}"><summary>${kpiEmWarn(em) ? '📧 ตรวจอีเมล Google Drive' : '✓ อีเมล Google Drive'}: <b>${mEsc(em)}</b></summary><div><span>ไฟล์ ${mine.length} เอกสารที่รับผิดชอบแชร์ให้อีเมลนี้เท่านั้น ถ้าเปิดไฟล์แล้ว Google ให้ขอสิทธิ์ แสดงว่ากำลังใช้บัญชีอื่น ให้แก้เป็นอีเมลที่เห็นเมื่อแตะรูปโปรไฟล์มุมขวาบนของ Google Drive</span><button type="button" class="kp1-btn" data-k="p1-set-my-email">✏️ แก้ไขอีเมล</button></div></details>`;
 }
 async function kpiP1PromptMyDriveEmail(reason) {
   const mine = kpiP1MyAssignedDocs();
@@ -14835,7 +14839,7 @@ async function kpiP1PromptMyDriveEmail(reason) {
   const docList = mine.length ? `<div style="margin-bottom:8px;font-size:.8rem;opacity:.85">เอกสารที่หัวหน้ามอบหมายให้คุณ: <b>${mEsc(mine.map(d => d.name).join(', '))}</b></div>` : '';
   const res = await Swal.fire({
     title: '📧 อีเมล Google Drive ผู้รับมอบหมาย',
-    html: `<div style="text-align:left;font-size:.84rem">${reason ? `<div style="margin-bottom:8px;color:#b45309;font-weight:700">${mEsc(reason)}</div>` : ''}${docList}<div style="margin-bottom:6px">กรอกอีเมลที่ใช้กับ Google Drive ของคุณ (เช่น <code>name@gmail.com</code>) เพื่อให้ระบบเปิดสิทธิ์ ลิงก์ไฟล์ และดาวน์โหลดข้อมูลได้อัตโนมัติ:</div></div>`,
+    html: `<div style="text-align:left;font-size:.84rem">${reason ? `<div style="margin-bottom:8px;color:#b45309;font-weight:700">${mEsc(reason)}</div>` : ''}${docList}<div style="margin-bottom:6px">กรอกอีเมลที่ใช้กับ Google Drive ของคุณ (เช่น <code>name@gmail.com</code>) เพื่อให้ระบบเปิดสิทธิ์ ลิงก์ไฟล์ และดาวน์โหลดข้อมูลได้อัตโนมัติ ดูอีเมลที่ใช้อยู่ได้โดยแตะรูปโปรไฟล์มุมขวาบนของ Google Drive</div></div>`,
     input: 'email',
     inputValue: cur,
     inputPlaceholder: 'yourname@gmail.com',
@@ -15489,7 +15493,7 @@ function kpiTodoPop() {   // ดูแล้วไม่แจ้งซ้ำ ·
   if (kpiOnTab() && document.querySelector('#kpiWrap .kp1-td-h, #kpiWrap .kp1-one946')) return true;   // แถบงานวันนี้แสดงอยู่ตรงหน้าแล้ว
   if (kpiTodo.popped === kpiTodoKey()) { uiToast(`📌 มีงาน KPI ใหม่ ${kpiTodoRows(L, 1).length} รายการ · ${L[0].t} ${L[0].x || ''}`.slice(0, 110), 6000); return true; }   /* .946: ไม่เปิดทับงานที่ทำอยู่ */
   kpiTodo.popped = kpiTodoKey();
-  { kpiTodoBadge(A); const c = document.getElementById('dashKpi'); if (curTabName === 'dashboard' && c && c.getClientRects().length) return true; if (kpiOnTab()) { uiToast(`📌 มีงาน KPI ใหม่ ${kpiTodoRows(L, 1).length} รายการ · ${L[0].t} ${L[0].x || ''}`.slice(0, 110), 6000); return true; } }   /* .946 */
+  { kpiTodoBadge(A); const c = document.getElementById('dashKpi'); if (curTabName === 'dashboard' && c && c.getClientRects().length) return true; if (curTabName !== 'dashboard') { uiToast(`📌 มีงาน KPI ใหม่ ${kpiTodoRows(L, 1).length} รายการ · ${L[0].t} ${L[0].x || ''}`.slice(0, 110), 6000); return true; } }   /* .946 */
   Swal.fire({ title: `📌 งาน KPI ของคุณ ${kpiTodoRows(A, 1).length} รายการ`, html: `<div class="kp1-pop">${kpiTodoRows(A.map(x => Object.assign({}, x, { fix: 0, ng: 0 }))).join('')}</div>`, width: 560, confirmButtonText: 'ปิด',
     didOpen: el => el.addEventListener('click', e => { const b = e.target.closest('[data-k="p1-td"]'); if (b) { Swal.close(); kpiTodoGo(Object.assign({}, b.dataset)); } }) });
   return true;
@@ -19263,7 +19267,17 @@ function kpiEmTypo(e) {
 /* .949: เตือนอย่างเดียว ไม่ห้ามบันทึก */
 function kpiEmWarn(e) {
   const a = String(e || '').trim().toLowerCase(), d = a.split('@')[1] || ''; if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a) || d === 'gmail.com' || d === 'googlemail.com') return '';
-  return /^hotmail\.[a-z]{2,}(\.[a-z]{2,})?$/.test(d) ? 'ℹ️ Hotmail เปิดไฟล์ได้เมื่อใช้อีเมลนี้สมัครบัญชี Google แล้ว' : '⚠️ ไม่ใช่ Gmail หรือ Hotmail · อาจเปิดไฟล์ใน Google Drive ไม่ได้ (ยังบันทึกได้)';
+  return /^hotmail\.[a-z]{2,}(\.[a-z]{2,})?$/.test(d) ? 'ℹ️ Hotmail เปิดไฟล์ได้เฉพาะเมื่อใช้อีเมลนี้สมัครบัญชี Google แล้ว · ถ้าปกติเปิด Google Drive ด้วย Gmail ให้ใส่ Gmail นั้น' : '⚠️ ไม่ใช่ Gmail หรือ Hotmail · อาจเปิดไฟล์ใน Google Drive ไม่ได้ (ยังบันทึกได้)';
+}
+/* .966: อีเมลเดียวกันอยู่กับพยาบาลมากกว่า 1 คน (อาจกรอกผิดแถว) · เตือนอย่างเดียว ไม่ห้ามบันทึก */
+function kpiEmDup(em, nid) {
+  const v = String(em[nid] || '').trim().toLowerCase(); if (!v) return '';
+  const o = Object.keys(em).filter(x => x !== String(nid) && String(em[x] || '').trim().toLowerCase() === v).map(x => kpiNm(x)).filter(x => x && x !== '–');
+  return o.length ? `⚠️ อีเมลซ้ำกับ ${o.join(', ')} · ตรวจว่ากรอกถูกคน` : '';
+}
+function kpiEmMarks(list) {
+  const f = [...list.querySelectorAll('.kdo-em')], em = {}; f.forEach(e => { em[e.dataset.nid] = e.value; });
+  f.forEach(e => { const w = e.parentElement.querySelector('.kdo-w'), t = [kpiEmDup(em, e.dataset.nid), kpiEmWarn(e.value)].filter(Boolean).join(' · '); if (w.textContent !== t) w.textContent = t; });
 }
 async function kpiFsRun(force) {
   if (kpiFs.busy || !kpiFsCan()) return;
@@ -19503,8 +19517,8 @@ function kpiPfCalc(D, fy) {
 }
 const kpiPfMon = (w, g) => { const m = {}; w.L.filter(x => KPI_PF[x.k][0] === g).forEach(x => { m[x.p] = (m[x.p] || 0) + 1; }); return Object.keys(m).sort().map(p => `${kpiPkTx(p)} (${m[p]})`).join(', '); };
 function kpiPfLoad() {
-  const fy = kpiFyOf(kpiYm || kpiNowYm()), key = currentOrgOwnerId + '|' + fy; if (!kpiCanSee() || !supabaseClient || kpiPf.busy || (kpiPf.key === key && Date.now() - kpiPf.at < 60000)) return;
-  kpiPf.busy = true;
+  const fy = kpiFyOf(kpiYm || kpiNowYm()), key = currentOrgOwnerId + '|' + fy, sg = JSON.stringify((kpiP1State.submissions || []).map(s => [s.perm_key, s.period_key, s.status, s.version_no, s.data_changed_after_approve, s.updated_at].join('|')).sort()); if (!kpiCanSee() || !supabaseClient || kpiPf.busy || (kpiPf.key === key && kpiPf.sg === sg && Date.now() - kpiPf.at < 60000)) return;   /* สถานะเอกสารเปลี่ยน = โหลดใหม่ทันที */
+  kpiPf.busy = true; kpiPf.sg = sg;
   kpiPfFetch(fy).then(D => { const ch = kpiPf.key !== key || kpiPf.err || JSON.stringify([D.ev, D.fx]) !== JSON.stringify([kpiPf.ev, kpiPf.fx]); Object.assign(kpiPf, D, { key, err: '' }); return ch; }, e => { const ch = kpiPf.key !== key || !kpiPf.err; Object.assign(kpiPf, { key, ev: [], fx: [], err: String(e.message || e) }); return ch; })
     .then(ch => { kpiPf.at = Date.now(); kpiPf.busy = false; if (ch && kpiOnTab() && kpiView === 'docs' && kpiP1State.docSub === 'errors' && !kpiBusyUI()) renderKpi(); });
 }
@@ -20364,7 +20378,7 @@ async function kpiAssignDocOwnersModal(gid, onDone) {
     showCancelButton: true,
     customClass: { popup: 'eq2-952' }, confirmButtonText: '💾 บันทึกผู้รับผิดชอบ',
     cancelButtonText: 'ยกเลิก',
-    didOpen: el => el.querySelector('.kdo-list').addEventListener('input', e => { if (e.target.matches('.kdo-em')) e.target.parentElement.querySelector('.kdo-w').textContent = kpiEmWarn(e.target.value); }),
+    didOpen: el => { const l = el.querySelector('.kdo-list'); l.addEventListener('input', e => { if (e.target.matches('.kdo-em')) kpiEmMarks(l); }); kpiEmMarks(l); },
     preConfirm: () => {
       const ids = [...document.querySelectorAll('.kdo-chk:checked')].map(el => el.value);
       const emails = {};
@@ -20424,12 +20438,14 @@ async function kpiAssignDocOwnersModal(gid, onDone) {
   }
   const oddNames = ids.filter(id => /^⚠️/.test(kpiEmWarn(nextEmails[id]))).map(id => kpiNm(id));   /* .949 */
   const oddLine = oddNames.length ? `<div style="margin-top:6px;font-size:.82rem;color:#b45309">⚠️ อีเมลไม่ใช่ Gmail หรือ Hotmail อาจเปิดไฟล์ไม่ได้: <b>${mEsc(oddNames.join(', '))}</b></div>` : '';
+  const dupNames = Object.keys(nextEmails).filter(id => (ids.includes(id) || (nextEmails[id] || '') !== (origEmails[id] || '')) && kpiEmDup(nextEmails, id)).map(id => `<b>${mEsc(kpiNm(id))}</b> ${mEsc(kpiEmDup(nextEmails, id).replace('⚠️ ', ''))}`);   /* .966 */
+  const dupLine = dupNames.length ? `<div style="margin-top:6px;font-size:.82rem;color:#b45309">⚠️ ${dupNames.join('<br>')}</div>` : '';
   const warnLine = missingEmailNames.length
     ? `<div style="margin-top:6px;font-size:.82rem;color:#b45309">⚠️ ยังไม่ได้กรอกอีเมล Google จึงยังไม่ได้สิทธิ์ไฟล์บน Drive: <b>${mEsc(missingEmailNames.join(', '))}</b></div>`
     : '';
   const names = kpiDocOwnerNames(gid);
   const baseMsg = names.length ? `ผู้รับผิดชอบ: ${mEsc(names.join(', '))}` : 'ยังไม่ได้มอบหมายพยาบาลเพิ่มเติม (เข้าถึงได้เฉพาะหัวหน้าหอ)';
-  showSuccess('บันทึกผู้รับผิดชอบแล้ว', `${baseMsg}${syncLine}${warnLine}${oddLine}`);
+  showSuccess('บันทึกผู้รับผิดชอบแล้ว', `${baseMsg}${syncLine}${warnLine}${oddLine}${dupLine}`);
   renderKpi();
   if (typeof onDone === 'function') setTimeout(onDone, 120);
 }
@@ -22140,9 +22156,19 @@ function kpiDocNoReadForm() {
     savedAt: new Date().toISOString()
   };
 }
+async function kpiDocNoPctOk(rec) {   /* .966: ร้อยละที่กรอกเองต้องตรงกับจำนวนที่กรอก */
+  for (const [k, id, a, b, t, ta, tb] of [['readmPct', 'noReadmPct', rec.readm, rec.prevDc, 'อัตราการเกิด RE-Admit', 'กลับเข้ารักษาซ้ำ', 'จำหน่ายเดือนก่อนหน้า'], ['sat', 'noSat', rec.satScore, rec.satFull, 'ร้อยละความพึงพอใจ', 'คะแนนที่ได้', 'คะแนนเต็ม']]) {
+    if (a === '' || !(+b > 0) || rec[k] === '') continue; const c = Math.round(+a / +b * 10000) / 100; if (Math.abs(+rec[k] - c) <= 0.1) continue;
+    const r = await Swal.fire({ icon: 'warning', title: 'ตัวเลขไม่ตรงกัน', width: 460, showDenyButton: c <= 100, showCancelButton: true, confirmButtonText: 'กลับไปแก้', denyButtonText: `ใช้ ${c.toFixed(2)}% ที่คำนวณได้`, cancelButtonText: `ใช้ ${mEsc(rec[k])}% ที่กรอก`, denyButtonColor: '#0891b2', confirmButtonColor: '#0f766e',
+      html: `<div style="text-align:left;font-size:.9rem;line-height:1.6"><b>${t}</b><br>${ta} ${mEsc(a)} ÷ ${tb} ${mEsc(b)} = <b>${c.toFixed(2)}%</b><br>แต่กรอกไว้ <b>${mEsc(rec[k])}%</b>${c > 100 ? '<br>จำนวนที่กรอกคิดได้เกิน 100% ตรวจจำนวนอีกครั้ง' : ''}</div>` });
+    if (r.isDenied) { rec[k] = c.toFixed(2); const e = document.getElementById(id); if (e) e.value = rec[k]; } else if (r.dismiss !== Swal.DismissReason.cancel) { const e = document.getElementById(id); if (e) e.focus(); return false; }
+  }
+  return true;
+}
 async function kpiDocNoSave() {
   if (!kpiCanEditDoc('no')) return showError('ไม่มีสิทธิ์แก้ไข', 'เฉพาะหัวหน้าหอและพยาบาลผู้รับผิดชอบงานคุณภาพทางการพยาบาลที่ได้รับมอบหมายเท่านั้น');
-  const rec = kpiDocNoReadForm(), store = kpiDocFormStore(), fk = String(kpiDocNoFy);
+  const rec = kpiDocNoReadForm(); if (!(await kpiDocNoPctOk(rec))) return;
+  const store = kpiDocFormStore(), fk = String(kpiDocNoFy);
   store.no = store.no || {};
   store.no[fk] = store.no[fk] || {};
   store.no[fk][String(kpiDocNoM)] = rec;
@@ -25268,13 +25294,20 @@ function renderScheduleV1() {
   tbl.innerHTML = html + '</tbody>';
   setTimeout(fitTablesToViewport, 0);
 }
+function v1Gap() {   /* .966: ตารางยังไม่ครบ = บอกก่อนออก (ไม่ห้าม) · คนที่ยังไม่มีเวรหรือวันลาเลย + เวรที่ยังขาดตามอัตรากำลัง */
+  try {
+    const sc = scheduleScore(), miss = Math.max(0, sc.need - sc.have), N = state.nurses.filter(inRoster()).filter(n => !isExt(n) && !hasAnyThisMonth(n.id)); if (!miss && !N.length) return { hard: false, html: '' };
+    const hard = N.length > 0 || sc.covPct < 90, c = hard ? 'border:2px solid #dc2626;color:#b91c1c' : 'border:1.5px solid #d97706;color:#b45309';
+    return { hard, html: `<div class="v1-gap" style="margin-bottom:10px;padding:8px 10px;border-radius:8px;${c}"><b>⚠️ ตารางเดือนนี้ยังไม่ครบ</b>${miss ? `<br>ยังขาด <b>${miss}</b> เวร จาก ${sc.need} เวร (อัตรากำลังครบ ${sc.f(sc.covPct)}%)` : ''}${N.length ? `<br>ยังไม่มีเวร <b>${N.length}</b> คน: ${N.slice(0, 5).map(n => mEsc(mShortName(n.name))).join(' · ')}${N.length > 5 ? ` และอีก ${N.length - 5} คน` : ''}` : ''}</div>` };
+  } catch (e) { console.warn('v1Gap', e); return { hard: false, html: '' }; }
+}
 async function publishScheduleV1() {
   try { if (!v1Snap() && hasEditAccess() && redSyncAll(true)) refreshAllViews(); } catch (e) { console.warn('redSync', e); }   // build .364: ก่อนออกตาราง จัดตัวแดงให้ตรงสูตรทุกคน
   if (v1Snap()) return showInfo('ออกตารางเวรแล้ว', `ตารางเวรหลัก 1 เดือน ${THAI_MONTHS[state.month - 1]} ${state.year} ยืนยันแล้ว แก้ไขไม่ได้อีก — การเปลี่ยนแปลงทำที่ตารางเวรหลัก 2 (แลกเวร · แก้เวร · คิด OT)`);   // v.197
   if (!hasEditAccess()) return showWarn('ดูได้อย่างเดียว', 'ออกตารางเวรหลัก 1 ได้เฉพาะหัวหน้าหอ/ผู้มีสิทธิ์แก้ไข');
-  const ex = v1Snap(), y = state.year - 543, m = state.month, st = drStatusOf(y, m), dcl = duChScan();
-  const r = await Swal.fire({ title: '✅ ยืนยันออกตารางเวร', width: 480, confirmButtonText: ex ? 'ออกใหม่ (แทนฉบับเดิม)' : 'ออกตาราง', cancelButtonText: 'ยกเลิก', showCancelButton: true, confirmButtonColor: '#0891b2',
-    html: `<div style="text-align:left;font-size:.86rem">ออกตารางเวรเดือน <b>${THAI_MONTHS[m - 1]} ${state.year}</b>: บันทึกลง <b>ตาราง 1 (ฉบับประกาศ — ล็อก แก้ไม่ได้)</b> และ <b>ตาราง 2</b><br>
+  const ex = v1Snap(), y = state.year - 543, m = state.month, st = drStatusOf(y, m), dcl = duChScan(), gap = v1Gap();
+  const r = await Swal.fire({ title: '✅ ยืนยันออกตารางเวร', width: 480, confirmButtonText: ex ? 'ออกใหม่ (แทนฉบับเดิม)' : gap.hard ? 'ออกทั้งที่ยังไม่ครบ' : 'ออกตาราง', cancelButtonText: gap.hard ? 'กลับไปจัดต่อ' : 'ยกเลิก', showCancelButton: true, confirmButtonColor: gap.hard ? '#dc2626' : '#0891b2', focusCancel: gap.hard,
+    html: `<div style="text-align:left;font-size:.86rem">${gap.html}ออกตารางเวรเดือน <b>${THAI_MONTHS[m - 1]} ${state.year}</b>: บันทึกลง <b>ตาราง 1 (ฉบับประกาศ — ล็อก แก้ไม่ได้)</b> และ <b>ตาราง 2</b><br>
       <b style="color:#b91c1c">⚠️ ตาราง 1 จะตามการแก้ไขในตาราง 2 จนถึงวันที่ 1 ${THAI_MONTHS[m - 1]} แล้วตรึงไว้เป็นฉบับอ้างอิง</b><br>หลังจากนี้การแก้ไข / แลกเวร-รับเวร ระหว่างเดือนทำบน <b>ตาราง 2</b> (ใช้คิด OT) · <b>ทุกคนเห็นตาราง 2</b> · ดูเทียบกับตาราง 1 ได้
       ${dcl.length ? `<div style="margin-top:8px;padding:6px 8px;border:1.5px solid #dc2626;border-radius:8px;color:#b91c1c">⚠️ ดึก → เช้าวันถัดไป (ต่อเนื่อง 16 ชม.) ${dcl.length} จุด: ${dcl.slice(0, 6).map(x => mEsc(mShortName(x.n.name)) + ' วันที่ ' + x.d).join(' · ')}${dcl.length > 6 ? ' …' : ''}<br><small>ช่องที่ผิดมีกรอบเส้นประแดงในตาราง</small></div>` : ''}
       ${ex ? `<div style="margin-top:6px;color:#b91c1c">⚠️ มีตาราง 1 อยู่แล้ว (${new Date(ex.at).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' })}) — จะถูกแทนที่</div>` : ''}
@@ -35997,10 +36030,17 @@ function swOverviewHTML(yBE, m) {
     </div>`;
 }
 /* build .665: UX รอบ 3 — แถบ วันที่เลือก/ทั้งเดือน + สรุปเดือน + คำอธิบายจุดสี ย้ายขึ้นไปเหนือปฏิทิน (ไม่ต้องเลื่อนหา) */
+function swoElse(yBE, m) {   /* .966 */
+  try { if (!drCanManage()) return ''; } catch (e) { return ''; }
+  const pre = swIsoOf(yBE, m, 1).slice(0, 7), gk = swRecG === 'nong' ? 'nong' : 'jad', G = {};
+  swRows.forEach(r => { if (r.status !== 'wait_head' || swExpired(r) || !r.req_date) return; const g = swGrpOf(r) === 'nong' ? 'nong' : 'jad'; if (g === gk && [r.req_date, r.rcv_date].some(x => (x || '').slice(0, 7) === pre)) return; const p = r.req_date.slice(0, 7), k = p + '|' + g; G[k] = (G[k] || 0) + 1; });
+  return Object.keys(G).sort().map(k => { const [p, g] = k.split('|'), [y, mo] = p.split('-').map(Number); return `<button type="button" class="swo-pgo" data-ev-click="h372" data-ev-click-0="${y + 543}" data-ev-click-1="${mo}" data-ev-click-2="${g}">⏳ รอหัวหน้า ${G[k]} รายการ ${THAI_MONTHS_SHORT_DOT[mo - 1]} ${String(y + 543).slice(-2)}${g === gk ? '' : g === 'nong' ? ' (ผู้ช่วยฯ)' : ' (พยาบาล)'} ›</button>`; }).join('');
+}
+function swoGo(yBE, m, g) { swRecG = g === 'nong' ? 'nong' : 'jad'; swMonth = swClampMonth({ yBE: +yBE, m: +m }); swoSel = 0; swoAll = false; swSelDay = null; renderSwaps(true); tbShowYm(); }
 function swoBarHTML(yBE, m) {
   return `<div class="swo2-sw swo2-bar swo2-top" id="swoTop"><span class="swo2-seg"><button type="button" class="${swoAll ? '' : 'on'}" data-ev-click="h276">วันที่เลือก</button><button type="button" class="${swoAll ? 'on' : ''}" data-ev-click="h277">ทั้งเดือน</button></span>
       ${(() => { const R = swoDayRows(yBE, m).rows, T = R.length, D = R.filter(r => r.status === 'approved').length;   // build .389: สรุปทั้งเดือน (เดิมอยู่เหนือปฏิทิน)
-        return `<span class="swo2-sum"><span class="swo2-p"><b>${T}</b> รายการ</span><span class="swo2-p ok"><b>${D}</b> อนุมัติแล้ว</span><span class="swo2-p wt"><b>${R.filter(r => r.status === 'wait_rcv').length}</b> รอผู้รับ</span><span class="swo2-p wt"><b>${R.filter(r => r.status === 'wait_head').length}</b> รอหัวหน้า</span></span>`; })()}<span class="swo-lg"><i class="wr"></i>รอผู้รับ<i class="wh"></i>รอหัวหน้า<i class="ok"></i>อนุมัติแล้ว<i class="no"></i>ไม่อนุมัติ<label class="swo-tg swo-tg-lg"><span class="stg stg-page stg-s"><input type="checkbox" role="switch" ${swoOnlyDone ? 'checked' : ''} data-ev-change="h278"><span class="stg-track" aria-hidden="true"><span class="stg-fx"></span><span class="stg-knob"></span></span></span> <span class="swo-tl-f">เฉพาะที่อนุมัติแล้ว</span><span class="swo-tl-s">✓ อนุมัติแล้ว</span></label></span></div>`;   /* .677: เฉพาะที่อนุมัติแล้ว อยู่แถวเดียวกับคำอธิบายสี */
+        return `<span class="swo2-sum"><span class="swo2-p"><b>${T}</b> รายการ</span><span class="swo2-p ok"><b>${D}</b> อนุมัติแล้ว</span><span class="swo2-p wt"><b>${R.filter(r => r.status === 'wait_rcv').length}</b> รอผู้รับ</span><span class="swo2-p wt"><b>${R.filter(r => r.status === 'wait_head').length}</b> รอหัวหน้า</span></span>`; })()}${swoElse(yBE, m)}<span class="swo-lg"><i class="wr"></i>รอผู้รับ<i class="wh"></i>รอหัวหน้า<i class="ok"></i>อนุมัติแล้ว<i class="no"></i>ไม่อนุมัติ<label class="swo-tg swo-tg-lg"><span class="stg stg-page stg-s"><input type="checkbox" role="switch" ${swoOnlyDone ? 'checked' : ''} data-ev-change="h278"><span class="stg-track" aria-hidden="true"><span class="stg-fx"></span><span class="stg-knob"></span></span></span> <span class="swo-tl-f">เฉพาะที่อนุมัติแล้ว</span><span class="swo-tl-s">✓ อนุมัติแล้ว</span></label></span></div>`;   /* .677: เฉพาะที่อนุมัติแล้ว อยู่แถวเดียวกับคำอธิบายสี */
 }
 function swoDotsHTML(L) {   /* build .665: จุดสีสถานะในช่องวัน (สีเดียวกับคำอธิบายใต้ปฏิทินของฉัน) */
   const K = { wait_rcv: 'wr', wait_head: 'wh', approved: 'ok', rejected: 'no', head_rejected: 'no' }, has = {}; L.forEach(r => { const c = K[r.status]; if (c) has[c] = (has[c] || 0) + 1; });
@@ -36040,7 +36080,7 @@ function swMyCalHTML(yBE, m, me) {
     const tip = (swk ? swPersonTip(swk, me) + '\n' : '') + (past ? 'วันที่ผ่านมาแล้ว' : busy ? 'มีคำขอแลกเวรค้างอยู่' : !c ? 'ไม่มีเวร' : !SW_CODES.includes(c) ? swWord(c) + ' แลกไม่ได้' : 'แตะเพื่อเลือกคนที่ต้องการแลกเวร');
     cells += `<button type="button" class="sw-cal-d${ok ? '' : ' off'}${isRestDay(yBE, m, d) ? ' rest' : ''}${sel ? ' sel' : ''}${blink ? ' sw-hl-y' : ''}${iso === todayIso ? ' today' : ''}${done ? (selfDone ? ' sw-did-self' : ' sw-did') : ''}" ${ok ? `data-ev-click="h279" data-ev-click-0="${yBE}" data-ev-click-1="${m}" data-ev-click-2="${d}"` : 'disabled'} title="${mEsc(tip)}"><span>${d}</span>${c ? `<b class="${shiftClsOr(c)}">${c}</b>` : '<b class="no946">-</b>'}${busy ? '<i>⏳</i>' : done ? `<em class="sw-mk ${selfDone ? 'self' : 'oth'}">${selfDone ? '🔄' : '⇄'}</em>` : ''}${swStBar(swk)}</button>`;
   }
-  return cal19Wrap(yBE, m, `<div class="m-cal-head">${THAI_DAYS_SHORT.map(x => `<div>${x}</div>`).join('')}</div><div class="sw-cal sw-cal-big">${cells}</div>`, 'c19-sm') + `<div class="sw-leg"><span><em class="sw-mk self">🔄</em> สลับเวรของตัวเอง</span><span><em class="sw-mk oth">⇄</em> แลกกับคนอื่น</span><span>⏳ รออนุมัติ</span><span><b>X</b> = วันหยุด</span><span><b>-</b> = ไม่มีเวร</span></div>${swStLegend()}`;
+  return cal19Wrap(yBE, m, `<div class="m-cal-head">${THAI_DAYS_SHORT.map(x => `<div>${x}</div>`).join('')}</div><div class="sw-cal sw-cal-big">${cells}</div>`, 'c19-sm') + swNextHint(yBE, m) + `<div class="sw-leg"><span><em class="sw-mk self">🔄</em> สลับเวรของตัวเอง</span><span><em class="sw-mk oth">⇄</em> แลกกับคนอื่น</span><span>⏳ รออนุมัติ</span><span><b>X</b> = วันหยุด</span><span><b>-</b> = ไม่มีเวร</span></div>${swStLegend()}`;
 }
 function swBatchStart(yBE, m, d, rcv) {
   const me = swMine(); if (!me) return;
@@ -36050,6 +36090,21 @@ function swBatchStart(yBE, m, d, rcv) {
   const t = drBkkToday(), d0 = d || V.d || (yBE === t.y + 543 && m === t.m ? t.d : 1);
   swBatch = { yBE, m, rows: [{ d: d0, give: '', rcv: rcv !== undefined ? rcv : (V.rcv && V.rcv !== me ? V.rcv : ''), take: '', set: '' }], ov: {}, rcv: '' };
   swBatchReplay(); swPartnerView = null; renderSwaps(false); try { (document.getElementById('swapWrap') || document.body).scrollIntoView({ block: 'start' }); } catch (e) {}
+}
+/* .966: เลือกเดือนในหน้าแลกเวร · ปลายปีเลือก "มกราคม" ทั้งที่ช่องปียังเป็นปีเดิม = ปีถัดไป (เดิมเด้งกลับธันวาคม) · ฟอร์ม/ปฏิทินที่เปิดอยู่เปลี่ยนเดือนตาม */
+async function swGoMonth(yBE, m) {
+  const p = swMinIso().split('-').map(Number), lo = (p[0] + 543) * 12 + p[1];
+  if (swMonth && yBE === swMonth.yBE && yBE * 12 + m < lo && (yBE + 1) * 12 + m - lo <= 6) yBE += 1;
+  const M = swClampMonth({ yBE, m }), ne = V => !!V && (V.yBE !== M.yBE || V.m !== M.m);
+  if (ne(swBatch) && swBatchNet().length && !(await confirmAct(`เปลี่ยนไปเดือน ${THAI_MONTHS[M.m - 1]} ${M.yBE}?`, 'รายการแลกเวรที่จัดไว้จะถูกล้าง (1 คำขอแลกได้ภายในเดือนเดียวกัน)', 'เปลี่ยนเดือน')).isConfirmed) { tbShowYm(); return; }
+  swMonth = M; swSelDay = null; if (ne(swPartnerView)) swPartnerView = null; if (ne(swTableView)) swTableView = null;
+  if (ne(swBatch)) { const r0 = swBatch.rows[0] || {}; swPartnerView = null; swBatchStart(M.yBE, M.m, 0, r0.rcv || ''); if (r0.self && swBatch) { swBatch.rows[0].self = true; } }
+  renderSwaps(true); tbShowYm();
+}
+function swNextHint(yBE, m) {   /* .966: ปลายเดือนเหลือวันแลกน้อย → ปุ่มไปเดือนถัดไป (แสดงเมื่อเดือนถัดไปมีเวรของฉันแล้ว) */
+  const t = drBkkToday(), left = daysInMonth(yBE, m) - t.d + 1; if (yBE !== t.y + 543 || m !== t.m || left > 5) return '';
+  const N = drAddMonth(t.y, t.m, 1), y = N.y + 543, me = swMine(); let has = false; for (let d = 1; d <= 28 && !has; d++) has = !!swCode(y, N.m, me, d); if (!has) return '';
+  return `<button type="button" class="sw-nx966" data-ev-click="hSwNx">เดือนนี้เหลือวันแลกได้ ${left} วัน<b>ไปแลกเวรเดือน ${THAI_MONTHS[N.m - 1]} ${y} ›</b></button>`;
 }
 async function swBatchOff() { if (swBatch && swBatchNet().length && !(await confirmAct('ยกเลิกรายการแลกเวรที่จัดไว้?', '', 'ยกเลิกรายการ')).isConfirmed) return; swBatch = null; renderSwaps(false); }
 function swBatchReplay() {   // build .547: ผู้แลกเลือกวัน+เวรของตัวเอง (ล็อก) · ผู้รับเลือกวัน+เวรของตัวเองแยกอิสระ (แลก) · ติดกฎ = เตือน (ต้องยินยอม 2 ฝ่าย + หัวหน้าหอ)
@@ -36108,7 +36163,9 @@ function swBatchSetRow(i, f, v) { const B = swBatch; if (!B || !B.rows[i]) retur
     if (left.length && !B.rows.some((x, k) => k > i && x.d === r.d)) { B.rows.splice(i + 1, 0, { d: r.d, give: '', mode: '', rcv: '', take: '', set: '', auto: true }); swBatchReplay(); }
     swBatchTidy(); return renderSwaps(false); }
   if (f === 'rcv') { B.rows[i].self = v === '__self'; if (v === '__self') { v = ''; B.rows[i].give = ''; B.rows[i].mode = ''; } }   // build .548
-  B.rows[i][f] = f === 'd' || f === 'dB' ? +v : v; if (f !== 'rcv' && f !== 'dB') delete B.rows[i].auto; if (f === 'rcv') { B.rows[i].take = ''; B.rows[i].set = ''; } if (f === 'd') { B.rows[i].give = ''; B.rows[i].take = ''; B.rows[i].dB = +v; } if (f === 'dB') B.rows[i].take = ''; swBatchReplay(); swBatchTidy(); renderSwaps(false); }
+  B.rows[i][f] = f === 'd' || f === 'dB' ? +v : v; if (f !== 'rcv' && f !== 'dB') delete B.rows[i].auto; if (f === 'rcv') { B.rows[i].take = ''; B.rows[i].set = ''; } if (f === 'd') { B.rows[i].give = ''; B.rows[i].take = ''; B.rows[i].dB = +v; } if (f === 'dB') B.rows[i].take = '';
+  if (f === 'set' && v && B.rows.length === 1 && B.rows[0].self) { const d = B.rows[0].d, D = d < daysInMonth(B.yBE, B.m) ? d + 1 : d - 1; if (D > 0 && swIsoOf(B.yBE, B.m, D) >= swMinIso()) B.rows.push({ d: D, give: '', mode: '', rcv: '', take: '', set: '', self: true }); }   /* .966: สลับเวรของตัวเอง → เปิดรายการของอีกวันให้เลย */
+  swBatchReplay(); swBatchTidy(); renderSwaps(false); }
 function swBatchPicker(i, r, ppl) {   // build .550: ช่องผู้รับแลก (ยังไม่เลือก) — ดรอปดาวน์ระบบ (แบบเดียวกับตอนเลือกแล้ว) · ชื่อ · เวรวันนั้น · ฉันคนเดียวอยู่ท้าย
   const B = swBatch, d = r.dB || r.d, me = swMine();
   const opt = n => { const c = swWithOverlay(B.ov, () => swCode(B.yBE, B.m, n.id, d)) || 'X'; return `<option value="${mEsc(n.id)}">${mEsc(mShortName(n.name))} · ${mEsc(c)}</option>`; };
@@ -36156,7 +36213,7 @@ function swBatchTidy() {   // build .545: บล็อกอัตโนมั�
   B.rows = B.rows.filter(r => !(r.auto && !r.give && !r.set && !r.rcv && (!r.v || !shiftParts(r.v.aB || '').length || !swBatchLeft(r.d).length)));
   if (B.rows.length !== n0) swBatchReplay();
 }
-function swBatchAddRow() { const B = swBatch; if (!B) return; const last = B.rows[B.rows.length - 1] || {}, days = daysInMonth(B.yBE, B.m); B.rows.push({ d: Math.min(days, (last.d || 1) + 1), give: '', mode: '', rcv: '', take: '', set: '' }); swBatchReplay(); renderSwaps(false); }
+function swBatchAddRow() { const B = swBatch; if (!B) return; const last = B.rows[B.rows.length - 1] || {}, days = daysInMonth(B.yBE, B.m); B.rows.push({ d: Math.min(days, (last.d || 1) + 1), give: '', mode: '', rcv: '', take: '', set: '', self: !!last.self }); swBatchReplay(); renderSwaps(false); }
 function swBatchDelRow(i) { const B = swBatch; if (!B) return; B.rows.splice(i, 1); if (!B.rows.length) return swBatchOff(); swBatchReplay(); renderSwaps(false); }
 // build .531: การ์ดคำขอแลกเวร (ผู้ใช้งาน: ผู้รับ / ผู้ขอ / ผลอนุมัติ / ปฏิเสธ) — การ์ดคู่ ผู้ขอแลก (อำพัน) ⇄ ผู้รับแลก (เขียวน้ำทะเล) + ตาราง เดิม → ใหม่
 function swxHeadView(r, adj) {   // adj: { cells, err } = หัวหน้าหอปรับเวรสุดท้ายในตาราง (build .541)   // build .539: หน้าต่างหัวหน้าหอ — ป้ายสถานะ · การ์ดคู่ (ชื่อ-นามสกุล + ตำแหน่ง) · ตารางเดียว เดิม → ใหม่
@@ -36275,10 +36332,10 @@ function swBatchHTML() {   // build .530: ชุดแลกเวร — แต
   return `<div class="card sw-sb swx"><div class="swx-top"><button type="button" class="btn-white swx-back" data-ev-click="h288"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>กลับ</button><span class="swx-cnt">📋 แลกเวรแยก-ยกเวร · ${THAI_MONTHS[B.m - 1]} ${B.yBE}</span></div>
     ${B.multi ? swxPair(A, '', { name: `${swBatchRcvs().length} คน` }, swBatchRcvs().map(n => mEsc(mShortName(n.name).split(' ')[0])).join(' · '), 'ผู้แลก', 'ผู้รับแลก') : swxPair(A, swNetOld(swBatchNet(), swMine()), solo || own1 ? null : R || { name: 'ยังไม่เลือก' }, R ? swNetOld(swBatchNet(), R.id) : '', solo || own1 ? 'สลับเวรของตัวเอง' : '')}
     ${rows}
-    <button type="button" class="sb-add" data-ev-click="h289">➕ เพิ่มรายการ</button>
+    <button type="button" class="sb-add" data-ev-click="h289">➕ เพิ่มรายการ</button>${swNextHint(B.yBE, B.m)}
     ${net.length ? `<div class="swx-sum"><div class="swx-st">สรุปการแลก · ${net.length} ช่อง</div>${swxBatchGrid(net)}${swxLeg2()}</div>` : ''}
 
-    <button type="button" class="swx-go" ${net.length && !bad && !one1 ? '' : 'disabled'} data-ev-click="h290">${one1 && !bad ? 'สลับเวรของตัวเองต้องมีอย่างน้อย 2 วัน<br><small>กด ➕ เพิ่มรายการ หรือเลือกผู้รับแลก</small>' : bad ? `ส่งคำขอไม่ได้ — แก้รายการที่ ${B.rows.map((r, k) => r.v && r.v.err ? k + 1 : 0).filter(Boolean).join(', ')} ก่อน` : B.multi ? `ส่ง ${swBatchParts().length} คำขอ` : `ส่งคำขอ (${net.length} ช่อง)`}</button></div>`;
+    <button type="button" class="swx-go" ${net.length && !bad && !one1 ? '' : 'disabled'} data-ev-click="h290">${one1 && !bad ? 'สลับเวรของตัวเองต้องมีอย่างน้อย 2 วัน<br><small>' + (B.rows.length > 1 ? 'เลือกเวรใหม่ของอีกวันในรายการถัดไป' : 'กด ➕ เพิ่มรายการ หรือเลือกผู้รับแลก') + '</small>' : bad ? `ส่งคำขอไม่ได้ — แก้รายการที่ ${B.rows.map((r, k) => r.v && r.v.err ? k + 1 : 0).filter(Boolean).join(', ')} ก่อน` : B.multi ? `ส่ง ${swBatchParts().length} คำขอ` : `ส่งคำขอ (${net.length} ช่อง)`}</button></div>`;
 }
 const swBatchRcvs = () => { const B = swBatch, me = swMine(); return B ? [...new Set(B.rows.map(r => r.rcv).filter(x => x && x !== me))].map(id => state.nurses.find(n => n.id === id)).filter(Boolean) : []; };
 function swBatchParts() {   // build .540/.547: หลายผู้รับ → 1 คำขอต่อ 1 รายการ (วันผู้แลก · วันผู้รับ · ให้/รับ)
@@ -42990,6 +43047,26 @@ html:root:root.gx #kpiWrap .kpi-head:not(#_n) { background-image:linear-gradient
 @media (max-width:1199px) { :root.gx #kpiWrap :is(.g5-h > .gx-seg button,.g5-tb button,.g5-k,.g5-o,.g5-e > a,.g5-ev > button,.g5-a) { min-height:44px; } }
 :root.gx #kpiWrap .g5-p { min-height:44px; }
 @media (max-width:379px) { :root.gx #kpiWrap .g5-n b { white-space:normal; line-height:1.25; } }
+/* ---------- .966 ---------- */
+body.swal2-shown:not(.swal2-toast-shown) .ui-toast { bottom:auto; top:calc(12px + env(safe-area-inset-top,0px)); }
+:root.gx #kpiWrap .g5 .nb { white-space:nowrap; }
+@media (min-width:1200px) { :root.gx #kpiWrap .gx-rbar { flex-wrap:wrap; } :root.gx #kpiWrap .gx-rbar .kpi-tool { flex:1 1 780px; } :root.gx #kpiWrap .gx-rbar .kpi-tool > select, :root.gx #kpiWrap .gx-rbar .kpi-tool > input { min-width:130px; } }
+:root.gx #kpiWrap .g5 .bl { display:block; }
+:root.gx #kpiWrap .g5-ti > .cn { margin-top:4px; padding-top:4px; border-top:1px solid var(--gx-ln); }
+@media (max-width:760px) {
+  :root.gx #kpiWrap .g5-2.fx1 > section:last-child { order:-1; }
+  :root.gx #kpiWrap .g5-p > .g5-mo { grid-template-columns:repeat(6,minmax(0,1fr)); gap:3px; } :root.gx #kpiWrap .g5-p > .g5-mo > i { display:flex; align-items:center; justify-content:center; gap:4px; height:24px; } :root.gx #kpiWrap .g5-p > .g5-mo > i::before { content:attr(data-m); font-size:.7rem; font-weight:600; }
+}
+:root.gx #kpiWrap .g5-n small.od { display:block; color:#b91c1c; font-weight:800; } :root.gx.dk #kpiWrap .g5-n small.od { color:#fca5a5; }
+:root.gx #kpiWrap .g5-k.od { border-color:#dc2626; color:#b91c1c; font-weight:700; } :root.gx.dk #kpiWrap .g5-k.od { border-color:#f87171; color:#fca5a5; }
+.swo2-bar > .swo-pgo { margin-top:0; min-height:36px; } @media (max-width:760px) { .swo2-bar > .swo-pgo { min-height:44px; } }
+@media (max-width:760px) { :root.gx-lock .ui-toast { bottom:auto; top:calc(8px + env(safe-area-inset-top,0px)); width:max-content; max-width:calc(100% - 6px); padding:7px 12px; font-size:.78rem; line-height:1.35; } }
+@media (min-width:761px) and (max-width:1199.98px) { :root.gx-lock .ui-toast { left:calc((100vw - 452px) / 2); max-width:calc(100vw - 480px); } }
+#kpiWrap .kp1-em946 > summary, #kpiWrap .kp1-em946 > div { overflow-wrap:anywhere; line-height:1.5; }
+#kpiWrap .kp1-em946.wn > summary { color:var(--kp-warn,#b45309); }
+#kpiWrap .kp1-em946 > div > span { flex:1 1 260px; }
+.sw-nx966 { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:2px 8px; width:100%; min-height:44px; margin:8px 0; padding:8px 12px; border:1px solid #a78bfa; border-radius:12px; background:#f5f3ff; color:#4c1d95; font:inherit; font-size:.85rem; line-height:1.45; cursor:pointer; }
+.sw-nx966 b { font-weight:800; } :root.dk .sw-nx966 { background:#2e1065; color:#ede9fe; border-color:#7c3aed; }
 </style>
 <script id="gxKpi">/* dev951k: ชุดกระจกกลาง (gx) + หน้า KPI แบบใหม่ · จัดวางของเดิมใหม่เท่านั้น ปุ่ม/สิทธิ์/การบันทึกใช้โค้ดเดิมทั้งหมด (data-k เดิม) · ปิดได้ด้วย localStorage smnc_gx=0 */
 (() => {
@@ -43031,7 +43108,7 @@ html:root:root.gx #kpiWrap .kpi-head:not(#_n) { background-image:linear-gradient
     const s = kpiP1SubFor(d.key, kpiP1Pk(d.key, kpiP1PeriodKey())), st = s ? s.status : 'draft', f = flow(d), C = cases(f), ok = C.filter(x => x[1] === 'ok').length, w = owners(d);
     const chg = s && s.data_changed_after_approve, nx = chg ? (doer(d.key) ? 'ข้อมูลเปลี่ยน ตรวจซ้ำ' : 'รอส่งตรวจใหม่') : st === 'waiting' ? (kpiIsHead() ? 'ตรวจเลย' : 'รอหัวหน้าตรวจ') : st === 'rejected' ? 'แก้แล้วส่งใหม่' : st === 'sent' ? 'จบขั้นตอน' : st === 'approved' ? (kpiP1CenTx(d) ? (doer(d.key) ? 'ส่งส่วนกลางต่อ' : 'รอส่งส่วนกลาง') : 'เปิดดู') : C.length && ok < C.length ? 'รอเคสครบ' : 'กรอกแล้วส่งตรวจ', nxt = !chg && ['กรอกแล้วส่งตรวจ', 'แก้แล้วส่งใหม่'].includes(nx) && !doer(d.key) ? (kpiCanSee() ? 'รอผู้รับผิดชอบส่ง' : 'ดูอย่างเดียว') : nx;   // คนที่ทำแทนไม่ได้ ไม่เห็นคำสั่งให้กรอก
     const mid = C.length ? `<span class="gx-n${ok < C.length ? ' lo' : ''}"><b>${ok}/${C.length}</b><small>เคสลงครบ</small></span>` : '';
-    const v = `<span class="gx-n">${C.length ? '' : `<b>${mEsc(kpiP1PkTx(d.key, kpiP1PeriodKey()))}</b>`}<small>${s && s.version_no ? `ส่งครั้งที่ ${mEsc(s.version_no)}` : kpiP1Ld() ? '…' : 'ยังไม่ส่งตรวจ'}</small></span>`;
+    const v = `<span class="gx-n">${C.length ? '' : `<b>${mEsc(kpiP1PkTx(d.key, kpiP1PeriodKey()))}</b>`}<small>${s && s.version_no ? `ฉบับที่ ${mEsc(s.version_no)}` : kpiP1Ld() ? '…' : 'ยังไม่ส่งตรวจ'}</small></span>`;
     return `<button type="button" class="gx-tile s-${tone(d)}${sel ? ' on' : ''}" data-gx="doc" data-v="${mEsc(d.key)}" data-s="${mEsc((d.name + ' ' + w.join(' ')).toLowerCase())}" aria-pressed="${!!sel}"><span class="gx-th">${dic(d.key)}<b>${mEsc(d.name)}</b>${kpiP1Ld() ? '<span class="kp1-chip c-purp">⏳ กำลังโหลด</span>' : kpiP1StatusBadge(st, chg, s)}</span><span class="gx-tn">${mid}${v}</span>${strip(d)}<span class="gx-tf"><span class="gx-av">${mEsc((w[0] || '?').slice(0, 1).replace(/[เแโใไ]/, '') || (w[0] || '?').slice(1, 2))}</span><span class="gx-ow">${mEsc(w.length ? w[0] + (w.length > 1 ? ` +${w.length - 1}` : '') : 'ยังไม่มอบหมาย')}</span><em>${kpiP1Ld() ? 'รอสถานะ' : nxt} ›</em></span></button>`;
   }
   const kpiP1CenTx = d => { try { return kpiP1IsCentral(d.key); } catch (e) { return false; } };
@@ -43104,29 +43181,30 @@ html:root:root.gx #kpiWrap .kpi-head:not(#_n) { background-image:linear-gradient
     if (g === 'ok') return [kpiP1CenTx(d) ? 'รอส่งส่วนกลาง ' + dueTx(1) : '', ''];
     if (g === 'sent') return ['', '']; const C = cases(flow(d)); return [[C.length ? `เคสลงครบ ${C.filter(x => x[1] === 'ok').length}/${C.length}` : 'ยังไม่ส่งตรวจ', dueTx(0)].filter(Boolean).join(' · '), old];
   }
+  const odOf = d => { const g = grpOf(d), p = kpiP1Pk(d.key, kpiP1PeriodKey()); if (!['dr', 'rej'].includes(g) || kpiBf(p)) return 0; const [y, m] = p.split('-').map(Number), i = kpiP1DueDays(d.key)[0]; return Math.max(0, -kpiDays(kpiToday(), m === 12 ? kpiIso(y - 542, 1, i) : kpiIso(y - 543, m + 1, i))); };   /* .966: เลยกำหนดส่งกี่วัน */
   function stRow(d) {
     const s = subOf(d), g = grpOf(d), w = owners(d), cen = kpiP1CenTx(d), [nt, old] = rowNote(d, s, g), dr = g === 'ok' || g === 'sent' ? s.drive_url : '';
     const T = [['กรอกข้อมูล', g === 'dr' ? 'now' : 'ok', ''], ['ส่งตรวจ', g === 'dr' ? '' : 'ok', g === 'dr' ? '' : dShort(s.submitted_at || s.first_submitted_at)], ['อนุมัติ', { wait: 'now w', rej: 'bad', chg: 'bad', ok: 'ok', sent: 'ok' }[g] || '', ['rej', 'ok', 'sent', 'chg'].includes(g) ? dShort(s.reviewed_at) : ''], ...(cen ? [['ส่วนกลาง', g === 'sent' ? 'ok' : g === 'ok' ? 'now c' : '', g === 'sent' ? dShort(s.central_sent_at) : '']] : [])];
     const tx = `${T.map(x => `${x[0]} ${x[1] === 'ok' ? 'เสร็จแล้ว' : x[1] === 'bad' ? 'ต้องแก้' : x[1] ? 'กำลังรอ' : 'ยังไม่ถึง'}${x[2] ? ' ' + x[2] : ''}`).join(' · ')}`;
-    return `<div class="g5-r v-${g}" data-doc="${mEsc(d.key)}"><button type="button" class="g5-n" data-gx="go" data-v="${mEsc(d.key)}" title="${mEsc([d.name, w.join(', ') || 'รอหัวหน้าหอมอบหมาย', nt, old, 'แตะเพื่อเปิดเอกสาร'].filter(Boolean).join('\n'))}">${dic(d.key)}<span><b>${mEsc(d.name)}</b><small>${mEsc(w.length ? w[0] + (w.length > 1 ? ` +${w.length - 1}` : '') : 'รอหัวหน้าหอมอบหมาย')}${d.key === 'mr' ? ' · ' + mEsc(kpiP1PkTx('mr', kpiP1PeriodKey())) : ''}${nt && g === 'dr' ? ' · ' + mEsc(nt) : ''}</small>${nt && g !== 'dr' ? `<small class="al">${mEsc(nt)}</small>` : ''}${old ? `<small class="al dv-old">${mEsc(old)}</small>` : ''}</span></button>
+    return `<div class="g5-r v-${g}" data-doc="${mEsc(d.key)}"><button type="button" class="g5-n" data-gx="go" data-v="${mEsc(d.key)}" title="${mEsc([d.name, w.join(', ') || 'รอหัวหน้าหอมอบหมาย', nt, old, 'แตะเพื่อเปิดเอกสาร'].filter(Boolean).join('\n'))}">${dic(d.key)}<span><b>${mEsc(d.name)}</b><small>${mEsc(w.length ? w[0] + (w.length > 1 ? ` +${w.length - 1}` : '') : 'รอหัวหน้าหอมอบหมาย')}${d.key === 'mr' ? ' · ' + mEsc(kpiP1PkTx('mr', kpiP1PeriodKey())) : ''}${nt && g === 'dr' ? ' · ' + mEsc(nt) : ''}</small>${odOf(d) ? `<small class="al od">เลยกำหนดส่ง ${odOf(d)} วัน</small>` : ''}${nt && g !== 'dr' ? `<small class="al">${mEsc(nt).replace(/ต้องส่งใหม่/g, '<span class="nb">$&</span>')}</small>` : ''}${old ? `<small class="al dv-old">${mEsc(old).replace(/ห้ามใช้/g, '<span class="nb">$&</span>')}</small>` : ''}</span></button>
       <span class="g5-t" role="img" aria-label="${mEsc(tx)}" title="${mEsc(tx)}">${T.map(x => `<span class="${x[1]}"><i>${x[1] === 'ok' ? '✓' : x[1] === 'bad' ? '!' : ''}</i><em>${x[0]}</em>${mEsc(x[2] || '')}</span>`).join('')}</span>
       <span class="g5-e">${kpiP1StatusBadge(s ? s.status : 'draft', g === 'chg', s)}${dr ? `<a href="${mEsc(dr)}" target="_blank" rel="noopener">เปิด Drive</a>` : ''}</span></div>`;
   }
   function stPage() {
-    const head = kpiCanSee(), all = KPI_P1_DOCS.filter(d => head || kpiP1IsMyDoc(d.key)), pk = kpiP1PeriodKey(), G = new Map(all.map(d => [d.key, grpOf(d)])), n = g => all.filter(d => G.get(d.key) === g).length;
+    const head = kpiCanSee(), all = KPI_P1_DOCS.filter(d => head || kpiP1IsMyDoc(d.key)), pk = kpiP1PeriodKey(), G = new Map(all.map(d => [d.key, grpOf(d)])), n = g => all.filter(d => g === 'od' ? odOf(d) : G.get(d.key) === g).length;
     if (!all.length) return '<div class="g5"><div class="g5-c"><div class="kpi-empty">ยังไม่มีเอกสารที่คุณรับผิดชอบ · หัวหน้าหอเป็นผู้มอบหมาย</div></div></div>';
     if (kpiP1Ld()) return `<div class="g5"><div class="g5-c">${kpiP1LdBar()}</div></div>`;
     const O = new Map(); if (head) all.forEach(d => { const w = owners(d); (w.length ? w : ['ยังไม่มอบหมาย']).forEach(x => { if (!O.has(x)) O.set(x, []); O.get(x).push(d); }); }); if (gx.sw && !O.has(gx.sw)) gx.sw = ''; if (gx.sf && !n(gx.sf)) gx.sf = '';
-    const fin = d => ['ok', 'sent'].includes(G.get(d.key)), L = all.filter(d => (!gx.sf || G.get(d.key) === gx.sf) && (!gx.sw || O.get(gx.sw).includes(d))).sort((a, b) => sgRk[G.get(a.key)] - sgRk[G.get(b.key)]), h = Math.ceil(L.length / 2), done = all.filter(fin).length;
+    const fin = d => ['ok', 'sent'].includes(G.get(d.key)), L = all.filter(d => (!gx.sf || (gx.sf === 'od' ? odOf(d) : G.get(d.key) === gx.sf)) && (!gx.sw || O.get(gx.sw).includes(d))).sort((a, b) => sgRk[G.get(a.key)] - sgRk[G.get(b.key)] || odOf(b) - odOf(a)), h = Math.ceil(L.length / 2), done = all.filter(fin).length;
     const bd = [['dr'], ['wait'], ['rej', 'chg'], ['ok'], ['sent']], rh = `<div class="g5-rh" aria-hidden="true"><span>เอกสาร</span><span><span>กรอก</span><span>ส่งตรวจ</span><span>อนุมัติ</span><span>ส่วนกลาง</span></span><span></span></div>`;
     const V = gx.sv === 'year' ? yearTb(L).replace(/data-gx="ym"/g, 'data-gx="sym"').replace(/data-gx="doc"/g, 'data-gx="go"')
       : gx.sv === 'board' ? `<div class="g5-bd" style="--k:${bd.map(k => L.filter(d => k.includes(G.get(d.key))).length > 4 ? 'minmax(0,1.9fr)' : 'minmax(0,1fr)').join(' ')}">${bd.map(k => { const X = L.filter(d => k.includes(G.get(d.key))); return `<section class="g5-col v-${k[0]}"><h4><span>${{ dr: 'ร่าง', wait: 'รอตรวจ', rej: 'ต้องแก้ / ส่งใหม่', ok: 'อนุมัติแล้ว', sent: 'ส่งส่วนกลางแล้ว' }[k[0]]}</span><span>${X.length}</span></h4>${X.length ? `<div class="in${X.length > 4 ? ' w' : ''}">${X.map(stRow).join('')}</div>` : `<p>${k[0] === 'wait' ? 'ไม่มีเอกสารค้างตรวจ' : k[0] === 'rej' ? 'ไม่มีเอกสารที่ต้องแก้' : 'ยังไม่มี'}</p>`}</section>`; }).join('')}</div>`
       : `<div class="g5-rs${L.length > 4 ? ' w' : ''}">${(L.length > 4 ? [L.slice(0, h), L.slice(h)] : [L]).map(X => `<div class="g5-l">${rh}${X.map(stRow).join('')}</div>`).join('')}</div>`;
     return `<div class="g5 g5-st"><section class="g5-c"><div class="g5-h"><h3>อนุมัติแล้ว ${done} จาก ${all.length} ชุด</h3><small>งวด ${mEsc(kpiPkTx(pk))} · ${mEsc(kpiDueTx())}</small></div><div class="g5-top${head ? ' w' : ''}"><div>
       <div class="g5-bar">${SG.filter(x => n(x[0])).map(x => `<button type="button" class="v-${x[0]}${gx.sf && gx.sf !== x[0] ? ' off' : ''}" style="--n:${n(x[0])}" data-gx="sf" data-v="${x[0]}" title="${x[1]} ${n(x[0])} ชุด" aria-label="${x[1]} ${n(x[0])} ชุด">${n(x[0])}</button>`).join('')}</div>
-      <div class="g5-lg">${SG.filter(x => n(x[0]) || !['chg', 'sent'].includes(x[0])).map(x => `<button type="button" class="g5-k v-${x[0]}${gx.sf === x[0] ? ' on' : ''}${n(x[0]) ? '' : ' z'}" data-gx="sf" data-v="${x[0]}" aria-pressed="${gx.sf === x[0]}"><i></i>${x[1]}<b>${n(x[0])}</b></button>`).join('')}${gx.sf || gx.sw ? '<button type="button" class="g5-k" data-gx="sf" data-v="">✕ ดูทั้งหมด</button>' : ''}</div></div>
+      <div class="g5-lg">${SG.filter(x => n(x[0]) || !['chg', 'sent'].includes(x[0])).map(x => `<button type="button" class="g5-k v-${x[0]}${gx.sf === x[0] ? ' on' : ''}${n(x[0]) ? '' : ' z'}" data-gx="sf" data-v="${x[0]}" aria-pressed="${gx.sf === x[0]}"><i></i>${x[1]}<b>${n(x[0])}</b></button>`).join('')}${n('od') ? `<button type="button" class="g5-k od${gx.sf === 'od' ? ' on' : ''}" data-gx="sf" data-v="od" aria-pressed="${gx.sf === 'od'}">เลยกำหนดส่ง<b>${n('od')}</b></button>` : ''}${gx.sf || gx.sw ? '<button type="button" class="g5-k" data-gx="sf" data-v="">✕ ดูทั้งหมด</button>' : ''}</div></div>
       ${head ? `<div class="g5-ow">${[...O].sort((a, b) => b[1].length - a[1].length).map(([w, X]) => { const k = X.filter(fin).length; return `<button type="button" class="g5-o${gx.sw === w ? ' on' : ''}" data-gx="sw" data-v="${mEsc(w)}" aria-pressed="${gx.sw === w}" title="${mEsc(`${w} · อนุมัติแล้ว ${k} จาก ${X.length} ชุด · แตะเพื่อดูเฉพาะคนนี้`)}"><span>${mEsc(w)}</span><span class="g5-m v-ok"><i style="--n:${k}"></i><i class="r" style="--n:${X.length - k}"></i></span><b>${k}/${X.length}</b></button>`; }).join('')}</div>` : ''}</div></section>
-      <section class="g5-c"><div class="g5-h"><h3>${gx.sf || gx.sw ? `เฉพาะ${gx.sf ? SG.find(x => x[0] === gx.sf)[1] : ''}${gx.sf && gx.sw ? ' · ' : ''}${mEsc(gx.sw)} ${L.length} ชุด` : { step: 'ถึงขั้นไหนแล้ว', board: 'แยกตามสถานะ', year: 'ทั้งปีงบ' }[gx.sv]}</h3><small>${gx.sv === 'year' ? 'แตะช่องเพื่อดูเดือนนั้น' : 'แตะเอกสารเพื่อเปิด'}</small>${seg('sv', gx.sv, [['step', 'ขั้นตอน'], ['board', 'บล็อกสถานะ'], ['year', 'ทั้งปี']])}</div>${L.length ? V : '<div class="kpi-empty">ไม่มีเอกสารตามที่เลือก</div>'}</section></div>`;
+      <section class="g5-c"><div class="g5-h"><h3>${gx.sf || gx.sw ? `เฉพาะ${gx.sf ? (SG.find(x => x[0] === gx.sf) || ['', 'เลยกำหนดส่ง'])[1] : ''}${gx.sf && gx.sw ? ' · ' : ''}${mEsc(gx.sw)} ${L.length} ชุด` : { step: 'ถึงขั้นไหนแล้ว', board: 'แยกตามสถานะ', year: 'ทั้งปีงบ' }[gx.sv]}</h3><small>${gx.sv === 'year' ? 'แตะช่องเพื่อดูเดือนนั้น' : 'แตะเอกสารเพื่อเปิด'}</small>${seg('sv', gx.sv, [['step', 'ขั้นตอน'], ['board', 'บล็อกสถานะ'], ['year', 'ทั้งปี']])}</div>${L.length ? V : '<div class="kpi-empty">ไม่มีเอกสารตามที่เลือก</div>'}</section></div>`;
   }
   const PG = [['err', 'rej', 'ผิดพลาด', 'ยังไม่มีงานที่ผิดพลาด'], ['late', 'wait', 'ล่าช้า', 'ยังไม่มีงานที่ล่าช้า'], ['chg', 'chg', 'แก้หลังอนุมัติ', 'ยังไม่มีการแก้หลังอนุมัติ']];
   function pfPart(fy) {   // สถิติรายบุคคล: คน × เดือน
@@ -43134,9 +43212,9 @@ html:root:root.gx #kpiWrap .kpi-head:not(#_n) { background-image:linear-gradient
     if (!ok || kpiPf.err) return ['', `<section class="g5-c"><div class="g5-h"><h3>สถิติรายบุคคล</h3><small>ปีงบ ${fy}</small></div><div class="kpi-empty">${mEsc(ok && kpiPf.err ? kpiPf.err : 'กำลังโหลด…')}</div></section>`];
     const W = kpiPfCalc(kpiPf, fy), sum = k => W.reduce((a, w) => a + w[k], 0), J = sum('jobs'), late = sum('late'), M = months(), nw = now(), why = g => { const c = {}; W.forEach(w => w.L.forEach(x => { if (KPI_PF[x.k][0] === g) c[x.k] = (c[x.k] || 0) + 1; })); return Object.keys(c).sort((a, b) => c[b] - c[a]).map(k => `${KPI_PF[k][1]} ${c[k]}`).join(' · '); };
     if (gx.lf && !sum(gx.lf)) gx.lf = '';
-    const tiles = `<div class="g5-tl"><div class="g5-ti"><span>ตรงเวลา รวมทุกคน</span><b>${J ? Math.round((J - late) / J * 100) + '%' : '–'}</b><span class="g5-m"><i class="v-ok" style="--n:${J - late}"></i><i class="v-wait" style="--n:${late}"></i></span><small>${J ? `ตรงเวลา ${J - late} จาก ${J} งาน` : 'ยังไม่มีงานในปีงบนี้'}</small></div>${PG.map(x => `<button type="button" class="g5-ti v-${x[1]}${gx.lf === x[0] ? ' on' : ''}" data-gx="lf" data-v="${x[0]}" aria-pressed="${gx.lf === x[0]}"><span><i></i>${x[2]}</span><b>${sum(x[0])}</b><small>${mEsc(why(x[0]) || x[3])}</small></button>`).join('')}</div>`;
+    const tiles = `<div class="g5-tl"><div class="g5-ti"><span>ตรงเวลา รวมทุกคน</span><b>${J ? Math.round((J - late) / J * 100) + '%' : '–'}</b><span class="g5-m"><i class="v-ok" style="--n:${J - late}"></i><i class="v-wait" style="--n:${late}"></i></span><small>${J ? `ตรงเวลา ${J - late} จาก ${J} งาน` : 'ยังไม่มีงานในปีงบนี้'}</small><small class="cn">นับจากการส่งเอกสาร ประเมินประจำเดือน และลงจำหน่าย${M.some(u => kpiBf(pkOf(u.y, u.m)) && pkOf(u.y, u.m) >= KPI_TODO_FROM) ? `<span class="bl">เริ่มนับช้าจากงานเดือน ${kpiPkTx(KPI_LATE_FROM)} ก่อนหน้านั้นไม่นับว่าช้า</span>` : ''}</small></div>${PG.map(x => `<button type="button" class="g5-ti v-${x[1]}${gx.lf === x[0] ? ' on' : ''}" data-gx="lf" data-v="${x[0]}" aria-pressed="${gx.lf === x[0]}"><span><i></i>${x[2]}</span><b>${sum(x[0])}</b><small>${mEsc(why(x[0]) || x[3])}</small></button>`).join('')}</div>`;
     const it = x => { const [g, t] = KPI_PF[x.k]; return `<div class="kpf-i"><span class="kp1-chip ${g === 'err' ? 'c-bad' : g === 'chg' ? 'c-blue' : 'c-warn'}">${t}</span> <b>${mEsc(kpiP1PkTx(x.pk, x.p))}</b> · ${mEsc(x.x)}<small>${mEsc([x.due ? 'กำหนด ' + kpiTs(x.due) : '', x.done ? (g === 'late' ? 'ทำเมื่อ ' : 'เมื่อ ') + kpiTs(x.done) : 'ยังไม่ทำ', x.days ? `ช้า ${x.days} วัน` : '', x.note].filter(Boolean).join(' · '))}</small></div>`; };
-    const row = w => { const id = String(w.n.id), o = kpiPf.open === id, mo = u => { const p = pkOf(u.y, u.m), t = `${THAI_MONTHS_SHORT_DOT[u.m - 1]} ${String(u.y).slice(-2)}`; if (p < KPI_TODO_FROM || p > nw) return `<i class="n" title="${t} ${p > nw ? 'ยังไม่ถึง' : 'ก่อนเริ่มนับ'}"></i>`; const c = PG.map(g => w.L.filter(x => x.p === p && KPI_PF[x.k][0] === g[0]).length), k = c.findIndex(Boolean); return k < 0 ? `<i title="${t} ไม่มีรายการ"></i>` : `<i class="v-${PG[k][1]}" title="${mEsc(`${t} · ${PG.map((g, i) => c[i] ? `${g[2]} ${c[i]}` : '').filter(Boolean).join(' · ')}`)}">${c[0] + c[1] + c[2]}</i>`; };
+    const row = w => { const id = String(w.n.id), o = kpiPf.open === id, mo = u => { const p = pkOf(u.y, u.m), t = `${THAI_MONTHS_SHORT_DOT[u.m - 1]} ${String(u.y).slice(-2)}`; const mm = ` data-m="${THAI_MONTHS_SHORT_DOT[u.m - 1]}"`; if (p < KPI_TODO_FROM || p > nw) return `<i class="n"${mm} title="${t} ${p > nw ? 'ยังไม่ถึง' : 'ก่อนเริ่มนับ'}"></i>`; const c = PG.map(g => w.L.filter(x => x.p === p && KPI_PF[x.k][0] === g[0]).length), k = c.findIndex(Boolean); return k < 0 ? `<i${mm} title="${t} ไม่มีรายการ"></i>` : `<i class="v-${PG[k][1]}"${mm} title="${mEsc(`${t} · ${PG.map((g, i) => c[i] ? `${g[2]} ${c[i]}` : '').filter(Boolean).join(' · ')}`)}">${c[0] + c[1] + c[2]}</i>`; };
       return `<div class="kpf-r5"><button type="button" class="g5-p" data-k="p1-pf" data-v="${mEsc(id)}" aria-expanded="${o}"><span class="nm">${mEsc(kpiNm(id))}</span><span class="g5-mo">${M.map(mo).join('')}</span><span class="q"><small>งาน</small>${w.jobs}</span>${PG.map(g => `<span class="q${w[g[0]] ? ' v v-' + g[1] : ''}"><small>${g[0] === 'chg' ? 'แก้' : g[2]}</small>${w[g[0]]}</span>`).join('')}<span class="pc"><span class="g5-m"><i class="v-ok" style="--n:${w.jobs - w.late}"></i><i class="v-wait" style="--n:${w.late}"></i></span><b>${w.pct == null ? '–' : w.pct + '%'}</b></span></button>${o ? `<div class="g5-x">${w.L.map(it).join('') || '<div class="kpf-i">ไม่มีรายการ</div>'}</div>` : ''}</div>`; };
     const act = w => w.jobs || w.L.length, A = W.filter(w => act(w) && (!gx.lf || w[gx.lf])), Z = gx.lf ? [] : W.filter(w => !act(w));
     return [tiles, `<section class="g5-c"><div class="g5-h"><h3>${gx.lf ? `เฉพาะคนที่มีรายการ${PG.find(x => x[0] === gx.lf)[2]} ${A.length} คน` : 'สถิติรายบุคคล'}</h3><small>ปีงบ ${fy} · แตะชื่อเพื่อดูรายการ</small></div>${A.length ? `<div class="g5-ph" aria-hidden="true"><span>ชื่อ</span><span class="g5-mo">${M.map(u => `<span class="${pkOf(u.y, u.m) === nw ? 'cur' : ''}">${THAI_MONTHS_SHORT_DOT[u.m - 1]}</span>`).join('')}</span><span>งาน</span><span>ผิด<br>พลาด</span><span>ล่าช้า</span><span>แก้<br>หลังฯ</span><span>ตรงเวลา</span></div>${A.map(row).join('')}` : ''}${Z.length ? `<div class="g5-z"><b>ยังไม่มีงานในปีงบนี้ ${Z.length} คน</b> ${Z.map(w => mEsc(kpiNm(w.n.id))).join(', ')}</div>` : ''}</section>`];
@@ -43145,7 +43223,7 @@ html:root:root.gx #kpiWrap .kpi-head:not(#_n) { background-image:linear-gradient
   function evPart() {
     const E = kpiP1State.events || [], T = [['', 'ทั้งหมด'], ['submit', 'ส่งตรวจ'], ['approve', 'อนุมัติ'], ['reject', 'ตีกลับ'], ['data_changed', 'ข้อมูลเปลี่ยน']].filter(x => !x[0] || E.some(e => e.event_type === x[0])); if (gx.le && !T.some(x => x[0] === gx.le)) gx.le = '';
     let day = ''; const L = E.filter(e => !gx.le || e.event_type === gx.le).slice(0, 40).map(e => { const j = e.detail_json && typeof e.detail_json === 'object' ? e.detail_json : {}, by = kpiNm(e.actor_nurse), a = kpiAtTx(e.created_at).split(' '), hd = a[0] !== day ? `<h5>${mEsc(day = a[0])}</h5>` : '', [y, m] = String(e.period_key || '').split('-');
-      return `${hd}<button type="button" class="v-${EVC[e.event_type] || 'dr'}" data-gx="go" data-v="${mEsc(e.perm_key)}" data-y="${mEsc(y)}" data-m="${mEsc(m)}"><i></i><time>${mEsc(a[1] || '')}</time><span><b>${kpiEvSelf(e) ? 'ดึงกลับมาแก้' : mEsc((KPI_EV_TX[e.event_type] || e.event_type || '').replace(/^[^\u0E00-\u0E7Fa-zA-Z]+/, ''))}</b> ${mEsc(kpiDocNm(e.perm_key))}<small>${mEsc([kpiP1PkTx(e.perm_key, e.period_key), by === '–' ? '' : by, j.version_no > 1 ? 'ส่งครั้งที่ ' + j.version_no : '', j.reason || j.note].filter(Boolean).join(' · '))}</small></span></button>`; }).join('');
+      return `${hd}<button type="button" class="v-${EVC[e.event_type] || 'dr'}" data-gx="go" data-v="${mEsc(e.perm_key)}" data-y="${mEsc(y)}" data-m="${mEsc(m)}"><i></i><time>${mEsc(a[1] || '')}</time><span><b>${kpiEvSelf(e) ? 'ดึงกลับมาแก้' : mEsc((KPI_EV_TX[e.event_type] || e.event_type || '').replace(/^[^\u0E00-\u0E7Fa-zA-Z]+/, ''))}</b> ${mEsc(kpiDocNm(e.perm_key))}<small>${mEsc([kpiP1PkTx(e.perm_key, e.period_key), by === '–' ? '' : by, j.version_no > 1 ? 'ฉบับที่ ' + j.version_no : '', j.reason || j.note].filter(Boolean).join(' · '))}</small></span></button>`; }).join('');
     return `${T.length > 2 ? `<div class="g5-lg" style="margin:0 0 4px">${T.map(x => `<button type="button" class="g5-k v-${EVC[x[0]] || 'dr'}${gx.le === x[0] ? ' on' : ''}" data-gx="le" data-v="${x[0]}" aria-pressed="${gx.le === x[0]}">${x[0] ? '<i></i>' : ''}${x[1]}</button>`).join('')}</div>` : ''}<div class="g5-ev g5-sc">${L || '<div class="kpi-empty">ยังไม่มีเหตุการณ์</div>'}</div>`;
   }
   function alPart() {
@@ -43156,9 +43234,9 @@ html:root:root.gx #kpiWrap .kpi-head:not(#_n) { background-image:linear-gradient
     return `<div class="g5-sc">${[...Q.values()].map(p => { const o = kpiAl.open === p.k, n = c(p, 'case'), f = c(p, 'xls'); return `<div class="kpf-r5"><button type="button" class="g5-a" data-k="p1-al" data-v="${mEsc(p.k)}" aria-expanded="${o}"><span><b>${mEsc(p.nm)}</b><small>ล่าสุด ${mEsc(tm(p.L[0].last))}</small></span>${n ? `<span class="g5-m v-sent"><i style="--n:${n}"></i><i class="r" style="--n:${mx - n}"></i></span>` : "<span></span>"}<em>${n || !f ? `เปิดเคส ${n}` : ''}${n && f ? '<br>' : ''}${f ? `Excel ${f}` : ''}</em></button>${o ? `<div class="g5-x">${p.L.slice(0, 60).map(it).join('')}</div>` : ''}</div>`; }).join('') || '<div class="kpi-empty">ยังไม่มีการเปิดดู</div>'}</div>`;
   }
   function ltPage() {
-    const fy = kpiFyOf(kpiYm || kpiNowYm()), ld = (kpiP1State.settings && kpiP1State.settings.late_dc_days) || 7, dc = (kpiRows || []).filter(r => kpiP1LateDcDays(r) >= ld), rj = (kpiP1State.submissions || []).filter(s => s.status === 'rejected'), n = dc.length + rj.length, t = gx.lt || (n ? 'fix' : 'ev'), [tiles, ppl] = pfPart(fy);
-    const fix = `<div class="g5-fx g5-sc">${rj.map(s => { const [y, m] = String(s.period_key).split('-'); return `<button type="button" class="g5-f v-rej" data-gx="go" data-v="${mEsc(s.perm_key)}" data-y="${mEsc(y)}" data-m="${mEsc(m)}"><span><b>${mEsc(kpiDocNm(s.perm_key))}</b><em>${kpiSelfBack(s) ? 'ดึงกลับมาแก้' : 'ถูกตีกลับ'}</em></span><small>${mEsc(kpiP1PkTx(s.perm_key, s.period_key))} · ${mEsc(s.reject_reason || 'แก้ไขข้อมูลให้ครบถ้วน')}</small></button>`; }).join('')}${dc.map(r => `<button type="button" class="g5-f v-wait" data-k="daily" data-id="${mEsc(r.id)}"><span><b>${mEsc(r.pt_name || r.an)}</b><em>จำหน่ายช้า ${kpiP1LateDcDays(r)} วัน</em></span><small>AN ${mEsc(r.an)} · จำหน่าย ${kpiTs(r.discharge_date)} · ผู้ดูแล ${mEsc(kpiNm(r.nurse_id))}</small></button>`).join('')}${n ? '' : '<div class="kpi-empty">ไม่มีเอกสารตีกลับหรือลงจำหน่ายช้า</div>'}</div>`;
-    return `<div class="g5 g5-lt">${tiles}<div class="g5-2">${ppl}<section class="g5-c"${t === 'al' ? ' id="kpiAlBox"' : ''}><span class="gx-seg g5-tb" role="group">${[['fix', `ต้องตามแก้ ${n}`], ['ev', 'เหตุการณ์'], ['al', 'ผู้เปิดดู']].map(x => `<button type="button" data-gx="lt" data-v="${x[0]}" class="${t === x[0] ? 'on' : ''}" aria-pressed="${t === x[0]}">${x[1]}</button>`).join('')}</span>${t === 'fix' ? fix : t === 'ev' ? evPart() : `<div class="g5-h"><h3>ผู้เปิดดูข้อมูลผู้ป่วย</h3><small>30 วันล่าสุด</small></div>${alPart()}`}</section></div></div>`;
+    const fy = kpiFyOf(kpiYm || kpiNowYm()), ld = (kpiP1State.settings && kpiP1State.settings.late_dc_days) || 7, dc = (kpiRows || []).filter(r => kpiP1LateDcDays(r) >= ld), rj = (kpiP1State.submissions || []).filter(s => s.status === 'rejected'), cg = (kpiP1State.submissions || []).filter(s => s.data_changed_after_approve && ['approved', 'sent'].includes(s.status)), n = dc.length + rj.length + cg.length, t = gx.lt || (n ? 'fix' : 'ev'), [tiles, ppl] = pfPart(fy);
+    const fix = `<div class="g5-fx g5-sc">${rj.map(s => { const [y, m] = String(s.period_key).split('-'); return `<button type="button" class="g5-f v-rej" data-gx="go" data-v="${mEsc(s.perm_key)}" data-y="${mEsc(y)}" data-m="${mEsc(m)}"><span><b>${mEsc(kpiDocNm(s.perm_key))}</b><em>${kpiSelfBack(s) ? 'ดึงกลับมาแก้' : 'ถูกตีกลับ'}</em></span><small>${mEsc(kpiP1PkTx(s.perm_key, s.period_key))} · ${mEsc(s.reject_reason || 'แก้ไขข้อมูลให้ครบถ้วน')}</small></button>`; }).join('')}${cg.map(s => { const [y, m] = String(s.period_key).split('-'); return `<button type="button" class="g5-f v-chg" data-gx="go" data-v="${mEsc(s.perm_key)}" data-y="${mEsc(y)}" data-m="${mEsc(m)}"><span><b>${mEsc(kpiDocNm(s.perm_key))}</b><em>ต้องส่งใหม่</em></span><small>${mEsc(kpiP1PkTx(s.perm_key, s.period_key))} · ข้อมูลเปลี่ยนหลังอนุมัติ${s.status === 'sent' ? ' (ส่งส่วนกลางไปแล้ว)' : ''}</small></button>`; }).join('')}${dc.map(r => `<button type="button" class="g5-f v-wait" data-k="daily" data-id="${mEsc(r.id)}"><span><b>${mEsc(r.pt_name || r.an)}</b><em>จำหน่ายช้า ${kpiP1LateDcDays(r)} วัน</em></span><small>AN ${mEsc(r.an)} · จำหน่าย ${kpiTs(r.discharge_date)} · ผู้ดูแล ${mEsc(kpiNm(r.nurse_id))}${kpiBf(`${+String(r.discharge_date).slice(0, 4) + 543}-${String(r.discharge_date).slice(5, 7)}`) ? `<span class="bl">งานก่อน ${kpiPkTx(KPI_LATE_FROM)} ไม่นับว่าช้าในสถิติ</span>` : ''}</small></button>`).join('')}${n ? '' : '<div class="kpi-empty">ไม่มีเอกสารที่ต้องแก้หรือลงจำหน่ายช้า</div>'}</div>`;
+    return `<div class="g5 g5-lt">${tiles}<div class="g5-2${n ? ' fx1' : ''}">${ppl}<section class="g5-c"${t === 'al' ? ' id="kpiAlBox"' : ''}><span class="gx-seg g5-tb" role="group">${[['fix', `ต้องตามแก้ ${n}`], ['ev', 'เหตุการณ์'], ['al', 'ผู้เปิดดู']].map(x => `<button type="button" data-gx="lt" data-v="${x[0]}" class="${t === x[0] ? 'on' : ''}" aria-pressed="${t === x[0]}">${x[1]}</button>`).join('')}</span>${t === 'fix' ? fix : t === 'ev' ? evPart() : `<div class="g5-h"><h3>ผู้เปิดดูข้อมูลผู้ป่วย</h3><small>30 วันล่าสุด</small></div>${alPart()}`}</section></div></div>`;
   }
   function pickDoc(k) {
     gx.doc = k; const W = document.getElementById('kpiWrap'); if (!W) return;
